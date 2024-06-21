@@ -1,0 +1,34 @@
+.PHONY: network build up deploy-build deploy deploy-down deploy-stack deploy-stack-rm deploy-network
+
+default:
+	docker compose up
+
+network:
+	docker network create -d bridge suno-network
+
+build:
+	docker compose -f docker-compose.yml build
+
+up:
+	docker compose -f docker-compose.yml up
+
+down:
+	docker compose -f docker-compose.yml down
+
+deploy-network:
+	docker network create -d overlay suno-app-network
+
+deploy-build:
+	docker build . -t deploy-suno-app -f ./deploy/Dockerfile
+
+deploy:
+	docker compose -f deploy/docker-compose.yml up -d
+
+deploy-down:
+	docker compose -f deploy/docker-compose.yml down
+
+deploy-stack:
+	docker stack deploy -c deploy/docker-compose.yml suno-app-stack
+
+deploy-stack-rm:
+	docker stack rm suno-app-stack

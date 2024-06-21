@@ -1,0 +1,22 @@
+version: '3.8'
+
+services: 
+  suno-app:
+    image: deploy-suno-app:latest
+    environment:
+      - NODE_ENV=production
+      - HOSTNAME=0.0.0.0
+      - PORT=3000
+    ports:
+      - target: 3000
+        published: 3001
+    deploy:
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: '512M'
+        reservations:
+          cpus: '0.1'
+          memory: '256M'

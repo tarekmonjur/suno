@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  suno-app:
+    build:
+      context: ./
+      dockerfile: deploy/Dockerfile
+      target: dev
+    restart: always
+    command: npm run dev
+    volumes:
+       - .:/app
+    ports:
+      - "3000:3000"
+    networks:
+      - suno-network
+    environment:
+      NODE_ENV: development
+      HOSTNAME: localhost
+    env_file:
+      - .env
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: '512M'
+        reservations:
+          cpus: '0.1'
+          memory: '256M'
+    healthcheck:
+      test: "curl -s -I http://localhost | head -n 1 | grep 200"
+      interval: 30s
+      timeout: 30s
+      retries: 3
+      start_period: 1m
+      # start_interval: 10s
+
+networks:
+  suno-network:
+    driver: bridge
+    external: true
