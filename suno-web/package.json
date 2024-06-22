@@ -15,7 +15,7 @@
     "lint:fix": "npm run lint:eslint-fix && npm run lint:next-fix",
     "lint:type": "tsc --noEmit",
     "lint": "concurrently 'npm run lint:prettier' 'npm run lint:next' 'npm run lint:eslint' 'npm run lint:type'",
-    "test": "vitest",
+    "test": "vitest --run",
     "commitlint": "commitlint --edit",
     "lint:staged": "lint-staged -c .lintstagedrc.js",
     "prepare": "husky"
