@@ -1,0 +1,3 @@
+{
+  "{suno-web,suno-app}/**/*.{jsx,ts,tsx}": "eslint"
+}

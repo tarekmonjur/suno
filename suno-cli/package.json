@@ -1,0 +1,19 @@
+{
+  "name": "suno-cli",
+  "version": "1.0.0",
+  "description": "A CLI tool for generating and downloading music made with Suno.ai",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node ."
+  },
+  "author": "ninjasploit <ninjasploit@gmail.com>",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7"
+  }
+}
