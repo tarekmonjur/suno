@@ -1,0 +1,68 @@
+
+components:
+  schemas:
+
+    HealthResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              example:
+                live: true
+              properties:
+                live:
+                  type: boolean
+
+
+    DefaultResponse:
+      description: default api response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiResponse'
+
+    ApiResponse:
+      type: object
+      properties:
+        metadata:
+          type: object
+          properties:
+            timestamp:
+              type: string
+        statusCode:
+          required: true
+          enum:
+            - 100
+            - 200
+            - 300
+            - 400
+            - 500
+            - 600
+          type: number
+        message:
+          required: true
+          type: string          
+        data:
+          required: true
+          oneOf:
+            - type: object
+            - type: string
+            - type: nullable
+        error:
+          nullable: true
+          oneOf:
+            - type: object
+              properties:
+                message:
+                  type: string
+                code:
+                  type: number
+                extra:
+                  oneOf:
+                    - type: string
+                    - type: object
+            - type: string
+            - type: nullable
+

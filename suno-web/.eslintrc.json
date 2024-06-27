@@ -9,7 +9,21 @@
     "plugin:prettier/recommended",
     "plugin:@typescript-eslint/recommended"
   ],
-  "ignorePatterns": [".eslintrc.js", ".lintstagedrc.js"],
+  "ignorePatterns": [".eslintrc.js", ".eslintrc.json", ".lintstagedrc.js"],
   "rules": {
+    "@typescript-eslint/no-explicit-any": "off",
+    "unicorn/no-null": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_" }
+    ],
+    "@typescript-eslint/naming-convention": [
+      "error",
+      {
+        "selector": ["interface", "typeAlias"],
+        "format": ["PascalCase"],
+        "prefix": ["I", "T"]
+      }
+    ]
   }
 }
