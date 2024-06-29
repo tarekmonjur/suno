@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { PrepareApiResponse } from '@/shared/utils/api';
 
 /**
  * @swagger
@@ -17,12 +17,7 @@ import { NextResponse } from 'next/server';
  *        $ref: '#/components/schemas/DefaultResponse'
  */
 export async function GET(_request: Request) {
-  return NextResponse.json(
-    {
-      data: {
-        live: true,
-      },
-    },
-    { status: 200 },
-  );
+  return PrepareApiResponse.response({
+    data: { live: true },
+  });
 }

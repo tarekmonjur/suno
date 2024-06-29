@@ -6,12 +6,12 @@ export const getApiDocs = async () => {
     definition: {
       openapi: '3.0.0',
       info: {
-        title: 'Suno API Docs',
+        title: `${process.env.APP_DISPLAY_NAME} Api Docs`,
         version: '1.0',
         description:
           'This api docs serve the purpose of the API support for web UI and mobile app',
         contact: {
-          name: 'Suno API Support',
+          name: `${process.env.APP_DISPLAY_NAME} API Support`,
           url: process.env.NEXT_PUBLIC_API_URL,
           email: 'sunoapp92@gmail.com',
         },
@@ -29,7 +29,7 @@ export const getApiDocs = async () => {
       servers: [
         {
           url: `${process.env.NEXT_PUBLIC_API_URL}`,
-          description: 'suno api server',
+          description: `${process.env.APP_DISPLAY_NAME} api server`,
         },
       ],
     },

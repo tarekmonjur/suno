@@ -1,6 +1,6 @@
 import { IUnsafeObject } from '@shared/types';
 
-export declare enum HttpStatus {
+export enum HttpStatus {
   CONTINUE = 100,
   SWITCHING_PROTOCOLS = 101,
   PROCESSING = 102,
@@ -66,7 +66,7 @@ export interface IApiResponseMetadata extends IUnsafeObject {
 export interface IApiResponse<T = unknown> {
   metadata?: IApiResponseMetadata;
   error?: IApiResError;
-  statusCode: HttpStatus;
+  statusCode?: HttpStatus;
   data: T;
-  message: string;
+  message?: string;
 }

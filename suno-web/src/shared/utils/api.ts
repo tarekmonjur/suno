@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 import {
   HttpStatus,
   IApiResError,
@@ -18,6 +19,13 @@ export class PrepareApiResponse implements IApiResponse {
     response: IApiResponse<IUnsafeObject>,
     statusCode: HttpStatus = HttpStatus.OK,
   ) {
+    this.prepareResponse(response, statusCode);
+  }
+
+  prepareResponse(
+    response: IApiResponse<IUnsafeObject>,
+    statusCode: HttpStatus,
+  ) {
     this.metadata = { ...this.metadata, ...response.metadata };
     this.data = response.data || (response as unknown as IUnsafeObject);
     if (response?.message) {
@@ -31,5 +39,13 @@ export class PrepareApiResponse implements IApiResponse {
     if (this.data?.metadata) {
       delete this.data.metadata;
     }
+  }
+
+  static response(
+    response: IApiResponse<IUnsafeObject>,
+    statusCode: HttpStatus = HttpStatus.OK,
+  ) {
+    const result = new PrepareApiResponse(response, statusCode);
+    return NextResponse.json(result, { status: result.statusCode });
   }
 }
