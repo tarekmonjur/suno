@@ -53,11 +53,10 @@ export enum HttpStatus {
 
 export interface IApiError {
   message: string;
-  code?: number;
-  extra?: IUnsafeObject | string | (IUnsafeObject | string)[];
+  [key: string]: IUnsafeObject | string | number | (IUnsafeObject | string)[];
 }
 
-export type IApiResError = IApiError | string | null;
+export type IApiResError = IApiError | IApiError[] | string | null;
 
 export interface IApiResponseMetadata extends IUnsafeObject {
   timestamp: string;
@@ -66,7 +65,15 @@ export interface IApiResponseMetadata extends IUnsafeObject {
 export interface IApiResponse<T = unknown> {
   metadata?: IApiResponseMetadata;
   error?: IApiResError;
-  statusCode?: HttpStatus;
-  data: T;
-  message?: string;
+  statusCode: HttpStatus;
+  data: T | null;
+  message: string;
+  success: boolean;
+}
+
+export interface IValidation {
+  valid: boolean;
+  error: IApiResError;
+  format: IUnsafeObject | null;
+  message: string;
 }
