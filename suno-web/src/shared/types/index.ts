@@ -1,2 +1,3 @@
 export * from './type';
-export * from './api';
+export * from './api.type';
+export * from './auth.type';

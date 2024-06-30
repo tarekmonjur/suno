@@ -1,5 +1,3 @@
-'use client';
-
 import { IUnsafeObject } from '@/shared/types';
 import SwaggerUI from 'swagger-ui-react';
 import 'swagger-ui-react/swagger-ui.css';

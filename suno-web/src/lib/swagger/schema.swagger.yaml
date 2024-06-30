@@ -41,6 +41,9 @@ components:
             - 500
             - 600
           type: number
+        success:
+          required: true
+          type: boolean      
         message:
           required: true
           type: string          
@@ -53,16 +56,54 @@ components:
         error:
           nullable: true
           oneOf:
+            - type: array
+              items:
+                properties:
+                  name:
+                    type: string
+                  message:
+                    type: string
+                  code:
+                    type: string
+                  extra:
+                    oneOf:
+                      - type: string
+                      - type: object
             - type: object
               properties:
+                name:
+                  type: string
                 message:
                   type: string
                 code:
-                  type: number
+                  type: string  
                 extra:
                   oneOf:
                     - type: string
-                    - type: object
+                    - type: object          
             - type: string
             - type: nullable
 
+    SignupResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+
+    SignupRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          required: true
+        email:
+          type: string
+          required: true
+        password:
+          type: string
+          required: true
+        verification_code:
+          type: string
+          required: false
