@@ -12,7 +12,7 @@ export interface IUser {
   disabled: boolean;
 }
 
-export interface IProfileInfo {
+export interface IUserProfile {
   uid: string;
   displayName?: string;
   email?: string;
@@ -21,4 +21,5 @@ export interface IProfileInfo {
   photoUrl?: string;
   isVerified?: boolean;
   createdAt?: string | number;
+  idToken?: string;
 }

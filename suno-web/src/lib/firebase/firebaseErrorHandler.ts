@@ -1,0 +1,60 @@
+import { HttpStatus } from '@/shared/types';
+import { FirebaseAppError } from 'firebase-admin/app';
+import { FirebaseAuthError } from 'firebase-admin/auth';
+
+export class FirebaseErrorHandler {
+  static handle(error: Error | FirebaseAppError | FirebaseAuthError) {
+    if (
+      !(error instanceof FirebaseAppError || error instanceof FirebaseAuthError)
+    ) {
+      return null;
+    }
+
+    let errorMessage = 'Unknown error occurred';
+    let statusCode = 500;
+    const errorName = error?.name;
+    const errorStack = error?.stack;
+
+    if (error.code) {
+      switch (error.code) {
+        case 'auth/argument-error':
+          errorMessage = error.message.split('See https:')[0].trim();
+          statusCode = HttpStatus.BAD_REQUEST;
+          break;
+        case 'auth/email-already-exists':
+          errorMessage =
+            'The email address is already in use by another account.';
+          statusCode = 400;
+          break;
+        case 'auth/invalid-email':
+          errorMessage = 'The email address is not valid.';
+          statusCode = 400;
+          break;
+        case 'auth/invalid-password':
+          errorMessage =
+            'The password is invalid. It must be at least 6 characters long.';
+          statusCode = 400;
+          break;
+        case 'auth/user-not-found':
+          errorMessage =
+            'There is no user record corresponding to this identifier. The user may have been deleted.';
+          statusCode = 404;
+          break;
+        case 'auth/invalid-id-token':
+          errorMessage = 'The provided ID token is invalid.';
+          statusCode = 401;
+          break;
+        case 'auth/id-token-expired':
+          errorMessage = 'The provided ID token has expired.';
+          statusCode = 401;
+          break;
+        // Add more cases as needed
+        default:
+          errorMessage = error.message;
+          break;
+      }
+    }
+
+    return { errorMessage, statusCode, errorName, errorStack };
+  }
+}

@@ -6,8 +6,11 @@ import {
   IApiResponse,
   IValidation,
 } from '@shared/types';
+import { FirebaseErrorHandler } from '@/lib/firebase';
 
-type TResponse = Partial<IApiResponse<IUnsafeObject> & IValidation>;
+type TData = IUnsafeObject | null;
+
+type TResponse<T = unknown> = Partial<IApiResponse<T> & IValidation>;
 
 export class PrepareApiResponse implements IApiResponse {
   metadata = {
@@ -15,7 +18,7 @@ export class PrepareApiResponse implements IApiResponse {
   };
   statusCode = HttpStatus.OK;
   error: IApiResError = null;
-  data: IUnsafeObject | null = null;
+  data: TData = null;
   message: string = 'Request Success';
   success: boolean = true;
 
@@ -25,10 +28,11 @@ export class PrepareApiResponse implements IApiResponse {
 
   prepareResponse(response: TResponse, statusCode: HttpStatus) {
     this.metadata = { ...this.metadata, ...response.metadata };
-    this.data =
+    this.data = (
       Object.hasOwn(response, 'data') && response.data === undefined
         ? (response as unknown as IUnsafeObject)
-        : response.data ?? null;
+        : response.data ?? null
+    ) as TData;
 
     if (response?.message) {
       this.message = response.message;
@@ -60,8 +64,44 @@ export class PrepareApiResponse implements IApiResponse {
     }
   }
 
-  static response(response: TResponse, statusCode: HttpStatus = HttpStatus.OK) {
+  static response<T = unknown>(
+    response: TResponse<T>,
+    statusCode: HttpStatus = HttpStatus.OK,
+  ) {
     const result = new PrepareApiResponse(response, statusCode);
+    return NextResponse.json(result, { status: result.statusCode });
+  }
+
+  static errorsResponse(error: any) {
+    let response = {} as TResponse;
+    let errorStack = null;
+    const fbError = FirebaseErrorHandler.handle(error);
+
+    if (fbError) {
+      console.log('***********************************', error);
+      response = {
+        error: {
+          name: fbError.errorName,
+          message: fbError.errorMessage,
+        },
+        statusCode: fbError.statusCode,
+      };
+      errorStack = fbError?.errorStack;
+    } else {
+      const { message, name, stack } =
+        error as unknown as IUnsafeObject<string>;
+      errorStack = stack;
+      response = {
+        error: {
+          message,
+          name,
+        },
+        statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+      };
+    }
+
+    const result = new PrepareApiResponse(response);
+    console.error('Response error: ', errorStack);
     return NextResponse.json(result, { status: result.statusCode });
   }
 }
