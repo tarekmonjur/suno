@@ -1,5 +1,5 @@
 import firebaseAdmin from 'firebase-admin';
-import serviceAccount from '@/lib/suno-46ca3-firebase-adminsdk-htaeq-60f400453f.json';
+import serviceAccount from './suno-firebase-adminsdk.json';
 
 export class FirebaseAdmin {
   static instance = null as unknown as FirebaseAdmin;

@@ -52,6 +52,8 @@ export class PrepareApiResponse implements IApiResponse {
     if (response?.error && !response.message) {
       if (this.statusCode >= HttpStatus.INTERNAL_SERVER_ERROR) {
         this.message = 'Something went wrong. Try again later.';
+      } else {
+        this.message = 'Request Failed';
       }
     }
 
@@ -78,7 +80,6 @@ export class PrepareApiResponse implements IApiResponse {
     const fbError = FirebaseErrorHandler.handle(error);
 
     if (fbError) {
-      console.log('***********************************', error);
       response = {
         error: {
           name: fbError.errorName,
@@ -96,7 +97,7 @@ export class PrepareApiResponse implements IApiResponse {
           message,
           name,
         },
-        statusCode: HttpStatus.INTERNAL_SERVER_ERROR,
+        statusCode: error?.code ?? HttpStatus.INTERNAL_SERVER_ERROR,
       };
     }
 

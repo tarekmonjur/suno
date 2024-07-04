@@ -11,7 +11,7 @@ export class FirebaseErrorHandler {
     }
 
     let errorMessage = 'Unknown error occurred';
-    let statusCode = 500;
+    let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
     const errorName = error?.name;
     const errorStack = error?.stack;
 
@@ -24,29 +24,29 @@ export class FirebaseErrorHandler {
         case 'auth/email-already-exists':
           errorMessage =
             'The email address is already in use by another account.';
-          statusCode = 400;
+          statusCode = HttpStatus.BAD_REQUEST;
           break;
         case 'auth/invalid-email':
           errorMessage = 'The email address is not valid.';
-          statusCode = 400;
+          statusCode = HttpStatus.BAD_REQUEST;
           break;
         case 'auth/invalid-password':
           errorMessage =
             'The password is invalid. It must be at least 6 characters long.';
-          statusCode = 400;
+          statusCode = HttpStatus.BAD_REQUEST;
           break;
         case 'auth/user-not-found':
           errorMessage =
             'There is no user record corresponding to this identifier. The user may have been deleted.';
-          statusCode = 404;
+          statusCode = HttpStatus.NOT_FOUND;
           break;
         case 'auth/invalid-id-token':
           errorMessage = 'The provided ID token is invalid.';
-          statusCode = 401;
+          statusCode = HttpStatus.UNAUTHORIZED;
           break;
         case 'auth/id-token-expired':
           errorMessage = 'The provided ID token has expired.';
-          statusCode = 401;
+          statusCode = HttpStatus.UNAUTHORIZED;
           break;
         // Add more cases as needed
         default:
