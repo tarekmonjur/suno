@@ -1,16 +1,8 @@
-import {
-  HttpStatus,
-  IProfileInfo,
-  IUnsafeObject,
-  TSingUp,
-} from '@/shared/types';
+import { IUserProfile, TSingUp } from '@/shared/types';
 import { PrepareApiResponse } from '@/shared/utils';
 import { validateSignupRequest } from '@/shared/validations';
 import { NextRequest } from 'next/server';
-import FirebaseAdmin from '@/lib/firebaseAdmin';
-import { updateProfile } from '../../users/user.service';
-
-const firebase = FirebaseAdmin.init();
+import * as authService from '@api/auth/auth.service';
 
 /**
  * @swagger
@@ -38,49 +30,36 @@ const firebase = FirebaseAdmin.init();
  *        $ref: '#/components/schemas/DefaultResponse'
  */
 export async function POST(request: NextRequest) {
-  // console.log(firebase);
   try {
     const providerToken = await request.headers.get('x-provider-token');
+    let userProfile = {} as IUserProfile;
+
     if (providerToken) {
-      console.log(providerToken);
+      userProfile = await signupWithProvider(providerToken);
     } else {
-      // console.log(payload);
       const payload: TSingUp = await request.json();
       const validate = validateSignupRequest(payload);
+
       if (!validate.valid) {
         return PrepareApiResponse.response({ ...validate });
       }
-
-      await signupWithCredentials(payload);
+      userProfile = await signupWithCredentials(payload);
     }
 
-    return PrepareApiResponse.response({
-      data: { live: true },
+    userProfile.idToken = await authService.generateToken(userProfile?.uid);
+    return PrepareApiResponse.response<IUserProfile>({
+      data: userProfile,
+      message: 'User signup success',
     });
   } catch (error) {
-    const { message, name, stack } = error as unknown as IUnsafeObject<string>;
-    console.error({ name, message, stack });
-    return PrepareApiResponse.response(
-      {
-        error: { name, message },
-      },
-      HttpStatus.INTERNAL_SERVER_ERROR,
-    );
+    return PrepareApiResponse.errorsResponse(error);
   }
 }
 
 async function signupWithCredentials(payload: TSingUp) {
   try {
-    const userRecord = await firebase.getAuth().createUser({
-      email: payload?.email,
-      emailVerified: false,
-      displayName: payload?.name,
-      password: payload?.password,
-      photoURL: `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
-      disabled: false,
-    });
-    console.log(userRecord);
-    const profileInfo: IProfileInfo = {
+    const userRecord = await authService.createUser(payload);
+    const profileInfo: IUserProfile = {
       uid: userRecord.uid,
       displayName: userRecord.displayName,
       email: userRecord.email,
@@ -89,8 +68,43 @@ async function signupWithCredentials(payload: TSingUp) {
       isVerified: userRecord.emailVerified,
       createdAt: userRecord.metadata.creationTime,
     };
-    await updateProfile(profileInfo);
+    const user = await authService.signupPostProcess(profileInfo);
+    return user;
+  } catch (error) {
+    console.error('Signup error', error);
+    throw error;
+  }
+}
+
+async function signupWithProvider(providerToken: string) {
+  try {
+    const userRecord = await authService.verifyAuthToken(providerToken);
+    const profileInfo: IUserProfile = {
+      uid: userRecord?.uid ?? userRecord?.sub,
+      displayName: userRecord?.name,
+      email: userRecord?.email,
+      userName: userRecord.uid,
+      photoUrl:
+        userRecord?.picture ??
+        `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
+      isVerified: userRecord?.email_verified,
+      createdAt: userRecord?.auth_time,
+    };
+
+    const user = await authService.signupPostProcess(profileInfo);
+    return user;
+  } catch (error) {
+    console.error('Signup error', error);
+    throw error;
+  }
+}
+
+export async function GET(_request: NextRequest) {
+  try {
+    const userRecord = await authService.verifyAuthToken('');
+    console.log(userRecord);
   } catch (error) {
     console.log(error);
+    return PrepareApiResponse.errorsResponse(error);
   }
 }

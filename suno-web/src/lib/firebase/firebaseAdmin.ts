@@ -1,7 +1,7 @@
 import firebaseAdmin from 'firebase-admin';
-import serviceAccount from '@/lib/suno-46ca3-firebase-adminsdk-htaeq-60f400453f.json';
+import serviceAccount from './suno-firebase-adminsdk.json';
 
-export default class FirebaseAdmin {
+export class FirebaseAdmin {
   static instance = null as unknown as FirebaseAdmin;
   private FbAdmin = null as unknown as firebaseAdmin.app.App;
   private auth = null as unknown as firebaseAdmin.auth.Auth;
@@ -41,7 +41,7 @@ export default class FirebaseAdmin {
   }
 
   getFireStore() {
-    if (!this.auth) {
+    if (!this.db) {
       this.initFirebase();
     }
     return this.db;
