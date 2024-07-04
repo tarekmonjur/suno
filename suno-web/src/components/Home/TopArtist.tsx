@@ -8,24 +8,34 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
-export default function CarouselSize(arr?:Array) {
-    const ali = []
-  return (
+export default function CarouselSize({arr}:any) {
+    if (arr) {
+        console.log(arr);
+        
+    }
+    return (
         <Carousel
       opts={{
         align: "start",
       }}
-      className="w-full max-w-sm"
+      className="relative left-0 w-[330px] max-w-[1400px] 
+      sm:w-[590px]
+      md:w-[700px]
+      lg:max-w-[840px] lg:w-full
+      xl:max-w-[1140px]
+      2xl:max-w-[1390px] 2xl:w-full
+      "
     >
       <CarouselContent>
-        {arr.map((_:unknow, index:number) => (
-          <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-            <div className="p-1">
+        {arr.map((_:Object, index:number) => (
+          <CarouselItem key={index} className="basis-1/1 sm:basis-1/3 md:basis-1/3 lg:basis-1/4 xl:basis-1/6">
 
-                <div className="bg-red-200 rounded-full flex aspect-square items-center justify-center p-6">
-                  <span className="text-3xl font-semibold">{index + 1}</span>
-                </div>
-            </div>
+
+            <button className="flex aspect-square w-[150px] h-[150px]
+             md:w-[180px] md:h-[180px]">
+                  <img src="/arjit.png" className="rounded-[50%] h-full w-full" alt="" />
+                </button>
+
           </CarouselItem>
         ))}
       </CarouselContent>

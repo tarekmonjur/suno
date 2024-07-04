@@ -66,7 +66,7 @@ export interface IApiResponse<T = unknown> {
   metadata?: IApiResponseMetadata;
   error?: IApiResError;
   statusCode: HttpStatus;
-  data: T | null;
+  data: T;
   message: string;
   success: boolean;
 }
