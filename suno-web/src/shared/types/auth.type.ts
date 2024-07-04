@@ -1,5 +1,7 @@
 import { z } from 'zod';
 import { SingUpSchema } from '@/shared/validations';
+import Stripe from 'stripe';
+import { ESubscriptionStatus } from './const.type';
 
 export type TSingUp = z.infer<typeof SingUpSchema>;
 
@@ -12,13 +14,46 @@ export interface IUser {
   disabled: boolean;
 }
 
-export interface IProfileInfo {
+export interface IUserSubscription {
+  subscriptionId?: string;
+  productId?: string;
+  planName?: string;
+  startDate?: string;
+  endDate?: string;
+  status?: ESubscriptionStatus;
+  creditsLimit?: number;
+  creditsRemain?: number;
+  songsLimit?: number;
+  songsRemain?: number;
+  jobsLimit?: number;
+  jobsRemain?: number;
+}
+
+export interface IUserUses {
+  creditsUse: number;
+  songsUse: number;
+  jobsUse: number;
+}
+
+export interface IUserProfile {
   uid: string;
+  stripeCustomerId?: string;
   displayName?: string;
   email?: string;
   userName?: string;
-  subscriptionId?: string;
   photoUrl?: string;
   isVerified?: boolean;
   createdAt?: string | number;
+  idToken?: string;
+  subscription?: IUserSubscription;
+  uses?: IUserUses;
+  sunoAccountID?: string;
+}
+
+export interface ICreateCustomer extends Stripe.CustomerCreateParams {
+  name: string;
+  email: string;
+  metadata: {
+    uid: string;
+  };
 }
