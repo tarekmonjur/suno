@@ -11,7 +11,9 @@ export default function () {
          rounded-lg"
         >
           <div className="min-h-[80%] min-w-[100%] flex flex-col justify-center items-center">
-            <div className="text-3xl font-bold mb-4 bg-red-200 w-30 h-30 mt-60">Logo Name</div>
+            <div className="text-3xl font-bold mb-4 bg-red-200 w-30 h-30 mt-60">
+              Logo Name
+            </div>
           </div>
           <p className="text-center font-light text-xs mb-5">
             Discover, stream, and create music. Join our community, explore new
@@ -24,46 +26,45 @@ export default function () {
         <div className="w-1/2 p-8 ">
           <h2 className="text-2xl text-neutral-950 mb-6 font-bold">Sign Up</h2>
           <form className="space-y-6">
-
-          <div>
+            <div>
               <input
                 type="text"
-                placeholder='Username'
+                placeholder="Username"
                 className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
-          </div>
+            </div>
 
-          <div>
+            <div>
               <input
                 type="email"
-                placeholder='Email Address'
+                placeholder="Email Address"
                 className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
-          </div>
+            </div>
 
-          <div>
+            <div>
               <input
                 type="password"
-                placeholder='Password'
+                placeholder="Password"
                 className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
-          </div>
+            </div>
 
-          <div>
+            <div>
               <input
                 type="password"
-                placeholder='Confirm Password'
+                placeholder="Confirm Password"
                 className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
-                  type="button"
-                  className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600"
-                >
-                  {/* Add your eye icon here */}
-                </button>
-          </div>
+                type="button"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-600"
+              >
+                {/* Add your eye icon here */}
+              </button>
+            </div>
 
-          <button
+            <button
               type="submit"
               className="w-full py-3 bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 text-white font-bold rounded-lg hover:bg-gradient-to-br focus:outline-none focus:ring-2 focus:ring-indigo-500"
             >
