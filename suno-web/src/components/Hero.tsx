@@ -5,8 +5,9 @@ import TopArtist from '@/components/Home/TopArtist';
 export default function Hero() {
   return (
     <>
-      <section className="max-w-[100%]  max-h-[635px] h-full text-white box-border mt-14 md:mt-20">
-        {/* social media icon for hero section 
+      <section className="max-w-[100%]  max-h-[635px] h-full text-white box-border mt-14 sm:mt-[14%] lg:mt-[12%]">
+        {
+        /* social media icon for hero section 
         <div
           className="hidden absolute z-50
         h-full w-full max-h-[150px] max-w-[40px] bg-red-200
@@ -97,22 +98,21 @@ export default function Hero() {
         </div> */}
         <div className="flex flex-col">
           <div
-            id="input search"
-            className="bg-[#F5F5F5] flex items-center mt-1 
+            id="input-search"
+            className="bg-[#F5F5F5] flex items-center mt-10 min-h-[60px] max-h-[60px]
           sm:mt-3
           sm:max-w-[718px] sm:mr-3
           md:max-w-[890px] md:mr-3
           
-          lg:max-w-[550px] max-h-[60px] border rounded-lg p-2
+          lg:max-w-[550px] border rounded-lg p-2
           xl:max-w-[930px]
           xl:w-[70%]
           xl:gap-5
-          z-50
+          z-30
           focus
           "
           >
-            <CiSearch className="w-[24px] h-[25px] text-[#4D4D4D] ml-1 md:ml-0" />
-
+            <CiSearch className="w-[28px] h-[28px] text-[#4D4D4D] ml-1 md:ml-0 2xl:ml-4" />
             <input
               type="text"
               name="search"
@@ -120,14 +120,14 @@ export default function Hero() {
               placeholder="Search for your favourite music(eg: A relaxing Song)"
             />
             <button>
-              <HiMiniXMark className="w-[24px] h-[25px] text-[#4D4D4D]" />
+              <HiMiniXMark className="w-[24px] h-[25px] text-[#4D4D4D] 2xl:mr-2" />
             </button>
           </div>
 
           <div
             className="flex bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
             max-w-[100%] max-h-[499px] min-h-[499px] 
-            relative top-2 rounded-lg 
+            relative top-2 rounded-lg mt-2 lg:mt-6
             sm:mr-3
         "
           >
@@ -147,25 +147,31 @@ export default function Hero() {
               <h2
                 className="text-3xl text-center text-balance mt-32 lg:text-start lg:ml-[10%] 
                 xl:text-start xl:ml-10 xl:text-6xl xl:mt-16
+                2xl:ml-16
             "
               >
                 Calling All Creators and Music Lovers
               </h2>
 
-              <p className="text text-center text-sm text-pretty mt-8 lg:text-start xl:text-start xl:ml-11">
+              <p className="text text-center text-sm text-pretty mt-8 lg:text-start xl:text-start xl:ml-11
+              2xl:ml-[9%]
+              2xl:text-2xl 2xl:font-light 2xl:leading-8
+              ">
                 Explore New Artists, Create Playlists, and Join a Vibrant
                 Community.
               </p>
 
               <button
-                className="
+                className=" 2xl:ml-[9%]
               max-h-[50px]
-              flex items-center rounded p-4 bg-white mt-16 lg:mr-36
+              flex items-center justify-center rounded p-4 bg-white mt-16 lg:mr-36
               lg:ml-14
               xl:ml-10 xl:mt-6
+              sm:w-full
+              max-w-[352px]
               "
               >
-                <svg
+                <svg className=''
                   width="24"
                   height="25"
                   viewBox="0 0 24 25"

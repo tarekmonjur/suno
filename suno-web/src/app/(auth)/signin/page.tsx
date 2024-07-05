@@ -9,9 +9,10 @@ export default function SignIn() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-900">
       <div
-        className="flex w-auto lg:w-full h-full lg:max-w-[980px] lg:max-h-[602px] lg:mx-[12.5%] lg:my-[6.25%] shadow-lg  lg:flex-row
-       rounded-lg mx-4 md:flex-row flex-col max-w-[490px] md:min-w-full justify-center
-      "
+        className="flex lg:w-full h-full lg:max-w-[980px] lg:max-h-[602px] lg:mx-[12.5%] lg:my-[6.25%] shadow-lg  lg:flex-row
+       rounded-lg mx-4 md:flex-row flex-col max-w-[480px] md:min-w-full justify-center
+      mt-10 md:mt-0
+       "
       >
         {/* Auth Card 1 */}
         <AuthCard />
