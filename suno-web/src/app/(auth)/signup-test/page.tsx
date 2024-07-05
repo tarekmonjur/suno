@@ -1,3 +1,4 @@
+
 "use client"
 import React from 'react';
 import Link from 'next/link';
@@ -45,6 +46,7 @@ export default function () {
               </p>
             </div>
           </div>
+
         </div>
         {/* */}
 
@@ -115,6 +117,7 @@ export default function () {
               className="text-sm text-indigo-600 hover:underline"
             >
               Already have an Account? Login in
+
             </Link>
           </div>
         </div>
