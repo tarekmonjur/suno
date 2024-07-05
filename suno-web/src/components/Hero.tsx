@@ -134,6 +134,7 @@ export default function Hero() {
             <div
               id="card"
               className="w-full flex flex-col items-center
+              xl:items-start
               sm:max-w-full
               sm:mt-0
               sm:gap-0
@@ -144,13 +145,14 @@ export default function Hero() {
         "
             >
               <h2
-                className="text-3xl text-center text-balance mt-32 lg:text-start lg:ml-[10%] xl:text-start xl:ml-[10%]
+                className="text-3xl text-center text-balance mt-32 lg:text-start lg:ml-[10%] 
+                xl:text-start xl:ml-10 xl:text-6xl xl:mt-16
             "
               >
                 Calling All Creators and Music Lovers
               </h2>
 
-              <p className="text-center text-sm text-balance mt-8 lg:text-start xl:text-start xl:ml-7">
+              <p className="text text-center text-sm text-pretty mt-8 lg:text-start xl:text-start xl:ml-11">
                 Explore New Artists, Create Playlists, and Join a Vibrant
                 Community.
               </p>
@@ -160,6 +162,7 @@ export default function Hero() {
               max-h-[50px]
               flex items-center rounded p-4 bg-white mt-16 lg:mr-36
               lg:ml-14
+              xl:ml-10 xl:mt-6
               "
               >
                 <svg
