@@ -12,9 +12,9 @@ export default function DefaultLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="bg-white">
+    <>
       <Nav />
       {children}
-    </div>
+    </>
   );
 }

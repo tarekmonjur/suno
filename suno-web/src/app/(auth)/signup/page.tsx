@@ -1,7 +1,9 @@
 'use client';
 
-import AuthCard from '@/components/compo-ali/AuthCard';
-import Input from '@/components/compo-ali/Input';
+
+import AuthCard from '@/components/auth/AuthCard';
+import Input from '@/components/auth/Input';
+
 import Link from 'next/link';
 import { IoEyeSharp } from 'react-icons/io5';
 
@@ -39,25 +41,36 @@ export default function SignIn() {
 
             <div className="">
               <Input type="password" placeholder="Password" />
+                {/* 
               <button className="bg-red-200 h-0 absolute">
-                <IoEyeSharp
+                isn't responsive
+                 <IoEyeSharp
+
                   className="relative left-[355px] bottom-10"
                   color="black"
                   size={30}
                   type="button"
-                />
+
+                /> 
               </button>
+                */}
+
             </div>
 
             <div className="">
               <Input type="password" placeholder="confirm Password" />
+
+              {/*isn't responsive 
+
               <button className="bg-red-200 h-0 absolute">
                 <IoEyeSharp
                   className="relative left-[355px] bottom-10"
                   color="black"
                   size={30}
                 />
-              </button>
+
+              </button> */}
+
             </div>
 
             <button className="w-full py-3 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 checked:bg">
