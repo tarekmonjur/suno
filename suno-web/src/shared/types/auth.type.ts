@@ -1,9 +1,10 @@
 import { z } from 'zod';
-import { SingUpSchema } from '@/shared/validations';
+import { SingUpSchema, SingInSchema } from '@/shared/validations';
 import Stripe from 'stripe';
 import { ESubscriptionStatus } from './const.type';
 
 export type TSingUp = z.infer<typeof SingUpSchema>;
+export type TSingIn = z.infer<typeof SingInSchema>;
 
 export interface IUser {
   name: string;
