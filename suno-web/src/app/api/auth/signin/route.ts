@@ -1,0 +1,46 @@
+import { NextRequest } from 'next/server';
+import { IUserProfile, TSingIn } from '@/shared/types';
+import { PrepareApiResponse } from '@/shared/utils';
+import { validateSigninRequest } from '@/shared/validations';
+import * as authService from '@api/auth/auth.service';
+
+export async function POST(request: NextRequest) {
+  try {
+    const providerToken = await request.headers.get('x-provider-token');
+    let userProfile = {} as IUserProfile;
+    if (providerToken) {
+      userProfile = await signinWithProvider(providerToken);
+    } else {
+      const payload: TSingIn = await request.json();
+      userProfile = await signinWithCredentials(payload);
+    }
+
+    return PrepareApiResponse.response({
+      data: userProfile,
+      message: 'User signin success',
+    });
+  } catch (error) {
+    return PrepareApiResponse.errorsResponse(error);
+  }
+}
+
+async function signinWithProvider(providerToken: string) {
+  try {
+    const userRecord = await authService.verifyAuthToken(providerToken);
+    return userRecord;
+  } catch (error) {
+    console.error('Signin error', error);
+    throw error;
+  }
+}
+
+async function signinWithCredentials(payload: TSingIn) {
+  try {
+    validateSigninRequest(payload);
+    const userRecord = await authService.signinWithCredentials(payload);
+    return userRecord;
+  } catch (error) {
+    console.error('Signin error', error);
+    throw error;
+  }
+}

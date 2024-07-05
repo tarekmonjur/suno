@@ -107,3 +107,21 @@ components:
         verification_code:
           type: string
           required: false
+
+    SigninResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+
+    SigninRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          required: true
+        password:
+          type: string
+          required: true
