@@ -7,6 +7,7 @@ import {
   IValidation,
 } from '@shared/types';
 import { FirebaseErrorHandler } from '@/lib/firebase';
+import ValidationError from '../validations/error.validation';
 
 type TData = IUnsafeObject | null;
 
@@ -85,9 +86,17 @@ export class PrepareApiResponse implements IApiResponse {
           name: fbError.errorName,
           message: fbError.errorMessage,
         },
+        message: error?.message,
         statusCode: fbError.statusCode,
       };
       errorStack = fbError?.errorStack;
+    } else if (error instanceof ValidationError) {
+      response = {
+        message: error?.message,
+        error: error?.error,
+        data: error?.format,
+        statusCode: error?.code,
+      };
     } else {
       const { message, name, stack } =
         error as unknown as IUnsafeObject<string>;
@@ -97,6 +106,7 @@ export class PrepareApiResponse implements IApiResponse {
           message,
           name,
         },
+        message: typeof message === 'string' ? message : undefined,
         statusCode: error?.code ?? HttpStatus.INTERNAL_SERVER_ERROR,
       };
     }

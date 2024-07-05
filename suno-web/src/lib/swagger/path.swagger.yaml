@@ -1,0 +1,24 @@
+paths:
+  /api/auth/signin:
+    post:
+      description: Sign-in a user using credentials or providers
+      summary: Sign-in a user
+      tags:
+        - authentication
+      parameters:
+        - $ref: '#/components/parameters/SigninParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SigninRequest'
+
+      responses:
+        200:
+          description: Sing-in success response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SigninResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'

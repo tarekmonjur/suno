@@ -1,4 +1,4 @@
-import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
+import { FirebaseAdmin, FirebaseClient } from '@/lib/firebase';
 import * as usersService from '@api/users/user.service';
 import StripeService from '@/lib/stripe/stripe';
 import { IUserProfile, TSingUp } from '@/shared/types';
@@ -67,6 +67,22 @@ export async function signupPostProcess(userProfile: IUserProfile) {
     return userProfile;
   } catch (error) {
     console.error('Signup process error:', error);
+    throw error;
+  }
+}
+
+export async function signinWithCredentials(credentials: any) {
+  try {
+    // console.log(FirebaseClient.auth);
+    const result = await FirebaseClient.signInWithEmailAndPassword(
+      FirebaseClient.auth,
+      credentials.email,
+      credentials.password,
+    );
+    console.log(result);
+    return result;
+  } catch (error) {
+    console.error('Token verify error:', error);
     throw error;
   }
 }
