@@ -1,5 +1,11 @@
 import * as firebase from 'firebase/app';
-import { getAuth, signInWithCredential, signInWithCustomToken, signOut } from 'firebase/auth';
+import {
+  getAuth,
+  signInWithCredential,
+  signInWithCustomToken,
+  signOut,
+  signInWithEmailAndPassword,
+} from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -20,4 +26,9 @@ if (!firebase?.apps?.length) {
 const auth = getAuth();
 const db = getFirestore();
 
-export const FirebaseClient = { auth, db, signInWithCredential };
+export const FirebaseClient = {
+  auth,
+  db,
+  signInWithCredential,
+  signInWithEmailAndPassword,
+};

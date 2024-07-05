@@ -73,10 +73,11 @@ export async function signupPostProcess(userProfile: IUserProfile) {
 
 export async function signinWithCredentials(credentials: any) {
   try {
-    console.log(FirebaseClient.auth);
-    const result = await FirebaseClient.signInWithCredential(
+    // console.log(FirebaseClient.auth);
+    const result = await FirebaseClient.signInWithEmailAndPassword(
       FirebaseClient.auth,
-      credentials.email, credentials.password
+      credentials.email,
+      credentials.password,
     );
     console.log(result);
     return result;
