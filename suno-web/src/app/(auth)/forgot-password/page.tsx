@@ -2,8 +2,10 @@
 import React from 'react';
 import Link from 'next/link';
 import { MdArrowBackIosNew } from 'react-icons/md';
+
 import AuthCard from '@/components/auth/AuthCard';
 import Input from '@/components/auth/Input';
+
 import { IoEyeSharp } from 'react-icons/io5';
 export default function page() {
   return (
