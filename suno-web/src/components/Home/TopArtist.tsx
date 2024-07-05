@@ -24,6 +24,8 @@ export default function CarouselSize({arr}:any) {
       lg:max-w-[840px] lg:w-full
       xl:max-w-[1140px]
       2xl:max-w-[1390px] 2xl:w-full
+      xl:top-[-5px] xl:left-3
+      xl:w-full
       "
     >
       <CarouselContent>
@@ -31,7 +33,7 @@ export default function CarouselSize({arr}:any) {
           <CarouselItem key={index} className="basis-1/1 sm:basis-1/3 md:basis-1/3 lg:basis-1/4 xl:basis-1/6">
 
 
-            <button className="flex aspect-square w-[150px] h-[150px]
+            <button className=" w-[150px] h-[150px]
              md:w-[180px] md:h-[180px]">
                   <img src="/arjit.png" className="rounded-[50%] h-full w-full" alt="" />
                 </button>

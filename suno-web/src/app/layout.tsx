@@ -17,7 +17,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" >
-      <body className={`${inter.className} text-black flex lg justify-center bg-white`}>{children}</body>
+      <body className={`${inter.className} `}>
+        <div className='text-black flex justify-center bg-white'>
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
