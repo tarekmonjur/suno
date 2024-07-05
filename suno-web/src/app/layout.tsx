@@ -16,12 +16,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" >
-      <body className={`${inter.className} `}>
-        <div className='text-black flex justify-center bg-white'>
-          {children}
-        </div>
-      </body>
+    <html lang="en">
+      <body className={`${inter.className} `}>{children}</body>
     </html>
   );
 }
