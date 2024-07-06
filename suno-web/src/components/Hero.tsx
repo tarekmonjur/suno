@@ -99,7 +99,7 @@ export default function Hero() {
         <div className="flex flex-col">
           <div
             id="input-search"
-            className="bg-[#F5F5F5] flex items-center mt-10 min-h-[60px] max-h-[60px]
+            className="bg-[#F5F5F5] text-black font-medium flex items-center mt-10 min-h-[60px] max-h-[60px]
           sm:mt-3
           sm:max-w-[718px] sm:mr-3
           md:max-w-[890px] md:mr-3
@@ -109,14 +109,14 @@ export default function Hero() {
           xl:w-[70%]
           xl:gap-5
           z-30
-          focus
+
           "
           >
             <CiSearch className="w-[28px] h-[28px] text-[#4D4D4D] ml-1 md:ml-0 2xl:ml-4" />
             <input
               type="text"
               name="search"
-              className="w-full bg-transparent outline-none"
+              className="w-full bg-transparent outline-none text-red placeholder:text-[#4D4D4D]"
               placeholder="Search for your favourite music(eg: A relaxing Song)"
             />
             <button>
