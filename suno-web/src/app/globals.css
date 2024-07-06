@@ -2,6 +2,15 @@
   @tailwind components;
   @tailwind utilities;
 
+
+  #custom-nav-hover:hover span {
+    display: block;
+    transition: 2s ease-in
+  }
+  #searc-input::placeholder {
+    color: black
+  }
+
   @layer base {
     :root {
       --background: 0 0% 100%;
