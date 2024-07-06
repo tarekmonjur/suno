@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
       <>
-      <div className='text-black flex justify-center bg-[#F5F5F5]'>
+      <div className='flex justify-center gap-2 bg-[#F5F5F5]'>
       <Navbar/>
       {children}
       </div>
