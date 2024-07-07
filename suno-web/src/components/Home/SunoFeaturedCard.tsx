@@ -26,16 +26,16 @@ export default function SunoFeaturedCard({ color }: colors) {
   }
   return (
     <div
-      className={`p-5 max-h-full rounded-xl ${bgGradient} max-h-[380px] max-w-[326px] min-h-[326px] min-w-[380px] box-border`}
+      className={`p-5 max-h-full rounded-xl ${bgGradient} max-h-[380px] max-w-[326px] min-h-[326px] sm:min-w-[380px] box-border`}
     >
       <div className="w-full h-full flex flex-col justify-between">
         <div className="">
-          <button className="absolute ml-[298px] -mt-[1px]">
+          <button className="absolute ml-[256px]  sm:ml-[308px] mt-[2px]">
             <Ellipsis color="white" className="w-6 h-6" />
           </button>
           <img
             src="arjit.png"
-            className="object-cover  min-w-[340px] max-h-[160px] rounded"
+            className="object-cover aspect-[1/0.5] sm:min-w-[340px] max-h-[160px] rounded"
             alt=""
           />
           <span className="flex items-center gap-[3px] max-w-[111px] absolute -mt-[30px] ml-2">
