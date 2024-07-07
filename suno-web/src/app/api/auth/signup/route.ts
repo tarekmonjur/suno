@@ -1,4 +1,4 @@
-import { IUserProfile, TSingUp } from '@/shared/types';
+import { IUserProfile, IAuthUser, TSingUp } from '@/shared/types';
 import { PrepareApiResponse } from '@/shared/utils';
 import { validateSignupRequest } from '@/shared/validations';
 import { NextRequest } from 'next/server';
@@ -32,10 +32,10 @@ import * as authService from '@api/auth/auth.service';
 export async function POST(request: NextRequest) {
   try {
     const providerToken = await request.headers.get('x-provider-token');
-    let userProfile = {} as IUserProfile;
+    let authUser = {} as IAuthUser;
 
     if (providerToken) {
-      userProfile = await signupWithProvider(providerToken);
+      authUser = await signupWithProvider(providerToken);
     } else {
       const payload: TSingUp = await request.json();
       const validate = validateSignupRequest(payload);
@@ -43,13 +43,14 @@ export async function POST(request: NextRequest) {
       if (!validate.valid) {
         return PrepareApiResponse.response({ ...validate });
       }
-      userProfile = await signupWithCredentials(payload);
+      authUser = await signupWithCredentials(payload);
     }
 
-    userProfile.idToken = await authService.generateToken(userProfile?.uid);
-    return PrepareApiResponse.response<IUserProfile>({
-      data: userProfile,
-      message: 'User signup success',
+    let message = 'Your account has been successfully created';
+    message = !providerToken ? message+ '. A verification email has been sent to you. Please verify your email address.' : message;
+    return PrepareApiResponse.response({
+      data: authUser,
+      message,
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
@@ -68,8 +69,9 @@ async function signupWithCredentials(payload: TSingUp) {
       isVerified: userRecord.emailVerified,
       createdAt: userRecord.metadata.creationTime,
     };
-    const user = await authService.signupPostProcess(profileInfo);
-    return user;
+    await authService.authPostProcess(profileInfo);
+    const customToken = await authService.generateToken(userRecord?.uid);
+    return authService.prepareAuthResponse({ ...userRecord, customToken });
   } catch (error) {
     console.error('Signup error', error);
     throw error;
@@ -78,33 +80,15 @@ async function signupWithCredentials(payload: TSingUp) {
 
 async function signupWithProvider(providerToken: string) {
   try {
-    const userRecord = await authService.verifyAuthToken(providerToken);
-    const profileInfo: IUserProfile = {
-      uid: userRecord?.uid ?? userRecord?.sub,
-      displayName: userRecord?.name,
-      email: userRecord?.email,
-      userName: userRecord.uid,
-      photoUrl:
-        userRecord?.picture ??
-        `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
-      isVerified: userRecord?.email_verified,
-      createdAt: userRecord?.auth_time,
-    };
-
-    const user = await authService.signupPostProcess(profileInfo);
-    return user;
+    const { profileInfo, userRecord } =
+      await authService.authPreProcess(providerToken);
+    if (profileInfo?.uid) {
+      await authService.authPostProcess(profileInfo);
+    }
+    const customToken = await authService.generateToken(userRecord?.uid);
+    return authService.prepareAuthResponse({ ...userRecord, customToken });
   } catch (error) {
     console.error('Signup error', error);
     throw error;
-  }
-}
-
-export async function GET(_request: NextRequest) {
-  try {
-    const userRecord = await authService.verifyAuthToken('');
-    console.log(userRecord);
-  } catch (error) {
-    console.log(error);
-    return PrepareApiResponse.errorsResponse(error);
   }
 }

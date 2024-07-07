@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { HttpStatus, IApiResError } from '../types';
 
-export default class ValidationError extends Error {
+export class ValidationError extends Error {
   code: number = HttpStatus.BAD_REQUEST;
   valid: boolean = false;
   format: unknown = {};

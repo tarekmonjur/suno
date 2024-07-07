@@ -16,13 +16,10 @@ export const createStringSchema = (
   minLength: number = 0,
   maxLength: number = 0,
 ) => {
-  const schema = z.string({ required_error: requiredMessage(fieldName) });
-  if (minLength) {
-    schema.min(minLength, { message: minLengthMessage(fieldName, minLength) });
-  }
-  if (maxLength) {
-    schema.max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
-  }
+  const schema = z
+    .string({ required_error: requiredMessage(fieldName) })
+    .min(minLength, { message: minLengthMessage(fieldName, minLength) })
+    .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
   return schema;
 };
 

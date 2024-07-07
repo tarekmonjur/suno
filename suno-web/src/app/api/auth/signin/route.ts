@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { IUserProfile, TSingIn } from '@/shared/types';
+import { IAuthUser, TSingIn } from '@/shared/types';
 import { PrepareApiResponse } from '@/shared/utils';
 import { validateSigninRequest } from '@/shared/validations';
 import * as authService from '@api/auth/auth.service';
@@ -7,7 +7,7 @@ import * as authService from '@api/auth/auth.service';
 export async function POST(request: NextRequest) {
   try {
     const providerToken = await request.headers.get('x-provider-token');
-    let userProfile = {} as IUserProfile;
+    let userProfile = {} as IAuthUser;
     if (providerToken) {
       userProfile = await signinWithProvider(providerToken);
     } else {
@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     return PrepareApiResponse.response({
       data: userProfile,
-      message: 'User signin success',
+      message: 'User sign-in successful.',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
@@ -26,8 +26,13 @@ export async function POST(request: NextRequest) {
 
 async function signinWithProvider(providerToken: string) {
   try {
-    const userRecord = await authService.verifyAuthToken(providerToken);
-    return userRecord;
+    const { profileInfo, userRecord } =
+      await authService.authPreProcess(providerToken);
+    if (profileInfo?.uid) {
+      await authService.authPostProcess(profileInfo);
+    }
+    const customToken = await authService.generateToken(userRecord?.uid);
+    return authService.prepareAuthResponse({ ...userRecord, customToken });
   } catch (error) {
     console.error('Signin error', error);
     throw error;
@@ -38,7 +43,11 @@ async function signinWithCredentials(payload: TSingIn) {
   try {
     validateSigninRequest(payload);
     const userRecord = await authService.signinWithCredentials(payload);
-    return userRecord;
+    const customToken = await authService.generateToken(userRecord?.user?.uid);
+    return authService.prepareAuthResponse({
+      ...userRecord?.user,
+      customToken,
+    });
   } catch (error) {
     console.error('Signin error', error);
     throw error;
