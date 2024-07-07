@@ -1,1 +1,1 @@
-export * from './api.util';
+export * from './apiResponse.util';

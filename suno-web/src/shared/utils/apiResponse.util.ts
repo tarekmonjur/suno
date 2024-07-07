@@ -86,7 +86,10 @@ export class PrepareApiResponse implements IApiResponse {
           name: fbError.errorName,
           message: fbError.errorMessage,
         },
-        message: error?.message,
+        message:
+          typeof fbError?.errorMessage === 'string'
+            ? fbError?.errorMessage
+            : error?.message,
         statusCode: fbError.statusCode,
       };
       errorStack = fbError?.errorStack;
@@ -106,8 +109,11 @@ export class PrepareApiResponse implements IApiResponse {
           message,
           name,
         },
-        message: typeof message === 'string' ? message : undefined,
-        statusCode: error?.code ?? HttpStatus.INTERNAL_SERVER_ERROR,
+        message: typeof message === 'string' ? message : String(message),
+        statusCode:
+          error?.code > HttpStatus.BAD_REQUEST
+            ? error?.code
+            : HttpStatus.INTERNAL_SERVER_ERROR,
       };
     }
 

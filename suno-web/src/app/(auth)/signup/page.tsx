@@ -1,8 +1,9 @@
 'use client';
 
-
+import { GoogleAuth } from '@/components/auth';
 import AuthCard from '@/components/auth/AuthCard';
 import Input from '@/components/auth/Input';
+import { EAuthAction } from '@/shared/types';
 
 import Link from 'next/link';
 import { IoEyeSharp } from 'react-icons/io5';
@@ -41,7 +42,7 @@ export default function SignIn() {
 
             <div className="">
               <Input type="password" placeholder="Password" />
-                {/* 
+                
               <button className="bg-red-200 h-0 absolute">
                 isn't responsive
                  <IoEyeSharp
@@ -53,7 +54,7 @@ export default function SignIn() {
 
                 /> 
               </button>
-                */}
+               
 
             </div>
 
@@ -77,17 +78,7 @@ export default function SignIn() {
               Login
             </button>
           </form>
-          <div className="border-2 hover:border-indigo-500 rounded-lg mt-6 w-full flex justify-center font-medium max-w-[400px] max-h-12 min-w-full text-[#232323]">
-            <button className="flex  items-center">
-              <p>Login with Google</p>
-
-              <img
-                className="w-9 h-9"
-                src="https://res.cloudinary.com/eitlo-ali/image/upload/v1719760927/khdiqbwznoqew3wgth6c.webp"
-                alt="Google login"
-              />
-            </button>
-          </div>
+          <GoogleAuth authAction={EAuthAction.SIGNUP} />
           <div className="mt-6 text-black text-s flex">
             {`Already have an Account? `}
             <Link href="/signin" className="text-black text-lg text-s">
