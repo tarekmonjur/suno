@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { TSingUp, IValidation, IApiResError, TSingIn } from '@/shared/types';
+import { TSingUp, IValidation, IApiResError, TSingIn, IUnsafeObject } from '@/shared/types';
 import { createEmailSchema, createStringSchema } from './messages.validation';
-import ValidationError from './error.validation';
+import { ValidationError } from './error.validation';
 
 export const SingUpSchema = z
   .object({
@@ -51,6 +51,17 @@ export function validateSigninRequest(payload: TSingIn) {
   try {
     SingInSchema.parse(payload);
   } catch (error) {
-    throw new ValidationError(error as z.ZodError, 'SignIn Validation Errors!');
+    throw new ValidationError(error as z.ZodError, 'SignIn validation errors!');
+  }
+}
+
+export function validateForgotPasswordRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      email: createEmailSchema('Email', 100),
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Forgot password validation errors!');
   }
 }

@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-
-import { GoogleAuth } from '@/components/auth';
 import AuthCard from '@/components/auth/AuthCard';
-import { EAuthAction } from '@/shared/types';
 import Link from 'next/link';
 import SignUpForm from './form';
 
@@ -27,8 +24,10 @@ export default function SignUp() {
         rounded-lg bg-white
         "
         >
+          <h2 className="text-4xl text-neutral-950 font-medium mt-6 mb-3">
+            Sign Up
+          </h2>
           <SignUpForm></SignUpForm>
-          <GoogleAuth authAction={EAuthAction.SIGNUP} />
           <div className="mt-6 text-black text-s flex">
             {`Already have an Account? `}
             <Link href="/signin" className="text-black text-lg text-s">

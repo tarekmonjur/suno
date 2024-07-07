@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
 
     return PrepareApiResponse.response({
       data: userProfile,
-      message: 'User signin success',
+      message: 'User sign-in successful.',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

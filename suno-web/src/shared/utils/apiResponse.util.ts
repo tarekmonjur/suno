@@ -7,7 +7,7 @@ import {
   IValidation,
 } from '@shared/types';
 import { FirebaseErrorHandler } from '@/lib/firebase';
-import ValidationError from '../validations/error.validation';
+import { ValidationError } from '../validations/error.validation';
 
 type TData = IUnsafeObject | null;
 

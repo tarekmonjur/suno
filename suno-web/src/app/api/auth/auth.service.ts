@@ -31,7 +31,6 @@ export async function verifyAuthToken(authToken: string) {
   const firebase = FirebaseAdmin.init();
   try {
     const result = await firebase.getAuth().verifyIdToken(authToken);
-    console.log(result);
     return result;
   } catch (error) {
     console.error('Token verify error:', error);
@@ -48,7 +47,6 @@ export async function generateToken(
     const idToken = await firebase
       .getAuth()
       .createCustomToken(userUID, additionalClaims);
-    console.log(idToken);
     return idToken;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -86,14 +84,15 @@ export async function authPreProcess(providerToken: string) {
 export async function authPostProcess(userProfile: IUserProfile) {
   try {
     const stripe = StripeService.init();
-    const customer = await stripe.createCustomer({
-      name: userProfile?.displayName || '',
-      email: userProfile.email || '',
-      metadata: {
-        uid: userProfile?.uid,
-      },
-    });
-    userProfile.stripeCustomerId = customer?.id;
+    // const customer = await stripe.createCustomer({
+    //   name: userProfile?.displayName || '',
+    //   email: userProfile.email || '',
+    //   metadata: {
+    //     uid: userProfile?.uid,
+    //   },
+    // });
+    // userProfile.stripeCustomerId = customer?.id;
+    userProfile.stripeCustomerId = '';
     const subPlan = await stripe.getFreePlanDetails();
     userProfile.subscription = subPlan;
     userProfile.uses = {
@@ -116,7 +115,6 @@ export async function signinWithCredentials(credentials: any) {
       credentials.email,
       credentials.password,
     );
-    console.log(result);
     return result;
   } catch (error) {
     console.error('Signin credentials error:', error);

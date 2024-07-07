@@ -1,6 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { IAuthSliceState, IUnsafeObject } from '@/shared/types';
+import { HttpStatus, IAuthSliceState, IUnsafeObject } from '@/shared/types';
 import apiClient from '@/store/client/apiClient';
+import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 
 export const authSignin = createAsyncThunk(
   'auth/signin',
@@ -11,6 +12,15 @@ export const authSignin = createAsyncThunk(
         url: '/auth/signin',
         data: payload,
       });
+
+      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
+        const fbCredentials = await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+        response.data.data = {
+          ...response.data.data,
+          ...fbCredentials?.user,
+        }
+      }
+
       return response.data;
     } catch (error) {
       console.log('failed auth login', error);
@@ -28,6 +38,7 @@ export const authSignup = createAsyncThunk(
         url: '/auth/signup',
         data: payload,
       });
+
       return response.data;
     } catch (error) {
       console.log('failed auth signup', error);
@@ -47,6 +58,11 @@ export const authProviderSignin = createAsyncThunk(
           'x-provider-token': providerToken,
         },
       });
+
+      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
+        await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+      }
+
       return response.data;
     } catch (error) {
       console.log('failed auth login', error);
@@ -66,6 +82,11 @@ export const authProviderSignup = createAsyncThunk(
           'x-provider-token': providerToken,
         },
       });
+
+      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
+        await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+      }
+
       return response.data;
     } catch (error) {
       console.log('failed auth signup', error);
@@ -98,6 +119,20 @@ export const authSignout = createAsyncThunk(
   },
 );
 
+export const authSendForgotPasswordEmail = createAsyncThunk(
+  'auth/sendForgotPasswordEmail',
+  async (email: string, thunkAPI) => {
+    try {
+      await FirebaseClient.authSendPasswordResetEmail(email);
+
+      return {success: true, message: 'Password reset email sent! Please check your inbox to continue with the password reset process.'};
+    } catch (error) {
+      console.log('failed auth forgot password', error);
+      return thunkAPI.rejectWithValue(error);
+    }
+  },
+);
+
 export const authRefreshToken = createAsyncThunk(
   'token/refresh',
   async (_payload, thunkAPI) => {
@@ -105,15 +140,18 @@ export const authRefreshToken = createAsyncThunk(
       const { authSlice } = thunkAPI.getState() as {
         authSlice: IAuthSliceState;
       };
+
       const token = authSlice?.user?.refresh_token;
       if (!token) {
         throw new Error('token not found');
       }
+
       const response = await apiClient.request({
         method: 'post',
         url: '/token/refresh',
         params: { token },
       });
+
       return response.data;
     } catch (error) {
       console.log('failed token refresh', error);
