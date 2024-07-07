@@ -5,7 +5,7 @@ export default function Navbar() {
   return (
     <header
       className="
-
+    
       lg:max-w-1440 lg:h-90  absolute
     bg-white w-full max-h-[90px] min-h-[60px]
     items-center md:flex top-0 
