@@ -13,7 +13,7 @@ export enum EAuthAction {
 export interface IAuthSliceState {
   user: null | IUnsafeObject;
   isLoading: boolean;
-  errors: null | IUnsafeObject;
+  result: null | IUnsafeObject;
 }
 
 export interface ICreateCustomer extends Stripe.CustomerCreateParams {

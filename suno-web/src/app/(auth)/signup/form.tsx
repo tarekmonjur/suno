@@ -1,19 +1,30 @@
 'use client';
 
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { Input, InputPassword } from '@/components/form';
 import { getFormData } from '@/shared/utils/helpers.utils';
 import { validateSignupRequest } from '@/shared/validations';
-import { IUnsafeObject, TSingUp } from '@/shared/types';
+import { EAuthAction, HttpStatus, IUnsafeObject, TSingUp } from '@/shared/types';
 import { toast } from 'react-toastify';
+import { authAction, authLoadingSelector, authResultSelector, useAppDispatch } from '@/store';
+import { authSignup } from '@/store/actions';
+import { useSelector } from 'react-redux';
+import { Button } from '@/components/common';
+import { useRouter } from 'next/navigation';
+import { GoogleAuth } from '@/components/auth';
 
 export default function SignUpForm() {
+  const router = useRouter()
+  const dispatch = useAppDispatch();
+  const authResult = useSelector(authResultSelector);
+  const authLoading = useSelector(authLoadingSelector);
   const [formData, setFormData] = useState<IUnsafeObject<any>>({
     valid: true,
-    error: {},
-    message: null,
+    error: authResult?.data ?? {},
+    message: authResult?.message ?? null,
   });
-  const handleSubmit = (event: FormEvent) => {
+
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     const { data } = getFormData(event);
     const validation = validateSignupRequest(data as TSingUp);
@@ -26,15 +37,33 @@ export default function SignUpForm() {
       toast.error(validation?.message, {});
       return;
     }
-    console.log(data, validation);
+    dispatch(authSignup(data));
   };
+
+  useEffect(() => {
+    if (authResult?.message) {
+      if (authResult?.success && authResult?.statusCode == HttpStatus.OK) {
+        setFormData({
+          valid: true,
+          error: {},
+          message: authResult.message,
+        });
+        toast(authResult?.message as string);
+        router.push((authResult?.redirectTo as string) ?? '/signin');
+      } else {
+        setFormData({
+          valid: false,
+          error: authResult?.data,
+          message: authResult.message,
+        });
+        toast.error(authResult?.message as string);
+      }
+      dispatch(authAction.reset({result: true}));
+    }
+  }, [authResult]);
 
   return (
     <>
-      <h2 className="text-4xl text-neutral-950 font-medium mt-6 mb-3">
-        Sign Up
-      </h2>
-
       <form
         className={formData.valid ? 'space-y-1' : 'space-y-1'}
         onSubmit={handleSubmit}
@@ -73,13 +102,14 @@ export default function SignUpForm() {
           />
         </div>
 
-        <button
+        <Button
           type="submit"
-          className="w-full py-3 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 checked:bg"
-        >
-          Sign Up
-        </button>
+          disabled={authLoading}
+          title="Sign Up"
+          loading={authLoading}
+        />
       </form>
+      <GoogleAuth authAction={EAuthAction.SIGNUP} />
     </>
   );
 }

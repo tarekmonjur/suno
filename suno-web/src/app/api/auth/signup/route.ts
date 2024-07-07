@@ -46,9 +46,11 @@ export async function POST(request: NextRequest) {
       authUser = await signupWithCredentials(payload);
     }
 
-    return PrepareApiResponse.response<IAuthUser>({
+    let message = 'Your account has been successfully created';
+    message = !providerToken ? message+ '. A verification email has been sent to you. Please verify your email address.' : message;
+    return PrepareApiResponse.response({
       data: authUser,
-      message: 'User signup success',
+      message,
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
@@ -88,15 +90,5 @@ async function signupWithProvider(providerToken: string) {
   } catch (error) {
     console.error('Signup error', error);
     throw error;
-  }
-}
-
-export async function GET(_request: NextRequest) {
-  try {
-    const userRecord = await authService.verifyAuthToken('');
-    console.log(userRecord);
-  } catch (error) {
-    console.log(error);
-    return PrepareApiResponse.errorsResponse(error);
   }
 }

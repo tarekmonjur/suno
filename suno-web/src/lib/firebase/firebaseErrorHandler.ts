@@ -17,8 +17,6 @@ export class FirebaseErrorHandler {
       return null;
     }
 
-    console.log('**************************');
-
     let errorMessage = 'Unknown error occurred';
     let statusCode = HttpStatus.INTERNAL_SERVER_ERROR;
     const errorName = error?.name;
@@ -33,7 +31,7 @@ export class FirebaseErrorHandler {
         case 'auth/email-already-exists':
           errorMessage =
             'The email address is already in use by another account.';
-          statusCode = HttpStatus.BAD_REQUEST;
+          statusCode = HttpStatus.CONFLICT;
           break;
         case 'auth/invalid-email':
           errorMessage = 'The email address is not valid.';
@@ -60,7 +58,7 @@ export class FirebaseErrorHandler {
         case 'auth/invalid-credential':
           errorMessage =
             'The credentials is invalid, provide correct email and password.';
-          statusCode = HttpStatus.BAD_REQUEST;
+          statusCode = HttpStatus.UNAUTHORIZED;
           break;
         case 'auth/id-token-revoked':
           errorMessage = 'The user token has been revoked.';
