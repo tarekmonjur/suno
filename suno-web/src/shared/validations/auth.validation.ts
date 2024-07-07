@@ -3,12 +3,23 @@ import { TSingUp, IValidation, IApiResError, TSingIn } from '@/shared/types';
 import { createEmailSchema, createStringSchema } from './messages.validation';
 import ValidationError from './error.validation';
 
-export const SingUpSchema = z.object({
-  name: createStringSchema('Name', 3, 50),
-  email: createEmailSchema('Email', 100),
-  password: createStringSchema('Password', 6, 50),
-  verification_code: createStringSchema('Verification code').optional(),
-});
+export const SingUpSchema = z
+  .object({
+    name: createStringSchema('Name', 3, 50),
+    email: createEmailSchema('Email', 100),
+    password: createStringSchema('Password', 6, 50),
+    confirmPassword: createStringSchema('Confirm Password', 6, 50).optional(),
+    verification_code: createStringSchema('Verification code').optional(),
+  })
+  .superRefine((data: any, ctx: any) => {
+    if (data?.confirmPassword && data.password !== data?.confirmPassword) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['confirmPassword'],
+        message: 'Passwords must match',
+      });
+    }
+  });
 
 export function validateSignupRequest(payload: TSingUp) {
   const validation: IValidation = {

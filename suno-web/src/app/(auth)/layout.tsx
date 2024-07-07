@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import '@/app/globals.css'
+import '@/app/globals.css';
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME} | Auth`,

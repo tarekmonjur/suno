@@ -1,7 +1,7 @@
 
 import { GoogleAuth } from '@/components/auth';
 import AuthCard from '@/components/auth/AuthCard';
-import Input from '@/components/auth/Input';
+import { Input, InputPassword } from '@/components/form';
 import { EAuthAction } from '@/shared/types';
 
 import Link from 'next/link';

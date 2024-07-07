@@ -1,14 +1,17 @@
-'use client';
+import type { Metadata } from 'next';
 
 import { GoogleAuth } from '@/components/auth';
 import AuthCard from '@/components/auth/AuthCard';
-import Input from '@/components/auth/Input';
 import { EAuthAction } from '@/shared/types';
-
 import Link from 'next/link';
-import { IoEyeSharp } from 'react-icons/io5';
+import SignUpForm from './form';
 
-export default function SignIn() {
+export const metadata: Metadata = {
+  title: `${process.env.APP_DISPLAY_NAME} | Sign Up`,
+  description: `${process.env.APP_DISPLAY_NAME} sing up a free account`,
+};
+
+export default function SignUp() {
   return (
     <div className="flex justify-center items-center min-h-screen bg-gray-900">
       <div
@@ -16,10 +19,7 @@ export default function SignIn() {
        rounded-lg mx-4 md:flex-row flex-col max-w-[490px] md:min-w-full justify-center
       "
       >
-        {/* Auth Card 1 */}
         <AuthCard />
-        {/* above*/}
-
         <div
           className="md:w-1/2 p-10 md:max-h-[602px] md:max-w-[490px] 
         
@@ -27,62 +27,12 @@ export default function SignIn() {
         rounded-lg bg-white
         "
         >
-          <h2 className="text-4xl text-neutral-950 font-medium mt-6 mb-3">
-            Signup
-          </h2>
-
-          <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
-            <div className="">
-              <Input type="text" name="username" placeholder="Username" />
-            </div>
-
-            <div className="">
-              <Input type="email" placeholder="Email Address" />
-            </div>
-
-            <div className="">
-              <Input type="password" placeholder="Password" />
-                
-              <button className="bg-red-200 h-0 absolute">
-                isn't responsive
-                 <IoEyeSharp
-
-                  className="relative left-[355px] bottom-10"
-                  color="black"
-                  size={30}
-                  type="button"
-
-                /> 
-              </button>
-               
-
-            </div>
-
-            <div className="">
-              <Input type="password" placeholder="confirm Password" />
-
-              {/*isn't responsive 
-
-              <button className="bg-red-200 h-0 absolute">
-                <IoEyeSharp
-                  className="relative left-[355px] bottom-10"
-                  color="black"
-                  size={30}
-                />
-
-              </button> */}
-
-            </div>
-
-            <button className="w-full py-3 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 checked:bg">
-              Login
-            </button>
-          </form>
+          <SignUpForm></SignUpForm>
           <GoogleAuth authAction={EAuthAction.SIGNUP} />
           <div className="mt-6 text-black text-s flex">
             {`Already have an Account? `}
             <Link href="/signin" className="text-black text-lg text-s">
-              <p className="ml-2 hover:underline font-medium">Sign in</p>
+              <p className="ml-2 hover:underline font-medium">Sign In</p>
             </Link>
           </div>
         </div>
