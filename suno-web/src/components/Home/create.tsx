@@ -1,15 +1,8 @@
 const CreateSection = () => {
   return (
     <>
-      <meta charSet="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>Create Section UI</title>
-      <link
-        href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
-        rel="stylesheet"
-      />
-      <div className="flex flex-col align-top md:flex-row md:justify-between bg-gray-100 flex-shrink">
-        <div className="w-[230px] h-[424px] mt-[50px] md:w-1/4 lg:w-[320px] p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto max-h-screen">
+      <div className="flex flex-col align-top md:flex-row md:justify-between bg-gray-100 flex-shrink md:max-w-[2100px]">
+        <div className="w-[230px] md:flex-row md:flex-wrap h-[524px] mt-[50px] lg:w-[320px] md:basis-[25%] p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto max-h-screen md:grow mr[5rem]">
           <div className="flex items-center justify-between">
             <label className="flex items-center">
               {/* <input type="checkbox" className="form-checkbox" /> */}
