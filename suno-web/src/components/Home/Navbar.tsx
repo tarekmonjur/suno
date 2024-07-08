@@ -5,7 +5,7 @@ import NavItemHover from './NavItemHover';
 export default function Navbar() {
   
   return (
-    <header className="absolute min-w-screen w-screen">
+    <header className="fixed min-w-screen w-screen bg-white z-50">
       <nav className="flex w-full min-h-[90px]">
         
           <div className='2xl:max-w-[50%] lg:max-w-[45%] md:max-w-[20%] w-[90%] flex items-center'>
@@ -86,7 +86,7 @@ export default function Navbar() {
             </span>
             </Link>
 
-            <span  className='flex items-center justify-center max-w-[64px] w-[64px]'>
+            <span  className='flex items-center justify-center max-w-[64px] w-[64px] mr-4'>
               <span className="flex items-center justify-center max-h-10 h-full text-center
               bg-white  rounded border-2">
                 <img src="uk.png" className='w-[18px] h-[18px] rounded-full ml-1'  alt="UK" />
