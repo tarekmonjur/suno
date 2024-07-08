@@ -22,7 +22,7 @@ export default function SearchInputHero() {
             className='max-w-[700px] max-h-[60px] w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4]
             sm:mt-[35px]
             '>
-          <div className='flex items-center max-w-[664px] max-h-6 w-full h-full mx-4 gap-2 z-50'>
+          <div className='flex items-center max-w-[664px] max-h-6 w-full h-full mx-4 gap-2 z-40'>
             <CiSearch className='min-w-[24px] min-h-[24px]' color="black"/>
             <input type="text"
                   placeholder='Search for your favourite music(eg: A relaxing Song)'
