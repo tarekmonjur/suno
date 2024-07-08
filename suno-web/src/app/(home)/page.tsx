@@ -10,7 +10,7 @@ export default function Home() {
   
   return (
     <>
-    <div className="mt-2 md:mx-23 h-full max-w-[1180px] flex flex-col gap-32
+    <div className="mt-2 md:mx-23 h-full max-w-[1180px] flex flex-col
     ">
     <Hero/>
     <SunoFeature/>

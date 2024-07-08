@@ -1,45 +1,46 @@
 import { Clock5, Ellipsis, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
-
 interface colors {
-  color: 'blue' | 'green' | 'purple' | 'pink' | 'orange' | 'red';
+  color?: 'blue' | 'green' | 'purple' | 'pink' | 'orange' | 'red';
   className?: string;
+  cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6 
 }
-export default function SunoFeaturedCard({ color }: colors) {
-  let bgGradient;
-  if (color === 'blue') {
-    bgGradient = 'bg-gradient-to-r from-[#3E41F1] to-[#3E41F1]';
-  } else if (color === 'green') {
-    bgGradient = 'bg-gradient-to-r from-[#007319] to-[#00F235]';
-  } else if (color === 'purple') {
-    bgGradient = 'bg-gradient-to-r from-[#820082] to-[#E2335E]';
-  } else if (color === 'pink') {
-    bgGradient = 'bg-gradient-to-r from-[#FF99B2] to-[#3E41F1]';
-  } else if (color === 'orange') {
-    bgGradient = 'bg-gradient-to-r from-[#C26800] to-[#FF9D2C]';
-  } else if (color === 'red') {
-    bgGradient = 'bg-gradient-to-r from-[#CC0000] to-[#FF3131]';
+export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
+  let bgGradient:string = "from-[#24AFD4] to-[#3E41F1]";
+  const gradientList:Record<string,string> = {
+    blue : "from-[#24AFD4] to-[#3E41F1]",
+    green : "from-[#00F235] to-[#007319]",
+    purple : "from-[#FF25FF] to-[#820082]",
+    pink : "from-[#FF99B2] to-[#E2335E]",
+    orange : "from-[#FF9D2C] to-[#C26800]",
+    red : "from-[#CC0000] to-[#FF3131]"
   }
+  if (gradientList.hasOwnProperty(color || "")) {
+      bgGradient = gradientList[color as string]
+  }
+
+  const CardDummyImage: Array<string> = ["",'card-1','card-2','card-3','card-4','card-5','card-6']
+  
 
   {
     /*card is below*/
   }
   return (
     <div
-      className={`p-5 max-h-full rounded-xl ${bgGradient} max-h-[380px] max-w-[326px] min-h-[326px] sm:min-w-[380px] box-border`}
+      className={`p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] max-w-[380px] min-h-[326px] sm:min-w-[380px] box-border`}
     >
       <div className="w-full h-full flex flex-col justify-between">
-        <div className="">
-          <button className="absolute ml-[256px]  sm:ml-[308px] mt-[2px]">
-            <Ellipsis color="white" className="w-6 h-6" />
+        <div className="min-w-full w-[200px] relative">
+          <button className="absolute right-2 ">
+            <Ellipsis color="white" size={32} /> 
           </button>
           <img
-            src="arjit.png"
-            className="object-cover aspect-[1/0.5] sm:min-w-[340px] max-h-[160px] rounded"
+            src={`${CardDummyImage[cardImageNo || 1]}.png`}
+            className="object-cover rounded max-h-[160px] w-full"
             alt=""
           />
-          <span className="flex items-center gap-[3px] max-w-[111px] absolute -mt-[30px] ml-2">
-            <svg
+          <span className="flex items-center gap-[3px] absolute bottom-3 left-2">
+            <svg 
               width="16"
               height="16"
               viewBox="0 0 16 16"
@@ -59,21 +60,21 @@ export default function SunoFeaturedCard({ color }: colors) {
                 stroke-width="1.5"
               />
             </svg>
-            <p className="text-white text-[14px] font-normal">Bruno Mars</p>
+            <p className="text-white text-[16px] font-normal">Bruno Mars</p>
           </span>
         </div>
 
-        <div className="mt-2 flex flex-col gap-1">
+        <div className="flex flex-col gap-1">
           <h3 className="text-[22px] font-medium text-[#F0F0F0]">
             Whispers in the Wind
           </h3>
-          <p className="text-[13px] font-medium text-[#D3D3D3] text-start">
+          <p className="text-[14px] font-medium text-[#D3D3D3] text-start">
             bossa nova, uk drill, electric piano, male singer, lofi song, best
             song
           </p>
         </div>
 
-        <div className="mt-5 flex justify-between">
+        <div className="flex justify-between">
           <span className="flex items-center text-white gap-1">
             <Clock5 className="w-[14px] h-[14px]" />
             <p className="text-[14px]">03:09</p>
