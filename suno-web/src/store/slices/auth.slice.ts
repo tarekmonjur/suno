@@ -8,9 +8,10 @@ import {
   authSignup,
   authProviderSignin,
   authProviderSignup,
-  authRefreshToken,
   authSendForgotPasswordEmail,
+  setAuthTokenToCookie,
 } from '@/store/actions';
+import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 
 const AuthSliceName = 'authSlice';
 
@@ -41,7 +42,10 @@ export const AuthSlice = createSlice({
       if (action?.payload?.isLoading) {
         state.isLoading = false;
       }
-    }
+    },
+    updateUser(state, action) {
+      state.user = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(REHYDRATE, (state, _action) => {
@@ -144,23 +148,6 @@ export const AuthSlice = createSlice({
       state.isLoading = false;
       state.result = action.payload as IUnsafeObject;
     });
-
-    // refresh token action
-    builder.addCase(authRefreshToken.pending, (state) => {
-      state.isLoading = true;
-    });
-    builder.addCase(authRefreshToken.fulfilled, (state, action) => {
-      state.isLoading = false;
-      state.user = {
-        ...(state.user ?? {}),
-        ...(action.payload?.data ?? {}),
-      };
-    });
-    builder.addCase(authRefreshToken.rejected, (state, action) => {
-      state.isLoading = false;
-      state.result = action.payload as IUnsafeObject;
-      state.user = null;
-    });
   },
 });
 
@@ -170,7 +157,30 @@ export const authLoadingSelector = createSelector(
   (auth) => auth.isLoading,
 );
 export const userSelector = createSelector(authState, (auth) => auth.user);
-export const authResultSelector = createSelector(authState, (auth) => auth.result);
+export const authResultSelector = createSelector(
+  authState,
+  (auth) => auth.result,
+);
+export const authUserSelector = createSelector(authState, (auth) => {
+  let currentUser = auth.user || FirebaseClient.auth.currentUser;
+  if (currentUser) {
+    return null;
+  }
+
+  FirebaseClient.auth.onAuthStateChanged(async (user) => {
+    console.log('stateUser', user);
+    if (user) {
+      currentUser = { ...currentUser, ...user };
+      setAuthTokenToCookie(await user.getIdToken());
+      AuthSlice.actions.updateUser(user);
+    } else {
+      AuthSlice.actions.updateUser(null);
+    }
+  });
+
+  return currentUser;
+});
+
 export const accessTokenSelector = createSelector(
   userSelector,
   (user) => !!user?.access_token,

@@ -25,6 +25,7 @@ export class PrepareApiResponse implements IApiResponse {
 
   constructor(response: TResponse, statusCode: HttpStatus = HttpStatus.OK) {
     this.prepareResponse(response, statusCode);
+    return this;
   }
 
   prepareResponse(response: TResponse, statusCode: HttpStatus) {
@@ -72,13 +73,19 @@ export class PrepareApiResponse implements IApiResponse {
     statusCode: HttpStatus = HttpStatus.OK,
   ) {
     const result = new PrepareApiResponse(response, statusCode);
-    return NextResponse.json(result, { status: result.statusCode });
+    return NextResponse.json(result, {
+      status: result.statusCode,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
   }
 
   static errorsResponse(error: any) {
     let response = {} as TResponse;
     let errorStack = null;
     const fbError = FirebaseErrorHandler.handle(error);
+    console.log('error', error);
 
     if (fbError) {
       response = {
@@ -119,6 +126,10 @@ export class PrepareApiResponse implements IApiResponse {
 
     const result = new PrepareApiResponse(response);
     console.error('Response error: ', errorStack);
-    return NextResponse.json(result, { status: result.statusCode });
+    return NextResponse.json(result, {
+      status: result.statusCode,
+      headers: {
+        'Content-Type': 'application/json',
+  } });
   }
 }

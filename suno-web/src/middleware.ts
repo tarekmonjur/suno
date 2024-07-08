@@ -1,0 +1,66 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import { HttpStatus } from '@/shared/types';
+const X_NEXT_TOKEN = 'x-next-token';
+
+// This function can be marked `async` if using `await` inside
+export function middleware(request: NextRequest) {
+  const requestPath = request.url.split(
+    process.env.NEXT_PUBLIC_API_URL as string,
+  )[1];
+
+  console.log("requestPath", requestPath);
+
+  if (requestPath.match(/^\/api\/(?!healths$|signin$|signup$).*$/)) {
+    const authTokenFromHeader = request.headers
+      .get('authorization')
+      ?.split('bearer ')[1];
+    console.log('api token=', authTokenFromHeader);
+    if (!authTokenFromHeader) {
+      return NextResponse.json(
+        {
+          metadata: {
+            timestamp: new Date().toUTCString(),
+          },
+          message: 'Access Denied. Authorization token is required.',
+          data: null,
+          error: {
+            name: 'Forbidden',
+            message: 'You do not have permission to access this resource.',
+          },
+        },
+        {
+          status: HttpStatus.FORBIDDEN,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+    }
+  } else {
+    const authTokenFromCookie = request.cookies.get(X_NEXT_TOKEN)?.value;
+
+    if (requestPath.match(/^\/(signin$|signup$).*$/) && authTokenFromCookie) {
+      console.log('ui token=', authTokenFromCookie);
+      return NextResponse.redirect(new URL('/', request.url));
+    } else if (requestPath !== '/' && !authTokenFromCookie) {
+      return NextResponse.redirect(new URL('/', request.url));
+    }
+  }
+  return NextResponse.next();
+}
+
+// See "Matching Paths" below to learn more
+export const config = {
+  matcher: [
+    /*
+     * Match all request paths except for the ones starting with:
+     * - api (API routes)
+     * - _next/static (static files)
+     * - _next/image (image optimization files)
+     * - favicon.ico (favicon file)
+     */
+    '/api/:path((?!sign|signup).*)',
+    '/((?!api|api-docs|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+  ],
+};

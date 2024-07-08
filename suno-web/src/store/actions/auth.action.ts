@@ -2,6 +2,16 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { HttpStatus, IAuthSliceState, IUnsafeObject } from '@/shared/types';
 import apiClient from '@/store/client/apiClient';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
+import Cookies from 'js-cookie';
+
+const X_NEXT_TOKEN = 'x-next-token';
+
+export const setAuthTokenToCookie = (accessToken: string) => {
+  Cookies.set(X_NEXT_TOKEN, accessToken, {
+    expires: 30,
+    path: process.env.NEXT_PUBLIC_API_URL,
+  });
+};
 
 export const authSignin = createAsyncThunk(
   'auth/signin',
@@ -13,13 +23,19 @@ export const authSignin = createAsyncThunk(
         data: payload,
       });
 
-      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
-        const fbCredentials = await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+      if (
+        response?.data?.success &&
+        response?.data?.statusCode == HttpStatus.OK
+      ) {
+        const fbCredentials = await FirebaseClient.authWithCustomToken(
+          response?.data?.data?.accessToken,
+        );
         response.data.data = {
           ...response.data.data,
           ...fbCredentials?.user,
-        }
+        };
       }
+      setAuthTokenToCookie(response?.data?.data?.accessToken);
 
       return response.data;
     } catch (error) {
@@ -59,9 +75,19 @@ export const authProviderSignin = createAsyncThunk(
         },
       });
 
-      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
-        await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+      if (
+        response?.data?.success &&
+        response?.data?.statusCode == HttpStatus.OK
+      ) {
+        const fbCredentials = await FirebaseClient.authWithCustomToken(
+          response?.data?.data?.accessToken,
+        );
+        response.data.data = {
+          ...response.data.data,
+          ...fbCredentials?.user,
+        };
       }
+      setAuthTokenToCookie(response?.data?.data?.accessToken);
 
       return response.data;
     } catch (error) {
@@ -83,9 +109,19 @@ export const authProviderSignup = createAsyncThunk(
         },
       });
 
-      if (response?.data?.success && response?.data?.statusCode == HttpStatus.OK) {
-        await FirebaseClient.authWithCustomToken(response?.data?.data?.accessToken);
+      if (
+        response?.data?.success &&
+        response?.data?.statusCode == HttpStatus.OK
+      ) {
+        const fbCredentials = await FirebaseClient.authWithCustomToken(
+          response?.data?.data?.accessToken,
+        );
+        response.data.data = {
+          ...response.data.data,
+          ...fbCredentials?.user,
+        };
       }
+      setAuthTokenToCookie(response?.data?.data?.accessToken);
 
       return response.data;
     } catch (error) {
@@ -110,6 +146,7 @@ export const authSignout = createAsyncThunk(
           Authorization: `bearer ${accessToken}`,
         },
       });
+      Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
 
       return response.data;
     } catch (error) {
@@ -125,36 +162,13 @@ export const authSendForgotPasswordEmail = createAsyncThunk(
     try {
       await FirebaseClient.authSendPasswordResetEmail(email);
 
-      return {success: true, message: 'Password reset email sent! Please check your inbox to continue with the password reset process.'};
+      return {
+        success: true,
+        message:
+          'Password reset email sent! Please check your inbox to continue with the password reset process.',
+      };
     } catch (error) {
       console.log('failed auth forgot password', error);
-      return thunkAPI.rejectWithValue(error);
-    }
-  },
-);
-
-export const authRefreshToken = createAsyncThunk(
-  'token/refresh',
-  async (_payload, thunkAPI) => {
-    try {
-      const { authSlice } = thunkAPI.getState() as {
-        authSlice: IAuthSliceState;
-      };
-
-      const token = authSlice?.user?.refresh_token;
-      if (!token) {
-        throw new Error('token not found');
-      }
-
-      const response = await apiClient.request({
-        method: 'post',
-        url: '/token/refresh',
-        params: { token },
-      });
-
-      return response.data;
-    } catch (error) {
-      console.log('failed token refresh', error);
       return thunkAPI.rejectWithValue(error);
     }
   },
