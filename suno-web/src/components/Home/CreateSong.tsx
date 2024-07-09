@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import React from 'react';
 
 export default function CreateSong() {
@@ -10,13 +11,20 @@ export default function CreateSong() {
         <h2 className="text-4xl font-medium text-white">
           Create Your Own Songs Easily
         </h2>
-        <div className="max-w-[1020px] max-h-[84px] w-full h-full pl-4 sm:pl-8 pr-4 bg-white
+        <div
+          className="max-w-[1020px] max-h-[84px] w-full h-full pl-4 sm:pl-8 pr-4 bg-white
         
         rounded-[10px]
-        flex justify-between items-center">
-          <p className='text-xs md:text-[16px] text-[#4D4D4D]'>
-          ex: An infectious indie song about when you're not around...
+        flex justify-between items-center"
+        >
+          <p
+            className="md:text-[16px] text-[#4D4D4D]
+          truncate w-[150px] sm:w-[80%]
+          "
+          >
+            ex: An infectious indie song about when you're not around...
           </p>
+          <Link href={"/create"}>
           <button
             className="bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E]
             flex gap-1 h-[44px] w-[105px]  items-center justify-center rounded p-2
@@ -46,6 +54,7 @@ export default function CreateSong() {
               />
             </svg>
           </button>
+          </Link>
         </div>
       </div>
     </section>
