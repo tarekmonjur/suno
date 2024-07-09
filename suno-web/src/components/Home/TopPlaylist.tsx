@@ -76,7 +76,7 @@ export default function TopPlaylist() {
           <CarouselItem key={index} className="">
 
 
-                <div className='bg-gradient-to-t from-[#000000] top-[#000000] relative'>
+                <div className='rounded-xl bg-gradient-to-t from-[#000000] top-[#000000] relative'>
 
                   <img src={img || "Playlist-card-1.png"} className="object-cover max-h-[280px] h-[280px] max-w-[280px] w-full rounded-xl mix-blend-overlay" alt="" />
                   
