@@ -69,9 +69,9 @@ export default function TopPlaylist() {
       opts={{
         align: "start",
       }}
-      className="max-w-[1180px] w-full max-h-[280px] h-full bg-red-200 mt-5"
+      className="max-w-[1180px] w-full max-h-[280px] h-full mt-5"
     >
-      <CarouselContent>
+      <CarouselContent className='gap-1'>
         {dummyDataForTopPlaylistCard.map(({name,description,img}, index:number) => (
           <CarouselItem key={index} className="">
 
