@@ -1,6 +1,4 @@
-import { TestTube } from 'lucide-react';
 import React from 'react';
-
 interface iconName {
   iconName?:
     | 'Pop'
@@ -808,23 +806,20 @@ export default function BrowsCatCard({ iconName, color }: iconName) {
 
   return (
     <div
-    className={`bg-gradient-to-b ${gradient} max-w-[280px] min-w-[280px] max-h-[100px] min-h-[100px]
+      className={`bg-gradient-to-b ${gradient} max-w-[280px] min-w-[280px] max-h-[100px] min-h-[100px]
       flex justify-center
       rounded-lg relative
       `}
-  >
-    <img
-      src="browse-cat-card.png"
-      className={`object-cover rounded-lg mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
-      alt=""
-    />
-            <span className="absolute top-[32px] flex gap-3 items-center text-[#F0F0F0]  mr-4">
-            {icon}
-            <p className="text-[24px]">{iconName || 'Default'}</p>
-            </span>
-    
-  </div>
+    >
+      <img
+        src="browse-cat-card.png"
+        className={`object-cover rounded-lg mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
+        alt=""
+      />
+      <span className="absolute top-[32px] flex gap-3 items-center text-[#F0F0F0]  mr-4">
+        {icon}
+        <p className="text-[24px]">{iconName || 'Default'}</p>
+      </span>
+    </div>
   );
 }
-
-
