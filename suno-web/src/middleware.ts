@@ -1,15 +1,13 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { HttpStatus } from '@/shared/types';
-const X_NEXT_TOKEN = 'x-next-token';
+import { X_NEXT_TOKEN } from './shared/const';
 
-// This function can be marked `async` if using `await` inside
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const requestPath = request.url.split(
     process.env.NEXT_PUBLIC_API_URL as string,
   )[1];
-
-  console.log("requestPath", requestPath);
+  const requestHeaders = new Headers(request.headers);
 
   if (requestPath.match(/^\/api\/(?!healths$|signin$|signup$).*$/)) {
     const authTokenFromHeader = request.headers
@@ -37,6 +35,7 @@ export function middleware(request: NextRequest) {
         },
       );
     }
+    requestHeaders.set('access-token', authTokenFromHeader);
   } else {
     const authTokenFromCookie = request.cookies.get(X_NEXT_TOKEN)?.value;
 
@@ -47,7 +46,12 @@ export function middleware(request: NextRequest) {
       return NextResponse.redirect(new URL('/', request.url));
     }
   }
-  return NextResponse.next();
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 // See "Matching Paths" below to learn more

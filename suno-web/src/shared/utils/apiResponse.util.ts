@@ -85,7 +85,6 @@ export class PrepareApiResponse implements IApiResponse {
     let response = {} as TResponse;
     let errorStack = null;
     const fbError = FirebaseErrorHandler.handle(error);
-    console.log('error', error);
 
     if (fbError) {
       response = {
@@ -108,9 +107,10 @@ export class PrepareApiResponse implements IApiResponse {
         statusCode: error?.code,
       };
     } else {
-      const { message, name, stack } =
+      const { message, name, stack, code } =
         error as unknown as IUnsafeObject<string>;
       errorStack = stack;
+      const statusCode = Number(code ?? error?.statusCode) as number;
       response = {
         error: {
           message,
@@ -118,18 +118,19 @@ export class PrepareApiResponse implements IApiResponse {
         },
         message: typeof message === 'string' ? message : String(message),
         statusCode:
-          error?.code > HttpStatus.BAD_REQUEST
-            ? error?.code
+          statusCode > HttpStatus.BAD_REQUEST
+            ? statusCode
             : HttpStatus.INTERNAL_SERVER_ERROR,
       };
     }
 
     const result = new PrepareApiResponse(response);
-    console.error('Response error: ', errorStack);
+    console.error('Response error: ', { ...response, errorStack });
     return NextResponse.json(result, {
       status: result.statusCode,
       headers: {
         'Content-Type': 'application/json',
-  } });
+      },
+    });
   }
 }

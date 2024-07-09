@@ -1,10 +1,11 @@
+'use client';
+
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { HttpStatus, IAuthSliceState, IUnsafeObject } from '@/shared/types';
 import apiClient from '@/store/client/apiClient';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import Cookies from 'js-cookie';
-
-const X_NEXT_TOKEN = 'x-next-token';
+import { X_NEXT_TOKEN } from '@/shared/const';
 
 export const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
