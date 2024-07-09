@@ -5,7 +5,7 @@ export default function TrendingNow() {
   return (
     <section>
       <div className="max-w-[1180px] mt-14">
-        <div className="w-full flex items-center justify-between relative h-[40px]">
+        <div className="w-full flex items-center justify-between relative h-[36px]">
           <h3 className="text-start text-2xl sm:text-3xl font-medium  absolute sm:left-2 top-0">
             Trending Now
           </h3>
