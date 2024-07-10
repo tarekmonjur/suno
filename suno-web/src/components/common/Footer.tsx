@@ -228,8 +228,8 @@
 
 export const Footer = () => {
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-pink-500 to-purple-600 p-1 flex flex-col md:flex-row items-center justify-between">
-      <div className="flex items-center">
+    <div className="fixed bottom-0 md:w-[100%] left-0 right-0 bg-gradient-to-r from-pink-500 to-purple-600 p-1 flex flex-col md:flex-row items-center justify-between">
+      <div className="flex items-center ml-16">
         <img
           src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
           alt="cover"
@@ -239,7 +239,7 @@ export const Footer = () => {
           <h4>Magenta Riddim</h4>
           <p className="ml-6">DJ Snake</p>
           <svg
-            className="relative bottom-4 ml-[0rem]"
+            className="relative bottom-5 ml-[0rem]"
             width="16"
             height="16"
             viewBox="0 0 16 16"
@@ -261,7 +261,7 @@ export const Footer = () => {
           </svg>
         </div>
       </div>
-      <div className="flex flex-col md:flex-row items-center space-x-4 mt-2 md:mt-0">
+      <div className="md:w-[40%] flex flex-col md:flex-row items-center space-x-4 mt-2 md:mt-0">
         <button className="text-white"></button>
         <svg
           width="511"
@@ -337,7 +337,7 @@ export const Footer = () => {
         </svg>
         <div className="text-white">05:24</div>
       </div>
-      <div className="flex items-center space-x-4 mt-2 md:mt-0">
+      <div className="md:w-[25%] flex items-center space-x-4 mt-2 md:mt-0">
         <button className="text-white">
           <svg
             width="96"
@@ -383,7 +383,7 @@ export const Footer = () => {
             <circle cx="41" cy="12" r="7" fill="white" />
           </svg>
         </button>
-        <div className="flex items-baseline space-x-4 text-white">
+        <div className="md:w-[20%] md:mr[10px] flex items-baseline space-x-4 text-white">
           <button className="text-white">
             <svg
               width="92"
