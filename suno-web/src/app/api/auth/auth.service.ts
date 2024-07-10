@@ -144,3 +144,11 @@ export async function isProfileExist(uid: string) {
     throw error;
   }
 }
+
+export async function userSignOut() {
+  try {
+    
+  } catch (error) {
+
+  }
+}
