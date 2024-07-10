@@ -2,26 +2,26 @@ import React from 'react';
 
 export default function CreateDiscover() {
   return (
-    <section className="max-w-[1180px] mt-16 h-[620px]">
+    <section className="max-w-[1180px] mt-16 bg-red-200 h-full">
       <div
-        className="min-h-[528px] flex xl:flex-nowrap flex-wrap justify-center
-      p-4 xl:p-0
+        className="min-h-[528px] flex xl:flex-nowrap flex-wrap justify-end
+      p-4 xl:p-0 bg-green-300
       "
       >
         <div
           id="first-half-section"
-          className="xl:max-w-[65%] w-full h-[480px] flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
+          className="xl:max-w-[65%] w-full flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
         >
           <span
-            className="xl:max-w-[604px] max-h-[258px] h-full w-full xl:w-[604px]
+            className="xl:max-w-[604px] max-h-[258px] w-full xl:w-[604px]
               bg-gradient-to-r from-[#0B9B76] to-[#0FC29A]
-              pl-4 lg:pl-10 pt-8  rounded-[10px]"
+              pl-4 lg:pl-10 pt-8 pb-8  rounded-[10px]"
           >
-            <h2 className="font-semibold  text-5xl sm:text-6xl text-white max-w-[481px] z-20">
+            <h2 className="font-semibold  text-5xl sm:text-6xl text-white xl:max-w-[481px] z-20">
               Create and Discover Music on the Go
             </h2>
           </span>
-          <p className="text-lg text-start max-w-[420px] overflow-hidden w-full">
+          <p className="text-lg text-start xl:max-w-[420px] overflow-hidden w-full">
             Take your music experience anywhere with our mobile app. Available
             on both Google Play Store and Apple App Store, our app ensures you
             never miss a beat, whether you're creating new tracks or discovering
@@ -37,12 +37,18 @@ export default function CreateDiscover() {
 
         <div
           id="second-half-section"
-          className="w-full max-w-[520px] flex items-center max-h-[496px]
-          justify-center xl:mt-0 sm:mt-10 mt-4"
+          className="w-full xl:max-w-[520px] flex items-center max-h-[496px]
+          justify-end xl:mt-0 sm:mt-10 mt-4 relative"
         >
+          <img
+            src="create-discover.png"
+            className=" object-cover w-[40%] h-[100%]
+              xl:hidden hidden md:block absolute left-0"
+            alt=""
+          />
           <div
-            className="max-h-[370px]
-             h-[370px] w-full flex flex-col justify-between items-end px-4 sm:px-0 sm:py-0 py-2"
+            className="w-full flex flex-col justify-between items-end px-4 sm:px-0 sm:py-0 py-2
+              max-h-[370px] md:max-w-[70%] xl:max-w-full h-[370px]"
           >
             <span
               className="bg-white relative rounded-[10px] max-h-[70px] max-w-[85%]
