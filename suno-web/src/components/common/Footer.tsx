@@ -1,5 +1,3 @@
-
-
 // export const Footer = () => {
 
 //     return (
@@ -228,7 +226,6 @@
 //     )
 // }
 
-
 export const Footer = () => {
   return (
     <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-pink-500 to-purple-600 p-1 flex flex-col md:flex-row items-center justify-between">
@@ -452,4 +449,4 @@ export const Footer = () => {
     </div>
   );
 };
-export default Footer
+export default Footer;
