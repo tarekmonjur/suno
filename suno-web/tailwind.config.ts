@@ -18,6 +18,9 @@ const config = {
       },
     },
     extend: {
+      backgroundImage: {
+        'custom-gradient': 'linear-gradient(to right, rgba(36, 175, 212, 1), rgba(62, 65, 241, 1), rgba(226, 51, 94, 1))',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
