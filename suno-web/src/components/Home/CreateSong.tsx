@@ -5,10 +5,11 @@ export default function CreateSong() {
   return (
     <section
       className="max-w-[1180px] mt-16 bg-gradient-to-l from-[#3E41F1] to-[#24AFD4]
-    rounded-[10px] flex justify-center items-center h-[308px] p-6 ml-2 mr-2 sm:ml-0 sm:mr-0"
+    rounded-[10px] flex justify-center items-center h-[308px] p-6 ml-2 mr-2 sm:ml-0 sm:mr-0
+    "
     >
       <div className="h-full w-full max-w-[1020px] sm:max-h-[148px] flex flex-col sm:justify-between justify-center gap-2">
-        <h2 className="text-4xl font-medium text-white">
+        <h2 className="text-3xl md:text-4xl font-medium text-white">
           Create Your Own Songs Easily
         </h2>
         <div
