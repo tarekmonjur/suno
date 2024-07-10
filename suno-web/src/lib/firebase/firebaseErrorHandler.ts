@@ -1,11 +1,18 @@
 import { HttpStatus } from '@/shared/types';
 import { FirebaseAppError } from 'firebase-admin/app';
 import { FirebaseAuthError } from 'firebase-admin/auth';
+import { FirebaseError } from 'firebase/app';
 
 export class FirebaseErrorHandler {
-  static handle(error: Error | FirebaseAppError | FirebaseAuthError) {
+  static handle(
+    error: Error | FirebaseAppError | FirebaseAuthError | FirebaseError,
+  ) {
     if (
-      !(error instanceof FirebaseAppError || error instanceof FirebaseAuthError)
+      !(
+        error instanceof FirebaseAppError ||
+        error instanceof FirebaseAuthError ||
+        error instanceof FirebaseError
+      )
     ) {
       return null;
     }
@@ -24,7 +31,7 @@ export class FirebaseErrorHandler {
         case 'auth/email-already-exists':
           errorMessage =
             'The email address is already in use by another account.';
-          statusCode = HttpStatus.BAD_REQUEST;
+          statusCode = HttpStatus.CONFLICT;
           break;
         case 'auth/invalid-email':
           errorMessage = 'The email address is not valid.';
@@ -47,6 +54,24 @@ export class FirebaseErrorHandler {
         case 'auth/id-token-expired':
           errorMessage = 'The provided ID token has expired.';
           statusCode = HttpStatus.UNAUTHORIZED;
+          break;
+        case 'auth/invalid-credential':
+          errorMessage =
+            'The credentials is invalid, provide correct email and password.';
+          statusCode = HttpStatus.UNAUTHORIZED;
+          break;
+        case 'auth/id-token-revoked':
+          errorMessage = 'The user token has been revoked.';
+          statusCode = HttpStatus.BAD_REQUEST;
+          break;
+        case 'auth/insufficient-permission':
+          errorMessage =
+            'The credential has insufficient permission to access the requested Authentication resource.';
+          statusCode = HttpStatus.BAD_REQUEST;
+          break;
+        case 'auth/too-many-requests':
+          errorMessage = 'The number of requests exceeds the maximum allowed.';
+          statusCode = HttpStatus.TOO_MANY_REQUESTS;
           break;
         // Add more cases as needed
         default:
