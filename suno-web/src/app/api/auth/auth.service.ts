@@ -145,10 +145,12 @@ export async function isProfileExist(uid: string) {
   }
 }
 
-export async function userSignOut() {
+export async function userSignOut(uid: string) {
   try {
-    
+    const firebase = FirebaseAdmin.init();
+    await firebase.getAuth().revokeRefreshTokens(uid);
+    return true;
   } catch (error) {
-
+    throw error;
   }
 }

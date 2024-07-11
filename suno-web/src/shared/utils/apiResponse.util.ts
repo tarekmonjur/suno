@@ -113,8 +113,9 @@ export class PrepareApiResponse implements IApiResponse {
       const statusCode = Number(code ?? error?.statusCode) as number;
       response = {
         error: {
-          message,
-          name,
+          message: error?.error?.message ?? message,
+          name: error?.error.name ?? name,
+          code: error?.error.code ?? code,
         },
         message: typeof message === 'string' ? message : String(message),
         statusCode:

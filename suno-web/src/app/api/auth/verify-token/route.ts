@@ -8,7 +8,7 @@ export async function GET() {
     const user = prepareAuthResponse(userRecord);
     return PrepareApiResponse.response({
       data: user,
-      message: 'User token verify success.',
+      message: 'User token verified success.',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

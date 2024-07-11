@@ -127,9 +127,9 @@ export const AuthSlice = createSlice({
     builder.addCase(authSignout.rejected, (state, action) => {
       state.isLoading = false;
       state.result = action.payload as IUnsafeObject;
-      if (state.result.statusCode === 401) {
-        state.user = null;
-      }
+      // if (state.result.statusCode === 401) {
+      //   state.user = null;
+      // }
     });
 
     // send forgot password email action

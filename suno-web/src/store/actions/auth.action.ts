@@ -137,17 +137,16 @@ export const authSignout = createAsyncThunk(
   async (_payload, thunkAPI) => {
     try {
       const state = thunkAPI.getState() as { authSlice: IAuthSliceState };
-      const session_id = state?.authSlice?.user?.session_id;
-      const accessToken = state?.authSlice?.user?.access_token ?? '';
+      const accessToken = state?.authSlice?.user?.accessToken ?? '';
       const response = await apiClient.request({
-        method: 'post',
+        method: 'get',
         url: '/auth/signout',
-        params: { session_id },
         headers: {
           Authorization: `bearer ${accessToken}`,
         },
       });
       Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
+      await FirebaseClient.authSignOut();
 
       return response.data;
     } catch (error) {

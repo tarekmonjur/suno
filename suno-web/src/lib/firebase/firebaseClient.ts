@@ -41,12 +41,15 @@ const authWithCustomToken = async (token: string) =>
   await signInWithCustomToken(auth, token);
 const authSendPasswordResetEmail = async (email: string) =>
   await sendPasswordResetEmail(auth, email);
+
+const authSignOut = async () => await signOut(auth);
+
 export const FirebaseClient = {
   auth,
   db,
   signInWithGooglePopup,
   signInWithEmailAndPassword,
   authWithCustomToken,
-  signOut,
+  authSignOut,
   authSendPasswordResetEmail,
 };

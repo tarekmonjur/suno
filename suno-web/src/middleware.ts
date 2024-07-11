@@ -9,11 +9,10 @@ export async function middleware(request: NextRequest) {
   )[1];
   const requestHeaders = new Headers(request.headers);
 
-  if (requestPath.match(/^\/api\/(?!healths$|signin$|signup$).*$/)) {
-    const authTokenFromHeader = request.headers
-      .get('authorization')
-      ?.split('bearer ')[1];
-    console.log('api token=', authTokenFromHeader);
+  if (requestPath.match(/^\/api\/(?!health$|signin$|signup$).*$/)) {
+    const authHeader = request.headers.get('authorization');
+    const authTokenFromHeader =
+      authHeader?.split('bearer ')[1] || authHeader?.split('Bearer ')[1];
     if (!authTokenFromHeader) {
       return NextResponse.json(
         {
@@ -36,11 +35,11 @@ export async function middleware(request: NextRequest) {
       );
     }
     requestHeaders.set('access-token', authTokenFromHeader);
+    requestHeaders.set('authorization', `bearer ${authTokenFromHeader}`);
   } else {
     const authTokenFromCookie = request.cookies.get(X_NEXT_TOKEN)?.value;
 
     if (requestPath.match(/^\/(signin$|signup$).*$/) && authTokenFromCookie) {
-      console.log('ui token=', authTokenFromCookie);
       return NextResponse.redirect(new URL('/', request.url));
     } else if (requestPath !== '/' && !authTokenFromCookie) {
       return NextResponse.redirect(new URL('/', request.url));
