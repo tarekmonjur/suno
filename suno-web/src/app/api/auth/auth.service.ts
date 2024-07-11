@@ -1,7 +1,13 @@
-import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
+import { FirebaseAdmin, FirebaseClient } from '@/lib/firebase';
 import * as usersService from '@api/users/user.service';
 import StripeService from '@/lib/stripe/stripe';
-import { IUserProfile, TSingUp } from '@/shared/types';
+import {
+  IAdditionalClaims,
+  IAuthUser,
+  IUnsafeObject,
+  IUserProfile,
+  TSingUp,
+} from '@/shared/types';
 
 export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
@@ -25,7 +31,6 @@ export async function verifyAuthToken(authToken: string) {
   const firebase = FirebaseAdmin.init();
   try {
     const result = await firebase.getAuth().verifyIdToken(authToken);
-    console.log(result);
     return result;
   } catch (error) {
     console.error('Token verify error:', error);
@@ -33,29 +38,61 @@ export async function verifyAuthToken(authToken: string) {
   }
 }
 
-export async function generateToken(userUID: string) {
+export async function generateToken(
+  userUID: string,
+  additionalClaims: IAdditionalClaims = { role: 'user', type: 'free' },
+) {
   const firebase = FirebaseAdmin.init();
   try {
-    const idToken = await firebase.getAuth().createCustomToken(userUID);
-    console.log(idToken);
+    const idToken = await firebase
+      .getAuth()
+      .createCustomToken(userUID, additionalClaims);
     return idToken;
   } catch (error) {
-    console.error('Token verify error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Token generate error:', message);
     throw error;
   }
 }
 
-export async function signupPostProcess(userProfile: IUserProfile) {
+export async function authPreProcess(providerToken: string) {
+  try {
+    const userRecord = await verifyAuthToken(providerToken);
+    const hasProfile = await isProfileExist(userRecord.uid);
+    let profileInfo = {} as IUserProfile;
+    if (!hasProfile) {
+      profileInfo = {
+        uid: userRecord?.uid ?? userRecord?.sub,
+        displayName: userRecord?.name,
+        email: userRecord?.email,
+        userName: userRecord.uid,
+        photoUrl:
+          userRecord?.picture ??
+          `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
+        isVerified: userRecord?.email_verified,
+        createdAt: userRecord?.auth_time,
+      };
+    }
+    return { profileInfo, userRecord };
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Auth pre process error:', message);
+    throw error;
+  }
+}
+
+export async function authPostProcess(userProfile: IUserProfile) {
   try {
     const stripe = StripeService.init();
-    const customer = await stripe.createCustomer({
-      name: userProfile?.displayName || '',
-      email: userProfile.email || '',
-      metadata: {
-        uid: userProfile?.uid,
-      },
-    });
-    userProfile.stripeCustomerId = customer?.id;
+    // const customer = await stripe.createCustomer({
+    //   name: userProfile?.displayName || '',
+    //   email: userProfile.email || '',
+    //   metadata: {
+    //     uid: userProfile?.uid,
+    //   },
+    // });
+    // userProfile.stripeCustomerId = customer?.id;
+    userProfile.stripeCustomerId = '';
     const subPlan = await stripe.getFreePlanDetails();
     userProfile.subscription = subPlan;
     userProfile.uses = {
@@ -66,7 +103,54 @@ export async function signupPostProcess(userProfile: IUserProfile) {
     await usersService.updateProfile(userProfile);
     return userProfile;
   } catch (error) {
-    console.error('Signup process error:', error);
+    console.error('Auth post process error:', error);
+    throw error;
+  }
+}
+
+export async function signinWithCredentials(credentials: any) {
+  try {
+    const result = await FirebaseClient.signInWithEmailAndPassword(
+      FirebaseClient.auth,
+      credentials.email,
+      credentials.password,
+    );
+    return result;
+  } catch (error) {
+    console.error('Signin credentials error:', error);
+    throw error;
+  }
+}
+
+export function prepareAuthResponse(userRecord: IUnsafeObject<any>): IAuthUser {
+  return {
+    uid: userRecord?.uid,
+    displayName: userRecord?.name ?? userRecord?.displayName,
+    email: userRecord?.email,
+    photoUrl: userRecord?.picture ?? userRecord?.photoURL,
+    emailVerified: userRecord?.email_verified ?? userRecord?.emailVerified,
+    tokenExpireAt: userRecord?.exp,
+    accessToken: userRecord?.customToken ?? userRecord?.accessToken,
+  };
+}
+
+export async function isProfileExist(uid: string) {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const user = await firestore.collection('profiles').doc(uid).get();
+    return user?.exists ? true : false;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function userSignOut(uid: string) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    await firebase.getAuth().revokeRefreshTokens(uid);
+    return true;
+  } catch (error) {
     throw error;
   }
 }
