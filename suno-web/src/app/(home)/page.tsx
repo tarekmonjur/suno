@@ -10,9 +10,6 @@ import TrendingNow from "@/components/Home/TrendingNow";
  
 
 export default function Home() {
-  const user = useSelector(authUserSelector);
-  console.log('user', user);
-  // useFirebaseAuthUser();
   return (
     <> 
     {/*bottom margin will be remove from the main div currently just added because the footer is not ready*/}
