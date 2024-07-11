@@ -1,3 +1,5 @@
+'use client';
+
 // import * as firebase from 'firebase/app';
 import { initializeApp, getApps } from 'firebase/app';
 import {
@@ -24,7 +26,8 @@ const firebaseConfig = {
 // if (!firebase?.apps?.length) {
 //   firebase.initializeApp(firebaseConfig);
 // }
-const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
+const app =
+  getApps().length === 0 ? initializeApp(firebaseConfig) : getApps()[0];
 
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -32,15 +35,21 @@ const googleAuthProvider = new GoogleAuthProvider();
 googleAuthProvider.setCustomParameters({
   prompt: 'select_account',
 });
-const signInWithGooglePopup = async () => await signInWithPopup(auth, googleAuthProvider);
-const authWithCustomToken = async (token: string) => await signInWithCustomToken(auth, token);
-const authSendPasswordResetEmail = async (email: string) => await sendPasswordResetEmail(auth, email);
+const signInWithGooglePopup = async () =>
+  await signInWithPopup(auth, googleAuthProvider);
+const authWithCustomToken = async (token: string) =>
+  await signInWithCustomToken(auth, token);
+const authSendPasswordResetEmail = async (email: string) =>
+  await sendPasswordResetEmail(auth, email);
+
+const authSignOut = async () => await signOut(auth);
+
 export const FirebaseClient = {
   auth,
   db,
   signInWithGooglePopup,
   signInWithEmailAndPassword,
   authWithCustomToken,
-  signOut,
+  authSignOut,
   authSendPasswordResetEmail,
 };
