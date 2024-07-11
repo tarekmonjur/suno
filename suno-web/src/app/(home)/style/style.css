@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+
+.font-poppins {
+    font-family: 'Poppins', sans-serif;
+}
+
+.expert-text-gradient {
+    background: linear-gradient(270deg, #24AFD5 4.55%, #3E41F1 49.85%, #E2335E 93.3%);
+}
+
+.img-bottom-gradient {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+}
