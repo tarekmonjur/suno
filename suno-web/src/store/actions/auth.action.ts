@@ -9,9 +9,13 @@ import { X_NEXT_TOKEN } from '@/shared/const';
 
 export const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
-    expires: 30,
+    expires: 30, // days
     path: process.env.NEXT_PUBLIC_API_URL,
   });
+};
+
+export const removeAuthTokenFromCookie = () => {
+  Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
 };
 
 export const authSignin = createAsyncThunk(
@@ -145,7 +149,7 @@ export const authSignout = createAsyncThunk(
           Authorization: `bearer ${accessToken}`,
         },
       });
-      Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
+      removeAuthTokenFromCookie();
       await FirebaseClient.authSignOut();
 
       return response.data;
