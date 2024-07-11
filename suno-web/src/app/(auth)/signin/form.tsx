@@ -4,7 +4,12 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Input, InputPassword } from '@/components/form';
 import { getFormData } from '@/shared/utils/helpers.utils';
 import { validateSigninRequest } from '@/shared/validations';
-import { EAuthAction, HttpStatus, IUnsafeObject, TSingIn } from '@/shared/types';
+import {
+  EAuthAction,
+  HttpStatus,
+  IUnsafeObject,
+  TSingIn,
+} from '@/shared/types';
 import { toast } from 'react-toastify';
 import {
   authAction,
@@ -75,7 +80,7 @@ export default function SignInForm() {
         });
         toast.error(authResult?.message as string);
       }
-      dispatch(authAction.reset({result: true}));
+      dispatch(authAction.reset({ result: true }));
     }
   }, [authResult]);
 
