@@ -7,7 +7,7 @@ import {
   IValidation,
 } from '@shared/types';
 import { FirebaseErrorHandler } from '@/lib/firebase';
-import ValidationError from '../validations/error.validation';
+import { ValidationError } from '../validations/error.validation';
 
 type TData = IUnsafeObject | null;
 
@@ -25,6 +25,7 @@ export class PrepareApiResponse implements IApiResponse {
 
   constructor(response: TResponse, statusCode: HttpStatus = HttpStatus.OK) {
     this.prepareResponse(response, statusCode);
+    return this;
   }
 
   prepareResponse(response: TResponse, statusCode: HttpStatus) {
@@ -72,7 +73,12 @@ export class PrepareApiResponse implements IApiResponse {
     statusCode: HttpStatus = HttpStatus.OK,
   ) {
     const result = new PrepareApiResponse(response, statusCode);
-    return NextResponse.json(result, { status: result.statusCode });
+    return NextResponse.json(result, {
+      status: result.statusCode,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
   }
 
   static errorsResponse(error: any) {
@@ -86,7 +92,10 @@ export class PrepareApiResponse implements IApiResponse {
           name: fbError.errorName,
           message: fbError.errorMessage,
         },
-        message: error?.message,
+        message:
+          typeof fbError?.errorMessage === 'string'
+            ? fbError?.errorMessage
+            : error?.message,
         statusCode: fbError.statusCode,
       };
       errorStack = fbError?.errorStack;
@@ -98,21 +107,31 @@ export class PrepareApiResponse implements IApiResponse {
         statusCode: error?.code,
       };
     } else {
-      const { message, name, stack } =
+      const { message, name, stack, code } =
         error as unknown as IUnsafeObject<string>;
       errorStack = stack;
+      const statusCode = Number(code ?? error?.statusCode) as number;
       response = {
         error: {
-          message,
-          name,
+          message: error?.error?.message ?? message,
+          name: error?.error.name ?? name,
+          code: error?.error.code ?? code,
         },
-        message: typeof message === 'string' ? message : undefined,
-        statusCode: error?.code ?? HttpStatus.INTERNAL_SERVER_ERROR,
+        message: typeof message === 'string' ? message : String(message),
+        statusCode:
+          statusCode > HttpStatus.BAD_REQUEST
+            ? statusCode
+            : HttpStatus.INTERNAL_SERVER_ERROR,
       };
     }
 
     const result = new PrepareApiResponse(response);
-    console.error('Response error: ', errorStack);
-    return NextResponse.json(result, { status: result.statusCode });
+    console.error('Response error: ', { ...response, errorStack });
+    return NextResponse.json(result, {
+      status: result.statusCode,
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    });
   }
 }

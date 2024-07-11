@@ -22,3 +22,41 @@ paths:
                 $ref: '#/components/schemas/SigninResponse'
         default:
           $ref: '#/components/schemas/DefaultResponse'
+
+  /api/auth/signout:
+    get:
+      description: Sign-out a user using authentication header
+      summary: Sign-out a user
+      security:
+        - BearerAuth: [bearer]
+      tags:
+        - authentication
+
+      responses:
+        200:
+          description: Sign-out success response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignOutResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/auth/verify-token:
+    get:
+      description: verity a user token using authentication header
+      summary: verify user authentication token
+      security:
+        - BearerAuth: [bearer]
+      tags:
+        - authentication
+
+      responses:
+        200:
+          description: verify token success response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyTokenResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'        
