@@ -30,7 +30,7 @@ export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
       className={`p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] max-w-[380px] min-h-[326px] sm:min-w-[380px] box-border`}
     >
       <div className="w-full h-full flex flex-col justify-between">
-        <div className="min-w-full w-[200px] relative">
+        <div className="w-full relative">
           <button className="absolute right-2 ">
             <Ellipsis color="white" size={32} /> 
           </button>

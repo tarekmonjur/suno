@@ -8,8 +8,8 @@ export default function Hero() {
   return (
     <section className='max-w-[1180px] w-full max-h-[635px] h-full
     
-    mt-[82px]
-    xl:mt-[124px]'>
+    mt-14
+    lg:mt-[124px]'>
       <div className="w-full h-full text-white bg--300">
         {/* input div below*/}
         
