@@ -1,4 +1,4 @@
-import { PrepareApiResponse } from '@/shared/utils/api';
+import { PrepareApiResponse } from '@/shared/utils';
 
 /**
  * @swagger

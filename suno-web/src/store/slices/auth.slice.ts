@@ -1,0 +1,236 @@
+'use client';
+
+import { createSelector, createSlice } from '@reduxjs/toolkit';
+import { IAuthSliceState, IAuthUser, IUnsafeObject } from '@/shared/types';
+import { TAppState } from '@/store';
+import {
+  authSignin,
+  authSignout,
+  authSignup,
+  authProviderSignin,
+  authProviderSignup,
+  authSendForgotPasswordEmail,
+  setAuthTokenToCookie,
+} from '@/store/actions';
+import { FirebaseClient } from '@/lib/firebase/firebaseClient';
+import { useCallback, useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+const AuthSliceName = 'authSlice';
+
+const initialState: IAuthSliceState = {
+  user: null,
+  isLoading: false,
+  result: null,
+};
+
+export const AuthSlice = createSlice({
+  name: AuthSliceName,
+  initialState,
+  reducers: {
+    logout(state, action) {
+      console.log(action);
+      state.user = null;
+    },
+    reloadAuth(state, action) {
+      state.isLoading = action.payload ?? true;
+    },
+    reset(state, action) {
+      if (action?.payload?.result) {
+        state.result = null;
+      }
+      if (action?.payload?.user) {
+        state.result = null;
+      }
+      if (action?.payload?.isLoading) {
+        state.isLoading = false;
+      }
+    },
+    updateUser(state, action) {
+      state.user = action.payload;
+    },
+  },
+  extraReducers: (builder) => {
+    // login action
+    builder.addCase(authSignin.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authSignin.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.user = state.user = action.payload?.data;
+      state.result = { ...action.payload, redirectTo: '/' };
+    });
+    builder.addCase(authSignin.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+      state.user = null;
+    });
+
+    // login provider action
+    builder.addCase(authProviderSignin.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authProviderSignin.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.user = action.payload?.data;
+      state.result = { ...action.payload, redirectTo: '/' };
+    });
+    builder.addCase(authProviderSignin.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+      state.user = null;
+    });
+
+    // signup action
+    builder.addCase(authSignup.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authSignup.fulfilled, (state, action) => {
+      state.isLoading = false;
+      if (action.payload?.statusCode === 200) {
+        state.user = action.payload?.data;
+        state.result = { ...action.payload, redirectTo: '/signin' };
+      }
+    });
+    builder.addCase(authSignup.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+      state.user = null;
+    });
+
+    // signup provider action
+    builder.addCase(authProviderSignup.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authProviderSignup.fulfilled, (state, action) => {
+      state.isLoading = false;
+      if (action.payload?.statusCode === 200) {
+        state.user = action.payload?.data;
+        state.result = { ...action.payload, redirectTo: '/' };
+      }
+    });
+    builder.addCase(authProviderSignup.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+      state.user = null;
+    });
+
+    // login-out action
+    builder.addCase(authSignout.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authSignout.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.result = { ...action.payload, redirectTo: '/signin' };
+      state.user = null;
+    });
+    builder.addCase(authSignout.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+      // if (state.result.statusCode === 401) {
+      //   state.user = null;
+      // }
+    });
+
+    // send forgot password email action
+    builder.addCase(authSendForgotPasswordEmail.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authSendForgotPasswordEmail.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.result = { ...action.payload, redirectTo: '' };
+    });
+    builder.addCase(authSendForgotPasswordEmail.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+    });
+  },
+});
+
+export function prepareAuthResponse(userRecord: IUnsafeObject<any>): IAuthUser {
+  return {
+    uid: userRecord?.uid,
+    displayName: userRecord?.name ?? userRecord?.displayName,
+    email: userRecord?.email,
+    photoUrl: userRecord?.picture ?? userRecord?.photoURL,
+    emailVerified: userRecord?.email_verified ?? userRecord?.emailVerified,
+    tokenExpireAt: userRecord?.exp,
+    accessToken: userRecord?.customToken ?? userRecord?.accessToken,
+  };
+}
+
+const authState = (state: TAppState) => state.authSlice;
+export const authLoadingSelector = createSelector(
+  (state: TAppState) => state.authSlice,
+  (auth) => auth.isLoading,
+);
+export const userSelector = createSelector(authState, (auth) => auth.user);
+export const authResultSelector = createSelector(
+  authState,
+  (auth) => auth.result,
+);
+
+export const authUserSelector = createSelector(authState, (auth) => {
+  let currentUser = auth.user || FirebaseClient.auth.currentUser;
+
+  FirebaseClient.auth.onAuthStateChanged(async (user) => {
+    console.log('stateUser', user);
+    if (user) {
+      currentUser = { ...currentUser, ...user };
+      setAuthTokenToCookie(await user.getIdToken());
+      AuthSlice.actions.updateUser(prepareAuthResponse(user));
+    } else {
+      AuthSlice.actions.updateUser(null);
+      return useRouter().push('/signin');
+    }
+  });
+
+  return prepareAuthResponse(currentUser);
+});
+
+export function useFirebaseAuthUser() {
+  const [user, setUser] = useState<any>(null);
+  const router = useRouter();
+
+  const authRedirect = useCallback(() => {
+    FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+      console.log('authUser', authUser);
+      if (authUser) {
+        setAuthTokenToCookie(await authUser.getIdToken());
+        const result = prepareAuthResponse(authUser);
+        setUser(result);
+        AuthSlice.actions.updateUser(result);
+      } else {
+        AuthSlice.actions.updateUser(null);
+        return router.push('/signin');
+      }
+    });
+  }, [router]);
+
+  useEffect(() => {
+    authRedirect();
+  }, []);
+
+  return user;
+}
+
+export const accessTokenSelector = createSelector(
+  userSelector,
+  (user) => !!user?.accessToken,
+);
+
+export const accessTokeExpiredSelector = createSelector(
+  userSelector,
+  (user) => {
+    let isExpired = true;
+    if (user?.access_token_expires_in) {
+      let expireIn = user?.access_token_expires_in as string;
+      expireIn += 'Z';
+      isExpired = new Date(expireIn) < new Date();
+    }
+    return isExpired;
+  },
+);
+
+export const authAction = AuthSlice.actions;
+export const AuthReducer = AuthSlice.reducer;

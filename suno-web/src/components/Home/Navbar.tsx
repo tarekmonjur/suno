@@ -6,8 +6,8 @@ import NavIcon from './NavItems';
 
 
 export default function Navbar() {
-  
   return (
+
     <header className='fixed top-0 flex justify-center z-50 w-screen '>
       <nav className='max-w-[1440px] lg:h-[90px] h-[60px] bg-white w-full flex'>
         <div className='xl:max-w-[620px] w-full flex xl:justify-center sm:justify-start

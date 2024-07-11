@@ -6,3 +6,8 @@ components:
       name: x-provider-token
       description: This is required for provider registration. Please provide either a token or a request body to complete the registration.
 
+    SigninParameter:
+      in: header
+      name: x-provider-token
+      description: This is required for provider registration. Please provide either a token or a request body to sign-in.  
+

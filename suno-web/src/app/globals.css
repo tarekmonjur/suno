@@ -104,3 +104,8 @@
       @apply bg-background text-foreground;
     }
   }
+
+  img {
+    display: block; /* Remove any default styling issues */
+    background-color: 'red';
+  }
