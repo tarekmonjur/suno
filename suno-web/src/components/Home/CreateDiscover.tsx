@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function CreateDiscover() {
   return (
-    <section className="max-w-[1180px] mt-16 bg-red-200 h-full p-1 md:p-0">
+    <section className="max-w-[1180px] mt-16 h-full p-1 md:p-0">
       <div
         className="min-h-[528px] flex xl:flex-nowrap flex-wrap justify-end
       p-1 xl:p-0 bg-green-300

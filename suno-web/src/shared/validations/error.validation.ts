@@ -1,0 +1,26 @@
+import { z } from 'zod';
+import { HttpStatus, IApiResError } from '../types';
+
+export class ValidationError extends Error {
+  code: number = HttpStatus.BAD_REQUEST;
+  valid: boolean = false;
+  format: unknown = {};
+  error: IApiResError = [];
+
+  constructor(error: z.ZodError | Error, message?: string) {
+    super(message ?? error?.message);
+    this.name = 'ValidationError';
+    this.message = `${this.name}: ${this.message}`;
+    this.handle(error);
+    return this;
+  }
+
+  handle(error: z.ZodError | Error) {
+    if (error instanceof z.ZodError) {
+      const errors = error as z.ZodError;
+      this.valid = false;
+      this.format = errors.flatten().fieldErrors;
+      this.error = errors.errors as unknown as IApiResError;
+    }
+  }
+}

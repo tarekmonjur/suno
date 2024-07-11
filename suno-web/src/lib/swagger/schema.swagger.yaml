@@ -34,7 +34,6 @@ components:
         statusCode:
           required: true
           enum:
-            - 100
             - 200
             - 300
             - 400
@@ -91,6 +90,10 @@ components:
           properties:
             data:
               type: object
+            message:
+              example: Your account has been successfully created
+            error:
+              example: null  
 
     SignupRequest:
       type: object
@@ -107,3 +110,50 @@ components:
         verification_code:
           type: string
           required: false
+
+    SigninResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+            message:
+              example: User signed in successfully
+            error:
+              example: null  
+
+    SigninRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          required: true
+        password:
+          type: string
+          required: true
+
+    SignOutResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              example: null
+            message:
+              example: User signed out successfully
+            error:
+              example: null
+
+    VerifyTokenResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+            message:
+              example: User token verified success
+            error:
+              example: null            

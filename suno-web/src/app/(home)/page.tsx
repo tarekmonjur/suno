@@ -10,13 +10,11 @@ import TrendingNow from "@/components/Home/TrendingNow";
  
 
 export default function Home() {
-  
-  
   return (
     <> 
     {/*bottom margin will be remove from the main div currently just added because the footer is not ready*/}
     <div className="mt-2 h-full max-w-[1180px] flex flex-col pb-20 z-30
-    " id="dropDown-specific-event">
+    ">
     <Hero/>
 
     <SunoFeature/>
@@ -28,5 +26,5 @@ export default function Home() {
     <CreateDiscover/> 
     </div>
     </>
-  )
+  );
 }
