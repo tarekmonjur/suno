@@ -13,16 +13,18 @@ export default function Home() {
   return (
     <> 
     {/*bottom margin will be remove from the main div currently just added because the footer is not ready*/}
-    <div className="mt-2 md:mx-23 h-full max-w-[1180px] flex flex-col pb-20
+    <div className="mt-2 h-full max-w-[1180px] flex flex-col pb-20 z-30
     ">
     <Hero/>
+
     <SunoFeature/>
     <TrendingNow/>
     <BrowsCat/>
-    <TopPlaylist/>
+    <TopPlaylist/> 
     {/* <FeatureRadio/> dont try to changes it code its bit complicate to managing its css */}
     <CreateSong/>
-    <CreateDiscover/>
+    <CreateDiscover/> 
+  
     </div>
     </>
   );
