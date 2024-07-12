@@ -11,7 +11,7 @@ const Followers = () => {
         <SideBar />
 
         <main className="w-full md:w-3/4 float-none md:float-right p-4 md:p-0">
-          <SearchWithSortby />
+          <SearchWithSortby variant='sort' />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             <SunoCard type="follower" />
