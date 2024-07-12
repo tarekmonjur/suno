@@ -2,7 +2,7 @@ import Hero from "@/components/Hero";
 import BrowsCat from "@/components/Home/BrowseCat";
 import CreateDiscover from "@/components/Home/CreateDiscover";
 import CreateSong from "@/components/Home/CreateSong";
-import FeatureRadio from "@/components/Home/FeatureRadio";
+import FeatureRadio from "@/components/Home/FeatureRadio"; 
 import SunoFeature from "@/components/Home/SunoFeature";
 import TopPlaylist from "@/components/Home/TopPlaylist";
 import TrendingNow from "@/components/Home/TrendingNow";

@@ -1,7 +1,7 @@
 const SideBar = () => {
   return (
-    <div className="max-sm:w-[100%] max-sm:mb-7 xl:h-[70%] md:h-[71%] max-sm:basis[100%] mt-[50px] lg:w-[320px] shrink p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto h-[400px]">
-      <div className="flex items-center justify-between overflow-y-auto">
+    <div className="max-sm:w-[100%] max-sm:mb-7 xl:h-[70%] md:h-[71%]  max-sm:basis[100%] mt-[50px] lg:w-[320px] shrink p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto h-[400px] sm:h-[-1%]">
+      <div className="flex items-center justify-between max-md:justify-around overflow-y-auto">
         <label className="flex items-center">
           {/* <input type="checkbox" className="form-checkbox" /> */}
           <svg
@@ -170,7 +170,7 @@ const SideBar = () => {
           </svg>
         </div>
       </div>
-      <button className="w-[150px] mt-6 ml-9 text-gray-500 flex items-center justify-between">
+      <button className="w-[150px] max-sm:items-start max-sm:justify-between mt-6 sm:mr-[16rem] sm:relative sm:left-[20%] text-gray-500 flex items-center justify-between sm:h[-0%]">
         Upload Audio
         <svg
           width="21"
@@ -186,7 +186,7 @@ const SideBar = () => {
         </svg>
       </button>
 
-      <div className="max-w-sm mx-auto bg-white p-6 rounded-lg shadow-md space-y-6">
+      <div className="max-w-[28rem] mx-auto bg-white p-6 rounded-lg shadow-md space-y-6">
         {/* <!-- Style Section --> */}
         <div>
           <h2 className="text-lg font-semibold mb-2 flex items-center">
@@ -223,14 +223,14 @@ const SideBar = () => {
               placeholder="Give Your Song A Beautiful Title......."
               className="w-full p-2 border rounded mb-2 resize-none"
             ></textarea>
-            <button className="w-full py-2 text-white font-semibold rounded bg-custom-gradient">
+            <button className="w-full py-2 text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] font-semibold rounded bg-custom-gradient">
               Generate Random
             </button>
           </div>
         </div>
       </div>
       <div className="mt-6 text-center">
-        <p className="text-white-700 bg-custom-gradient p-2">
+        <p className="text-white-700 bg-custom-gradient p-2 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] md:w-[80%] md:ml-6 md:rounded">
           Credits Left: 233/500
         </p>
         <div className="mt-4 flex justify-center space-x-4">
