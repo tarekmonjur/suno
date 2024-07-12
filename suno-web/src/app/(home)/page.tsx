@@ -3,6 +3,7 @@ import BrowsCat from "@/components/Home/BrowseCat";
 import CreateDiscover from "@/components/Home/CreateDiscover";
 import CreateSong from "@/components/Home/CreateSong";
 import FeatureRadio from "@/components/Home/FeatureRadio";
+import Footer from "@/components/Home/Footer";
 import SunoFeature from "@/components/Home/SunoFeature";
 import TopPlaylist from "@/components/Home/TopPlaylist";
 import TrendingNow from "@/components/Home/TrendingNow";
@@ -24,6 +25,7 @@ export default function Home() {
     {/* <FeatureRadio/> dont try to changes it code its bit complicate to managing its css */}
     <CreateSong/>
     <CreateDiscover/> 
+    <Footer/>
     </div>
     </>
   );
