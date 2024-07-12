@@ -9,7 +9,7 @@ const MusicSection = () => {
         className="w-12 h-12 rounded"
       />
       <div className="ml-4">
-        <div className=" relative left-[45%] top-[1.5rem] mr-[40px]">
+        <div className=" relative left-[45%] top-[1.5rem] mr-[40px] md:mr-[6rem] md:relative md:left-[11rem]">
           <LikeIcon />
         </div>
         <h4 className="text-white">Whispers in the Wind</h4>

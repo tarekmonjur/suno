@@ -4,18 +4,18 @@ import MusicSection from '@/components/common/MusicSection';
 const Songgs = () => {
   return (
     <>
-      <div className="flex h-screen">
+      <div className="flex h-screen  mt-12 fixed justify-between w-[100%]">
         {/* Sidebar */}
-        <div className="w-1/5 bg-gradient-to-b bg-gray-100 text-white p-4 flex flex-col justify-between">
+        <div className="w-1/5 bg-gradient-to-b bg-gray-100 text-white p-4 flex flex-col justify-between h-[90%]">
           <div>
             <h1 className="text-2xl font-bold mb-6">Music App</h1>
             <ul className="space-y-6">
-              <li className="bg-custom-gradient text-white py-2">
+              <li className="py-2 font-poppins">
                 <a
                   href="#"
-                  className="flex items-center justify-center space-x-2"
+                  className="flex items-center justify-center space-x-2 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded py-2"
                 >
-                  <span>Songs</span>
+                  <span className="text-white">Songs</span>
                 </a>
               </li>
               <li>
@@ -135,11 +135,11 @@ const Songgs = () => {
           </div>
         </div>
         {/* Main Content */}
-        <div className="w-full h-[324px] 2xl:h-[830px] 2x:h-[380px] md:w-[76%] p-4 md:mt-5 overflow-y-auto max-md:h-[730px] 2xl:w-[100%]  max-xl:h-[780px] xl:h-screen xl:overflow-y-auto">
+        <div className="bg-gray-100 w-full h-screen overflow-scroll 2xl:h-[830px] 2x:h-[380px] md:w-[76%] p-4 md:mt-5 md:h-[46rem] md:overflow-y-auto 2xl:w-[100%]  max-xl:h-[780px] xl:h-screen xl:overflow-y-auto sm:h-[400px] md:overflow-scroll">
           {/* Create Section */}
           {/* <CreateInput /> */}
           {/* Recent Creations */}
-          <div className="mt-6 ">
+          <div className="mt-6">
             {/* <h3 className="text-gray-700 font-semibold">Recent Creation</h3> */}
             <div className="mt-4 space-y-4">
               <MusicSection />
@@ -147,7 +147,7 @@ const Songgs = () => {
             </div>
           </div>
 
-          <div className="overflow-y max-h-screen">
+          <div className="max-h-screen">
             <div className="mt-6">
               <h3 className="text-gray-700 font-semibold">Recent Creation</h3>
               <div className="mt-4 space-y-4">

@@ -11,7 +11,7 @@ const CreateSection = (): React.ReactElement => {
         <SideBar />
 
         {/* Main Content */}
-        <div className="w-full h-[324px] 2xl:h-[830px] 2x:h-[380px] md:w-[76%] p-4 md:mt-5 overflow-y-auto max-md:h-[730px] 2xl:w-[100%]  max-xl:h-[780px] xl:h-screen xl:overflow-y-auto">
+        <div className="w-full h-[324px] 2xl:h-[830px] 2x:h-[380px] md:w-[76%] p-4 md:mt-5 overflow-y-auto md:h-[46rem] md:overflow-y-auto 2xl:w-[100%]  max-xl:h-[780px] xl:h-screen xl:overflow-y-auto sm:h-[400px] sm:overflow-y-auto ">
           {/* Create Section */}
           <CreateInput />
           {/* Recent Creations */}
