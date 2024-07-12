@@ -21,8 +21,7 @@ export default function BrowsCat() {
 
         <div
           className="w-full h-full mt-4 flex flex-wrap gap-2
-        2xl:justify-between
-        md:justify-evenly
+        lg:justify-between
         justify-center
         "
         >

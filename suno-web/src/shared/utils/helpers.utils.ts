@@ -1,3 +1,5 @@
+'use client';
+
 import { IUnsafeObject } from '@/shared/types';
 
 export function getFormData(event: any) {

@@ -1,4 +1,10 @@
-import { combineReducers, configureStore, ThunkDispatch } from '@reduxjs/toolkit';
+'use client';
+
+import {
+  combineReducers,
+  configureStore,
+  ThunkDispatch,
+} from '@reduxjs/toolkit';
 import { persistReducer, persistStore } from 'redux-persist';
 import type { TypedUseSelectorHook } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';

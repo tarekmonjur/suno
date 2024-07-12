@@ -62,6 +62,9 @@ export function validateForgotPasswordRequest(payload: IUnsafeObject) {
     });
     schema.parse(payload);
   } catch (error) {
-    throw new ValidationError(error as z.ZodError, 'Forgot password validation errors!');
+    throw new ValidationError(
+      error as z.ZodError,
+      'Forgot password validation errors!',
+    );
   }
 }

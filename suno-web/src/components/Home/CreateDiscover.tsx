@@ -2,10 +2,10 @@ import React from 'react';
 
 export default function CreateDiscover() {
   return (
-    <section className="max-w-[1180px] mt-16 bg-red-200 h-full">
+    <section className="max-w-[1180px] mt-16 h-full p-1 md:p-0">
       <div
         className="min-h-[528px] flex xl:flex-nowrap flex-wrap justify-end
-      p-4 xl:p-0 bg-green-300
+      p-1 xl:p-0 bg-green-300
       "
       >
         <div
@@ -51,7 +51,7 @@ export default function CreateDiscover() {
               max-h-[370px] md:max-w-[70%] xl:max-w-full h-[370px]"
           >
             <span
-              className="bg-white relative rounded-[10px] max-h-[70px] max-w-[85%]
+              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[85%]
               w-full h-full items-center flex justify-center"
             >
               <span className="flex items-center gap-1 lg:pr-8">
@@ -200,7 +200,7 @@ export default function CreateDiscover() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <p className="text-black font-medium text-[22px]">
+                <p className="text-black font-medium w-full text-lg sm:text-[22px]">
                   Seamless Music Creation
                 </p>
                 <span
@@ -214,8 +214,8 @@ export default function CreateDiscover() {
             </span>
 
             <span
-              className="bg-white relative rounded-[10px] max-h-[70px] max-w-[75%]
-              w-full h-full items-center flex justify-center"
+              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[75%] w-[90%]
+              sm:w-full h-full items-center flex justify-center"
             >
               <span className="flex items-center gap-1 lg:pr-4">
                 <svg
@@ -244,7 +244,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-[22px]">
+                <p className="text-black font-medium text-lg sm:text-[22px] w-full">
                   High-Quality Streaming
                 </p>
                 <span
@@ -258,8 +258,8 @@ export default function CreateDiscover() {
             </span>
 
             <span
-              className="bg-white relative rounded-[10px] max-h-[70px] max-w-[65%]
-              w-full h-full items-center flex justify-center"
+              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[65%] w-[80%]
+              sm:w-full h-full items-center flex justify-center"
             >
               <span className="flex items-center gap-1 lg:pr-4">
                 <svg
@@ -288,7 +288,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-[22px]">
+                <p className="text-black font-medium w-full text-lg sm:text-[22px]">
                   Sync Across Devices
                 </p>
                 <span
@@ -302,8 +302,8 @@ export default function CreateDiscover() {
             </span>
 
             <span
-              className="bg-white relative rounded-[10px] max-h-[70px] max-w-[55%]
-              w-full h-full items-center flex justify-center"
+              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[55%] w-[70%]
+              sm:w-full h-full items-center flex justify-center"
             >
               <span className="flex items-center gap-1 lg:pr-6">
                 <svg
@@ -332,7 +332,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-[22px]">
+                <p className="text-black font-medium text-lg w-full sm:text-[22px]">
                   Offline Mode
                 </p>
                 <span
@@ -348,13 +348,13 @@ export default function CreateDiscover() {
         </div>
       </div>
       <div
-        className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] h-[130px] rounded-[10px]
+        className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] rounded-[10px]
       flex items-center justify-center 
       "
       >
-        <div className="max-w-[880px] flex justify-center text-white p-6 gap-2">
+        <div className="max- w-full flex flex-col sm:flex-row justify-evenly gap-4 items-center text-white py-7 px-4">
           <span className="max-w-[425px] flex gap-5 items-center">
-            <h2 className="text-lg md:text-2xl">Download ton The App Store</h2>
+            <h2 className="text-lg md:text-2xl">Download on The App Store</h2>
             <svg
               width="74"
               height="74"
@@ -399,7 +399,7 @@ export default function CreateDiscover() {
             </svg>
           </span>
 
-          <span className="max-w-[425px] flex gap-5 items-center">
+          <span className="max-w-[425px] flex gap-5 items-center h-full">
             <h2 className="text-lg md:text-2xl">Get it On Google Play Store</h2>
             <svg
               width="74"
