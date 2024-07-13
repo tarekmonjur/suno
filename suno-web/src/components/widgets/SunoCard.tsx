@@ -8,11 +8,11 @@ import {
 } from '@/components/ui/icons';
 
 interface IPlaylistCardProps {
-  type: string;
+  variant: string;
 }
 
-const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
-  switch (type?.toUpperCase()) {
+const SunoCard = ({ variant }: IPlaylistCardProps): React.ReactElement => {
+  switch (variant?.toUpperCase()) {
     case 'FOLLOWER':
     case 'FOLLOWERS':
       return (

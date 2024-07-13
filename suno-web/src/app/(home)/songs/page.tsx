@@ -1,5 +1,5 @@
 'use client';
-import Footer from '@/components/common/Footer';
+import Footer from '@/components/common/BottomMusicPlayer';
 import MusicSection from '@/components/common/MusicSection';
 import SearchWithSortBy from '@/components/common/SearchWithSortby';
 

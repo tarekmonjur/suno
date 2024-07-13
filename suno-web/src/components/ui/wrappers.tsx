@@ -1,0 +1,77 @@
+'use client';
+
+import {
+  ReactElement,
+  JSXElementConstructor,
+  ReactNode,
+  ReactPortal,
+  AwaitedReactNode,
+} from 'react';
+
+interface IWrapperProps {
+  children:
+    | string
+    | number
+    | bigint
+    | boolean
+    | ReactElement<any, string | JSXElementConstructor<any>>
+    | Iterable<ReactNode>
+    | ReactPortal
+    | Promise<AwaitedReactNode>
+    | null
+    | undefined;
+  className?: string;
+  isSearchable?: boolean;
+  isCreateSong?: boolean;
+}
+
+/**
+ * SCROLLER DIV CONTAINER
+ * calc(Main Height - Nav Height - Search Bar Height - Audio Player Height - Other Paddings/Margins)
+ * calc(100vh      -    90px     -   123px           -   90px              -    00)
+ * @param props
+ * @returns
+ */
+export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
+  return (
+    <div
+      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ${props.className ?? ''}`}
+      style={{
+        maxHeight: `calc(100vh - 90px - 123px - 90px)`,
+        overflowY: 'auto',
+      }}
+    >
+      {props.children}
+    </div>
+  );
+};
+
+/**
+ * MAIN DIV CONTAINER
+ * @param props
+ * @returns
+ */
+export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
+  return (
+    <div
+      className={`flex fixed md:fixed left-0 right-0 top-20 md:h-screen md:flex-grow flex-col md:flex-row bg-gray-100 md:w-[100vw] 2xl:w-[104vw] ${props.className ?? ''}`}
+    >
+      {props.children}
+    </div>
+  );
+};
+
+/**
+ * MAIN DIV CONTAINER CONTENTS
+ * @param props
+ * @returns
+ */
+export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
+  return (
+    <main
+      className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 md:ml-[30px] ${props.className ?? ''}`}
+    >
+      {props.children}
+    </main>
+  );
+};
