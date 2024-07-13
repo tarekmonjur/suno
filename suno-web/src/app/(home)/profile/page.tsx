@@ -1,5 +1,5 @@
 import SideBar from '@/components/common/SideBar';
-import Footer from '@/components/common/Footer';
+import Footer from '@/components/common/BottomMusicPlayer';
 
 const Profile = () => {
   return (

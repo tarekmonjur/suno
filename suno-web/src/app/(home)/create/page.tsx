@@ -1,6 +1,6 @@
 import React from 'react';
 import CreateInput from '@/components/common/CreateInput';
-import { Footer } from '@/components/common/Footer';
+import { Footer } from '@/components/common/BottomMusicPlayer';
 import MusicSection from '@/components/common/MusicSection';
 import SideBar from '@/components/common/SideBar';
 
