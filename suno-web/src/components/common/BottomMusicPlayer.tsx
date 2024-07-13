@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import {
   LikedIconToggle,
   MusicSmallICon,
@@ -14,7 +15,7 @@ import {
 } from '../ui/icons';
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
 
-const BottomMusicPlayer = () => {
+const BottomMusicPlayer: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);

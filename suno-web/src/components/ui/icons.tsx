@@ -1,5 +1,5 @@
 /**
- * CREATE ICONS
+ // #region CREATE ICONS 
  * @param param0
  * @returns
  */
@@ -35,7 +35,7 @@ export const CreateMusicIcon = ({
 };
 
 /**
- * LINK ICON
+// #region LINK ICON
  * @param param0
  * @returns
  */
@@ -81,7 +81,7 @@ export const LikeIcon = ({ width = 58, height = 24 }) => {
 };
 
 /**
- * SEARCH ICON
+// #region SEARCH ICON
  * @returns
  */
 export const SearchIcon = ({ size = 24, color = '#4D4D4D' }) => {
@@ -111,7 +111,7 @@ export const SearchIcon = ({ size = 24, color = '#4D4D4D' }) => {
 };
 
 /**
- * CROSS ICON
+// #region CROSS ICON
  * @returns
  */
 export const CrossIcon = ({ size = 24, color = '#4D4D4D' }) => {
@@ -135,7 +135,7 @@ export const CrossIcon = ({ size = 24, color = '#4D4D4D' }) => {
 };
 
 /**
- * SORT-BY ICON
+// #region SORT-BY ICON
  * @returns
  */
 export const SortByIcon = ({ size = 24, color = '#868686' }) => {
@@ -190,7 +190,7 @@ export const SortByIcon = ({ size = 24, color = '#868686' }) => {
 };
 
 /**
- * ADD PLAYLIST ICON
+ // #region PLAYLIST ICON
  * @returns
  */
 export const AddPlaylistIcon = ({ size = 69, color = '#fff' }) => {
@@ -227,7 +227,7 @@ export const AddPlaylistIcon = ({ size = 69, color = '#fff' }) => {
 };
 
 /**
- * SHARE ICON
+ // #region SHARE ICON
  * @returns
  */
 export const ShareIcon = ({ size = 24, color = '#fff' }) => {
@@ -258,7 +258,7 @@ export const ShareIcon = ({ size = 24, color = '#fff' }) => {
 };
 
 /**
- * OPTIONS MENU ICON
+ // #region OPTIONS MENU ICON
  */
 export const OptionsIcon = ({ width = 24, height = 6, color = '#fff' }) => {
   return (
@@ -295,7 +295,7 @@ export const OptionsIcon = ({ width = 24, height = 6, color = '#fff' }) => {
 };
 
 /**
- * PROFILE AVATAR ICON
+ // #region PROFILE AVATAR ICON
  * @returns
  */
 export const ProfileAvatarIcon = ({ size = 54, color = '#F0F0F0' }) => {
@@ -326,7 +326,7 @@ export const ProfileAvatarIcon = ({ size = 54, color = '#F0F0F0' }) => {
 };
 
 /**
- * ADD FOLLOWERS ICON
+ // #region ADD FOLLOWERS ICON
  * @returns
  */
 export const AddFollowerIcon = ({ size = 24, color = '#232323' }) => {
@@ -362,7 +362,7 @@ export const AddFollowerIcon = ({ size = 24, color = '#232323' }) => {
 };
 
 /**
- * SUBSTRACT FOLLOWER ICON
+ // #region SUBSTRACT FOLLOWER ICON
  * @param param0
  * @returns
  */
@@ -399,7 +399,7 @@ export const SubsFollowingsIcon = ({ size = 24, color = '#232323' }) => {
 };
 
 /**
- * Public Icon
+ // #region PUBLIC ICON
  * @returns
  */
 export const PublicIcon = () => {
@@ -481,7 +481,7 @@ export const PublicIcon = () => {
 };
 
 /**
- * Liked Icons
+ // #region LIKED ICON
  * @returns
  */
 export const LikedIcons = () => {
@@ -552,7 +552,7 @@ export const LikedIcons = () => {
 };
 
 /**
- * Play Icon
+ // #region PLAY ICON
  * @returns
  */
 export const PlayIcon = () => {
@@ -588,6 +588,11 @@ export const PlayIcon = () => {
   );
 };
 
+/**
+ // #region EDIT ICON
+ * @param param0
+ * @returns
+ */
 export const EditIcon = () => {
   return (
     <svg
@@ -639,6 +644,11 @@ export const EditIcon = () => {
   );
 };
 
+/** 
+ // #region SUBSTRACT FOLLOWER ICON
+ * @param param0
+ * @returns
+ */
 export const Play = () => {
   return (
     <svg
@@ -689,6 +699,11 @@ export const Play = () => {
   );
 };
 
+/** 
+ // #region PAUSE ICON
+ * @param param0
+ * @returns
+ * */
 export const Pause = () => {
   return (
     <svg
@@ -713,6 +728,11 @@ export const Pause = () => {
   );
 };
 
+/** 
+ // #region NEXT ICON
+ * @param param0
+ * @returns
+ */
 export const Next = () => {
   return (
     <svg
@@ -738,6 +758,11 @@ export const Next = () => {
   );
 };
 
+/** 
+ // #region PREVIOUS ICON
+ * @param param0
+ * @returns
+ */
 export const Previous = () => {
   return (
     <svg
@@ -763,6 +788,11 @@ export const Previous = () => {
   );
 };
 
+/** 
+ // #region MUSIC SMALL ICON
+ * @param param0
+ * @returns
+ */
 export const MusicSmallICon = () => {
   return (
     <svg
@@ -789,6 +819,11 @@ export const MusicSmallICon = () => {
   );
 };
 
+/** 
+ // #region REPEAT ICON
+ * @param param0
+ * @returns
+ */
 export const RepeatIcon = ({ isRepeating = false }) => {
   return (
     <svg
@@ -816,6 +851,11 @@ export const RepeatIcon = ({ isRepeating = false }) => {
   );
 };
 
+/** 
+ // #region MUTE ICON
+ * @param param0
+ * @returns
+ */
 export const MuteIcon = () => {
   return (
     <svg
@@ -857,6 +897,11 @@ export const MuteIcon = () => {
   );
 };
 
+/** 
+ // #region UNMUTE ICON
+ * @param param0
+ * @returns
+ */
 export const UnMutedIcon = () => {
   return (
     <svg
@@ -891,6 +936,11 @@ export const UnMutedIcon = () => {
   );
 };
 
+/** 
+ // #region LIKED ICON TOGGLE
+ * @param param0
+ * @returns
+ */
 export const LikedIconToggle = ({ isLiked = false }) => {
   return (
     <svg
@@ -918,7 +968,12 @@ export const LikedIconToggle = ({ isLiked = false }) => {
   );
 };
 
-export const ShareIconToggle = ({isShared=false}) => {
+/** 
+ // #region SHARE ICON TOGGLE 
+ * @param param0
+ * @returns
+ */
+export const ShareIconToggle = ({ isShared = false }) => {
   return (
     <svg
       width="24"
