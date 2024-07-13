@@ -1,31 +1,75 @@
-const SideBar = () => {
+'use client';
+import React, { useState, useRef } from 'react';
+
+const SideBar: React.FC = () => {
+  const [isToggled, setIsToggled] = useState<boolean>(false);
+  const [tags, setTags] = useState<string[]>([]);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [inputValue, setInputValue] = useState<string>('');
+  const [audioSrc, setAudioSrc] = useState<string | null>(null);
+
+  const addTag = (tag: string) => {
+    if (!tags.includes(tag)) {
+      setTags([...tags, tag]);
+    }
+  };
+
+  const handleButtonClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const fileURL = URL.createObjectURL(file);
+      setAudioSrc(fileURL);
+      console.log('Selected file:', file);
+    }
+  };
+
+  const removeTag = (tag: string) => {
+    setTags(tags.filter((t) => t !== tag));
+  };
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setInputValue(event.target.value);
+  };
+
+  const handleKeyPress = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && inputValue.trim()) {
+      addTag(inputValue.trim());
+      setInputValue('');
+      event.preventDefault(); // Prevents new line from being added in textarea
+    }
+  };
+
+  const handleToggle = () => {
+    setIsToggled(!isToggled);
+  };
+
   return (
     <div className="max-sm:w-[100%] max-sm:mb-7 xl:h-[70%] md:h-[71%]  max-sm:basis[100%] mt-[50px] lg:w-[320px] shrink p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto h-[400px] sm:h-[-1%]">
       <div className="flex items-center justify-between max-md:justify-around overflow-y-auto">
-        <label className="flex items-center">
+        <label className="flex items-center relative bottom-3">
           {/* <input type="checkbox" className="form-checkbox" /> */}
-          <svg
-            width="33"
-            height="33"
-            viewBox="0 0 33 33"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
+
+          <div
+            onClick={handleToggle}
+            className={`w-10 h-6 border-2 border-black flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 ${
+              isToggled ? 'bg-blue-500' : 'bg-gray-100'
+            }`}
           >
-            <path
-              d="M10.9998 21.3125C10.3268 21.3102 9.66175 21.1665 9.04777 20.8909C8.43379 20.6153 7.88454 20.2138 7.43555 19.7124C6.98657 19.2111 6.64786 18.621 6.44135 17.9805C6.23485 17.34 6.16515 16.6632 6.23677 15.994C6.36016 14.8153 6.91464 13.7237 7.79375 12.9288C8.67286 12.134 9.81461 11.6919 10.9998 11.6875C11.6728 11.6898 12.3378 11.8335 12.9518 12.1091C13.5657 12.3847 14.115 12.7862 14.564 13.2876C15.013 13.7889 15.3517 14.379 15.5582 15.0195C15.7647 15.66 15.8344 16.3368 15.7628 17.006C15.6394 18.1847 15.0849 19.2763 14.2058 20.0712C13.3267 20.866 12.1849 21.3081 10.9998 21.3125Z"
-              fill="#232323"
+            <div
+              className={`bg-black w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${
+                isToggled ? 'translate-x-6' : ''
+              }`}
             />
-            <path
-              fill-rule="evenodd"
-              clip-rule="evenodd"
-              d="M11.1016 25.7812H21.8981C24.3596 25.7812 26.7203 24.8034 28.4609 23.0628C30.2015 21.3223 31.1793 18.9615 31.1793 16.5C31.1793 14.0385 30.2015 11.6777 28.4609 9.93717C26.7203 8.19659 24.3596 7.21875 21.8981 7.21875H11.1016C8.64002 7.21875 6.2793 8.19659 4.53873 9.93717C2.79816 11.6777 1.82031 14.0385 1.82031 16.5C1.82031 18.9615 2.79816 21.3223 4.53873 23.0628C6.2793 24.8034 8.64002 25.7812 11.1016 25.7812ZM11.1016 23.7188C9.18703 23.7188 7.35091 22.9582 5.99714 21.6044C4.64336 20.2506 3.88281 18.4145 3.88281 16.5C3.88281 14.5855 4.64336 12.7494 5.99714 11.3956C7.35091 10.0418 9.18703 9.28125 11.1016 9.28125H21.8981C23.8126 9.28125 25.6487 10.0418 27.0025 11.3956C28.3563 12.7494 29.1168 14.5855 29.1168 16.5C29.1168 18.4145 28.3563 20.2506 27.0025 21.6044C25.6487 22.9582 23.8126 23.7188 21.8981 23.7188H11.1016Z"
-              fill="#232323"
-            />
-          </svg>
+          </div>
 
           <span className="ml-2 text-gray-700">Custom</span>
         </label>
-        <div className="text-gray-700">
+        <div className="text-gray-700 flex relative">
+         
           <svg
             width="48"
             height="30"
@@ -33,10 +77,6 @@ const SideBar = () => {
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path
-              d="M28.9 9.5V7.42H33.06V22H30.76V9.5H28.9ZM36.1922 14.52C36.1922 12.2133 36.5789 10.4133 37.3522 9.12C38.1389 7.81333 39.4855 7.16 41.3922 7.16C43.2989 7.16 44.6389 7.81333 45.4122 9.12C46.1989 10.4133 46.5922 12.2133 46.5922 14.52C46.5922 16.8533 46.1989 18.68 45.4122 20C44.6389 21.3067 43.2989 21.96 41.3922 21.96C39.4855 21.96 38.1389 21.3067 37.3522 20C36.5789 18.68 36.1922 16.8533 36.1922 14.52ZM44.3522 14.52C44.3522 13.44 44.2789 12.5267 44.1322 11.78C43.9989 11.0333 43.7189 10.4267 43.2922 9.96C42.8655 9.48 42.2322 9.24 41.3922 9.24C40.5522 9.24 39.9189 9.48 39.4922 9.96C39.0655 10.4267 38.7789 11.0333 38.6322 11.78C38.4989 12.5267 38.4322 13.44 38.4322 14.52C38.4322 15.64 38.4989 16.58 38.6322 17.34C38.7655 18.1 39.0455 18.7133 39.4722 19.18C39.9122 19.6467 40.5522 19.88 41.3922 19.88C42.2322 19.88 42.8655 19.6467 43.2922 19.18C43.7322 18.7133 44.0189 18.1 44.1522 17.34C44.2855 16.58 44.3522 15.64 44.3522 14.52Z"
-              fill="#232323"
-            />
             <path
               d="M17.625 23.2499C19.6455 23.2499 21.3585 22.6807 22.5 21.7417V22.4999C22.5 24.2099 20.4045 25.4999 17.625 25.4999C14.8455 25.4999 12.75 24.2099 12.75 22.4999C12.75 22.2502 12.75 21.9944 12.75 21.7417C13.8915 22.6807 15.6045 23.2499 17.625 23.2499Z"
               fill="url(#paint0_linear_789_8706)"
@@ -168,23 +208,43 @@ const SideBar = () => {
               </linearGradient>
             </defs>
           </svg>
+          <span className='font-extrabold  relative right-5 h-[10vh] '>10</span>
         </div>
       </div>
-      <button className="w-[150px] max-sm:items-start max-sm:justify-between mt-6 sm:mr-[16rem] sm:relative sm:left-[20%] text-gray-500 flex items-center justify-between sm:h[-0%]">
-        Upload Audio
-        <svg
-          width="21"
-          height="24"
-          viewBox="0 0 21 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
+      <div>
+        <button
+          onClick={handleButtonClick}
+          className="w-[150px] max-sm:items-start max-sm:justify-between mt-6 sm:mr-[16rem] sm:relative sm:left-[20%] text-gray-500 flex items-center justify-between sm:h[-0%]"
         >
-          <path
-            d="M0.875 23.5H20.125V20.75H0.875V23.5ZM0.875 9.75H6.375V18H14.625V9.75H20.125L10.5 0.125L0.875 9.75Z"
-            fill="#232323"
-          />
-        </svg>
-      </button>
+          Upload Audio
+          <svg
+            width="21"
+            height="24"
+            viewBox="0 0 21 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M0.875 23.5H20.125V20.75H0.875V23.5ZM0.875 9.75H6.375V18H14.625V9.75H20.125L10.5 0.125L0.875 9.75Z"
+              fill="#232323"
+            />
+          </svg>
+        </button>
+        <input
+          type="file"
+          ref={fileInputRef}
+          accept="audio/*"
+          style={{ display: 'none' }}
+          onChange={handleFileChange}
+        />
+        {audioSrc && (
+          <div className="mt-4">
+            <audio controls src={audioSrc} className="w-full">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+        )}
+      </div>
 
       <div className="max-w-[28rem] mx-auto bg-white p-6 rounded-lg shadow-md space-y-6">
         {/* <!-- Style Section --> */}
@@ -198,14 +258,38 @@ const SideBar = () => {
           <div className="w-full p-2 border rounded mb-2">
             <textarea
               placeholder="Enter Style Of Music...."
+              value={inputValue}
+              onChange={handleInputChange}
+              onKeyPress={handleKeyPress}
               className="w-full p-2 border rounded mb-2 resize-none"
             ></textarea>
             <div className="flex flex-wrap gap-2">
-              <span className="px-4 py-1 bg-gray-200 rounded">Jazz</span>
-              <span className="px-4 py-1 bg-gray-200 rounded">rock</span>
-              <span className="px-4 py-1 bg-gray-200 rounded">beat</span>
-              <span className="px-4 py-1 bg-gray-200 rounded">vocaloid</span>
-              <span className="px-4 py-1 bg-gray-200 rounded">accoustic</span>
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  onClick={() => removeTag(tag)}
+                  className="px-2 py-1 flex justify-between bg-gray-200 rounded cursor-pointer"
+                >
+                  {tag}
+                  <svg
+                    onClick={() => removeTag(tag)}
+                    className="ml-2 mt-2 text-gray-500 w-[15px] h-[10px]"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M15 1L1 15M1 1L15 15"
+                      stroke="#4D4D4D"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              ))}
             </div>
           </div>
         </div>
