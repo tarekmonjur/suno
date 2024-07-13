@@ -2,7 +2,7 @@ import SideBar from '@/components/common/SideBar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import SunoCard from '@/components/widgets/SunoCard';
+import Card from '@/components/widgets/Card';
 import {
   ScrollContainerDiv,
   MainContainerContentsDiv,
@@ -19,25 +19,25 @@ const Followers = () => {
           <SearchWithSortby variant={'sort'} />
 
           <ScrollContainerDiv>
-            <SunoCard variant="follower" />
-            <SunoCard variant="followers" />
-            <SunoCard variant="follower" />
-            <SunoCard variant="follower" />
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
 
-            <SunoCard variant="follower" />
-            <SunoCard variant="followers" />
-            <SunoCard variant="follower" />
-            <SunoCard variant="follower" />
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
 
-            <SunoCard variant="follower" />
-            <SunoCard variant="followers" />
-            <SunoCard variant="follower" />
-            <SunoCard variant="follower" />
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
 
-            <SunoCard variant="follower" />
-            <SunoCard variant="followers" />
-            <SunoCard variant="follower" />
-            <SunoCard variant="follower" />
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
           </ScrollContainerDiv>
         </MainContainerContentsDiv>
 

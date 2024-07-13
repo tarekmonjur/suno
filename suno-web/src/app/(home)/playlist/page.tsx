@@ -2,7 +2,7 @@ import SideBar from '@/components/common/SideBar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import SunoCard from '@/components/widgets/SunoCard';
+import Card from '@/components/widgets/Card';
 import {
   ScrollContainerDiv,
   MainContainerContentsDiv,
@@ -20,23 +20,21 @@ const Playlist = () => {
 
           <ScrollContainerDiv>
             {/* Create Playlist */}
-            <SunoCard variant="add-playlist" />
+            <Card variant="add-playlist" />
 
             {/* Follower Card */}
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
-            <SunoCard variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
+            <Card variant="playlist" />
             {/* Repeat above block for more cards */}
           </ScrollContainerDiv>
         </MainContainerContentsDiv>

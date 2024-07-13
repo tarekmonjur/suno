@@ -2,7 +2,7 @@ import SideBar from '@/components/common/SideBar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import SunoCard from '@/components/widgets/SunoCard';
+import Card from '@/components/widgets/Card';
 import {
   ScrollContainerDiv,
   MainContainerContentsDiv,
@@ -19,25 +19,25 @@ const Following = (): React.ReactElement => {
           <SearchWithSortby variant={'sort'} />
 
           <ScrollContainerDiv>
-            <SunoCard variant="following" />
-            <SunoCard variant="followings" />
-            <SunoCard variant="following" />
-            <SunoCard variant="following" />
+            <Card variant="following" />
+            <Card variant="followings" />
+            <Card variant="following" />
+            <Card variant="following" />
 
-            <SunoCard variant="following" />
-            <SunoCard variant="followings" />
-            <SunoCard variant="following" />
-            <SunoCard variant="following" />
+            <Card variant="following" />
+            <Card variant="followings" />
+            <Card variant="following" />
+            <Card variant="following" />
 
-            <SunoCard variant="following" />
-            <SunoCard variant="followings" />
-            <SunoCard variant="following" />
-            <SunoCard variant="following" />
+            <Card variant="following" />
+            <Card variant="followings" />
+            <Card variant="following" />
+            <Card variant="following" />
 
-            <SunoCard variant="following" />
-            <SunoCard variant="followings" />
-            <SunoCard variant="following" />
-            <SunoCard variant="following" />
+            <Card variant="following" />
+            <Card variant="followings" />
+            <Card variant="following" />
+            <Card variant="following" />
           </ScrollContainerDiv>
         </MainContainerContentsDiv>
 

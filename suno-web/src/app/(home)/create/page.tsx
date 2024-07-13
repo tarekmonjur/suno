@@ -1,6 +1,6 @@
 import React from 'react';
 import CreateInput from '@/components/common/CreateInput';
-import { Footer } from '@/components/common/BottomMusicPlayer';
+import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import MusicSection from '@/components/common/MusicSection';
 import SideBar from '@/components/common/SideBar';
 
@@ -49,7 +49,7 @@ const CreateSection = (): React.ReactElement => {
         </div>
       </div>
       {/* Bottom Player */}
-      <Footer />
+      <BottomMusicPlayer />
     </>
   );
 };
