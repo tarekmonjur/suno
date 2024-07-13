@@ -8,7 +8,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 
-export default function CarouselSize({arr}: {arr : any}) {
+export default function TopArtist({arr}: {arr : any}) {
     if (arr) {
         console.log(arr);
         
@@ -18,7 +18,7 @@ export default function CarouselSize({arr}: {arr : any}) {
       opts={{
         align: "start",
       }}
-      className="w-full"
+      className="w-full bg-red-200"
     >
       <CarouselContent>
         {arr.map((_:Object, index:number) => (
