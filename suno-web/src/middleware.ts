@@ -39,8 +39,10 @@ export async function middleware(request: NextRequest) {
   } else {
     const authTokenFromCookie = request.cookies.get(X_NEXT_TOKEN)?.value;
 
-    if (requestPath.match(/^\/(signin$|signup$).*$/) && authTokenFromCookie) {
-      return NextResponse.redirect(new URL('/', request.url));
+    if (requestPath.match(/^\/(signin$|signup$).*$/)) {
+      if (authTokenFromCookie) {
+        return NextResponse.redirect(new URL('/', request.url));
+      }
     } else if (requestPath !== '/' && !authTokenFromCookie) {
       return NextResponse.redirect(new URL('/', request.url));
     }
