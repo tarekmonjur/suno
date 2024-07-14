@@ -19,9 +19,10 @@ export default function Home() {
 
     <SunoFeature/>
     <TrendingNow/>
-    <BrowsCat/>
+    <BrowsCat/> 
     <TopPlaylist/> 
-    {/* <FeatureRadio/> dont try to changes it code its bit complicate to managing its css */}
+    {/* dont try to changes hte code of feature raido, its bit complicate to managing its css
+<FeatureRadio/>  */}
     <CreateSong/>
     <CreateDiscover/> 
   
