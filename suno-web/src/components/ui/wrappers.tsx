@@ -23,6 +23,7 @@ interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
+  variant?: string;
 }
 
 /**
