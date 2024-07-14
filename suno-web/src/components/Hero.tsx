@@ -6,7 +6,7 @@ import SearchInputHero from './Home/SearchInputHero';
 
 export default function Hero() {
   return (
-    <section className='max-w-[1180px] w-full max-h-[635px] h-full
+    <section className='max-w-[1180px] w-full xl:w-[1180px] max-h-[635px] h-full
     
     mt-14
     lg:mt-[124px]'>

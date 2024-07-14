@@ -1,14 +1,12 @@
 import React from 'react';
+import { RadioCarousel } from './FeatureRadioCarousel';
 
 export default function FeatureRadio() {
   return (
     <section className="max-w-[1180px] mt-14 bg-red-200 h-full">
-      <div className="min-h-[520px] max-w-[1180px] flex justify-between items-center flex-col lg:flex-row xl:space-x-[60px]">
+      <div className="lg:min-h-[520px] max-w-[1180px] flex justify-between items-center flex-col xl:flex-row xl:space-x-[60px]">
 
-        <div className="w-full max-w-[90%] lg:max-w-[400px] min-w-[400px] lg:max-h-[394px] h-full lg:min-h-[394px]
-        bg-green-300 
-         lg:text-start text-center lg:items-start items-center 
-         flex flex-col justify-between space-y-5 lg:space-y-0" >
+        <div className="w-full bg-pink-300 max-w-[400px]" >
           <h2
             className="bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text texttransparent mt-1 text-5xl lg:text-6xl
             font-semibold max-h-[204px] text
@@ -55,8 +53,11 @@ export default function FeatureRadio() {
         </div>
 
         <div className='bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] 
-        xl:maxw-[720px] w-full
-        max-h-[520px] h-[520px] rounded-[10px]'></div>
+         w-full lg:h-[520px] rounded-[10px] '>
+          <RadioCarousel/>
+        </div>
+       
+
 
       </div>
     </section>
