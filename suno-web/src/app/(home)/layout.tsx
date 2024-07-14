@@ -13,13 +13,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-      <>
-      <div className='flex justify-center gap-2 bg-[#F5F5F5]'>
-      <Navbar/>
-      {children}
+    <>
+      <div className="flex justify-center gap-2 bg-[#F5F5F5]">
+        <Navbar />
+        {children}
       </div>
-      <Footer/>
-      </>
-
+      <Footer />
+    </>
   );
 }

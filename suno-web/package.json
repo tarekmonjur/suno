@@ -18,7 +18,8 @@
     "test": "vitest --run",
     "commitlint": "commitlint --edit",
     "lint:staged": "lint-staged -c .lintstagedrc.js",
-    "prepare": "husky"
+    "prepare": "husky",
+    "migrate:account": "tsx src/lib/suno/account.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.1.0",
@@ -43,7 +44,8 @@
     "stripe": "^16.1.0",
     "swagger-ui-react": "^5.17.14",
     "tailwind-merge": "^2.3.0",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "undici": "^6.19.2"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.3.0",
@@ -69,6 +71,7 @@
     "postcss": "^8",
     "prettier": "^3.3.2",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.16.2",
     "typescript": "^5",
     "vitest": "^1.6.0"
   }

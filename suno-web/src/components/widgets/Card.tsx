@@ -8,11 +8,12 @@ import {
 } from '@/components/ui/icons';
 
 interface IPlaylistCardProps {
-  type: string;
+  variant: string;
 }
 
-const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
-  switch (type?.toUpperCase()) {
+const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
+  switch (variant?.toUpperCase()) {
+    // #region FOLLOER VARIANT
     case 'FOLLOWER':
     case 'FOLLOWERS':
       return (
@@ -68,6 +69,7 @@ const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
         </div>
       );
 
+    // #region FOLLOWING VARIANT
     case 'FOLLOWING':
     case 'FOLLOWINGS':
       return (
@@ -123,6 +125,7 @@ const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
         </div>
       );
 
+    // #region PLAYLIST VARIANT
     case 'PLAYLIST':
     case 'PLAYLISTS':
       return (
@@ -159,6 +162,7 @@ const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
         </div>
       );
 
+    // #region ADD-PLAYLIST VARIANT
     case 'ADD-PLAYLIST':
     case 'ADD-PLAYLISTS':
       return (
@@ -171,9 +175,10 @@ const SunoCard = ({ type }: IPlaylistCardProps): React.ReactElement => {
         </div>
       );
 
+    // #region DEFAULT VARIANT
     default:
       return <></>;
   }
 };
 
-export default SunoCard;
+export default Card;

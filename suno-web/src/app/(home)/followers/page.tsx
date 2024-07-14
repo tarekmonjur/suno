@@ -1,27 +1,48 @@
 import SideBar from '@/components/common/SideBar';
-import Footer from '@/components/common/Footer';
+import Footer from '@/components/common/BottomMusicPlayer';
 import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import SunoCard from '@/components/widgets/SunoCard';
+import Card from '@/components/widgets/Card';
+import {
+  ScrollContainerDiv,
+  MainContainerContentsDiv,
+  MainContainerDiv,
+} from '@/components/ui/wrappers';
 
 const Followers = () => {
   return (
     <>
-      <div className="flex fixed md:fixed left-0 right-0 top-20 md:h-screen md:flex-grow flex-col md:flex-row bg-gray-100 md:max-w-[2100px] min-h-screen">
+      <MainContainerDiv>
         <SideBar />
 
-        <main className="w-full md:w-3/4 float-none md:float-right p-4 md:p-0">
-          <SearchWithSortby />
+        <MainContainerContentsDiv>
+          <SearchWithSortby variant={'sort'} />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            <SunoCard type="follower" />
-            <SunoCard type="followers" />
-            <SunoCard type="follower" />
-          </div>
-        </main>
+          <ScrollContainerDiv>
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
+
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
+
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
+
+            <Card variant="follower" />
+            <Card variant="followers" />
+            <Card variant="follower" />
+            <Card variant="follower" />
+          </ScrollContainerDiv>
+        </MainContainerContentsDiv>
 
         <Footer />
-      </div>
+      </MainContainerDiv>
     </>
   );
 };

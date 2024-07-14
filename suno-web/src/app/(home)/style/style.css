@@ -1,11 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap");
+
+/* :root {
+    --navbar-height: 90px;
+    --search-height: 40px;
+    --audio-player-height: 66px;
+} */
 
 .font-poppins {
-    font-family: 'Poppins', sans-serif;
+    font-family: "Poppins", sans-serif;
 }
 
 .expert-text-gradient {
-    background: linear-gradient(270deg, #24AFD5 4.55%, #3E41F1 49.85%, #E2335E 93.3%);
+    background: linear-gradient(270deg, #24afd5 4.55%, #3e41f1 49.85%, #e2335e 93.3%);
 }
 
 .img-bottom-gradient {

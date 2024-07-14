@@ -1,18 +1,59 @@
+// import { CreateMusicIcon } from '../ui/icons';
+
+// const CreateInput = () => {
+//   return (
+//     <div className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
+//       <input
+//         type="text"
+//         placeholder="An electronic ballad song about wanting to be with you"
+//         className="flex-1 p-2 border rounded"
+//       />
+//       <button className="ml-4 py-2 px-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white rounded flex items-center">
+//         Create
+//         <CreateMusicIcon />
+//       </button>
+//     </div>
+//   );
+// };
+
+// export default CreateInput;
+
+
+// File: src/components/CreateInput.tsx
+"use client"
+import React, { useState } from 'react';
 import { CreateMusicIcon } from '../ui/icons';
 
-const CreateInput = () => {
+const CreateInput: React.FC = () => {
+  const [inputValue, setInputValue] = useState<string>('');
+
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setInputValue(event.target.value);
+  };
+
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    // Handle form submission logic here
+    console.log('Form submitted with value:', inputValue);
+  };
+
   return (
-    <div className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
+    <form onSubmit={handleSubmit} className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
       <input
         type="text"
+        value={inputValue}
+        onChange={handleInputChange}
         placeholder="An electronic ballad song about wanting to be with you"
         className="flex-1 p-2 border rounded"
       />
-      <button className="ml-4 py-2 px-4 bg-gradient-to-r from-blue-400 to-purple-600 text-white rounded flex items-center">
+      <button
+        type="submit"
+        className="ml-4 py-2 px-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white rounded flex items-center"
+      >
         Create
         <CreateMusicIcon />
       </button>
-    </div>
+    </form>
   );
 };
 
