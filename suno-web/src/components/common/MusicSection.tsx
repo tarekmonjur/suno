@@ -33,7 +33,9 @@ const MusicSection: React.FC<IMusicSectionProps> = ({
 
     case 'DEFAULT':
     default:
-      return <MusicCard isEdit={isEdit} />;
+      return <div className='flex justify-center items-center'>
+        <MusicCard isEdit={isEdit} />
+      </div>;
   }
 };
 
