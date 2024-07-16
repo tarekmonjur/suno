@@ -116,3 +116,20 @@ export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
   );
 };
 
+
+// /**
+// // #region MAIN DIV CONTAINER WITHOUT SIDEBAR MUSIC SECTION
+//  * @param props
+//  * @returns
+//  */
+// export const MainContainerAlone: React.FC<IWrapperProps> = (props) => {
+//   return (
+//     <main
+//       className={`flex flex-col items-center w-[100vw] md:w-[100vw] p-4 md:p-0 md:ml-[30px] ${props.className ?? ''}`}
+//     >
+//       {/* <SearchWithSortBy  /> */}
+//       {props.children}
+//     </main>
+//   );
+// };
+
