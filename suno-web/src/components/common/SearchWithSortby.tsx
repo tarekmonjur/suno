@@ -61,7 +61,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
 
       {variant === 'public-like' && (
         <div className="flex items-center space-x-4">
-          <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
+          <div className="text-base text-gray-500 font-poppins">
             {/* <span>Public</span>
             <input type="checkbox" className="form-checkbox h-5 w-5 text-blue-600" /> */}
             <span>
@@ -69,7 +69,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
             </span>
           </div>
 
-          <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
+          <div className="text-base text-gray-500 font-poppins">
             {/* <span>Like</span> */}
             <button className="flex items-center space-x-1 text-blue-600">
               <LikedIcons />
