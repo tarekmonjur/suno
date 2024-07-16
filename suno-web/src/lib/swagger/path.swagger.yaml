@@ -12,7 +12,6 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/SigninRequest'
-
       responses:
         200:
           description: Sing-in success response
@@ -31,7 +30,6 @@ paths:
         - BearerAuth: [bearer]
       tags:
         - authentication
-
       responses:
         200:
           description: Sign-out success response
@@ -50,7 +48,6 @@ paths:
         - BearerAuth: [bearer]
       tags:
         - authentication
-
       responses:
         200:
           description: verify token success response
@@ -59,4 +56,23 @@ paths:
               schema:
                 $ref: '#/components/schemas/VerifyTokenResponse'
         default:
-          $ref: '#/components/schemas/DefaultResponse'        
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/suno:
+    get:
+      description: It will sync the suno account information and get the list of the suno accounts.
+      summary: sync and get suno accounts
+      tags:
+        - suno
+      parameters:
+        - $ref: '#/components/parameters/SecretParameter'
+        - $ref: '#/components/parameters/SunoSyncParameter'
+      responses:
+        200:
+          description: suno sync response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SunoSyncResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'          

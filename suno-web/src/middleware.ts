@@ -65,7 +65,7 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    '/api/:path((?!sign|signup).*)',
+    '/api/:path((?!sign|signup|suno).*)',
     '/((?!api|api-docs|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

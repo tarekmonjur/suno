@@ -9,7 +9,6 @@ export async function updateProfile(profileInfo: IUserProfile) {
       .collection('profiles')
       .doc(profileInfo?.uid)
       .set(profileInfo, { merge: true });
-    console.log(result);
     return result;
   } catch (error) {
     console.error('Profile update error:', error);

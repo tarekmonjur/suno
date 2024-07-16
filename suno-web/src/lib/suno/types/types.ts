@@ -56,5 +56,12 @@ declare module 'Suno' {
       metadata: unknown;
       status: 'running' | string;
     };
+
+    export interface ICreditResponse {
+      credits_left: number;
+      period: any;
+      monthly_limit: number;
+      monthly_usage: number;
+    }
   }
 }

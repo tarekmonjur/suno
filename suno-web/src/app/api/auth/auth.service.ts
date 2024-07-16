@@ -1,6 +1,7 @@
 import { FirebaseAdmin, FirebaseClient } from '@/lib/firebase';
 import * as usersService from '@api/users/user.service';
 import StripeService from '@/lib/stripe/stripe';
+import { assignUserToSunoAccount } from '@/lib/suno/account';
 import {
   IAdditionalClaims,
   IAuthUser,
@@ -84,26 +85,29 @@ export async function authPreProcess(providerToken: string) {
 export async function authPostProcess(userProfile: IUserProfile) {
   try {
     const stripe = StripeService.init();
-    // const customer = await stripe.createCustomer({
-    //   name: userProfile?.displayName || '',
-    //   email: userProfile.email || '',
-    //   metadata: {
-    //     uid: userProfile?.uid,
-    //   },
-    // });
-    // userProfile.stripeCustomerId = customer?.id;
+    const customer = await stripe.createCustomer({
+      name: userProfile?.displayName || '',
+      email: userProfile.email || '',
+      metadata: {
+        uid: userProfile?.uid,
+      },
+    });
+    userProfile.stripeCustomerId = customer?.id;
     userProfile.stripeCustomerId = '';
     const subPlan = await stripe.getFreePlanDetails();
     userProfile.subscription = subPlan;
-    userProfile.uses = {
+    userProfile.usage = {
       creditsUse: 0,
       songsUse: 0,
       jobsUse: 0,
     };
+    const sunoAccount = await assignUserToSunoAccount(userProfile.uid);
+    userProfile.sunoAccountID = sunoAccount?.account_id;
     await usersService.updateProfile(userProfile);
     return userProfile;
   } catch (error) {
-    console.error('Auth post process error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Auth post process error:', message);
     throw error;
   }
 }

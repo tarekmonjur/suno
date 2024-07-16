@@ -495,18 +495,38 @@ export class SunoSDK {
     return result;
   }
 
-  public async getCredits(): Promise<object> {
-    const res = await this.fetch(`${this.BASE_URL}/billing/info/`);
+  public async getCredits(): Promise<Suno.ICreditResponse> {
+    const res = await this.fetch(`${this.BASE_URL}/billing/info/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: null,
+      method: 'GET',
+    });
 
     if (!res.ok) throw new Errors.SunoError('Failed to fetch billing');
 
     const result = (await res.json()) as unknown as IUnsafeObject;
-    console.log('billing ', result);
+    // console.log('billing ', result);
     return {
-      credits_left: result.total_credits_left,
+      credits_left: result.total_credits_left as number,
       period: result.period,
-      monthly_limit: result.monthly_limit,
-      monthly_usage: result.monthly_usage,
+      monthly_limit: result.monthly_limit as number,
+      monthly_usage: result.monthly_usage as number,
     };
   }
 }
