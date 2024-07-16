@@ -23,7 +23,8 @@ export async function createUser(payload: TSingUp) {
     });
     return userRecord;
   } catch (error) {
-    console.error('Create user error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Create user error:', message);
     throw error;
   }
 }
@@ -34,7 +35,8 @@ export async function verifyAuthToken(authToken: string) {
     const result = await firebase.getAuth().verifyIdToken(authToken);
     return result;
   } catch (error) {
-    console.error('Token verify error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Token verify error:', message);
     throw error;
   }
 }
@@ -121,7 +123,8 @@ export async function signinWithCredentials(credentials: any) {
     );
     return result;
   } catch (error) {
-    console.error('Signin credentials error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Signin credentials error:', message);
     throw error;
   }
 }

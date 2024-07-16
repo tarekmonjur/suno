@@ -76,7 +76,28 @@ components:
                 live:
                   type: boolean
 
-    SunoSyncResponse:
+    SunoAccountRequest:
+      type: object
+      properties:
+        session_client:
+          required: true
+          type: string
+        user_limit:
+          type: number
+          default: 10
+
+    SunoAccountResponse:
+      allOf:
+        - $ref: '#/components/schemas/ApiResponse'
+        - type: object
+          properties:
+            data:
+              required: true
+              type: object
+              items:
+                properties:
+
+    SunoAccountsResponse:
       allOf:
         - $ref: '#/components/schemas/ApiResponse'
         - type: object

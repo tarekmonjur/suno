@@ -47,7 +47,10 @@ export async function POST(request: NextRequest) {
     }
 
     let message = 'Your account has been successfully created';
-    message = !providerToken ? message+ '. A verification email has been sent to you. Please verify your email address.' : message;
+    message = !providerToken
+      ? message +
+        '. A verification email has been sent to you. Please verify your email address.'
+      : message;
     return PrepareApiResponse.response({
       data: authUser,
       message,

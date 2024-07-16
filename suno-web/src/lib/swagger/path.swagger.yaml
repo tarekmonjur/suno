@@ -73,6 +73,28 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SunoSyncResponse'
+                $ref: '#/components/schemas/SunoAccountsResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+    post:
+      description: Add new suno account to our system with suno session client.
+      summary: add a new suno account
+      tags:
+        - suno
+      parameters:
+        - $ref: '#/components/parameters/SecretParameter'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SunoAccountRequest'
+      responses:
+        200:
+          description: suno account response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SunoAccountResponse'
         default:
           $ref: '#/components/schemas/DefaultResponse'          

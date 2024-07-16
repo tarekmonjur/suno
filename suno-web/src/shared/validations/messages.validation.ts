@@ -18,6 +18,7 @@ export const createStringSchema = (
 ) => {
   const schema = z
     .string({ required_error: requiredMessage(fieldName) })
+    .trim()
     .min(minLength, { message: minLengthMessage(fieldName, minLength) })
     .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
   return schema;

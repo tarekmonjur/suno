@@ -1,3 +1,4 @@
+import { v7 as uuidv7 } from 'uuid';
 import { ISunoAccount, IUnsafeObject, TSunoAccountType } from '@/shared/types';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
@@ -97,26 +98,77 @@ export async function syncSunoAccounts() {
   }
 }
 
+export async function addSunoAccount(payload: Partial<ISunoAccount>) {
+  try {
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      String(payload?.session_client),
+    );
+    const sunoPackage = await suno.getCredits();
+    if (sunoPackage?.credits_left <= 0) {
+      throw new Error('Account does not has any credit');
+    }
+    payload.credit_remain = +sunoPackage.credits_left;
+    payload.credit_limit = +sunoPackage.monthly_limit;
+    payload.credit_usage = +sunoPackage.monthly_usage;
+    payload.account_id = payload.account_id ?? suno.session?.user?.id;
+    payload.account_name = `${suno.session?.user?.first_name} ${suno.session?.user?.last_name}`;
+    payload.account_identifier = suno.session?.public_user_data?.identifier;
+    payload.job_limit = +(payload?.job_limit ?? 10);
+    payload.job_usage = +(payload?.job_limit ?? 0);
+    payload.job_remain = +(payload?.job_remain ?? 10);
+    payload.user_limit = +(payload?.user_limit ?? 10);
+    payload.user_usage = +(payload?.user_usage ?? 0);
+    payload.user_remain = +payload?.user_limit ?? 10;
+    const accountID = await upsertSunoAccount(payload);
+    return await getSunoAccount(accountID);
+  } catch (error) {
+    if (error instanceof sunoError.SunoError) {
+      console.error('suno error', error);
+    } else {
+      console.error('failed suno account upsert', error);
+    }
+  }
+}
+
+export async function getSunoAccount(accountId: string) {
+  try {
+    const firestore = FirebaseAdmin.init().getFireStore();
+    const docRef = await firestore
+      .collection('sunoAccounts')
+      .doc(accountId)
+      .get();
+    return docRef.data();
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno account', message);
+    throw error;
+  }
+}
+
 export async function getSunoAccounts() {
   try {
     const firestore = FirebaseAdmin.init().getFireStore();
     const result = await firestore.collection('sunoAccounts').get();
     return result.docs.map((doc) => doc.data());
   } catch (error) {
-    console.log(error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno accounts', message);
     throw error;
   }
 }
 
-export async function upsertSunoAccount(payload: ISunoAccount) {
+export async function upsertSunoAccount(payload: Partial<ISunoAccount>) {
   try {
     const firestore = FirebaseAdmin.init().getFireStore();
+    const accountID = String(payload?.account_id ?? uuidv7());
     await firestore
       .collection('sunoAccounts')
-      .doc(payload.account_id)
+      .doc(accountID)
       .set(payload, { merge: true });
+    return accountID;
   } catch (error) {
-    console.log(error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed update suno account:', message);
     throw error;
   }
 }
@@ -135,6 +187,7 @@ export async function getSunoAccountForAssignToUser() {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('failed get suno account: ', message);
+    throw error;
   }
 }
 
@@ -150,6 +203,7 @@ export async function assignUserToSunoAccount(uid: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.log('Failed assign suno account:', message);
+    throw error;
   }
 }
 
