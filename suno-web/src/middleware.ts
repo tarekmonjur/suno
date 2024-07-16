@@ -8,8 +8,7 @@ export async function middleware(request: NextRequest) {
     process.env.NEXT_PUBLIC_API_URL as string,
   )[1];
   const requestHeaders = new Headers(request.headers);
-
-  if (requestPath.match(/^\/api\/(?!health$|signin$|signup$).*$/)) {
+  if (requestPath.match(/^\/api\/(?!health$|auth\/signin$|auth\/signup$).*$/)) {
     const authHeader = request.headers.get('authorization');
     const authTokenFromHeader =
       authHeader?.split('bearer ')[1] || authHeader?.split('Bearer ')[1];
@@ -65,7 +64,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    '/api/:path((?!sign|signup|suno).*)',
-    '/((?!api|api-docs|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api-docs|api/health|api/auth/signin|api/auth/signup|api/suno|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
