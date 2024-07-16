@@ -126,7 +126,7 @@ const BottomMusicPlayer: React.FC = () => {
           <MusicSmallICon />
         </div>
       </div>
-      <div className="md:w-[40%] max-sm:w-[30%] flex flex-col md:flex-row items-center md:justify-between space-x-4 mt-2 md:mt-0">
+      <div className="md:w-[40%] max-sm:w-[30%] flex flex-col md:flex-row items-center md:justify-start space-x-4 mt-2 md:mt-0">
         <div>
           <button onClick={handleClick} disabled={currentIndex === 0}>
             <Previous />
