@@ -23,7 +23,7 @@ interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
-  variant?: string;
+  variant?: 'playlist' | 'musicsection';
 }
 
 /**
@@ -34,19 +34,57 @@ interface IWrapperProps {
  * @param props
  * @returns
  */
+// export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
+//   return (
+//     <div
+//       className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ${props.className ?? ''}`}
+//       style={{
+//         maxHeight: `calc(100vh - 90px - 123px - 90px)`,
+//         overflowY: 'auto',
+//       }}
+//     >
+//       {props.children}
+//     </div>
+//   );
+// };
+
+import React from 'react';
+
+interface IWrapperProps {
+  className?: string;
+  variant?: 'playlist' | 'musicsection';
+}
+
 export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
+  const { variant, className, children } = props;
+
+  let gridClasses = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:mr-2';
+
+  switch (variant) {
+    case 'playlist':
+      gridClasses = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
+      break;
+    case 'musicsection':
+      gridClasses = 'grid grid-cols-1 gap-6'; // Make each item in its own row
+      break;
+    default:
+      gridClasses = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2';
+  }
+
   return (
     <div
-      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ${props.className ?? ''}`}
+      className={`${gridClasses} ${className ?? ''}`}
       style={{
         maxHeight: `calc(100vh - 90px - 123px - 90px)`,
         overflowY: 'auto',
       }}
     >
-      {props.children}
+      {children}
     </div>
   );
 };
+
+
 
 /**
  // #region MAIN CONTAINER DIV
@@ -77,3 +115,4 @@ export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
     </main>
   );
 };
+
