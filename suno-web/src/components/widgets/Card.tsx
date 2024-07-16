@@ -92,10 +92,10 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                 alt="Background Image"
                 className="w-full h-auto"
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center text-white bg-black bg-opacity-50">
-                <div className="flex items-center justify-center relative text-center">
-                  <div className="absolute bottom-20 right-36 md:right-28 text-center">
-                    <div className="absolute bottom-12 md:bottom-1.5 left-0 text-white">
+              <div className="absolute inset-0 text-white bg-black bg-opacity-50">
+                <div className="relative">
+                  <div className='absolute'>
+                    <div className="absolute top-5 left-5 2xl:top-5 2xl:left-5">
                       <ShareIcon />
                     </div>
                   </div>
@@ -103,14 +103,22 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                     <OptionsIcon />
                   </div>
                 </div>
-                {/* Expert and other texts */}
-                <div className="bottom-6 absolute">
-                  <h3 className="font-poppins text-lg">Vibe Master Mike</h3>
-                  <p className="font-poppins text-2xl text-white text-center">
-                    Late Night Grooves
-                  </p>
+                <div className="max-w-sm mx-auto">
+                <div className="flex flex-col mt-[13rem] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
+                  <h3 className="text-xl xl:text-sm 2xl:text-xl ">Vibe Master Mike</h3>
+                  <p className="text-3xl xl:text-xl 2xl:text-3xl ">Late Night Grooves</p>
                 </div>
               </div>
+              </div>
+              {/* Expert and other texts */}
+              {/* <div className="flex flex-col text-center justify-center items-center text-white xl:bottom-2 2xl:bottom-6  absolute">
+                  <h3 className="font-poppins xl:text-sm text-lg ">Vibe Master Mike</h3>
+                  <p className="font-poppins xl:text-lg text-2xl text-center">
+                    Late Night Grooves
+                  </p>
+                </div> */}
+              
+
             </div>
           </div>
         </div>
