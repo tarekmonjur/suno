@@ -4,31 +4,6 @@ import { validateSignupRequest } from '@/shared/validations';
 import { NextRequest } from 'next/server';
 import * as authService from '@api/auth/auth.service';
 
-/**
- * @swagger
- * /api/auth/signup:
- *  post:
- *    description: Signup a new user using credentials or providers
- *    summary: Signup new user
- *    tags:
- *      - authentication
- *    parameters:
- *      - $ref: '#/components/parameters/SignupParameter'
- *    requestBody:
- *      content:
- *        application/json:
- *          schema:
- *            $ref: '#/components/schemas/SignupRequest'
- *    responses:
- *      200:
- *        description: signup success response
- *        content:
- *          application/json:
- *            schema:
- *              $ref: '#/components/schemas/SignupResponse'
- *      default:
- *        $ref: '#/components/schemas/DefaultResponse'
- */
 export async function POST(request: NextRequest) {
   try {
     const providerToken = await request.headers.get('x-provider-token');

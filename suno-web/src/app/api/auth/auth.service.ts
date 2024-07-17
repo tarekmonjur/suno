@@ -1,4 +1,4 @@
-import { FirebaseAdmin, FirebaseClient } from '@/lib/firebase';
+import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
 import * as usersService from '@api/users/user.service';
 import StripeService from '@/lib/stripe/stripe';
 import { assignUserToSunoAccount } from '@/lib/suno/account';
@@ -95,7 +95,6 @@ export async function authPostProcess(userProfile: IUserProfile) {
       },
     });
     userProfile.stripeCustomerId = customer?.id;
-    userProfile.stripeCustomerId = '';
     const subPlan = await stripe.getFreePlanDetails();
     userProfile.subscription = subPlan;
     userProfile.usage = {
@@ -116,8 +115,8 @@ export async function authPostProcess(userProfile: IUserProfile) {
 
 export async function signinWithCredentials(credentials: any) {
   try {
-    const result = await FirebaseClient.signInWithEmailAndPassword(
-      FirebaseClient.auth,
+    const result = await FirebaseServerClient.signInWithEmailAndPassword(
+      FirebaseServerClient.auth,
       credentials.email,
       credentials.password,
     );

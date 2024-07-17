@@ -1,4 +1,3 @@
-import { useDispatch } from 'react-redux';
 'use client';
 
 import { createSelector, createSlice } from '@reduxjs/toolkit';

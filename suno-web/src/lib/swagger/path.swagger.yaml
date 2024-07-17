@@ -1,10 +1,33 @@
 paths:
+  /api/auth/signup:
+   post:
+     description: Signup a new user using credentials or providers
+     summary: Signup new user
+     tags:
+       - Authentication
+     parameters:
+       - $ref: '#/components/parameters/SignupParameter'
+     requestBody:
+       content:
+         application/json:
+           schema:
+             $ref: '#/components/schemas/SignupRequest'
+     responses:
+       200:
+         description: signup success response
+         content:
+           application/json:
+             schema:
+               $ref: '#/components/schemas/SignupResponse'
+       default:
+         $ref: '#/components/schemas/DefaultResponse'
+
   /api/auth/signin:
     post:
       description: Sign-in a user using credentials or providers
       summary: Sign-in a user
       tags:
-        - authentication
+        - Authentication
       parameters:
         - $ref: '#/components/parameters/SigninParameter'
       requestBody:
@@ -29,7 +52,7 @@ paths:
       security:
         - BearerAuth: [bearer]
       tags:
-        - authentication
+        - Authentication
       responses:
         200:
           description: Sign-out success response
@@ -47,7 +70,7 @@ paths:
       security:
         - BearerAuth: [bearer]
       tags:
-        - authentication
+        - Authentication
       responses:
         200:
           description: verify token success response
@@ -63,7 +86,7 @@ paths:
       description: It will sync the suno account information and get the list of the suno accounts.
       summary: sync and get suno accounts
       tags:
-        - suno
+        - Suno
       parameters:
         - $ref: '#/components/parameters/SecretParameter'
         - $ref: '#/components/parameters/SunoSyncParameter'
@@ -81,7 +104,7 @@ paths:
       description: Add new suno account to our system with suno session client.
       summary: add a new suno account
       tags:
-        - suno
+        - Suno
       parameters:
         - $ref: '#/components/parameters/SecretParameter'
       requestBody:
@@ -96,5 +119,75 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SunoAccountResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/products:
+    get:
+      description: It will show all products item for the subscription plan.
+      summary: get all products
+      tags:
+        - Products
+      responses:
+        200:
+          description: product response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/products/{product_id}:
+    get:
+      description: It will show a single product item for the subscription plan.
+      summary: get single product
+      tags:
+        - Products
+      parameters:
+        - $ref: '#/components/parameters/ProductParameter'
+      responses:
+        200:
+          description: product response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/users/me:
+    get:
+      description: It will retrieve the current user details.
+      summary: get current user
+      security:
+        - BearerAuth: [bearer]
+      tags:
+        - Users
+      responses:
+        200:
+          description: user response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/users/profile:
+    get:
+      description: It will retrieve the user profile information.
+      summary: get user profile
+      tags:
+        - Users
+      parameters:
+        - $ref: '#/components/parameters/UsersProfileParameter'
+      responses:
+        200:
+          description: profile response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
         default:
           $ref: '#/components/schemas/DefaultResponse'          

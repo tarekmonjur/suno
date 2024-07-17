@@ -17,6 +17,19 @@ export async function updateProfile(profileInfo: IUserProfile) {
   }
 }
 
+export async function getProfile(uid: string) {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const result = await firestore.collection('profiles').doc(uid).get();
+    return result.data();
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile update error:', message);
+    throw error;
+  }
+}
+
 export async function updateSubscriptionAndUses(profileInfo: IUserProfile) {
   if (!profileInfo?.uid) {
     throw Error('User id is require.');

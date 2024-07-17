@@ -25,5 +25,17 @@ components:
       name: x-secret-token
       description: Use application secret token to access internal endpoint.
       required: true
+
+    ProductParameter:
+      in: path
+      name: product_id
+      description: Use product id to get specific product.
+      required: true
+
+    UsersProfileParameter:
+      in: query
+      name: user_profile_name
+      description: Use user profile name to get profile.
+      required: true    
            
 
