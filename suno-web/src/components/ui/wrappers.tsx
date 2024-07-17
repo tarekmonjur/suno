@@ -37,7 +37,7 @@ interface IWrapperProps {
 export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
   return (
     <div
-      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ${props.className ?? ''}`}
+      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`}
       style={{
         maxHeight: `calc(100vh - 90px - 123px - 90px)`,
         overflowY: 'auto',
@@ -71,7 +71,7 @@ export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
 export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
   return (
     <main
-      className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 md:ml-[30px] ${props.className ?? ''}`}
+      className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 ${props.className ?? ''}`}
     >
       {props.children}
     </main>
