@@ -5,6 +5,8 @@ export enum TSunoAccountType {
 
 export interface ISunoAccount {
   account_id: string;
+  account_name: string;
+  account_identifier: string;
   credit_limit: number;
   credit_usage: number;
   credit_remain: number;

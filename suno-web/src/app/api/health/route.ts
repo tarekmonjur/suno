@@ -1,4 +1,3 @@
-import { upsertSunoAccount } from '@/lib/suno/account';
 import { PrepareApiResponse } from '@/shared/utils';
 
 /**
@@ -7,6 +6,8 @@ import { PrepareApiResponse } from '@/shared/utils';
  *  get:
  *    description: Application health check endpoint
  *    summary: health check
+ *    tags:
+ *      - Default
  *    responses:
  *      200:
  *        description: health response
@@ -18,7 +19,6 @@ import { PrepareApiResponse } from '@/shared/utils';
  *        $ref: '#/components/schemas/DefaultResponse'
  */
 export async function GET(_request: Request) {
-  await upsertSunoAccount();
   return PrepareApiResponse.response({
     data: { live: true },
   });
