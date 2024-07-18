@@ -2,20 +2,13 @@ import SideBar from '@/components/common/SideBar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
-import {SortByIcon} from '@/components/ui/icons'; 
+import { SortByIcon } from '@/components/ui/icons';
 // import Card from '@/components/widgets/Card';
 import {
-  ScrollContainerDiv,
+  // ScrollContainerDiv,
   MainContainerContentsDiv,
   MainContainerDiv,
 } from '@/components/ui/wrappers';
-
-/**
- * 1. Cards re-structure like playlist for following and followers.
- * 2. Layout size fix for till 2100p screen sizes with max-height.
- * 3. Audio cards adding for profile page.
- * 4. Make pixel perfect all pages with figma.
- */
 
 const Profile = () => {
   return (
@@ -26,40 +19,57 @@ const Profile = () => {
         <MainContainerContentsDiv>
           <Banner />
           {/* content */}
-         <div className="scroll-vertical overflow-y-auto" style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)`, }}>
-         <div className='flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]'>
-            <h3 className='font-medium text-3xl'>Playlists</h3>
-            <div className='flex items-center gap-1'>
-              <p className='font-normal text-sm'>Show More</p>
-              <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1.66699 8.49996C1.66699 5.5144 1.66699 4.02162 2.59449 3.09412C3.52199 2.16663 5.01477 2.16663 8.00033 2.16663C10.9859 2.16663 12.4787 2.16663 13.4062 3.09412C14.3337 4.02162 14.3337 5.5144 14.3337 8.49996C14.3337 11.4855 14.3337 12.9783 13.4062 13.9058C12.4787 14.8333 10.9859 14.8333 8.00033 14.8333C5.01477 14.8333 3.52199 14.8333 2.59449 13.9058C1.66699 12.9783 1.66699 11.4855 1.66699 8.49996Z" fill="#D7D4D4" />
-                <path d="M7.99967 5.83337V11.1667M10.6663 8.50004H5.33301" stroke="black" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
+          <div
+            className="scroll-vertical overflow-y-auto"
+            style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
+          >
+            <div className="flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]">
+              <h3 className="font-medium text-3xl">Playlists</h3>
+              <div className="flex items-center gap-1">
+                <p className="font-normal text-sm">Show More</p>
+                <svg
+                  width="16"
+                  height="17"
+                  viewBox="0 0 16 17"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M1.66699 8.49996C1.66699 5.5144 1.66699 4.02162 2.59449 3.09412C3.52199 2.16663 5.01477 2.16663 8.00033 2.16663C10.9859 2.16663 12.4787 2.16663 13.4062 3.09412C14.3337 4.02162 14.3337 5.5144 14.3337 8.49996C14.3337 11.4855 14.3337 12.9783 13.4062 13.9058C12.4787 14.8333 10.9859 14.8333 8.00033 14.8333C5.01477 14.8333 3.52199 14.8333 2.59449 13.9058C1.66699 12.9783 1.66699 11.4855 1.66699 8.49996Z"
+                    fill="#D7D4D4"
+                  />
+                  <path
+                    d="M7.99967 5.83337V11.1667M10.6663 8.50004H5.33301"
+                    stroke="black"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] w-[95%]">
+              {/* Playlist Card */}
+              <Card variant="profile-playlist" />
+              <Card variant="profile-playlist" />
+              <Card variant="profile-playlist" />
+              <Card variant="profile-playlist" />
+            </div>
+
+            <div className="flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]">
+              <h3 className="font-medium text-3xl">Songs</h3>
+              <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
+                <span>
+                  <SortByIcon />
+                </span>
+                <span>Sort By</span>
+                <select className="p-2 border border-gray-300 rounded-lg">
+                  <option>Latest</option>
+                  <option>Popular</option>
+                </select>
+              </div>
             </div>
           </div>
-          
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] w-[95%]'>
-            {/* Playlist Card */}
-            <Card variant="profile-playlist" />
-            <Card variant="profile-playlist" />
-            <Card variant="profile-playlist" />
-            <Card variant="profile-playlist" />
-          </div>
-
-          <div className='flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]'>
-            <h3 className='font-medium text-3xl'>Songs</h3>
-            <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
-          <span>
-            <SortByIcon />
-          </span>
-          <span>Sort By</span>
-          <select className="p-2 border border-gray-300 rounded-lg">
-            <option>Latest</option>
-            <option>Popular</option>
-          </select>
-        </div>
-          </div>
-         </div>
         </MainContainerContentsDiv>
         <Footer />
       </MainContainerDiv>
