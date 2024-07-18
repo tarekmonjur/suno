@@ -298,7 +298,7 @@ export const OptionsIcon = ({ width = 24, height = 6, color = '#fff' }) => {
  // #region PROFILE AVATAR ICON
  * @returns
  */
-export const ProfileAvatarIcon = ({ size = 54, color = '#F0F0F0' }) => {
+export const ProfileAvatarIcon = ({ size = "100%", color = '#F0F0F0' }) => {
   return (
     <svg
       width={size}
