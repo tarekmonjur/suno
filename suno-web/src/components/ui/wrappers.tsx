@@ -34,27 +34,6 @@ interface IWrapperProps {
  * @param props
  * @returns
  */
-// export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
-//   return (
-//     <div
-//       className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ${props.className ?? ''}`}
-//       style={{
-//         maxHeight: `calc(100vh - 90px - 123px - 90px)`,
-//         overflowY: 'auto',
-//       }}
-//     >
-//       {props.children}
-//     </div>
-//   );
-// };
-
-import React from 'react';
-
-interface IWrapperProps {
-  className?: string;
-  variant?: 'playlist' | 'musicsection';
-}
-
 export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
   const { variant, className, children } = props;
 
