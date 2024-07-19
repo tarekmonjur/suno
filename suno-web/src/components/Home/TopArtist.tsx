@@ -23,11 +23,11 @@ export default function TopArtist({ arr }: { arr: any }) {
         {arr.map((_: Object, index: number) => (
           <CarouselItem
             key={index}
-            className="basis-1/3 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6 flex justify-center"
+            className="basis-1/3 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/5 2xl:basis-1/6 flex justify-center"
           >
             <button
               className="w-[150px] h-[150px] 
-             md:w-[180px] md:h-[180px] sm:w-[95%] sm:h-[95%] xs:w-[98%] xs:h-[99%]"
+             md:w-[180px] md:h-[180px] sm:w-[95%] sm:h-[95%] xs:w-[98%] xs:h-[99%] lg:w-[95%] lg:h-[97%]"
             >
               <img
                 src="/crousel-image.png"

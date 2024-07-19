@@ -806,14 +806,14 @@ export default function BrowsCatCard({ iconName, color }: iconName) {
 
   return (
     <div
-      className={`bg-gradient-to-b ${gradient} max-w-[280px] min-w-[280px] max-h-[100px] min-h-[100px]
+      className={`bg-gradient-to-b ${gradient} md:w-[48.6%] lg:w-[32%] xl:w-[23.5%] 2xl:w-[23.9%] max-h-[100px] min-h-[100px]
       flex justify-center
       rounded-lg relative
       `}
     >
       <img
         src="browse-cat-card.png"
-        className={`object-cover rounded-lg mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
+        className={`object-cover w-full rounded-lg mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
         alt=""
       />
       <span className="absolute top-[32px] flex gap-3 items-center text-[#F0F0F0]  mr-4">

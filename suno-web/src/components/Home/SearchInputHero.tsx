@@ -21,7 +21,7 @@ export default function SearchInputHero() {
     <>
       <div
         id="hero-input-div"
-        className="md:max-w-[80%] sm:max-w-[100%] sx:max-w-[90%] lg:max-w-[50%] max-h-[60px] mb-3  w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4]
+        className="md:max-w-[80%] sm:max-w-[100%] xs:max-w-[90%] lg:max-w-[50%] max-h-[60px] mb-3  w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4]
             sm:mt-[15px] xs:mt-[15px]
             "
       >

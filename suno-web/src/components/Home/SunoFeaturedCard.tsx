@@ -34,7 +34,7 @@ export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
   }
   return (
     <div
-      className={`2xl:w-[460px] xl:w-[420px] lg:w-[320px] md:w-[250px] sm:w-[230px] w-[380px] p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] min-h-[326px] box-border`}
+      className={`2xl:w-[460px] xl:w-[32%] lg:w-[32%] md:w-[250px] sm:w-[230px] w-[380px] p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] min-h-[326px] box-border`}
     >
       <div className="w-full h-full flex flex-col justify-between">
         <div className="w-full relative">
