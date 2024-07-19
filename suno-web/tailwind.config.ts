@@ -11,11 +11,27 @@ const config: Config = {
   ],
   prefix: '',
   theme: {
+    screens: {
+      xs: '380px',
+      sm: '480px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1540px',
+      '3xl': '1600px',
+      '4xl': '1920px',
+    },
     container: {
       center: true,
       padding: '2rem',
       screens: {
-        '2xl': '1400px',
+        sm: '480px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1540px',
+        '3xl': '1600px',
+        '4xl': '1920px',
       },
     },
     extend: {

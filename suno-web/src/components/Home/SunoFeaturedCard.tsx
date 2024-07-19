@@ -3,36 +3,43 @@ import React from 'react';
 interface colors {
   color?: 'blue' | 'green' | 'purple' | 'pink' | 'orange' | 'red';
   className?: string;
-  cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6 
+  cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
-  let bgGradient:string = "from-[#24AFD4] to-[#3E41F1]";
-  const gradientList:Record<string,string> = {
-    blue : "from-[#24AFD4] to-[#3E41F1]",
-    green : "from-[#00F235] to-[#007319]",
-    purple : "from-[#FF25FF] to-[#820082]",
-    pink : "from-[#FF99B2] to-[#E2335E]",
-    orange : "from-[#FF9D2C] to-[#C26800]",
-    red : "from-[#CC0000] to-[#FF3131]"
-  }
-  if (gradientList.hasOwnProperty(color || "")) {
-      bgGradient = gradientList[color as string]
+  let bgGradient: string = 'from-[#24AFD4] to-[#3E41F1]';
+  const gradientList: Record<string, string> = {
+    blue: 'from-[#24AFD4] to-[#3E41F1]',
+    green: 'from-[#00F235] to-[#007319]',
+    purple: 'from-[#FF25FF] to-[#820082]',
+    pink: 'from-[#FF99B2] to-[#E2335E]',
+    orange: 'from-[#FF9D2C] to-[#C26800]',
+    red: 'from-[#CC0000] to-[#FF3131]',
+  };
+  if (gradientList.hasOwnProperty(color || '')) {
+    bgGradient = gradientList[color as string];
   }
 
-  const CardDummyImage: Array<string> = ["",'card-1','card-2','card-3','card-4','card-5','card-6']
-  
+  const CardDummyImage: Array<string> = [
+    '',
+    'card-1',
+    'card-2',
+    'card-3',
+    'card-4',
+    'card-5',
+    'card-6',
+  ];
 
   {
     /*card is below*/
   }
   return (
     <div
-      className={`p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] max-w-[380px] min-h-[326px] sm:min-w-[380px] box-border`}
+      className={`2xl:w-[460px] xl:w-[420px] lg:w-[320px] md:w-[250px] sm:w-[230px] w-[380px] p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] min-h-[326px] box-border`}
     >
       <div className="w-full h-full flex flex-col justify-between">
         <div className="w-full relative">
           <button className="absolute right-2 ">
-            <Ellipsis color="white" size={32} /> 
+            <Ellipsis color="white" size={32} />
           </button>
           <img
             src={`${CardDummyImage[cardImageNo || 1]}.png`}
@@ -40,7 +47,7 @@ export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
             alt=""
           />
           <span className="flex items-center gap-[3px] absolute bottom-3 left-2">
-            <svg 
+            <svg
               width="16"
               height="16"
               viewBox="0 0 16 16"
