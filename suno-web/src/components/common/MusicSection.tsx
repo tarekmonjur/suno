@@ -6,6 +6,11 @@ interface IMusicSectionProps {
   isEdit?: boolean;
 }
 
+/**
+ // #region Music Section
+ * @param param0
+ * @returns
+ */
 const MusicSection: React.FC<IMusicSectionProps> = ({
   variant,
   isEdit = false,
@@ -33,12 +38,19 @@ const MusicSection: React.FC<IMusicSectionProps> = ({
 
     case 'DEFAULT':
     default:
-      return <div className='flex justify-center items-center'>
-        <MusicCard isEdit={isEdit} />
-      </div>;
+      return (
+        <div className="flex justify-center items-center">
+          <MusicCard isEdit={isEdit} />
+        </div>
+      );
   }
 };
 
+/**
+ // #region Music Card
+ * @param param0 
+ * @returns 
+ */
 const MusicCard = ({ isEdit = false }) => {
   return (
     <div className="lg:h-[105px] bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-lg shadow-md p-4 flex items-center">

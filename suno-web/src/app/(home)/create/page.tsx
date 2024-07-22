@@ -3,7 +3,11 @@ import CreateInput from '@/components/common/CreateInput';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import MusicSection from '@/components/common/MusicSection';
 import SideBar from '@/components/common/SideBar';
-import { MainContainerContentsDiv, MainContainerDiv, ScrollContainerDiv } from '@/components/ui/wrappers';
+import {
+  MainContainerContentsDiv,
+  MainContainerDiv,
+  ScrollContainerDiv,
+} from '@/components/ui/wrappers';
 
 const CreateSection = (): React.ReactElement => {
   return (
@@ -16,15 +20,14 @@ const CreateSection = (): React.ReactElement => {
           <CreateInput />
 
           {/* <MainMusicSection> */}
-            {/* Create Playlist */}
-         <ScrollContainerDiv variant='musicsection'>
-         <MusicSection variant='popular'/>
-          <MusicSection variant='recent' isEdit/>
-          <MusicSection variant='popular'/>
-          
-         </ScrollContainerDiv>
+          {/* Create Playlist */}
+          <ScrollContainerDiv variant="musicsection">
+            <MusicSection variant="popular" />
+            <MusicSection variant="recent" isEdit />
+            <MusicSection variant="popular" />
+          </ScrollContainerDiv>
 
-            {/* Repeat above block for more cards */}
+          {/* Repeat above block for more cards */}
           {/* </MainMusicSection> */}
         </MainContainerContentsDiv>
 
