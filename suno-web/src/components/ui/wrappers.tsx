@@ -24,6 +24,7 @@ interface IWrapperProps {
   isSearchable?: boolean;
   isCreateSong?: boolean;
   variant?: 'playlist' | 'musicsection';
+  fullWidth?: boolean;
 }
 
 /**
@@ -65,7 +66,7 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
       gridClasses = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
       break;
     case 'musicsection':
-      gridClasses = 'grid grid-cols-1 gap-6'; // Make each item in its own row
+      gridClasses = 'grid grid-cols-1 gap-1'; // Make each item in its own row
       break;
     default:
       gridClasses = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2';
@@ -75,7 +76,7 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     <div
       className={`${gridClasses} ${className ?? ''}`}
       style={{
-        maxHeight: `calc(100vh - 90px - 123px - 90px)`,
+        // maxHeight: `calc(100vh - 90px - 123px - 90px)`,
         overflowY: 'auto',
       }}
     >
@@ -94,7 +95,7 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
 export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
   return (
     <div
-      className={`flex fixed md:fixed left-0 right-0 top-20 md:h-screen md:flex-grow flex-col md:flex-row bg-gray-100 md:w-[100vw] 2xl:w-[104vw] ${props.className ?? ''}`}
+      className={`flex fixed md:fixed left-0 right-0 top-20 md:h-screen md:flex-grow flex-col md:flex-row bg-gray-100 md:w-[100vw] 2xl:w-[100%] ${props.className ?? ''}`}
     >
       {props.children}
     </div>
@@ -106,15 +107,26 @@ export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
  * @param props
  * @returns
  */
-export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
+// export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
+//   return (
+//     <main
+//       className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 md:ml-[30px] ${props.className ?? ''}`}
+//     >
+//       {props.children}
+//     </main>
+//   );
+// };
+export const MainContainerContentsDiv: React.FC<IWrapperProps> = ({ className, children, fullWidth = false }) => {
   return (
     <main
-      className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 md:ml-[30px] ${props.className ?? ''}`}
+      className={`w-full mr-[2rem] ml-[5rem] ${!fullWidth ? 'md:w-3/4' : ''} float-none p-4 md:p-0 2xl:w-[1440px]${className ?? ''}`}
     >
-      {props.children}
+      {children}
     </main>
   );
 };
+
+
 
 
 // /**

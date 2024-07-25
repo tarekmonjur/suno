@@ -11,6 +11,14 @@ const config: Config = {
   ],
   prefix: '',
   theme: {
+    xs: '380',
+    sm: '480',
+    md: '768',
+    lg: '1024',
+    xl: '1280',
+    '2xl': '1540',
+    '3xl':'1640',
+    '4xl': '1900',
     container: {
       center: true,
       padding: '2rem',

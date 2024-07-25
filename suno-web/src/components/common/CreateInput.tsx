@@ -83,7 +83,7 @@ const CreateInput: React.FC = () => {
     
     <form
       onSubmit={handleSubmit}
-      className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center sticky top-0 z-10 sm:flex sm:flex-col sm:w-[100vw sm:justify-between]"
+      className="border-[1px] border-gray-300 mt-[30px] lg:flex-row 2xl:flex-row xl:flex-row rounded-lg p-2 flex items-center sticky top-0 z-10 sm:flex sm:flex-col sm:w-[100vw sm:justify-between] outline-none md:flex-row"
       style={{ top: '20px' }} // Adjust the value of `top` to position it as desired
     >
       <input
@@ -91,7 +91,7 @@ const CreateInput: React.FC = () => {
         value={inputValue}
         onChange={handleInputChange}
         placeholder="An electronic ballad song about wanting to be with you"
-        className="flex-1 p-2 border rounded sm:w-full"
+        className="flex-1 p-2 bg-gray-100 rounded sm:w-full lg:outline-none"
       />
       <button
         type="submit"

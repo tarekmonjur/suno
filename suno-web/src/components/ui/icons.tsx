@@ -408,7 +408,7 @@ export const PublicIcon = () => {
       width="94"
       height="42"
       viewBox="0 0 94 42"
-      fill="none"
+      fill= 'none'
       xmlns="http://www.w3.org/2000/svg"
     >
       <g filter="url(#filter0_b_775_1002)">
@@ -490,7 +490,7 @@ export const LikedIcons = () => {
       width="86"
       height="42"
       viewBox="0 0 86 42"
-      fill="none"
+      fill='none'
       xmlns="http://www.w3.org/2000/svg"
     >
       <g filter="url(#filter0_b_775_996)">
@@ -1098,7 +1098,6 @@ export const SocialMediaIcon = () => {
  * @param param0
  * @returns
  */
-
 export const GradientCoinIcon = () => {
   return (
     <svg
@@ -1250,7 +1249,8 @@ export const GradientCoinIcon = () => {
 
 export const UPloadIcon = () => {
   return (
-    <svg
+    <button className="text-gray-600">
+      <svg
       width="21"
       height="24"
       viewBox="0 0 21 24"
@@ -1262,5 +1262,70 @@ export const UPloadIcon = () => {
         fill="#232323"
       />
     </svg>
+    </button>
   );
 };
+
+
+/** 
+ // #region TIME ICON  
+ * @param param0
+ * @returns
+ */
+
+export const TimeIcon = () => {
+  return (
+
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#clip0_720_12060)">
+        <path d="M8.00016 14.6666C11.6821 14.6666 14.6668 11.6818 14.6668 7.99992C14.6668 4.31802 11.6821 1.33325 8.00016 1.33325C4.31826 1.33325 1.3335 4.31802 1.3335 7.99992C1.3335 11.6818 4.31826 14.6666 8.00016 14.6666Z" stroke="white" stroke-width="1.5" />
+        <path d="M8 5.33325V7.99992L9.33333 9.33325" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+      <defs>
+        <clipPath id="clip0_720_12060">
+          <rect width="16" height="16" fill="white" />
+        </clipPath>
+      </defs>
+    </svg>
+
+  )
+}
+
+
+/** 
+ // #region PERSONSMALL ICON  
+ * @param param0
+ * @returns
+ */
+export const PersonSmallIcon = () => {
+  return (
+
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4.38505 10.3211C3.44187 10.8827 0.968909 12.0295 2.47511 13.4645C3.21088 14.1654 4.03033 14.6667 5.06058 14.6667H10.9394C11.9697 14.6667 12.7891 14.1654 13.5249 13.4645C15.0311 12.0295 12.5581 10.8827 11.6149 10.3211C9.4032 9.00412 6.5968 9.00412 4.38505 10.3211Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M11 4.33337C11 5.99023 9.65687 7.33337 8 7.33337C6.34315 7.33337 5 5.99023 5 4.33337C5 2.67652 6.34315 1.33337 8 1.33337C9.65687 1.33337 11 2.67652 11 4.33337Z" stroke="white" stroke-width="1.5" />
+    </svg>
+
+  )
+}
+
+/** 
+ // #region THREEDOTS ICON  
+ * @param param0
+ * @returns
+ */
+export const ThreeDotsIcon = () => {
+  return (
+    <svg
+      width="24"
+      height="5"
+      viewBox="0 0 24 5"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <ellipse cx="2.6087" cy="2.5" rx="2.6087" ry="2.5" fill="white" />
+      <ellipse cx="12.0003" cy="2.5" rx="2.6087" ry="2.5" fill="white" />
+      <ellipse cx="21.3909" cy="2.5" rx="2.6087" ry="2.5" fill="white" />
+    </svg>
+  )
+
+}

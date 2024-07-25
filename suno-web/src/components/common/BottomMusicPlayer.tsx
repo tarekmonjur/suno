@@ -113,10 +113,10 @@ const BottomMusicPlayer: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-0 md:w-[100%] left-0 right-0 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-1 flex flex-col md:flex-row sm:flex-col items-center justify-between xl:flex-row 2xl:flex-row md:h-[140px] lg:h-[15%] sm:h-[15%]">
-      <div className="flex items-center ml-16">
+    <div className="fixed z-30 bottom-0 md:w-[100%] left-0 right-0 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-1 flex flex-col md:flex-col sm:flex-row max-sm:flex-col items-center justify-between xl:flex-row 2xl:flex-row md:h-[140px] lg:h-[15%] max-sm:h-[25%] max-sm:justify-center max-sm:items-center lg:flex-row md:flex-col sm:flex-col">
+      <div className="flex items-center  ml-[-16%] sm:ml-0 lg:ml-[-14%] 3xl:ml[-21%] 4xl:ml-[-56%] w-[100%] justify-center">
         <img
-          src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
+          src="/assets/img/micImage.jpeg"
           alt="cover"
           className="w-12 h-12 rounded"
         />
@@ -126,7 +126,7 @@ const BottomMusicPlayer: React.FC = () => {
           <MusicSmallICon />
         </div>
       </div>
-      <div className="md:w-[40%] max-sm:w-[30%] flex flex-col md:flex-row items-center md:justify-start space-x-4 mt-2 md:mt-0">
+      <div className="md:w-[70%] sm:flex-row sm:w-[78%] max-sm:w-[100%] flex flex-col md:flex-row items-center md:justify-center space-x-4 mt-2 md:mt-0 max-sm:flex-row flex-wrap max-sm:w-[100%] lg:justify-start md:justify-start max-sm:justify-center sm:justify-center">
         <div>
           <button onClick={handleClick} disabled={currentIndex === 0}>
             <Previous />
@@ -156,12 +156,12 @@ const BottomMusicPlayer: React.FC = () => {
           <div className="progress-bar-container">
             <div className="progress-bar" ref={progressBarRef} />
           </div>
-          <p>{formatTime(currentTime)}</p>
+          <p className='flex flex-col wrap'> {formatTime(currentTime)}</p>
         </div>
 
-        <div className="">
+        <div className="flex max-sm:flex-row">
           <input
-            className="w-[250px] h-[5px] mb-4 md:w-[100px]"
+            className="w-[250px] h-[5px] mb-4 lg:mb-0 md:w-[100px] sm:w-[100px] max-sm:w-[100px] max-sm:mt-[11px]"
             type="range"
             min="0"
             max="1"
@@ -175,7 +175,7 @@ const BottomMusicPlayer: React.FC = () => {
           <RepeatIcon isRepeating={isRepeating} />
         </button>
       </div>
-      <div className="md:w-[25%] flex items-center space-x-4 mt-2 md:mt-0">
+      <div className="md:w-[38%] flex items-center space-x-4 mb-2 md:mt-0">
         <button className="text-white" onClick={toggleMute}>
           {isMuted ? <MuteIcon /> : <UnMutedIcon />}
         </button>

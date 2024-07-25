@@ -100,6 +100,8 @@ type ISearchWithFiltersProps = {
 
 const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [isLiked, setIsLiked] = useState<Boolean>(false)
+  const [isPlublic, setIsPublic] = useState<Boolean>(false)
 
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
@@ -109,15 +111,22 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
     setSearchTerm('');
   };
 
+  const handleLike = () => {
+    setIsLiked(!isLiked)
+  }
+
+  const handlePublic = () => {
+    setIsPublic(!isPlublic)
+  }
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center mt-4 mb-2 mx-2 md:ml-0 md:h-[40px] md:mt-[80px] md:mb-[10px]">
+    <div className="flex flex-col md:flex-row sm:flex-row max-sm:flex-row justify-between items-center mt-4 mb-2 mx-2 md:ml-0 md:h-[40px] md:mt-[80px] md:mb-[10px] sm:w-[100%] max-sm:w-[95%]">
       <div className="relative w-full md:w-1/2 mb-4 md:mb-0">
         <input
           type="text"
           placeholder="Search Here"
           value={searchTerm}
           onChange={handleInputChange}
-          className="w-full text-base font-poppins py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 pr-8 pl-10 bg-gray-100"
+          className="w-full text-base font-poppins py-2 border border-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 pr-8 pl-10 bg-gray-100 md:w-full sm:w-[88%] min-sm:w-[88%] outline-none "
         />
         <div className="absolute left-0 top-0 h-full flex items-center pl-3 pointer-events-none">
           <SearchIcon />
@@ -148,14 +157,14 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
       {variant === 'public-like' && (
         <div className="flex items-center space-x-4">
           <div className="text-base text-gray-500 font-poppins">
-            <span>
-              <PublicIcon />
-            </span>
+            <button onClick={handlePublic} className='flex items-center space-x-1 text-blue-600'>
+              <PublicIcon  />
+            </button>
           </div>
 
           <div className="text-base text-gray-500 font-poppins">
-            <button className="flex items-center space-x-1 text-blue-600">
-              <LikedIcons />
+            <button onClick={handleLike} className="flex items-center space-x-1 text-blue-600">
+              <LikedIcons  />
             </button>
           </div>
         </div>
