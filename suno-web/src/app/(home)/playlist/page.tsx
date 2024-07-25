@@ -22,7 +22,7 @@ const Playlist = () => {
             {/* Create Playlist */}
             <Card variant="add-playlist" />
 
-            {/* Follower Card */}
+            {/* Playlist Card */}
             <Card variant="playlist" />
             <Card variant="playlist" />
             <Card variant="playlist" />

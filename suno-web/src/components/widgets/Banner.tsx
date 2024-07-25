@@ -2,64 +2,59 @@ import React from 'react';
 
 const Banner: React.FC = () => {
   return (
-    <div
-      className="w-10/12 mx-auto flex flex-col md:flex-row justify-around items-center h-screen bg-gradient-to-r from-custom-blue via-custom-purple to-custom-pink bg-cover text-white p-4"
-      style={{ height: '35vh' }}
-    >
-      <div className="hero-content flex flex-col gap-5 md:flex-row">
-        <div className="pic-side flex flex-col items-center md:items-start md:flex md:flex-shrink-0">
-          <div>
+    <div className="w-full h-64 px-8 flex flex-col md:flex-row justify-between items-center  bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover text-white">
+      <div className="hero-content flex flex-col items-center gap-5 pt-12 md:flex-row">
+        <div className="flex flex-wrap">
+          <div className="grid justify-center items-center gap-2">
             <img
               src="/assets/img/person.png"
-              className="object-cover h-32 w-32 md:h-64 md:w-64 rounded-full bg-white bg-cover"
+              className="object-cover h-24 w-24 rounded-full bg-white bg-cover"
               alt="no nothing"
             />
+            <button className="rounded text-black bg-white text-center text-base font-medium">
+              Beginner
+            </button>
           </div>
-          <p className="my-3 w-25 text-base p-1.5 rounded-md font-medium bg-white text-black -ml-[2px] md:ml-[88px]">
-            Beginner
-          </p>
         </div>
         <div className="py-6 md:py-12 text-side text-center md:text-left">
-          <div className="ml-4 md:ml-0 flex items-center flex-row md:flex-row md:items-center">
-            <h2 className="font-semibold text-2xl md:text-4xl leading-tight md:leading-13">
+          <div className="ml-4 md:ml-0 flex flex-row md:flex-row md:items-center">
+            <h2 className="font-semibold text-4xl leading-tight md:leading-13">
               Daniel Gregor Laure
             </h2>
-            <div className="pb-5 md:pb-0 ml-2 mt-4 md:mt-0 md:ml-2 inline-block">
+            <div className="mt-1 ml-2">
               <svg
-                className="mt-3 inline-block md:w-28"
-                width={20}
-                height={28}
-                viewBox="0 0 28 28"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
-                  d="M12.9502 3.5C8.69233 3.50766 6.46266 3.6122 5.03774 5.03713C3.5 6.57486 3.5 9.04981 3.5 13.9996C3.5 18.9496 3.5 21.4245 5.03774 22.9622C6.57546 24.5 9.05042 24.5 14.0004 24.5C18.9502 24.5 21.4251 24.5 22.9629 22.9622C24.3878 21.5374 24.4923 19.3076 24.5 15.0498"
+                  d="M10.7828 2.91431C7.23747 2.92069 5.38093 3.00773 4.19446 4.1942C2.91406 5.4746 2.91406 7.53537 2.91406 11.6569C2.91406 15.7785 2.91406 17.8392 4.19446 19.1196C5.47486 20.4 7.53564 20.4 11.6572 20.4C15.7787 20.4 17.8395 20.4 19.1199 19.1196C20.3063 17.9332 20.3934 16.0766 20.3998 12.5313"
                   stroke="white"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 />
                 <path
-                  d="M24.4991 7.02926L23.333 7.02631C18.9736 7.01528 16.794 7.00977 15.2617 8.11118C14.7524 8.4772 14.3056 8.92294 13.9383 9.43123C12.833 10.9608 12.833 13.1404 12.833 17.4998M24.4991 7.02926C24.5069 6.83953 24.4391 6.64865 24.2956 6.47864C23.4029 5.42109 21.0826 3.49976 21.0826 3.49976M24.4991 7.02926C24.492 7.19938 24.4241 7.3686 24.2954 7.52103C23.4025 8.57837 21.0826 10.4998 21.0826 10.4998"
+                  d="M20.3993 5.85292L19.4284 5.85046C15.7986 5.84128 13.9836 5.83668 12.7078 6.75378C12.2837 7.05855 11.9117 7.42969 11.6059 7.85292C10.6855 9.12649 10.6855 10.9414 10.6855 14.5712M20.3993 5.85292C20.4059 5.69493 20.3494 5.536 20.2299 5.39444C19.4866 4.51387 17.5546 2.91406 17.5546 2.91406M20.3993 5.85292C20.3934 5.99457 20.3369 6.13547 20.2297 6.26239C19.4863 7.14279 17.5546 8.74263 17.5546 8.74263"
                   stroke="white"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
                 />
               </svg>
             </div>
           </div>
-          <p className="py-6 tracking-wider">
+          <p className="text-lg font-normal mt-1">
             A music enthusiast and songwriter blending rock
-            <br />
-            and electronic genres
+            <br /> and electronic genres
           </p>
         </div>
       </div>
 
-      <div className="grid justify-items-end gap-y-15 sm:gap-y-10 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
-        <button className="mr-20 md:mr-0 flex items-center justify-center text-black bg-white w-24 h-10 rounded-lg sm:w-20 md:w-20.5 md:h-8 sm:h-8 lg:w-23 lg:h-10 xl:w-24 xl:h-12">
+      <div className="grid justify-items-end gap-y-15 sm:gap-y-10 md:gap-y-8 lg:gap-y-6 xl:gap-y-4 mt-5">
+        <button className="mr-20 md:mr-0 flex items-center justify-center text-black bg-white w-24 h-10 rounded-lg sm:w-20 md:w-20.5 md:h-8 sm:h-8 lg:w-23 lg:h-10 xl:w-24 xl:h-12 relative top-9">
           <div>
             <svg
               width={24}
@@ -89,7 +84,7 @@ const Banner: React.FC = () => {
               />
             </svg>
           </div>
-          Follow
+          <span className="ml-2">Follow</span>
         </button>
         <div className="flex gap-4 mt-20">
           <p>
