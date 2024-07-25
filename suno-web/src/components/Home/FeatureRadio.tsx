@@ -1,32 +1,32 @@
 import React from 'react';
-import { RadioCarousel } from './FeatureRadioCarousel';
+import { FeatureRadioCarousel } from './FeatureRadioCarousel';
 
 export default function FeatureRadio() {
   return (
-    <section className="max-w-[1180px] mt-14 bg-red-200 h-full">
-      <div className="lg:min-h-[520px] max-w-[1180px] flex justify-between items-center flex-col xl:flex-row xl:space-x-[60px]">
-
-        <div className="w-full bg-pink-300 max-w-[400px]" >
+    <section className="w-full flex mt-14 h-full">
+      <div className="lg:min-h-[520px] flex w-full justify-between items-center flex-col lg:flex-row lg:space-x-[5%]">
+        <div className="w-[30%] md:w-full sm:w-full">
           <h2
-            className="bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text texttransparent mt-1 text-5xl lg:text-6xl
-            font-semibold max-h-[204px] text
+            className="bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text texttransparent mt-1 text-5xl lg:text-5xl
+            font-semibold text
             "
           >
             Feature Your Music on Suno Radio
           </h2>
-          <p className="text-[#232323] font-medium lg:text-lg max-h-[81px] h-full lg:mt 
-          text">
+          <p className="text-[#232323] font-medium lg:text-lg lg:mt-5 text">
             Share your music on Suno's curated radio channels and reach a wider
             audience. Get featured and connect globally!
           </p>
           <button
             className="relative bg-gradient-to-l from-[#24AFD4] via-[#3E41F1]
-            to-[#E2335E] w-[204px] h-[49px] rounded-[5px] lg:mt-[30px]
+            to-[#E2335E] w-[204px] h-[49px] rounded-[5px] lg:mt-[30px] md:mt-5 sm:mt-5 sm:mb-5
             "
           >
-            <span className="flex justify-center gap-1 text-white absolute
+            <span
+              className="flex justify-center gap-1 text-white absolute
             top-[10px] left-[22px]
-            ">
+            "
+            >
               <svg
                 width="29"
                 height="29"
@@ -52,13 +52,9 @@ export default function FeatureRadio() {
           </button>
         </div>
 
-        <div className='bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] 
-         w-full lg:h-[520px] rounded-[10px] '>
-          <RadioCarousel/>
+        <div className="bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-[10px] max-w-[70%] lg:max-w-[70%] xl:max-w-[70%] md:max-w-full sm:max-w-full">
+          <FeatureRadioCarousel />
         </div>
-       
-
-
       </div>
     </section>
   );
