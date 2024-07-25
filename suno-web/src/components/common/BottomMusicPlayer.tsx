@@ -113,114 +113,96 @@ const BottomMusicPlayer: React.FC = () => {
   };
 
   return (
-    <div className="fixed bottom-0 md:w-[100%] left-0 right-0 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-1 flex flex-col md:flex-row sm:flex-col items-center justify-between xl:flex-row 2xl:flex-row md:h-[90px] sm:h-[15%]">
-      <div className="flex items-center ml-16">
-        <img
-          src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
-          alt="cover"
-          className="w-12 h-12 rounded"
-        />
-        <div className="ml-4 text-white">
-          <h4>Magenta Riddim</h4>
-          <p className="ml-6">DJ Snake</p>
-          <MusicSmallICon />
-        </div>
-      </div>
-      <div className="md:w-[40%] max-sm:w-[30%] flex flex-col md:flex-row items-center md:justify-start space-x-4 mt-2 md:mt-0">
-        <div>
-          <button onClick={handleClick} disabled={currentIndex === 0}>
-            <Previous />
-          </button>
-        </div>
-        <div>
-          <button onClick={togglePlay}>
-            {isPlaying ? <Pause /> : <Play />}
-          </button>
-        </div>
-        <div>
-          <button onClick={handleNext}>
-            <Next />
-          </button>
-        </div>
-        {/* <div>
-          <p>Current Item: {items[currentIndex]}</p>
-        </div> */}
-
-        <div>
-          <audio
-            ref={audioRef}
-            src={`path/to/your/media/${items[currentIndex]}.mp3`}
-            onTimeUpdate={handleTimeUpdate}
-            onLoadedMetadata={handleTimeUpdate} // Update duration on load
-          />
-          <div className="progress-bar-container">
-            <div className="progress-bar" ref={progressBarRef} />
+    <div className="w-full fixed bottom-0 left-0 right-0 flex justify-center md:flex-col sm:flex-col lg:flex-row xl:flex-row 2xl:flex-row bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
+      <div className="xs:w-full sm:w-full md:w-full lg:w-[92%] xl:w-[96%] 2xl:w-[1640px] p-8 flex justify-between md:h-[30%] lg:h-[90px] lg:flex-row md:flex-col sm:flex-col xs:flex-col">
+        <div className="flex lg:items-center md:justify-between sm:justify-between xs:justify-between lg:justify-normal">
+          <div className="flex">
+            <img
+              src="/assets/img/musicLyrics.jpeg"
+              alt="cover"
+              className="w-16 h-16 rounded"
+            />
+            <div className="ml-4 mt-2 text-white">
+              <div className="text-xl">Magenta Riddim</div>
+              <div className="ml-6 text-md">DJ Snake</div>
+              <MusicSmallICon />
+            </div>
           </div>
-          <p>{formatTime(currentTime)}</p>
+          <div className="md:flex md:gap-4 sm:flex sm:gap-4 xs:flex xs:gap-2 xs:mb-5 sm:mb-5 md:mb-5 lg:hidden">
+            <button onClick={handleClick} disabled={currentIndex === 0}>
+              <Previous />
+            </button>
+            <button onClick={togglePlay}>
+              {isPlaying ? <Pause /> : <Play />}
+            </button>
+            <button onClick={handleNext}>
+              <Next />
+            </button>
+          </div>
         </div>
-
-        <div className="">
-          <input
-            className="w-[250px] h-[5px] mb-4 md:w-[100px]"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value={currentTime}
-            onChange={handleSeek}
-          />
+        <div className="flex md:flex-row lg:flex-row items-center xs:justify-between sm:justify-between md:justify-center space-x-4 mt-2 md:mt-0">
+          <div className="md:hidden sm:hidden xs:hidden lg:flex lg:gap-2">
+            <button onClick={handleClick} disabled={currentIndex === 0}>
+              <Previous />
+            </button>
+            <button onClick={togglePlay}>
+              {isPlaying ? <Pause /> : <Play />}
+            </button>
+            <button onClick={handleNext}>
+              <Next />
+            </button>
+          </div>
+          <div className="flex gap-5 lg:hidden">
+            <button className="text-white" onClick={toggleLike}>
+              <LikedIconToggle isLiked={isLiked} />
+            </button>
+            <button className="text-white" onClick={toggleShare}>
+              <ShareIconToggle isShared={isShared} />
+            </button>
+          </div>
+          <div className="flex gap-4 items-center">
+            <audio
+              ref={audioRef}
+              src={`path/to/your/media/${items[currentIndex]}.mp3`}
+              onTimeUpdate={handleTimeUpdate}
+              onLoadedMetadata={handleTimeUpdate} // Update duration on load
+            />
+            <span className="text-white">{formatTime(currentTime)}</span>
+            <input
+              className="slider xs:w-[auto] w-[250px] lg:w-[200px] h-[5px]"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={currentTime}
+              onChange={handleSeek}
+            />
+            <span className="text-white">{formatTime(duration)}</span>
+          </div>
+          <button onClick={toggleRepeat}>
+            <RepeatIcon isRepeating={isRepeating} />
+          </button>
         </div>
-        <p>{formatTime(duration)}</p>
-        <button onClick={toggleRepeat}>
-          <RepeatIcon isRepeating={isRepeating} />
-        </button>
-      </div>
-      <div className="md:w-[25%] flex items-center space-x-4 mt-2 md:mt-0">
-        <button className="text-white" onClick={toggleMute}>
-          {isMuted ? <MuteIcon /> : <UnMutedIcon />}
-        </button>
-        <div className="volume-slider">
-          <input
-            className="w-[100px] h-[5px] mb-4"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value={volume}
-            onChange={handleVolumeChange}
-          />
-        </div>
-        <div className="md:w-[20%] md:mr[10px] flex items-center space-x-4 text-white">
+        <div className="flex items-center space-x-4 mt-2 md:mt-0 xs:hidden sm:hidden md:hidden lg:flex">
+          <button className="text-white" onClick={toggleMute}>
+            {isMuted ? <MuteIcon /> : <UnMutedIcon />}
+          </button>
+          <div className="volume-slider">
+            <input
+              className="slider w-[100px] h-[5px] mb-4 accent-white"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={volume}
+              onChange={handleVolumeChange}
+            />
+          </div>
           <button className="text-white" onClick={toggleLike}>
             <LikedIconToggle isLiked={isLiked} />
           </button>
           <button className="text-white" onClick={toggleShare}>
             <ShareIconToggle isShared={isShared} />
-          </button>
-          <button className="text-white ">
-            <svg
-              width="24"
-              height="5"
-              viewBox="0 0 24 5"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <ellipse cx="2.6087" cy="2.5" rx="2.6087" ry="2.5" fill="white" />
-              <ellipse
-                cx="12.0003"
-                cy="2.5"
-                rx="2.6087"
-                ry="2.5"
-                fill="white"
-              />
-              <ellipse
-                cx="21.3909"
-                cy="2.5"
-                rx="2.6087"
-                ry="2.5"
-                fill="white"
-              />
-            </svg>
           </button>
         </div>
       </div>

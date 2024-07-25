@@ -23,7 +23,7 @@ interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
-  variant?: 'playlist' | 'musicsection';
+  variant?: 'playlist' | 'musicsection' | 'following';
 }
 
 /**
@@ -42,17 +42,18 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
   switch (variant?.toUpperCase()) {
     case 'PLAYLIST':
     case 'PLAYLISTS':
-      gridClasses =
-        'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
+      gridClasses = `grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
       break;
-
+    case 'FOLLOWING':
+      gridClasses = `grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
+      break;
     case 'MUSICSECTIONS':
     case 'MUSICSECTION':
       gridClasses = 'grid grid-cols-1 gap-6';
       break;
 
     default:
-      gridClasses = `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
+      gridClasses = ``;
   }
 
   return (
@@ -75,10 +76,12 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
  */
 export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
   return (
-    <div
-      className={`flex fixed md:fixed left-0 right-0 top-20 md:h-screen md:flex-grow flex-col md:flex-row bg-gray-100 md:w-[100vw] 2xl:w-[104vw] ${props.className ?? ''}`}
-    >
-      {props.children}
+    <div className="w-full flex sm:justify-center 2xl:justify-around bg-[#F5F5F5]">
+      <div
+        className={`xs:flex-col sm:flex-col xs:ml-0 xs:mr-0 sm:ml-0 sm:mr-0 md:ml-0 md:mr-0 h-full xs:w-[100%] sm:w-[100%] md:w-[96%] lg:w-[98%] xl:w-[98%] 2xl:w-[1640px] flex lg:mt-[80px] md:mt-[60px] sm:mt-[60px] xs:mt-[60px] ${props.className ?? ''}`}
+      >
+        {props.children}
+      </div>
     </div>
   );
 };
@@ -91,7 +94,7 @@ export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
 export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
   return (
     <main
-      className={`w-full md:w-3/4 float-none md:float-right p-4 md:p-0 ${props.className ?? ''}`}
+      className={`w-full md:w-3/4 float-none md:float-right p-8 lg:w-[80%] xl:w-[84%] pt-[80px] xs:pt-[40px] ${props.className ?? ''}`}
     >
       {props.children}
     </main>

@@ -109,8 +109,44 @@
   }
 }
 
-img {
-  display: block;
-  /* Remove any default styling issues */
-  background-color: 'red';
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  background: white;
+  outline: none;
+  border-radius: 5px;
+  opacity: 0.9;
+  transition: opacity 0.8s;
+  cursor: pointer;
+}
+
+.slider:hover {
+  opacity: 1;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.slider::-ms-thumb {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  cursor: pointer;
 }

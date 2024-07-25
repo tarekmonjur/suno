@@ -18,7 +18,7 @@ const Following = (): React.ReactElement => {
         <MainContainerContentsDiv>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv>
+          <ScrollContainerDiv variant="following">
             <Card variant="following" />
             <Card variant="followings" />
             <Card variant="following" />
