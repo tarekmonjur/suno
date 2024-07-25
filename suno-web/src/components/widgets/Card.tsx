@@ -31,25 +31,25 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                 className="w-full h-auto"
               />
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 w-full h-full">
-                
+
                 <div className=" text-center">
                   <div className='flex justify-between'>
                     <div className="w-9 h-9 rounded bg-gray-100 border-2 border-white absolute left-[5%] top-[5%] grid items-center justify-center">
                       <div className="text-black text-center">
                         {variant?.toUpperCase() === 'FOLLOWER' ||
-                        variant?.toUpperCase() === 'FOLLOWERS' ? (
+                          variant?.toUpperCase() === 'FOLLOWERS' ? (
                           <AddFollowerIcon />
                         ) : (
                           <SubsFollowingsIcon />
                         )}
                       </div>
-                  </div>
+                    </div>
 
                     <div className="absolute top-[8%] right-[5%]">
                       <OptionsIcon />
                     </div>
-                </div>
-                  
+                  </div>
+
                 </div>
 
                 {/* Profile icon */}
@@ -98,19 +98,17 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
               />
               <div className="absolute inset-0 text-white bg-black bg-opacity-50">
                 <div className="relative">
-                  <div className='absolute'>
-                    <div className="absolute top-5 left-5 2xl:top-5 2xl:left-5">
-                      <ShareIcon />
-                    </div>
+                  <div className="absolute top-0 left-0 p-4">
+                    <ShareIcon />
                   </div>
-                  <div className="absolute bottom-32 md:bottom-24 left-32 md:left-[5.5rem] 2xl:left-20">
+                  <div className="absolute top-0 right-0 p-5">
                     <OptionsIcon />
                   </div>
                 </div>
                 <div className="max-w-sm mx-auto">
-                  <div className="flex flex-col mt-[13rem] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
-                    <h3 className="text-xl xl:text-sm 2xl:text-xl ">Vibe Master Mike</h3>
-                    <p className="text-3xl xl:text-xl 2xl:text-3xl ">Late Night Grooves</p>
+                  <div className="flex flex-col mt-[65%] items-center text-white p-4 text-center font-poppins ">
+                    <h3 className="font-normal text-xl md:text-xs lg:text-xs xl:text-sm 2xl:text-lg ">Vibe Master Mike</h3>
+                    <p className="font-medium text-2xl md:text-sm lg:text-xs xl:text-xl 2xl:text-2xl ">Late Night Grooves</p>
                   </div>
                 </div>
               </div>
@@ -132,40 +130,40 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
         </div>
       );
 
-      // #region PROFILE-PLAYLIST VARIANT
+    // #region PROFILE-PLAYLIST VARIANT
     case 'PROFILE-PLAYLIST':
-      case 'PROFILE-PLAYLISTS':
-        return (
-          <div className="flex justify-center">
-            <div className="w-full rounded-lg overflow-hidden">
-              <div className="relative text-center">
-                {/* Background Image */}
-                <img
-                  src="/assets/img/card-bg-img-headphone.jpeg"
-                  alt="Background Image"
-                  className="w-full h-auto"
-                />
-                <div className="absolute inset-0 text-white bg-black bg-opacity-50">
-                  <div className="relative">
-                    <div className='absolute'>
-                      <div className="absolute top-5 left-5 2xl:top-5 2xl:left-5">
-                        <ShareIcon />
-                      </div>
-                    </div>
-                    <div className="absolute top-5 right-5 2xl:top-5 2xl:right-5">
-                      <OptionsIcon />
+    case 'PROFILE-PLAYLISTS':
+      return (
+        <div className="flex justify-center">
+          <div className="w-full rounded-lg overflow-hidden">
+            <div className="relative text-center">
+              {/* Background Image */}
+              <img
+                src="/assets/img/card-bg-img-headphone.jpeg"
+                alt="Background Image"
+                className="w-full h-auto"
+              />
+              <div className="absolute inset-0 text-white bg-black bg-opacity-50">
+                <div className="relative">
+                  <div className='absolute'>
+                    <div className="absolute top-5 left-5 2xl:top-5 2xl:left-5">
+                      <ShareIcon />
                     </div>
                   </div>
-                  <div className="max-w-sm mx-auto">
-                    <div className="flex flex-col mt-[10rem] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
-                      <p className="text-xl xl:text-xl 2xl:text-3xl ">Late Night Grooves</p>
-                    </div>
+                  <div className="absolute top-5 right-5 2xl:top-5 2xl:right-5">
+                    <OptionsIcon />
+                  </div>
+                </div>
+                <div className="max-w-sm mx-auto">
+                  <div className="flex flex-col mt-[10rem] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
+                    <p className="text-xl xl:text-xl 2xl:text-3xl ">Late Night Grooves</p>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        );
+        </div>
+      );
 
     // #region DEFAULT VARIANT
     default:
