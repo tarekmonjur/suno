@@ -9,15 +9,15 @@ export default function CreateDiscover() {
           className="xl:max-w-[55%] justify-start w-full flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
         >
           <span
-            className="max-h-[258px] w-full
+            className="max-h-[280px] w-full
               bg-gradient-to-r from-[#0B9B76] to-[#0FC29A]
-              p-5 pr-[25%] rounded-[10px] xl:w-[90%]"
+              p-5 pr-[16%] rounded-[10px] xl:w-[90%]"
           >
-            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-5xl text-white z-20">
+            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-6xl text-white z-20">
               Create and Discover Music on the Go
             </h2>
           </span>
-          <p className="text-lg text-start xl:max-w-[65%] overflow-hidden w-full">
+          <p className="text-lg text-start xl:max-w-[65%] pr-10 pb-10 overflow-hidden w-full h-full">
             Take your music experience anywhere with our mobile app. Available
             on both Google Play Store and Apple App Store, our app ensures you
             never miss a beat, whether you're creating new tracks or discovering
@@ -25,8 +25,8 @@ export default function CreateDiscover() {
           </p>
           <img
             src="create-discover.png"
-            className="absolute object-cover max-w-[395px] max-h-[548px] sm:h-[536px]
-             -top-8 left-[410px] xl:left-[340px] 2xl:left-[480px] xl:block hidden"
+            className="absolute object-cover max-w-[395px] max-h-[565px] sm:h-[536px] lg:h-[570px]
+             -top-7 left-[410px] xl:left-[58%] 2xl:left-[500px] xl:block hidden"
             alt=""
           />
         </div>
@@ -38,8 +38,8 @@ export default function CreateDiscover() {
         >
           <img
             src="create-discover.png"
-            className=" object-cover w-[40%] h-[100%]
-              xl:hidden hidden md:block absolute left-0 -bottom-5"
+            className="object-cover lg:object-contain lg:overflow-visible w-[80%] h-[100%]
+              xl:hidden hidden md:block absolute -left-28 -bottom-5"
             alt=""
           />
           <div
