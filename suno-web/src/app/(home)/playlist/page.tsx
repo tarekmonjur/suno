@@ -18,7 +18,7 @@ const Playlist = () => {
         <MainContainerContentsDiv>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv>
+          <ScrollContainerDiv variant={'playlist'}>
             {/* Create Playlist */}
             <Card variant="add-playlist" />
 

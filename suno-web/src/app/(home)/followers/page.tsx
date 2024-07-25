@@ -18,7 +18,7 @@ const Followers = () => {
         <MainContainerContentsDiv>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv>
+          <ScrollContainerDiv variant="following">
             <Card variant="follower" />
             <Card variant="followers" />
             <Card variant="follower" />
