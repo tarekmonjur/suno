@@ -105,7 +105,7 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                   </div>
                 </div>
                 <div className="max-w-sm mx-auto">
-                  <div className="flex flex-col mt-[65%] items-center text-white p-4 text-center font-poppins ">
+                  <div className="flex flex-col xl:mt-[50%] mt-[55%] items-center text-white p-4 text-center font-poppins ">
                     <h3 className="font-normal text-xl md:text-xs lg:text-xs xl:text-sm 2xl:text-lg ">
                       Vibe Master Mike
                     </h3>
@@ -124,7 +124,7 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
     case 'ADD-PLAYLIST':
     case 'ADD-PLAYLISTS':
       return (
-        <div className="flex flex-col items-center justify-center expert-text-gradient rounded-lg shadow-lg w-full h-80 md:h-full text-gray-200">
+        <div className="flex xs:pt-5 xs:pb-5 flex-col items-center justify-center expert-text-gradient rounded-lg shadow-lg w-full md:h-full text-gray-200">
           <div className="fa-solid fa-circle-plus text-4xl">
             <AddPlaylistIcon />
           </div>

@@ -81,6 +81,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
+# Suno account endpoint
   /api/suno:
     get:
       description: It will sync the suno account information and get the list of the suno accounts.
@@ -122,6 +123,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
+# Products endpoint
   /api/products:
     get:
       description: It will show all products item for the subscription plan.
@@ -156,14 +158,15 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-  /api/users/me:
+# User endpoint
+  /api/user:
     get:
       description: It will retrieve the current user details.
       summary: get current user
       security:
         - BearerAuth: [bearer]
       tags:
-        - Users
+        - User
       responses:
         200:
           description: user response
@@ -173,18 +176,172 @@ paths:
                 $ref: '#/components/schemas/DefaultResponse'
         default:
           $ref: '#/components/schemas/DefaultResponse'
+    put:
+      description: update user profile information.
+      summary: update user
+      security:
+        - BearerAuth: [bearer]
+      tags:
+        - User
+      responses:
+        200:
+          description: user response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'      
 
-  /api/users/profile:
+  /api/user/profile:
     get:
       description: It will retrieve the user profile information.
       summary: get user profile
       tags:
-        - Users
+        - User
       parameters:
         - $ref: '#/components/parameters/UsersProfileParameter'
       responses:
         200:
           description: profile response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/user/playlist:
+    get:
+      description: It will retrieve the user playlist.
+      summary: get user playlist
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]  
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+    post:
+      description: create the user playlist.
+      summary: create playlist
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'      
+
+  /api/user/songs:
+    get:
+      description: It will retrieve the user songs.
+      summary: get user songs
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]  
+      responses:
+        200:
+          description: songs response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+    post:
+      description: create the user songs.
+      summary: create songs
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]  
+      responses:
+        200:
+          description: song response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'             
+
+# Playlist endpoint
+  /api/playlist:
+    get:
+      description: It will retrieve public playlist.
+      summary: get playlist
+      tags:
+        - Playlist
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/playlist/{playlist_id}:
+    get:
+      description: It will retrieve a public playlist.
+      summary: get a playlist
+      tags:
+        - Playlist
+      parameters:
+        - $ref: '#/components/parameters/PlaylistParameter'
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+# Songs endpoint
+  /api/songs:
+    get:
+      description: It will retrieve public songs.
+      summary: get songs
+      tags:
+        - Songs
+      responses:
+        200:
+          description: songs response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'
+
+  /api/songs/{song_id}:
+    get:
+      description: It will retrieve a public song.
+      summary: get a song
+      tags:
+        - Songs
+      parameters:
+        - $ref: '#/components/parameters/SongParameter'
+      responses:
+        200:
+          description: song response
           content:
             application/json:
               schema:

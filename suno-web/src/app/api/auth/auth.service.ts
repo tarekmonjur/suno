@@ -1,5 +1,5 @@
 import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
-import * as usersService from '@api/users/user.service';
+import * as usersService from '@api/user/user.service';
 import StripeService from '@/lib/stripe/stripe';
 import { assignUserToSunoAccount } from '@/lib/suno/account';
 import {

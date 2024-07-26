@@ -11,11 +11,28 @@ const config: Config = {
   ],
   prefix: '',
   theme: {
+    screens: {
+      xs: { min: '380px', max: '480px' },
+      sm: { min: '480px', max: '768px' },
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1540px',
+      '3xl': '1640px',
+      '4xl': '1900px',
+    },
     container: {
       center: true,
       padding: '2rem',
       screens: {
-        '2xl': '1400px',
+        xs: '380px',
+        sm: '480px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1540px',
+        '3xl': '1640px',
+        '4xl': '1900px',
       },
     },
     extend: {

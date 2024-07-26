@@ -2,26 +2,22 @@ import React from 'react';
 
 export default function CreateDiscover() {
   return (
-    <section className="max-w-[1180px] mt-16 h-full p-1 md:p-0">
-      <div
-        className="min-h-[528px] flex xl:flex-nowrap flex-wrap justify-end
-      p-1 xl:p-0 bg-green-300
-      "
-      >
+    <section className="full-w mt-16 h-full p-1 md:p-0">
+      <div className="min-h-[480px] flex xl:flex-nowrap flex-wrap p-1 xl:p-0 pb-0 relative overflow-hidden">
         <div
           id="first-half-section"
-          className="xl:max-w-[65%] w-full flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
+          className="xl:max-w-[55%] justify-start w-full flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
         >
           <span
-            className="xl:max-w-[604px] max-h-[258px] w-full xl:w-[604px]
+            className="max-h-[280px] w-full
               bg-gradient-to-r from-[#0B9B76] to-[#0FC29A]
-              pl-4 lg:pl-10 pt-8 pb-8  rounded-[10px]"
+              p-5 pr-[16%] rounded-[10px] xl:w-[90%]"
           >
-            <h2 className="font-semibold  text-5xl sm:text-6xl text-white xl:max-w-[481px] z-20">
+            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-6xl text-white z-20">
               Create and Discover Music on the Go
             </h2>
           </span>
-          <p className="text-lg text-start xl:max-w-[420px] overflow-hidden w-full">
+          <p className="text-lg text-start xl:max-w-[65%] pr-10 pb-10 overflow-hidden w-full h-full">
             Take your music experience anywhere with our mobile app. Available
             on both Google Play Store and Apple App Store, our app ensures you
             never miss a beat, whether you're creating new tracks or discovering
@@ -29,21 +25,21 @@ export default function CreateDiscover() {
           </p>
           <img
             src="create-discover.png"
-            className="absolute object-cover max-w-[395px] max-h-[548px] sm:h-[536px]
-             -top-6 left-[410px] xl:block hidden"
+            className="absolute object-cover max-w-[395px] max-h-[565px] sm:h-[536px] lg:h-[570px]
+             -top-7 left-[410px] xl:left-[58%] 2xl:left-[500px] xl:block hidden"
             alt=""
           />
         </div>
 
         <div
           id="second-half-section"
-          className="w-full xl:max-w-[520px] flex items-center max-h-[496px]
-          justify-end xl:mt-0 sm:mt-10 mt-4 relative"
+          className="w-full xl:max-w-[45%] flex items-center max-h-[496px]
+          justify-end xl:mt-0 sm:mt-10 mt-4 relative overflow-hidden"
         >
           <img
             src="create-discover.png"
-            className=" object-cover w-[40%] h-[100%]
-              xl:hidden hidden md:block absolute left-0"
+            className="object-cover lg:object-contain lg:overflow-visible w-[80%] h-[100%]
+              xl:hidden hidden md:block absolute -left-28 -bottom-5"
             alt=""
           />
           <div
@@ -200,7 +196,7 @@ export default function CreateDiscover() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <p className="text-black font-medium w-full text-lg sm:text-[22px]">
+                <p className="text-black font-medium w-full text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
                   Seamless Music Creation
                 </p>
                 <span
@@ -244,7 +240,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-lg sm:text-[22px] w-full">
+                <p className="text-black font-medium text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px] w-full">
                   High-Quality Streaming
                 </p>
                 <span
@@ -288,7 +284,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium w-full text-lg sm:text-[22px]">
+                <p className="text-black font-medium w-full text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
                   Sync Across Devices
                 </p>
                 <span
@@ -303,7 +299,7 @@ export default function CreateDiscover() {
 
             <span
               className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[55%] w-[70%]
-              sm:w-full h-full items-center flex justify-center"
+              sm:w-full h-full items-center flex justify-center mb-5"
             >
               <span className="flex items-center gap-1 lg:pr-6">
                 <svg
@@ -332,7 +328,7 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-lg w-full sm:text-[22px]">
+                <p className="text-black font-medium text-lg w-full 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
                   Offline Mode
                 </p>
                 <span
@@ -349,7 +345,7 @@ export default function CreateDiscover() {
       </div>
       <div
         className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] rounded-[10px]
-      flex items-center justify-center 
+      flex items-center justify-center z-50
       "
       >
         <div className="max- w-full flex flex-col sm:flex-row justify-evenly gap-4 items-center text-white py-7 px-4">

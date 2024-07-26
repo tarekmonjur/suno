@@ -36,6 +36,17 @@ components:
       in: query
       name: user_profile_name
       description: Use user profile name to get profile.
-      required: true    
+
+    PlaylistParameter:
+      in: path
+      name: playlist_id
+      description: Use playlist id to get specific playlist.
+      required: true  
+
+    SongParameter:
+      in: path
+      name: song_id
+      description: Use song id to get specific song.
+      required: true     
            
 

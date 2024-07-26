@@ -284,7 +284,7 @@ const SideBar: React.FC<SideBarProps> = ({ variant = false }) => {
 
   return (
     <div
-      className={`max-sm:w-full max-sm:mb-7 md:flex-row lg:flex-row lg:h-[78%] lg:justify-between xl:h-[68%] md:h-[79%] max-sm:basis-full mt-12 lg:w-[320px] 2xl:h-[105vh] shrink p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto h-[400px] sm:flex sm:flex-col max-sm:flex-col sm:h-[30%]`}
+      className={`max-sm:w-full max-sm:mb-7 md:flex-row lg:flex-row lg:justify-between max-sm:basis-full md:h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] p-8 xl:pl-6 xl:pr-6 lg:pl-4 lg:pr-4 bg-[#efeded] sm:flex sm:flex-col max-sm:flex-col sm:h-[30%] sm:w-full lg:w-[20%] xl:w-[16%] pt-[80px] sm:p-2 sm:pl-0 sm:pr-0 xs:p-2 xs:pl-0 xs:pr-0`}
     >
       {variant ? (
         <>
@@ -412,14 +412,13 @@ const SideBar: React.FC<SideBarProps> = ({ variant = false }) => {
           </div>
         </>
       ) : (
-        <div className="w-60 bg-gradient-to-b from-gray-100 text-black p-8 flex flex-col justify-between h-full">
-          <div>
-            <h1 className="text-2xl font-bold mb-6"></h1>
-            <ul className="space-y-2">
+        <div className="w-full text-black flex flex-col justify-between h-full">
+          <div className="">
+            <ul className="space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none items-center">
               <li className="font-poppins">
                 <a
                   href="#"
-                  className="flex items-center justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded py-2 text-white pr-[8rem] pl-[2rem] font-bold"
+                  className="flex items-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded py-2 text-white pl-6 xl:text-lg 2xl:text-xl md:pl-3 sm:p-3 xs:p-3 sm:text-sm"
                 >
                   Songs
                 </a>
@@ -427,7 +426,7 @@ const SideBar: React.FC<SideBarProps> = ({ variant = false }) => {
               <li>
                 <a
                   href="#"
-                  className="flex items-center justify-center py-1 text-black font-bold pr-[8rem] pl-[2rem] font-"
+                  className="flex items-center py-1 text-black font-bold pl-6 xl:text-md 2xl:text-xl md:pl-3 sm:p-3 xs:p-3 sm:text-sm"
                 >
                   Playlists
                 </a>
@@ -435,7 +434,7 @@ const SideBar: React.FC<SideBarProps> = ({ variant = false }) => {
               <li>
                 <a
                   href="#"
-                  className="flex items-center justify-center text-black font-bold py-1 pr-[8rem] pl-[2rem]"
+                  className="flex items-center rounded py-1 font-bold pl-6 xl:text-md 2xl:text-xl md:pl-3 sm:p-3 xs:p-3 sm:text-sm"
                 >
                   Following
                 </a>
@@ -443,15 +442,17 @@ const SideBar: React.FC<SideBarProps> = ({ variant = false }) => {
               <li>
                 <a
                   href="#"
-                  className="flex items-center justify-center text-black font-bold  pr-[8rem] pl-[2rem]"
+                  className="flex items-center text-black font-bold pl-6 xl:text-md 2xl:text-xl md:pl-3 sm:p-3 xs:p-3 sm:text-sm"
                 >
                   Followers
                 </a>
               </li>
             </ul>
           </div>
-          <div className="flex justify-center 2xl:mb-[16rem] md:mt-[18rem] sm:mb-[2em] lg:mt-[8rem]">
-            <SocialMediaIcon />
+          <div className="flex justify-center sm:mb-[2em] relative sm:hidden xs:hidden">
+            <div className=" absolute bottom-20">
+              <SocialMediaIcon />
+            </div>
           </div>
         </div>
       )}
