@@ -5,7 +5,7 @@ import NavIcon from './NavItems';
 export default function Navbar(): React.ReactElement {
   return (
     <header className="fixed top-0 flex justify-center z-50 w-screen bg-white">
-      <nav className="full-w max-w-[1540px] ml-20 mr-10 sm:ml-[10%] md:ml-[5%] xs:ml-1 xs:mr-1 lg:mr-[4%] lg:ml-[9%] xl:mr-[5%] xl:ml-[8%] 2xl:ml-[12%] 2xl:mr-[8%] 3xl:ml-[8%] 3xl:mr-[4%] 4xl:ml-[2%] 4xl:mr-[0%] lg:h-[90px] h-[60px] bg-white w-full flex">
+      <nav className="full-w max-w-[1540px] ml-20 mr-10 sm:ml-[10%] md:ml-[5%] xs:ml-1 xs:mr-1 lg:mr-[4%] lg:ml-[9%] xl:mr-[5%] xl:ml-[8%] 2xl:ml-[12%] 2xl:mr-[8%] 3xl:ml-[8%] 3xl:mr-[4%] 4xl:ml-[2%] 4xl:mr-[0%] lg:h-[90px] h-[60px] bg-white w-full flex md:pt-2 md:pb-2">
         <div
           className="xl:max-w-[620px] w-full flex sm:justify-start
         pl-7 lg:pl-2 xl:pl-5"

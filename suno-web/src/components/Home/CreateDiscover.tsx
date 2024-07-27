@@ -3,21 +3,21 @@ import React from 'react';
 export default function CreateDiscover() {
   return (
     <section className="full-w mt-16 h-full p-1 md:p-0">
-      <div className="min-h-[480px] flex xl:flex-nowrap flex-wrap p-1 xl:p-0 pb-0 relative overflow-hidden">
+      <div className="min-h-[480px] flex xl:flex-nowrap flex-wrap p-1 xl:p-0 pb-0 relative overflow-hidden xl:gap-[7rem]">
         <div
           id="first-half-section"
-          className="xl:max-w-[55%] justify-start w-full flex flex-col gap-8 p-2 sm:p-0 mt-4 relative"
+          className="xl:max-w-[55%] justify-start w-full flex flex-col gap-8 sm:p-0 mt-4 relative"
         >
           <span
             className="max-h-[280px] w-full
               bg-gradient-to-r from-[#0B9B76] to-[#0FC29A]
-              p-5 pr-[16%] rounded-[10px] xl:w-[90%]"
+              p-5 pr-[16%] xl:pr-[10%] 2xl:pr-[15%] rounded-l-[10px] xl:w-full"
           >
-            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-6xl text-white z-20">
+            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-[3.5rem] 2xl:text-7xl lg:leading-tight text-white z-20">
               Create and Discover Music on the Go
             </h2>
           </span>
-          <p className="text-lg text-start xl:max-w-[65%] pr-10 pb-10 overflow-hidden w-full h-full">
+          <p className="text-lg text-start xl:max-w-[70%] pb-10 overflow-hidden w-full h-full">
             Take your music experience anywhere with our mobile app. Available
             on both Google Play Store and Apple App Store, our app ensures you
             never miss a beat, whether you're creating new tracks or discovering
@@ -25,15 +25,15 @@ export default function CreateDiscover() {
           </p>
           <img
             src="create-discover.png"
-            className="absolute object-cover max-w-[395px] max-h-[565px] sm:h-[536px] lg:h-[570px]
-             -top-7 left-[410px] xl:left-[58%] 2xl:left-[500px] xl:block hidden"
+            className="absolute object-cover max-w-[395px] max-h-[565px] sm:h-[536px] lg:h-[570px] lg:h-[550px]
+             -top-7 xl:-top-8 left-[410px] xl:left-[70%] 2xl:left-[530px] xl:block hidden"
             alt=""
           />
         </div>
 
         <div
           id="second-half-section"
-          className="w-full xl:max-w-[45%] flex items-center max-h-[496px]
+          className="w-full xl:max-w-[40%] flex items-center max-h-[496px]
           justify-end xl:mt-0 sm:mt-10 mt-4 relative overflow-hidden"
         >
           <img
@@ -43,14 +43,14 @@ export default function CreateDiscover() {
             alt=""
           />
           <div
-            className="w-full flex flex-col justify-between items-end px-4 sm:px-0 sm:py-0 py-2
-              max-h-[370px] md:max-w-[70%] xl:max-w-full h-[370px]"
+            className="w-full flex flex-col justify-between items-end
+              max-h-[370px] md:max-w-[65%] lg:max-w-[60%] xl:max-w-[90%] h-[370px]"
           >
             <span
               className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[85%]
               w-full h-full items-center flex justify-center"
             >
-              <span className="flex items-center gap-1 lg:pr-8">
+              <span className="flex items-center gap-1">
                 <svg
                   width="40"
                   height="40"
@@ -213,7 +213,7 @@ export default function CreateDiscover() {
               className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[75%] w-[90%]
               sm:w-full h-full items-center flex justify-center"
             >
-              <span className="flex items-center gap-1 lg:pr-4">
+              <span className="flex items-center gap-1">
                 <svg
                   width="32"
                   height="32"
@@ -257,7 +257,7 @@ export default function CreateDiscover() {
               className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[65%] w-[80%]
               sm:w-full h-full items-center flex justify-center"
             >
-              <span className="flex items-center gap-1 lg:pr-4">
+              <span className="flex items-center gap-1">
                 <svg
                   width="32"
                   height="32"
@@ -301,7 +301,7 @@ export default function CreateDiscover() {
               className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[55%] w-[70%]
               sm:w-full h-full items-center flex justify-center mb-5"
             >
-              <span className="flex items-center gap-1 lg:pr-6">
+              <span className="flex items-center gap-1">
                 <svg
                   width="32"
                   height="32"
@@ -343,12 +343,8 @@ export default function CreateDiscover() {
           </div>
         </div>
       </div>
-      <div
-        className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] rounded-[10px]
-      flex items-center justify-center z-50
-      "
-      >
-        <div className="max- w-full flex flex-col sm:flex-row justify-evenly gap-4 items-center text-white py-7 px-4">
+      <div className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] rounded-[10px] flex items-center justify-center z-50">
+        <div className="w-full flex md:flex-row xs:flex-col sm:flex-col justify-center gap-10 items-center text-white py-7 px-4">
           <span className="max-w-[425px] flex gap-5 items-center">
             <h2 className="text-lg md:text-2xl">Download on The App Store</h2>
             <svg

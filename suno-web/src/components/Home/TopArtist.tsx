@@ -41,7 +41,7 @@ export default function TopArtist({ arr }: { arr: any }) {
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious />
+      <CarouselPrevious className="ml-2" />
       <CarouselNext />
     </Carousel>
   );

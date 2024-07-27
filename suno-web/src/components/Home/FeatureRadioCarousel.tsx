@@ -53,7 +53,7 @@ function RadioTitle() {
         </svg>
       </div>
       <div className="">
-        <h1 className="text-5xl sm:text-3xl md:text-4xl ml-5 text-white">Midnight Whispers</h1>
+        <h1 className="text-5xl xs:text-xl sm:text-3xl md:text-4xl ml-5 text-white">Midnight Whispers</h1>
       </div>
     </div>
   );
@@ -62,7 +62,7 @@ function RadioTitle() {
 function RadioSong() {
   return (
     <div className="p-6 h-full rounded bg-white flex justify-between flex-col md:flex-row w-full">
-      <section className="flex md:flex-row sm:flex-col gap-4">
+      <section className="flex md:flex-row xs:flex-col sm:flex-col gap-4">
         <div className="bg-gradient-to-r from-gray-500 to-gray-500 relative md:max-w-[120px] sm:max-w-full max-h-[88px] xl:h-[177px] sm:h-full w-full rounded">
           <img
             src={'card-1.png'}
@@ -156,7 +156,7 @@ function RadioSong() {
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="flex justify-between">
+          <span className="flex xs:flex-col justify-between">
             <h2 className="text-[#232323] text-[22px]">Whispers in the Wind</h2>
             <div className="flex gap-3">
               <button className="lg:flex items-center">
@@ -248,7 +248,7 @@ function RadioSong() {
           </span>
         </div>
       </section>
-      <div className="flex justify-between items-center relative p-5 sm:hidden md:block">
+      <div className="flex justify-between items-center relative p-5 xs:hidden sm:hidden md:block">
         <button
           className="bg-gradient-to-r max-w-10 max-h-10 w-10 h-10
                 from-[#24AFD4] via-[#3E41F1] to-[#E2335E] rounded-full

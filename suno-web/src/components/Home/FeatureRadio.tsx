@@ -5,7 +5,7 @@ export default function FeatureRadio() {
   return (
     <section className="w-full flex mt-14 h-full">
       <div className="lg:min-h-[520px] flex w-full justify-between items-center flex-col lg:flex-row lg:space-x-[5%]">
-        <div className="w-[30%] md:w-full sm:w-full">
+        <div className="w-[30%] md:w-full sm:w-full xs:w-full">
           <h2
             className="bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text texttransparent mt-1 text-5xl lg:text-5xl
             font-semibold text
@@ -52,7 +52,7 @@ export default function FeatureRadio() {
           </button>
         </div>
 
-        <div className="bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-[10px] max-w-[70%] lg:max-w-[70%] xl:max-w-[70%] md:max-w-full sm:max-w-full">
+        <div className="bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-[10px] max-w-[70%] lg:max-w-[70%] xl:max-w-[70%] md:max-w-full sm:max-w-full xs:max-w-full">
           <FeatureRadioCarousel />
         </div>
       </div>
