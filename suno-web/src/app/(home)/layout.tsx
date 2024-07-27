@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Navbar from '@/components/Home/Navbar';
+import MainNavbar from '@/components/common/nav/MainNavbar';
 import '@/app/globals.css';
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME} | home`,
@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <>
-      <Navbar />
+      <MainNavbar />
       {children}
     </>
   );

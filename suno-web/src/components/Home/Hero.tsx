@@ -1,12 +1,12 @@
 import React from 'react';
-import TopArtist from '@/components/Home/TopArtist';
-import SearchInputHero from './Home/SearchInputHero';
+import TopArtist from '@/components/home/TopArtist';
+import SearchSongs from '@/components/home/SearchSongs';
 
 export default function Hero() {
   return (
-    <section className="w-full max-h-[635px] h-full mt-14 md:mt-[100px] lg:mt-[140px]">
-      <div className="w-full h-full text-white bg--300">
-        <SearchInputHero />
+    <section className="w-full max-h-[635px] h-full xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14">
+      <div className="w-full h-full text-white">
+        <SearchSongs />
         <div
           id="meta-div"
           className="max-h-[599px] h-[520px] xl:h-[550px] 2xl:h-[590px] bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
