@@ -1,0 +1,45 @@
+import SideBar from '@/components/common/SideBar';
+import Footer from '@/components/common/BottomMusicPlayer';
+import DetailsBanner from '@/components/widgets/DetailsBanner';
+import { LightIcon, SongsIcon } from '@/components/ui/icons';
+import {
+  // ScrollContainerDiv,
+  MainContainerContentsDiv,
+  MainContainerDiv,
+} from '@/components/ui/wrappers';
+
+const PlaylistEmpty = () => {
+  return (
+    <>
+      <MainContainerDiv>
+        <SideBar />
+
+        <MainContainerContentsDiv variant="with-banner">
+          <DetailsBanner />
+          {/* content */}
+          <div className="ml-[2rem] w-[95%] grid justify-center items-center text-center relative top-40">
+            <p className="text-2xl font-light">
+              Start your playlist by creating a song or adding <br /> an
+              existing song from your Library.
+            </p>
+
+            <div className="flex gap-4 justify-center mt-5">
+              <button className="bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover text-white px-4 py-2 rounded flex items-center gap-1">
+                <LightIcon />
+                <span>Create</span>
+              </button>
+
+              <button className="bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover text-white px-4 py-2 rounded flex items-center gap-1">
+                <SongsIcon />
+                <span>Songs</span>
+              </button>
+            </div>
+          </div>
+        </MainContainerContentsDiv>
+        <Footer />
+      </MainContainerDiv>
+    </>
+  );
+};
+
+export default PlaylistEmpty;

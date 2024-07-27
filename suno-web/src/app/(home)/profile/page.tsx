@@ -16,7 +16,7 @@ const Profile = () => {
       <MainContainerDiv>
         <SideBar />
 
-        <MainContainerContentsDiv className="p-0 pt-0">
+        <MainContainerContentsDiv variant="with-banner">
           <Banner />
           {/* content */}
           <div
