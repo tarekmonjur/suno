@@ -3,7 +3,7 @@ import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/ui/icons';
-// import Card from '@/components/widgets/Card';
+import MusicSection from '@/components/common/MusicSection';
 import {
   // ScrollContainerDiv,
   MainContainerContentsDiv,
@@ -16,7 +16,7 @@ const Profile = () => {
       <MainContainerDiv>
         <SideBar />
 
-        <MainContainerContentsDiv>
+        <MainContainerContentsDiv className="p-0 pt-0">
           <Banner />
           {/* content */}
           <div
@@ -56,18 +56,24 @@ const Profile = () => {
               <Card variant="profile-playlist" />
             </div>
 
-            <div className="flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]">
-              <h3 className="font-medium text-3xl">Songs</h3>
-              <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
-                <span>
-                  <SortByIcon />
-                </span>
-                <span>Sort By</span>
-                <select className="p-2 border border-gray-300 rounded-lg">
-                  <option>Latest</option>
-                  <option>Popular</option>
-                </select>
+            <div className="ml-[2rem] w-[95%]">
+              <div className="flex justify-between mt-8 mb-3">
+                <h3 className="font-medium text-3xl">Songs</h3>
+                <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
+                  <span>
+                    <SortByIcon />
+                  </span>
+                  <span>Sort By</span>
+                  <select className="p-2 border border-gray-300 rounded-lg">
+                    <option>Latest</option>
+                    <option>Popular</option>
+                  </select>
+                </div>
               </div>
+
+              <MusicSection variant="popular" />
+              <MusicSection variant="popular" />
+              <MusicSection variant="popular" />
             </div>
           </div>
         </MainContainerContentsDiv>

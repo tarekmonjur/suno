@@ -2,7 +2,7 @@ import React from 'react';
 import { EditIcon, LikeIcon, PlayIcon } from '../ui/icons';
 
 interface IMusicSectionProps {
-  variant: string;
+  variant?: string;
   isEdit?: boolean;
 }
 
@@ -55,7 +55,7 @@ const MusicCard = ({ isEdit = false }) => {
   return (
     <div className="lg:h-[105px] bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-lg shadow-md p-4 flex items-center">
       <img
-        src="texture-treble-clef-dark-background-isolated-generative-ai.png"
+        src="/assets/img/musicLyrics.jpeg"
         alt="cover"
         className="w-12 h-12 rounded"
       />
