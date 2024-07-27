@@ -6,7 +6,7 @@ export default function Footer() {
     <section className="w-full flex bg-white justify-center pt-20 pb-32">
       <footer className="w-full flex lg:flex-row flex-col xs:ml-3 xs:mr-3 mt-2 h-full sm:w-[480px] md:w-[768px] lg:w-[80%] xl:w-[80%] 2xl:w-[1440px]">
         <div className="w-full flex lg:flex-row flex-col">
-          <section className="flex flex-col w-full lg:w-[50%] justify-center items-center gap-6 lg:gap-3 text-center lg:text-start">
+          <section className="flex flex-col w-full lg:w-[50%] justify-center items-center gap-6 lg:gap-3 text-center lg:text-start sm:pb-10 xs:pb-10">
             <h1 className="text-2xl w-full font-medium">
               Subscribe to Our Newsletter
             </h1>
