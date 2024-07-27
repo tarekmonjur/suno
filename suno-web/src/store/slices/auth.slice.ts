@@ -2,7 +2,7 @@
 
 import { createSelector, createSlice } from '@reduxjs/toolkit';
 import { IAuthSliceState, IAuthUser, IUnsafeObject } from '@/shared/types';
-import { TAppState } from '@/store';
+import { TAppState, useAppDispatch } from '@/store';
 import {
   authSignin,
   authSignout,
@@ -11,6 +11,7 @@ import {
   authProviderSignup,
   authSendForgotPasswordEmail,
   setAuthTokenToCookie,
+  removeAuthTokenFromCookie,
 } from '@/store/actions';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
@@ -154,7 +155,8 @@ export function prepareAuthResponse(userRecord: IUnsafeObject<any>): IAuthUser {
     email: userRecord?.email,
     photoUrl: userRecord?.picture ?? userRecord?.photoURL,
     emailVerified: userRecord?.email_verified ?? userRecord?.emailVerified,
-    tokenExpireAt: userRecord?.exp,
+    tokenExpireAt:
+      userRecord?.exp ?? userRecord?.stsTokenManager?.expirationTime,
     accessToken: userRecord?.customToken ?? userRecord?.accessToken,
   };
 }
@@ -171,16 +173,15 @@ export const authResultSelector = createSelector(
 );
 
 export const authUserSelector = createSelector(authState, (auth) => {
-  let currentUser = auth.user || FirebaseClient.auth.currentUser;
+  const currentUser = (auth.user ||
+    FirebaseClient.auth.currentUser) as IUnsafeObject;
 
-  FirebaseClient.auth.onAuthStateChanged(async (user) => {
-    console.log('stateUser', user);
-    if (user) {
-      currentUser = { ...currentUser, ...user };
-      setAuthTokenToCookie(await user.getIdToken());
-      AuthSlice.actions.updateUser(prepareAuthResponse(user));
+  FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+    if (authUser?.uid) {
+      const result = prepareAuthResponse(authUser);
+      setAuthTokenToCookie(result?.accessToken);
     } else {
-      AuthSlice.actions.updateUser(null);
+      removeAuthTokenFromCookie();
       return useRouter().push('/signin');
     }
   });
@@ -189,19 +190,25 @@ export const authUserSelector = createSelector(authState, (auth) => {
 });
 
 export function useFirebaseAuthUser() {
-  const [user, setUser] = useState<any>(null);
+  const [authState, setAuthState] = useState<any>({
+    data: null,
+    loading: true,
+  });
   const router = useRouter();
+  const dispatch = useAppDispatch();
 
   const authRedirect = useCallback(() => {
     FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
-      console.log('authUser', authUser);
-      if (authUser) {
-        setAuthTokenToCookie(await authUser.getIdToken());
-        const result = prepareAuthResponse(authUser);
-        setUser(result);
-        AuthSlice.actions.updateUser(result);
+      if (authUser?.uid) {
+        const token = await authUser.getIdToken();
+        setAuthTokenToCookie(token);
+        const result = prepareAuthResponse({ ...authUser, accessToken: token });
+        setAuthState({ data: result, loading: false });
+        dispatch(AuthSlice.actions.updateUser(result));
       } else {
-        AuthSlice.actions.updateUser(null);
+        removeAuthTokenFromCookie();
+        setAuthState({ data: null, loading: false });
+        dispatch(AuthSlice.actions.updateUser(null));
         return router.push('/signin');
       }
     });
@@ -211,7 +218,7 @@ export function useFirebaseAuthUser() {
     authRedirect();
   }, []);
 
-  return user;
+  return authState;
 }
 
 export const accessTokenSelector = createSelector(

@@ -18,7 +18,7 @@ export interface IUserSubscription {
   jobsRemain?: number;
 }
 
-export interface IUserUses {
+export interface IUsage {
   creditsUse: number;
   songsUse: number;
   jobsUse: number;
@@ -35,6 +35,6 @@ export interface IUserProfile {
   isVerified?: boolean;
   createdAt?: string | number;
   subscription?: IUserSubscription;
-  uses?: IUserUses;
+  usage?: IUsage;
   sunoAccountID?: string;
 }

@@ -15,6 +15,8 @@
     "jsx": "preserve",
     "incremental": true,
     "noImplicitAny": true,
+    "declaration": true,
+    "declarationMap": true,
     "plugins": [
       {
         "name": "next"
@@ -26,6 +28,6 @@
       "@shared/*": ["./src/shared/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/middleware.ts", "src/middleware.ts"],
   "exclude": ["node_modules"]
 }

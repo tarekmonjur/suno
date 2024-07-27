@@ -9,5 +9,44 @@ components:
     SigninParameter:
       in: header
       name: x-provider-token
-      description: This is required for provider registration. Please provide either a token or a request body to sign-in.  
+      description: This is required for provider registration. Please provide either a token or a request body to sign-in.
+
+    SunoSyncParameter:
+      in: query
+      name: sync
+      description: Use this query params for sync the suno account.
+      schema:
+        type: string
+        enum: [default, others]
+        default: ''
+
+    SecretParameter:
+      in: header
+      name: x-secret-token
+      description: Use application secret token to access internal endpoint.
+      required: true
+
+    ProductParameter:
+      in: path
+      name: product_id
+      description: Use product id to get specific product.
+      required: true
+
+    UsersProfileParameter:
+      in: query
+      name: user_profile_name
+      description: Use user profile name to get profile.
+
+    PlaylistParameter:
+      in: path
+      name: playlist_id
+      description: Use playlist id to get specific playlist.
+      required: true  
+
+    SongParameter:
+      in: path
+      name: song_id
+      description: Use song id to get specific song.
+      required: true     
+           
 

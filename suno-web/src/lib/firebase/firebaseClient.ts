@@ -1,6 +1,5 @@
 'use client';
 
-// import * as firebase from 'firebase/app';
 import { initializeApp, getApps } from 'firebase/app';
 import {
   getAuth,

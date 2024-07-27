@@ -1,5 +1,11 @@
 import { z } from 'zod';
-import { TSingUp, IValidation, IApiResError, TSingIn, IUnsafeObject } from '@/shared/types';
+import {
+  TSingUp,
+  IValidation,
+  IApiResError,
+  TSingIn,
+  IUnsafeObject,
+} from '@/shared/types';
 import { createEmailSchema, createStringSchema } from './messages.validation';
 import { ValidationError } from './error.validation';
 

@@ -1,5 +1,5 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUserProfile } from '@/shared/types';
+import { IUnsafeObject, IUserProfile } from '@/shared/types';
 
 export async function updateProfile(profileInfo: IUserProfile) {
   const firebase = FirebaseAdmin.init();
@@ -9,10 +9,23 @@ export async function updateProfile(profileInfo: IUserProfile) {
       .collection('profiles')
       .doc(profileInfo?.uid)
       .set(profileInfo, { merge: true });
-    console.log(result);
     return result;
   } catch (error) {
-    console.error('Profile update error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile update error:', message);
+    throw error;
+  }
+}
+
+export async function getProfile(uid: string) {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const result = await firestore.collection('profiles').doc(uid).get();
+    return result.data();
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile update error:', message);
     throw error;
   }
 }
@@ -42,7 +55,8 @@ export async function updateSubscriptionAndUses(profileInfo: IUserProfile) {
       return result;
     }
   } catch (error) {
-    console.error('Profile update error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile update error:', message);
     throw error;
   }
 }

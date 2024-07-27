@@ -1,6 +1,7 @@
-import { FirebaseAdmin, FirebaseClient } from '@/lib/firebase';
-import * as usersService from '@api/users/user.service';
+import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
+import * as usersService from '@api/user/user.service';
 import StripeService from '@/lib/stripe/stripe';
+import { assignUserToSunoAccount } from '@/lib/suno/account';
 import {
   IAdditionalClaims,
   IAuthUser,
@@ -22,7 +23,8 @@ export async function createUser(payload: TSingUp) {
     });
     return userRecord;
   } catch (error) {
-    console.error('Create user error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Create user error:', message);
     throw error;
   }
 }
@@ -33,7 +35,8 @@ export async function verifyAuthToken(authToken: string) {
     const result = await firebase.getAuth().verifyIdToken(authToken);
     return result;
   } catch (error) {
-    console.error('Token verify error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Token verify error:', message);
     throw error;
   }
 }
@@ -84,40 +87,43 @@ export async function authPreProcess(providerToken: string) {
 export async function authPostProcess(userProfile: IUserProfile) {
   try {
     const stripe = StripeService.init();
-    // const customer = await stripe.createCustomer({
-    //   name: userProfile?.displayName || '',
-    //   email: userProfile.email || '',
-    //   metadata: {
-    //     uid: userProfile?.uid,
-    //   },
-    // });
-    // userProfile.stripeCustomerId = customer?.id;
-    userProfile.stripeCustomerId = '';
+    const customer = await stripe.createCustomer({
+      name: userProfile?.displayName || '',
+      email: userProfile.email || '',
+      metadata: {
+        uid: userProfile?.uid,
+      },
+    });
+    userProfile.stripeCustomerId = customer?.id;
     const subPlan = await stripe.getFreePlanDetails();
     userProfile.subscription = subPlan;
-    userProfile.uses = {
+    userProfile.usage = {
       creditsUse: 0,
       songsUse: 0,
       jobsUse: 0,
     };
+    const sunoAccount = await assignUserToSunoAccount(userProfile.uid);
+    userProfile.sunoAccountID = sunoAccount?.account_id;
     await usersService.updateProfile(userProfile);
     return userProfile;
   } catch (error) {
-    console.error('Auth post process error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Auth post process error:', message);
     throw error;
   }
 }
 
 export async function signinWithCredentials(credentials: any) {
   try {
-    const result = await FirebaseClient.signInWithEmailAndPassword(
-      FirebaseClient.auth,
+    const result = await FirebaseServerClient.signInWithEmailAndPassword(
+      FirebaseServerClient.auth,
       credentials.email,
       credentials.password,
     );
     return result;
   } catch (error) {
-    console.error('Signin credentials error:', error);
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Signin credentials error:', message);
     throw error;
   }
 }

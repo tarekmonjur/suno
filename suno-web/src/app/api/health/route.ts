@@ -6,6 +6,8 @@ import { PrepareApiResponse } from '@/shared/utils';
  *  get:
  *    description: Application health check endpoint
  *    summary: health check
+ *    tags:
+ *      - Default
  *    responses:
  *      200:
  *        description: health response
