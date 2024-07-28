@@ -158,7 +158,7 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                   </div>
                 </div>
                 <div className="max-w-sm mx-auto">
-                  <div className="flex flex-col mt-[10rem] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
+                  <div className="flex flex-col mt-[10rem] lg:mt-[50%] xl:mt-[10rem] 2xl:mt-[15rem] items-center text-white h-full p-4 text-center font-poppins ">
                     <p className="text-xl xl:text-xl 2xl:text-3xl ">
                       Late Night Grooves
                     </p>
