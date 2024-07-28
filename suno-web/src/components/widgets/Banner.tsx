@@ -46,7 +46,7 @@ const Banner: React.FC = () => {
               </svg>
             </div>
           </div>
-          <p className="text-lg xs:text-xs sm:text-sm md:text-sm font-normal mt-1 md:text-justify lg:text-start">
+          <p className="w-[350px] text-lg xs:text-xs sm:text-sm md:text-sm font-light mt-1 md:text-justify lg:text-start">
             A music enthusiast and songwriter blending rock
             and electronic genres
           </p>
