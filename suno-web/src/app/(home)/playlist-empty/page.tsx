@@ -1,7 +1,7 @@
 import SideBar from '@/components/common/SideBar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
-import { LightIcon, SongsIcon } from '@/components/ui/icons';
+import { LightIcon, SongsIcon } from '@/components/common/Icons';
 import {
   // ScrollContainerDiv,
   MainContainerContentsDiv,

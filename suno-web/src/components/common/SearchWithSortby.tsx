@@ -5,8 +5,9 @@ import {
   SearchIcon,
   SearchCrossIcon,
   SortByIcon,
-} from '@/components/ui/icons';
-import { GlobeIcon, LikeIcon } from '@/components/common';
+  GlobeIcon,
+  LikeIcon,
+} from '@/components/common/Icons';
 
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
@@ -67,7 +68,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
           </button>
 
           <button className="flex items-center border-gray-300 border rounded-lg text-gray-500 p-2 gap-1">
-            <LikeIcon color='#868686' />
+            <LikeIcon color="#868686" />
             Liked
           </button>
         </div>
