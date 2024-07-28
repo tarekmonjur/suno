@@ -27,7 +27,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center mb-2 mx-4 md:ml-0 md:h-[40px]">
+    <div className="flex flex-col md:flex-row justify-between items-center mb-4 mx-4 md:ml-0 md:h-[40px]">
       <div className="relative w-full md:w-1/2 mb-4 md:mb-0">
         <input
           type="text"
