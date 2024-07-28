@@ -1,10 +1,16 @@
 'use client';
 
+interface IIcon {
+  gradient?: boolean;
+  size?: number;
+  color?: string;
+}
+
 export const HomeIcon = ({
   gradient = false,
   size = 28,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -61,7 +67,7 @@ export const CreateIcon = ({
   gradient = false,
   size = 30,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -214,7 +220,7 @@ export const LibraryIcon = ({
   gradient = false,
   size = 28,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -311,7 +317,7 @@ export const ExploreIcon = ({
   gradient = false,
   size = 30,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -417,10 +423,7 @@ export const TriangleIcon = () => {
   );
 };
 
-export const ProfileIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const ProfileIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -445,10 +448,7 @@ export const ProfileIcon = ({
   );
 };
 
-export const NotificationIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const NotificationIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -480,10 +480,7 @@ export const NotificationIcon = ({
   );
 };
 
-export const PrivacyIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const PrivacyIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -515,10 +512,7 @@ export const PrivacyIcon = ({
   );
 };
 
-export const SubscriptionIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const SubscriptionIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -542,10 +536,7 @@ export const SubscriptionIcon = ({
   );
 };
 
-export const BarIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const BarIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -561,10 +552,7 @@ export const BarIcon = ({
   );
 };
 
-export const CrossIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const CrossIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -584,6 +572,222 @@ export const CrossIcon = ({
         d="M22.75 12C22.75 6.47715 18.2728 2 12.75 2C7.22715 2 2.75 6.47715 2.75 12C2.75 17.5228 7.22715 22 12.75 22C18.2728 22 22.75 17.5228 22.75 12Z"
         stroke={color}
         stroke-width="1.5"
+      />
+    </svg>
+  );
+};
+
+export const PlayRoundIcon = ({ color = 'white', size = 30 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 29 29"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M14.4998 26.5834C21.1733 26.5834 26.5832 21.1735 26.5832 14.5C26.5832 7.82658 21.1733 2.41669 14.4998 2.41669C7.8264 2.41669 2.4165 7.82658 2.4165 14.5C2.4165 21.1735 7.8264 26.5834 14.4998 26.5834Z"
+        stroke={color}
+        stroke-width="2"
+      />
+      <path
+        d="M18.6723 14.977C18.4893 15.7343 17.6242 16.2695 15.8941 17.3398C14.2216 18.3744 13.3854 18.8918 12.7114 18.6838C12.4327 18.5978 12.179 18.4346 11.9742 18.2096C11.479 17.6656 11.479 16.6103 11.479 14.5C11.479 12.3896 11.479 11.3344 11.9742 10.7903C12.179 10.5654 12.4327 10.4021 12.7114 10.3162C13.3854 10.1082 14.2216 10.6255 15.8941 11.6602C17.6242 12.7305 18.4893 13.2657 18.6723 14.0229C18.7479 14.3355 18.7479 14.6644 18.6723 14.977Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const PlayIcon = ({ color = 'white', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M18.8906 12.8461C18.5371 14.1891 16.8667 15.1381 13.5257 17.0362C10.296 18.871 8.6812 19.7885 7.37983 19.4197C6.8418 19.2672 6.35159 18.9777 5.95624 18.5788C5 17.614 5 15.7427 5 12.0001C5 8.25746 5 6.38616 5.95624 5.42138C6.35159 5.02251 6.8418 4.73294 7.37983 4.58048C8.6812 4.21171 10.296 5.12913 13.5257 6.96399C16.8667 8.86203 18.5371 9.81106 18.8906 11.1541C19.0365 11.7085 19.0365 12.2917 18.8906 12.8461Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const OptionIcon = ({ color = 'white', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height="5"
+      viewBox="0 0 24 5"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <ellipse cx="2.6087" cy="2.5" rx="2.6087" ry="2.5" fill={color} />
+      <ellipse cx="11.9998" cy="2.5" rx="2.6087" ry="2.5" fill={color} />
+      <ellipse cx="21.3914" cy="2.5" rx="2.6087" ry="2.5" fill={color} />
+    </svg>
+  );
+};
+
+export const LikeIcon = ({ color = '#232323', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M2 12.5001C2 11.3955 2.89543 10.5001 4 10.5001C5.65685 10.5001 7 11.8432 7 13.5001L7 17.5001C7 19.157 5.65685 20.5001 4 20.5001C2.89543 20.5001 2 19.6047 2 18.5001L2 12.5001Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.4787 7.80632L15.2124 8.6664C14.9942 9.37117 14.8851 9.72355 14.969 10.0019C15.0369 10.227 15.1859 10.4211 15.389 10.5488C15.64 10.7066 16.0197 10.7066 16.7791 10.7066L17.1831 10.7066C19.7532 10.7066 21.0382 10.7066 21.6452 11.4674C21.7145 11.5543 21.7762 11.6468 21.8296 11.7438C22.2965 12.5922 21.7657 13.7352 20.704 16.0212C19.7297 18.119 19.2425 19.1679 18.338 19.7853C18.2505 19.845 18.1605 19.9014 18.0683 19.9542C17.116 20.5001 15.9362 20.5001 13.5764 20.5001L13.0646 20.5001C10.2057 20.5001 8.77628 20.5001 7.88814 19.6396C7 18.779 7 17.394 7 14.624L7 13.6504C7 12.1947 7 11.4669 7.25834 10.8007C7.51668 10.1345 8.01135 9.5867 9.00069 8.49118L13.0921 3.96062C13.1947 3.847 13.246 3.79018 13.2913 3.75081C13.7135 3.38334 14.3652 3.4247 14.7344 3.84241C14.774 3.88716 14.8172 3.94997 14.9036 4.0756C15.0388 4.27211 15.1064 4.37037 15.1654 4.46771C15.6928 5.33919 15.8524 6.37442 15.6108 7.35721C15.5838 7.46698 15.5488 7.58016 15.4787 7.80632Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const SharedIcon = ({ color = '#232323', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M11.1002 3.00006C7.45057 3.00663 5.53942 3.09623 4.31806 4.3176C3 5.63565 3 7.75704 3 11.9998C3 16.2426 3 18.364 4.31806 19.682C5.63611 21.0001 7.7575 21.0001 12.0003 21.0001C16.243 21.0001 18.3644 21.0001 19.6825 19.682C20.9038 18.4607 20.9934 16.5495 21 12.8999"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M20.9995 6.02511L20 6.02258C16.2634 6.01313 14.3951 6.0084 13.0817 6.95247C12.6452 7.2662 12.2622 7.64826 11.9474 8.08394C11 9.39497 11 11.2633 11 14.9999M20.9995 6.02511C21.0062 5.86248 20.9481 5.69887 20.8251 5.55315C20.0599 4.64668 18.0711 2.99982 18.0711 2.99982M20.9995 6.02511C20.9934 6.17093 20.9352 6.31597 20.8249 6.44663C20.0596 7.35292 18.0711 8.99982 18.0711 8.99982"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+export const ClockIcon = ({ color = 'white', size = 16 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <g clip-path="url(#clip0_775_930)">
+        <path
+          d="M7.99967 14.6666C11.6816 14.6666 14.6663 11.6818 14.6663 7.99992C14.6663 4.31802 11.6816 1.33325 7.99967 1.33325C4.31778 1.33325 1.33301 4.31802 1.33301 7.99992C1.33301 11.6818 4.31778 14.6666 7.99967 14.6666Z"
+          stroke={color}
+          stroke-width="1.5"
+        />
+        <path
+          d="M8 5.33325V7.99992L9.33333 9.33325"
+          stroke={color}
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </g>
+      <defs>
+        <clipPath id="clip0_775_930">
+          <rect width={size} height={size} fill={color} />
+        </clipPath>
+      </defs>
+    </svg>
+  );
+};
+
+export const PlaySongIcon = ({ color, size = 40 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="20" cy="20" r="20" fill="white" />
+      <path
+        d="M26.8906 20.846C26.5371 22.189 24.8667 23.138 21.5257 25.0361C18.296 26.8709 16.6812 27.7884 15.3798 27.4196C14.8418 27.2671 14.3516 26.9776 13.9562 26.5787C13 25.6139 13 23.7426 13 20C13 16.2574 13 14.3861 13.9562 13.4213C14.3516 13.0225 14.8418 12.7329 15.3798 12.5804C16.6812 12.2117 18.296 13.1291 21.5257 14.9639C24.8667 16.862 26.5371 17.811 26.8906 19.154C27.0365 19.7084 27.0365 20.2916 26.8906 20.846Z"
+        stroke={color ?? 'url(#paint0_linear_775_864)'}
+        stroke-width="2"
+        stroke-linejoin="round"
+      />
+      <defs>
+        <linearGradient
+          id={color ?? 'paint0_linear_775_864'}
+          x1="16.4079"
+          y1="27.5"
+          x2="16.4079"
+          y2="12.5"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#E2335E" />
+          <stop offset="1" stop-color="#FF99B2" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+};
+
+export const GlobeIcon = ({ color = '#868686', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+        stroke={color}
+        stroke-width="1.5"
+      />
+      <path
+        d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M21 15H3"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M21 9H3"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
       />
     </svg>
   );

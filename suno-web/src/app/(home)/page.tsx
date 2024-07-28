@@ -8,6 +8,7 @@ import SunoFeature from '@/components/home/SunoFeature';
 import TopPlaylist from '@/components/home/TopPlaylist';
 import TrendingNow from '@/components/home/TrendingNow';
 import { Metadata } from 'next/types';
+import { HomeWrapper } from '@/components/wrapper';
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME} | home`,
@@ -17,18 +18,16 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <div className="w-full flex justify-center gap-2 bg-[#F5F5F5]">
-        <div className="xs:ml-3 xs:mr-3 h-full xs:w-[380px] sm:w-[480px] md:w-[768px] lg:w-[80%] xl:w-[80%] 2xl:w-[1440px] flex flex-col pb-20 z-30 mt-[90px]">
-          <Hero />
-          <SunoFeature />
-          <TrendingNow />
-          <BrowsCat />
-          <TopPlaylist />
-          <FeatureRadio />
-          <CreateSong />
-          <CreateDiscover />
-        </div>
-      </div>
+      <HomeWrapper className="z-30">
+        <Hero />
+        <SunoFeature />
+        <TrendingNow />
+        <BrowsCat />
+        <TopPlaylist />
+        <FeatureRadio />
+        <CreateSong />
+        <CreateDiscover />
+      </HomeWrapper>
       <Footer />
     </>
   );

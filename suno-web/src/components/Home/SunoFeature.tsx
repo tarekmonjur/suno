@@ -3,7 +3,7 @@ import SunoFeaturedCard from './SunoFeaturedCard';
 
 export default function SunoFeature() {
   return (
-    <section className="w-full xs:mt-16 sm:mt-20 md:mt-36">
+    <section className="w-full xs:mt-16 sm:mt-16 md:mt-24 lg:mt-24 xl:mt-36 2xl:mt-48">
       <div className="w-full h-full">
         <div className="flex xs:justify-center">
           <div className="w-full flex items-center justify-between xs:w-[380px] sm:w-[100%] md:w-[100%] lg:w-[100%] xl:w-[100%] relative h-[36px]">
