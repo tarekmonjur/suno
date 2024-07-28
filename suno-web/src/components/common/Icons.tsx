@@ -1,10 +1,16 @@
 'use client';
 
+interface IIcon {
+  gradient?: boolean;
+  size?: number;
+  color?: string;
+}
+
 export const HomeIcon = ({
   gradient = false,
   size = 28,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -61,7 +67,7 @@ export const CreateIcon = ({
   gradient = false,
   size = 30,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -214,7 +220,7 @@ export const LibraryIcon = ({
   gradient = false,
   size = 28,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -311,7 +317,7 @@ export const ExploreIcon = ({
   gradient = false,
   size = 30,
   color = '#232323',
-}: Record<string, any>) => {
+}: IIcon) => {
   return (
     <svg
       width={size}
@@ -417,10 +423,7 @@ export const TriangleIcon = () => {
   );
 };
 
-export const ProfileIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const ProfileIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -445,10 +448,7 @@ export const ProfileIcon = ({
   );
 };
 
-export const NotificationIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const NotificationIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -480,10 +480,7 @@ export const NotificationIcon = ({
   );
 };
 
-export const PrivacyIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const PrivacyIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -515,10 +512,7 @@ export const PrivacyIcon = ({
   );
 };
 
-export const SubscriptionIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const SubscriptionIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -542,10 +536,7 @@ export const SubscriptionIcon = ({
   );
 };
 
-export const BarIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const BarIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -561,10 +552,7 @@ export const BarIcon = ({
   );
 };
 
-export const CrossIcon = ({
-  color = '#141B34',
-  size = 30,
-}: Record<string, any>) => {
+export const CrossIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -589,10 +577,7 @@ export const CrossIcon = ({
   );
 };
 
-export const PlayRoundIcon = ({
-  color = 'white',
-  size = 30,
-}: Record<string, any>) => {
+export const PlayRoundIcon = ({ color = 'white', size = 30 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -616,10 +601,7 @@ export const PlayRoundIcon = ({
   );
 };
 
-export const PlayIcon = ({
-  color = 'white',
-  size = 24,
-}: Record<string, any>) => {
+export const PlayIcon = ({ color = 'white', size = 24 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -638,10 +620,7 @@ export const PlayIcon = ({
   );
 };
 
-export const OptionIcon = ({
-  color = 'white',
-  size = 24,
-}: Record<string, any>) => {
+export const OptionIcon = ({ color = 'white', size = 24 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -657,10 +636,7 @@ export const OptionIcon = ({
   );
 };
 
-export const LikeIcon = ({
-  color = '#232323',
-  size = 24,
-}: Record<string, any>) => {
+export const LikeIcon = ({ color = '#232323', size = 24 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -687,10 +663,7 @@ export const LikeIcon = ({
   );
 };
 
-export const SharedIcon = ({
-  color = '#232323',
-  size = 24,
-}: Record<string, any>) => {
+export const SharedIcon = ({ color = '#232323', size = 24 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -717,10 +690,7 @@ export const SharedIcon = ({
   );
 };
 
-export const ClockIcon = ({
-  color = 'white',
-  size = 16,
-}: Record<string, any>) => {
+export const ClockIcon = ({ color = 'white', size = 16 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -752,7 +722,7 @@ export const ClockIcon = ({
   );
 };
 
-export const PlaySongIcon = ({ color, size = 40 }: Record<string, any>) => {
+export const PlaySongIcon = ({ color, size = 40 }: IIcon) => {
   return (
     <svg
       width={size}
@@ -781,6 +751,44 @@ export const PlaySongIcon = ({ color, size = 40 }: Record<string, any>) => {
           <stop offset="1" stop-color="#FF99B2" />
         </linearGradient>
       </defs>
+    </svg>
+  );
+};
+
+export const GlobeIcon = ({ color = '#868686', size = 24 }: IIcon) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+        stroke={color}
+        stroke-width="1.5"
+      />
+      <path
+        d="M8 12C8 18 12 22 12 22C12 22 16 18 16 12C16 6 12 2 12 2C12 2 8 6 8 12Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M21 15H3"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M21 9H3"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
     </svg>
   );
 };

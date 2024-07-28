@@ -9,7 +9,7 @@ import { HomeWrapper } from '@/components/wrapper';
 const Playlist = () => {
   return (
     <>
-      <HomeWrapper>
+      <HomeWrapper className="xs:h-[calc(100vh-100px)] sm:h-[calc(100vh-100px)] md:h-[calc(100vh-100px)]">
         <SearchSongs className="xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14" />
         <ScrollContainerDiv variant="search" className="pb-10">
           <SongCard variant="search" />
