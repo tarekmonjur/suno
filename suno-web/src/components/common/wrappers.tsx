@@ -55,6 +55,9 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     case 'SEARCH':
       gridClasses = 'grid grid-cols-1 pr-3';
       break;
+    case 'SEARCH':
+      gridClasses = 'grid grid-cols-1 pr-3';
+      break;
 
     default:
       gridClasses = ``;
