@@ -6,7 +6,7 @@ import { SortByIcon } from '@/components/ui/icons';
 import MusicSection from '@/components/common/MusicSection';
 import {
   MainContainerContentsDiv,
-  MainContainerDiv
+  MainContainerDiv,
 } from '@/components/ui/wrappers';
 
 const Profile = () => {
@@ -16,7 +16,7 @@ const Profile = () => {
         <SideBar />
 
         <MainContainerContentsDiv variant="with-banner">
-        <Banner />
+          <Banner />
           {/* content */}
           <div
             className="scroll-vertical overflow-y-auto"
@@ -78,7 +78,6 @@ const Profile = () => {
         </MainContainerContentsDiv>
         <Footer />
       </MainContainerDiv>
-
     </>
   );
 };
