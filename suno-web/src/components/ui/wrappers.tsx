@@ -23,7 +23,7 @@ interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
-  variant?: 'playlist' | 'musicsection' | 'following' | 'with-banner';
+  variant?: 'playlist' | 'musicsection' | 'following' | 'with-banner' | 'search';
 }
 
 /**
@@ -50,6 +50,9 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     case 'MUSICSECTIONS':
     case 'MUSICSECTION':
       gridClasses = 'grid grid-cols-1 gap-6';
+      break;
+    case 'SEARCH':
+      gridClasses = 'grid grid-cols-1 pr-3';
       break;
 
     default:
