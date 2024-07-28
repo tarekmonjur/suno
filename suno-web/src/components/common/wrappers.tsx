@@ -98,7 +98,7 @@ export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
   if (props?.variant?.toUpperCase() === 'WITH-BANNER') {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] xs:pt-[40px] ${props.className ?? ''}`}
+        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] ${props.className ?? ''}`}
       >
         {props.children}
       </main>
