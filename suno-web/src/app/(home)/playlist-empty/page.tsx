@@ -6,7 +6,7 @@ import {
   // ScrollContainerDiv,
   MainContainerContentsDiv,
   MainContainerDiv,
-} from '@/components/ui/wrappers';
+} from '@/components/common/wrappers';
 
 const PlaylistEmpty = () => {
   return (

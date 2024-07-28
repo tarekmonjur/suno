@@ -7,7 +7,7 @@ import {
   MainContainerContentsDiv,
   MainContainerDiv,
   ScrollContainerDiv,
-} from '@/components/ui/wrappers';
+} from '@/components/common/wrappers';
 
 const CreateSection = (): React.ReactElement => {
   return (

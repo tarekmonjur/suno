@@ -7,7 +7,7 @@ import {
   AddFollowerIcon,
   AddPlaylistIcon,
   SubsFollowingsIcon,
-} from '@/components/ui/icons';
+} from '@/components/common/Icons';
 
 interface IPlaylistCardProps {
   variant: string;

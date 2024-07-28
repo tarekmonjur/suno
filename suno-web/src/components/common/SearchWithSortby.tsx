@@ -3,7 +3,7 @@
 import { useState, ChangeEvent } from 'react';
 import {
   SearchIcon,
-  CrossIcon,
+  SearchCrossIcon,
   SortByIcon,
 } from '@/components/ui/icons';
 import { GlobeIcon, LikeIcon } from '@/components/common';
@@ -41,7 +41,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
             className="absolute right-4 top-0 h-full flex items-center cursor-pointer"
             onClick={handleClearSearch}
           >
-            <CrossIcon />
+            <SearchCrossIcon />
           </div>
         )}
       </div>
