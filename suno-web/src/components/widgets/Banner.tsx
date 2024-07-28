@@ -64,7 +64,7 @@ const Banner: React.FC = () => {
           </div>
 
           <div className="flex justify-center items-center gap-1">
-            <LikeIcon width={20} height={20} />
+            <LikeIcon size={20} color={'white'} />
             <span className="text-sm">23282</span>
           </div>
         </div>
