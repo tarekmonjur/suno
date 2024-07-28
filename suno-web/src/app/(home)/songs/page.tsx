@@ -2,7 +2,7 @@ import {
   ScrollContainerDiv,
   MainContainerContentsDiv,
   MainContainerDiv,
-} from '@/components/ui/wrappers';
+} from '@/components/common/wrappers';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
 import Card from '@/components/widgets/Card';
 import MusicSection from '@/components/common/MusicSection';

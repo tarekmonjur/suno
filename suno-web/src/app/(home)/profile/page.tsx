@@ -2,12 +2,12 @@ import SideBar from '@/components/common/SideBar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
-import { SortByIcon } from '@/components/ui/icons';
+import { SortByIcon } from '@/components/common/Icons';
 import MusicSection from '@/components/common/MusicSection';
 import {
   MainContainerContentsDiv,
   MainContainerDiv,
-} from '@/components/ui/wrappers';
+} from '@/components/common/wrappers';
 
 const Profile = () => {
   return (

@@ -7,7 +7,7 @@ import {
   ScrollContainerDiv,
   MainContainerContentsDiv,
   MainContainerDiv,
-} from '@/components/ui/wrappers';
+} from '@/components/common/wrappers';
 import MusicSection from '@/components/common/MusicSection';
 
 const Playlist = () => {
