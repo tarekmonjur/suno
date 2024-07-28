@@ -5,9 +5,8 @@ import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/ui/icons';
 import MusicSection from '@/components/common/MusicSection';
 import {
-  // ScrollContainerDiv,
   MainContainerContentsDiv,
-  MainContainerDiv,
+  MainContainerDiv
 } from '@/components/ui/wrappers';
 
 const Profile = () => {
@@ -17,13 +16,13 @@ const Profile = () => {
         <SideBar />
 
         <MainContainerContentsDiv variant="with-banner">
-          <Banner />
+        <Banner />
           {/* content */}
           <div
             className="scroll-vertical overflow-y-auto"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
-            <div className="flex justify-between mt-8 mb-3 ml-[2rem] w-[95%]">
+            <div className="flex justify-between mt-8 mb-3 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
               <h3 className="font-medium text-3xl">Playlists</h3>
               <div className="flex items-center gap-1">
                 <p className="font-normal text-sm">Show More</p>
@@ -48,7 +47,7 @@ const Profile = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] w-[95%]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
               {/* Playlist Card */}
               <Card variant="profile-playlist" />
               <Card variant="profile-playlist" />
@@ -56,7 +55,7 @@ const Profile = () => {
               <Card variant="profile-playlist" />
             </div>
 
-            <div className="ml-[2rem] w-[95%]">
+            <div className="ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
               <div className="flex justify-between mt-8 mb-3">
                 <h3 className="font-medium text-3xl">Songs</h3>
                 <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
@@ -79,6 +78,7 @@ const Profile = () => {
         </MainContainerContentsDiv>
         <Footer />
       </MainContainerDiv>
+
     </>
   );
 };
