@@ -36,7 +36,11 @@ const SongCard: React.FC<IMusicSectionProps> = ({
 
     case 'SONGS':
       return (
+<<<<<<< HEAD
         <div className="">
+=======
+        <div className="mt-4">
+>>>>>>> 693b47b (songs page)
           <Song isEdit={isEdit} isOption={isOption} data={data} heightWeight={'w-32 h-22'} />
         </div>
       );
