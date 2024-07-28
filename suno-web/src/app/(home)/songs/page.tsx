@@ -4,40 +4,32 @@ import {
   MainContainerDiv,
 } from '@/components/ui/wrappers';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import Card from '@/components/widgets/Card';
-import MusicSection from '@/components/common/MusicSection';
-
 import SideBar from '@/components/common/SideBar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import CreateInput from '@/components/common/CreateInput';
+import SongCard from '@/components/song';
 
 const Songs = () => {
   return (
-   
     <>
-    <MainContainerDiv>
-      <SideBar />
+      <MainContainerDiv>
+        <SideBar />
 
-      <MainContainerContentsDiv>
-        <SearchWithSortby variant={'public-like'} />
+        <MainContainerContentsDiv>
+          <SearchWithSortby variant={'public-like'} />
 
-        <ScrollContainerDiv variant='musicsection'>
-          {/* Create Playlist */}
-          {/* <MusicSection isEdit/> */}
-          <MusicSection variant='popular' isEdit/>
-          <MusicSection variant='popular' isEdit/>
-          <MusicSection variant='popular' isEdit/>
+          <ScrollContainerDiv variant="songs">
+            <SongCard variant="songs" isEdit isOption />
+            <SongCard variant="songs" isEdit isOption />
+            <SongCard variant="songs" isEdit isOption />
+            <SongCard variant="songs" isEdit isOption />
+            <SongCard variant="songs" isEdit isOption />
+            <SongCard variant="songs" isEdit isOption />
+          </ScrollContainerDiv>
+        </MainContainerContentsDiv>
 
-
-          {/* Follower Card */}
-         
-          {/* Repeat above block for more cards */}
-        </ScrollContainerDiv>
-      </MainContainerContentsDiv>
-
-      <BottomMusicPlayer />
-    </MainContainerDiv>
-  </>
+        <BottomMusicPlayer />
+      </MainContainerDiv>
+    </>
   );
 };
 

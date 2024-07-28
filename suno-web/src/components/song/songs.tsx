@@ -34,6 +34,13 @@ const SongCard: React.FC<IMusicSectionProps> = ({
         </div>
       );
 
+    case 'SONGS':
+      return (
+        <div className="mt-4">
+          <Song isEdit={isEdit} isOption={isOption} data={data} heightWeight={'w-32 h-22'} />
+        </div>
+      );
+
     case 'RECENT':
       return (
         <div className="mt-6">
@@ -59,7 +66,12 @@ const SongCard: React.FC<IMusicSectionProps> = ({
   }
 };
 
-const Song = ({ isEdit = false, isOption = false, data = {} }) => {
+const Song = ({
+  isEdit = false,
+  isOption = false,
+  data = {},
+  heightWeight = '',
+}) => {
   return (
     <div className="h-full w-full flex justify-between gap-4 p-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] relative rounded-lg">
       <section className="flex sm:flex-col xs:flex-col gap-4">
@@ -67,9 +79,9 @@ const Song = ({ isEdit = false, isOption = false, data = {} }) => {
           <img
             src="/img/song-lyrics.png"
             alt="song"
-            className="object-cover max-w-40 max-h-28 sm:max-w-40 sm:max-h-28 xs:max-w-36 xs:max-h-28 rounded"
+            className={`object-cover max-w-40 max-h-28 w-36 h-24 rounded sm:max-w-40 sm:max-h-28 xs:max-w-36 xs:max-h-28 ${heightWeight}`}
           />
-          <span className="absolute bottom-2 left-[24%] text-white flex items-center gap-1">
+          <span className="absolute bottom-4 left-[24%] text-white flex items-center gap-1">
             <ClockIcon />
             <p>03:09</p>
           </span>
