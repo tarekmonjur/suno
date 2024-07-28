@@ -116,9 +116,9 @@ const BottomMusicPlayer: React.FC = () => {
     <div className="w-full fixed bottom-0 left-0 right-0 flex justify-center md:flex-col sm:flex-col lg:flex-row xl:flex-row 2xl:flex-row bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
       <div className="xs:w-full sm:w-full md:w-full lg:w-[92%] xl:w-[96%] 2xl:w-[1640px] p-8 flex justify-between md:h-[30%] lg:h-[90px] lg:flex-row md:flex-col sm:flex-col xs:flex-col">
         <div className="flex lg:items-center md:justify-between sm:justify-between xs:justify-between lg:justify-normal">
-          <div className="flex">
+          <div className="flex items-center">
             <img
-              src="/assets/img/musicLyrics.jpeg"
+              src="/img/song.png"
               alt="cover"
               className="w-16 h-16 rounded"
             />

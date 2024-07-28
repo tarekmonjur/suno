@@ -52,6 +52,9 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     case 'MUSICSECTION':
       gridClasses = 'grid grid-cols-1 gap-6';
       break;
+    case 'SEARCH':
+      gridClasses = 'grid grid-cols-1 pr-3';
+      break;
 
     default:
       gridClasses = ``;
