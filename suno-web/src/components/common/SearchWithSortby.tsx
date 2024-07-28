@@ -6,7 +6,7 @@ import {
   SortByIcon,
   PublicIcon,
   LikedIcons,
-} from '@/components/ui/icons';
+} from '@/components/common/Icons';
 
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
