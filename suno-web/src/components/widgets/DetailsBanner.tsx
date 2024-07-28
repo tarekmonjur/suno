@@ -5,7 +5,7 @@ import {
   OptionsIcon,
   BigPlayIcon,
   ClockIcon,
-} from '@/components/ui/icons';
+} from '@/components/common/Icons';
 
 const DetailsBanner: React.FC = () => {
   return (
