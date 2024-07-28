@@ -17,7 +17,7 @@ const PlaylistEmpty = () => {
         <MainContainerContentsDiv variant="with-banner">
           <DetailsBanner />
           {/* content */}
-          <div className="ml-[2rem] w-[95%] grid justify-center items-center text-center relative top-40">
+          <div className="w-[95%] grid justify-center items-center text-center absolute top-1/2 left-[10%] translate-y-1/2">
             <p className="text-2xl font-light">
               Start your playlist by creating a song or adding <br /> an
               existing song from your Library.
