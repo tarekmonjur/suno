@@ -12,7 +12,7 @@ interface ISidebarItemProp {
 export function SidebarItem({ name, path }: ISidebarItemProp) {
   const currentPath = usePathname();
   let activeClass = 'text-black';
-  if (currentPath === path) {
+  if (currentPath === path || (currentPath === '/song' && path === '/songs')) {
     activeClass =
       'text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded';
   }

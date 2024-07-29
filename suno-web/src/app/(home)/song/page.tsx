@@ -1,5 +1,5 @@
 import { LibrarySideBar } from '@/components/common/sidebar';
-import Footer from '@/components/common/BottomMusicPlayer';
+import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song';
@@ -15,7 +15,7 @@ const SongDetails = () => {
           {/* content */}
           <div className="ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] xl:ml-[2rem] w-[95%] md:w-[98%] xl:w-[96%] flex xs:flex-col sm:flex-col justify-start mt-5 xs:mt-2 sm:mt-2 md:mt-1 xl:mt-5">
             <section
-              className="w-2/4 scroll-vertical overflow-y-auto xs:w-full xs:min-h-[50vh] sm:min-h-[50vh] sm:w-full xl:w-2/4 xl:min-h-[100%]"
+              className="w-2/5 scroll-vertical overflow-y-auto xs:w-full xs:min-h-[50vh] sm:min-h-[50vh] sm:w-full xl:w-2/5 xl:min-h-[100%]"
               style={{ maxHeight: `calc(100vh - 90px - 260px - 100px)` }}
             >
               <h2 className="text-3xl mb-5 md:text-xl xl:text-3xl">Song Lyrics</h2>
@@ -76,7 +76,7 @@ const SongDetails = () => {
               </div>
             </section>
 
-            <section className="w-2/4 xs:w-full sm:w-full xl:w-2/4 ml-4 md:ml-2 xs:ml-1 xs:mt-6 sm:ml-1 sm:mt-6">
+            <section className="w-3/5 xs:w-full sm:w-full xl:w-3/5 ml-4 md:ml-2 xs:ml-1 xs:mt-6 sm:ml-1 sm:mt-6">
               <div className="flex gap-5 md:gap-3 xl:gap-5 mb-1">
                 <button className="blue-gredient-bg text-white rounded xs:px-2 sm:px-3 xs:text-sm sm:text-sm md:text-xs text-lg xs:py-2 sm:py-2 md:px-2 md:py-2 xl:text-lg">
                   More From Author
@@ -90,9 +90,10 @@ const SongDetails = () => {
               </div>
 
               <div
-                className="scroll-vertical overflow-y-auto xs:min-h-[100vh] sm:min-h-[100vh] md:min-h-[100%] gap-2"
-                style={{ maxHeight: `calc(100vh - 90px - 260px - 130px)` }}
+                className="scroll-vertical overflow-y-auto xs:min-h-[100vh] sm:min-h-[100vh] md:min-h-[100vh] lg:min-h-[auto] gap-2"
+                style={{ maxHeight: `calc(100vh - 90px - 260px - 160px)` }}
               >
+                <SongCard variant="song" />
                 <SongCard variant="song" />
                 <SongCard variant="song" />
                 <SongCard variant="song" />
@@ -103,8 +104,8 @@ const SongDetails = () => {
             </section>
           </div>
         </MainContainerWrapper>
-        <Footer />
       </MainWrapper>
+      <BottomMusicPlayer />
     </>
   );
 };

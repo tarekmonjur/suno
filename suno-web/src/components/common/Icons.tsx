@@ -723,6 +723,7 @@ export const ClockIcon = ({ color = 'white', size = 16 }: IIcon) => {
 };
 
 export const PlaySongIcon = ({ color, size = 40 }: IIcon) => {
+  'use client';
   return (
     <svg
       width={size}
