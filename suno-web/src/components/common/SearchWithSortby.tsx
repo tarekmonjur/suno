@@ -5,8 +5,6 @@ import {
   SearchIcon,
   SearchCrossIcon,
   SortByIcon,
-  PublicIcon,
-  LikedIcons,
   GlobeIcon,
   LikeIcon,
 } from '@/components/common/Icons';

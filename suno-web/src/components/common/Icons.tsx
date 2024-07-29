@@ -798,7 +798,7 @@ export const GlobeIcon = ({ color = '#868686', size = 24 }: IIcon) => {
  * @param param0
  * @returns
  */
-export const MuteIcon = () => {
+ export const MuteIcon = () => {
   return (
     <svg
       width="24"
