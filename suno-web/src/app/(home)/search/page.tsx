@@ -1,6 +1,6 @@
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import '@/app/(home)/style/style.css';
-import { ScrollContainerDiv } from '@/components/ui/wrappers';
+import { ScrollContainerDiv } from '@/components/common/wrappers';
 
 import SearchSongs from '@/components/home/SearchSongs';
 import SongCard from '@/components/song';

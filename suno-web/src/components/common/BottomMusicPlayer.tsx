@@ -12,7 +12,7 @@ import {
   RepeatIcon,
   ShareIconToggle,
   UnMutedIcon,
-} from '../ui/icons';
+} from '@/components/common/Icons';
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
 
 const BottomMusicPlayer: React.FC = () => {

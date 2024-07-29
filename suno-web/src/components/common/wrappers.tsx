@@ -24,6 +24,7 @@ interface IWrapperProps {
   isSearchable?: boolean;
   isCreateSong?: boolean;
   variant?: 'playlist' | 'songs' | 'following' | 'with-banner' | 'search';
+  withBanner?: boolean;
 }
 
 /**
@@ -50,6 +51,9 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     case 'SONGS':
     case 'SONG':
       gridClasses = 'grid grid-cols-1 gap-4';
+      break;
+    case 'SEARCH':
+      gridClasses = 'grid grid-cols-1 pr-3';
       break;
     case 'SEARCH':
       gridClasses = 'grid grid-cols-1 pr-3';
@@ -95,10 +99,10 @@ export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
  * @returns
  */
 export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
-  if (props?.variant?.toUpperCase() === 'WITH-BANNER') {
+  if (props?.withBanner === true) {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] xs:pt-[40px] ${props.className ?? ''}`}
+        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] xs:h-[100vh] sm:h-[100vh] md:h-auto ${props.className ?? ''}`}
       >
         {props.children}
       </main>
