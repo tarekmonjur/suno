@@ -1,20 +1,16 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
 import { LightIcon, SongsIcon } from '@/components/common/Icons';
-import {
-  // ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/common/wrappers';
+import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 
 const PlaylistEmpty = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv withBanner>
+        <MainContainerWrapper withBanner>
           <DetailsBanner />
           {/* content */}
           <div className="w-[95%] xs:w-[100%] sm:w-[100%] md:w-[95%] grid justify-center items-center text-center absolute top-1/2 xs:top-[33rem] sm:top-[70%] md:top-1/2 left-[10%] xs:left-1 sm:left-1 md:left-[10%] translate-y-1/2">
@@ -35,9 +31,9 @@ const PlaylistEmpty = () => {
               </button>
             </div>
           </div>
-        </MainContainerContentsDiv>
+        </MainContainerWrapper>
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

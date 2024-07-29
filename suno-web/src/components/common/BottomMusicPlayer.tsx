@@ -114,18 +114,22 @@ const BottomMusicPlayer: React.FC = () => {
 
   return (
     <div className="w-full fixed bottom-0 left-0 right-0 flex justify-center md:flex-col sm:flex-col lg:flex-row xl:flex-row 2xl:flex-row bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
-      <div className="xs:w-full sm:w-full md:w-full lg:w-[92%] xl:w-[96%] 2xl:w-[1640px] p-8 flex justify-between md:h-[30%] lg:h-[90px] lg:flex-row md:flex-col sm:flex-col xs:flex-col">
+      <div className="xs:w-full sm:w-full md:w-full lg:w-[92%] xl:w-[96%] 2xl:w-[1640px] p-8 xs:p-2 sm:p-2 md:p-2 flex justify-between md:h-[30%] lg:h-[90px] lg:flex-row md:flex-col sm:flex-col xs:flex-col">
         <div className="flex lg:items-center md:justify-between sm:justify-between xs:justify-between lg:justify-normal">
           <div className="flex items-center">
             <img
               src="/img/song.png"
               alt="cover"
-              className="w-16 h-16 rounded"
+              className="w-14 h-14 lg:w-16 lg:h-16 rounded"
             />
-            <div className="ml-4 mt-2 text-white">
-              <div className="text-xl">Magenta Riddim</div>
-              <div className="ml-6 text-md">DJ Snake</div>
-              <MusicSmallICon />
+            <div className="ml-4 text-white flex flex-col items-start">
+              <span className="text-xl xs:text-sm sm:text-md md:text-md">
+                Magenta Riddim
+              </span>
+              <span className="text-md xs:text-xs sm:text-xs flex gap-1">
+                <MusicSmallICon />
+                <span> DJ Snake</span>
+              </span>
             </div>
           </div>
           <div className="md:flex md:gap-4 sm:flex sm:gap-4 xs:flex xs:gap-2 xs:mb-5 sm:mb-5 md:mb-5 lg:hidden">

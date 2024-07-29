@@ -1,3 +1,4 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap"); */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -74,6 +75,18 @@
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
   }
+}
+
+/* .font-poppins {
+    font-family: "Poppins", sans-serif;
+} */
+
+.expert-text-gradient {
+    background: linear-gradient(270deg, #24afd5 4.55%, #3e41f1 49.85%, #e2335e 93.3%);
+}
+
+.img-bottom-gradient {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
 }
 
 #custom-nav-hover:hover hr {

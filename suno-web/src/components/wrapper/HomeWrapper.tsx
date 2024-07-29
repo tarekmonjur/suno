@@ -1,25 +1,6 @@
-import {
-  AwaitedReactNode,
-  JSXElementConstructor,
-  ReactElement,
-  ReactNode,
-  ReactPortal,
-} from 'react';
+'use client';
 
-interface IWrapperProps {
-  children:
-    | string
-    | number
-    | bigint
-    | boolean
-    | ReactElement<any, string | JSXElementConstructor<any>>
-    | Iterable<ReactNode>
-    | ReactPortal
-    | Promise<AwaitedReactNode>
-    | null
-    | undefined;
-  className?: string;
-}
+import { IWrapperProps } from './type';
 
 export function HomeWrapper({ children, className }: IWrapperProps) {
   return (

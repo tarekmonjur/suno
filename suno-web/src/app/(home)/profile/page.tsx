@@ -1,21 +1,19 @@
-import SideBar from '@/components/common/SideBar';
+import { SettingsSideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/common/Icons';
 import MusicSection from '@/components/common/MusicSection';
-import {
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/common/wrappers';
+import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
+import SongCard from '@/components/song/songs';
 
 const Profile = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <SettingsSideBar />
 
-        <MainContainerContentsDiv withBanner>
+        <MainContainerWrapper withBanner>
           <Banner />
           {/* content */}
           <div
@@ -70,14 +68,16 @@ const Profile = () => {
                 </div>
               </div>
 
-              <MusicSection variant="popular" />
-              <MusicSection variant="popular" />
-              <MusicSection variant="popular" />
+              <SongCard variant="profile" />
+              <SongCard variant="profile" />
+              <SongCard variant="profile" />
+              <SongCard variant="profile" />
+              <SongCard variant="profile" />
             </div>
           </div>
-        </MainContainerContentsDiv>
+        </MainContainerWrapper>
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

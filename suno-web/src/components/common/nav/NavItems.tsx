@@ -26,7 +26,12 @@ export function NavItemSignUp() {
   );
 }
 
-export default function NavItems({ icon, name, path, className }: INavItemsProp) {
+export default function NavItems({
+  icon,
+  name,
+  path,
+  className,
+}: INavItemsProp) {
   const currentPath = usePathname();
   let activeClass = 'text-black';
   let isActive = false;
@@ -67,7 +72,7 @@ export default function NavItems({ icon, name, path, className }: INavItemsProp)
       {icon === EIconName.LIBRARY && (
         <>
           <span
-            className="invisible group-hover:visible top-[28px] left-[-30px] absolute bg-white w-[181px]
+            className="invisible group-hover:visible top-[34px] left-[-30px] absolute bg-white w-[181px]
               text-[#232323] font-medium flex-col px-5 py-5 space-y-[14px] z-30 rounded-b-lg rounded-tb-lg"
           >
             <span

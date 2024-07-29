@@ -1,34 +1,34 @@
 import {
-  ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/common/wrappers';
+  MainWrapper,
+  MainContainerWrapper,
+  ScrollWrapper,
+} from '@/components/wrapper';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import SongCard from '@/components/song';
 
 const Songs = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv>
+        <MainContainerWrapper>
           <SearchWithSortby variant={'public-like'} />
 
-          <ScrollContainerDiv variant="songs">
+          <ScrollWrapper variant="songs">
             <SongCard variant="songs" isEdit isOption />
             <SongCard variant="songs" isEdit isOption />
             <SongCard variant="songs" isEdit isOption />
             <SongCard variant="songs" isEdit isOption />
             <SongCard variant="songs" isEdit isOption />
             <SongCard variant="songs" isEdit isOption />
-          </ScrollContainerDiv>
-        </MainContainerContentsDiv>
+          </ScrollWrapper>
+        </MainContainerWrapper>
 
         <BottomMusicPlayer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

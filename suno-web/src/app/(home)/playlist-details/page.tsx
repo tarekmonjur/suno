@@ -1,20 +1,16 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
 import MusicSection from '@/components/common/MusicSection';
-import {
-  // ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/common/wrappers';
+import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 
 const PlaylistDetails = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv withBanner>
+        <MainContainerWrapper withBanner>
           <DetailsBanner />
           {/* content */}
           <div
@@ -27,9 +23,9 @@ const PlaylistDetails = () => {
               <MusicSection variant="popular" />
             </div>
           </div>
-        </MainContainerContentsDiv>
+        </MainContainerWrapper>
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

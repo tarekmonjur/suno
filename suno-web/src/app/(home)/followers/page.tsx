@@ -1,24 +1,23 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
-import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
 import Card from '@/components/widgets/Card';
 import {
-  ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/common/wrappers';
+  MainWrapper,
+  MainContainerWrapper,
+  ScrollWrapper,
+} from '@/components/wrapper';
 
 const Followers = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv>
+        <MainContainerWrapper>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv variant="following">
+          <ScrollWrapper variant="following">
             <Card variant="follower" />
             <Card variant="followers" />
             <Card variant="follower" />
@@ -38,11 +37,11 @@ const Followers = () => {
             <Card variant="followers" />
             <Card variant="follower" />
             <Card variant="follower" />
-          </ScrollContainerDiv>
-        </MainContainerContentsDiv>
+          </ScrollWrapper>
+        </MainContainerWrapper>
 
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };
