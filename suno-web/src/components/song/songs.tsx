@@ -107,23 +107,20 @@ const SongCard: React.FC<ISongsCardProps> = ({
         </div>
       );
 
-    case 'RECENT':
+    case 'PLAYLIST':
       return (
         <div className="mt-6">
-          <h3 className="text-gray-700 font-semibold">Recent Creations</h3>
-          <div className="mt-4 space-y-4">
-            <Song
-              className={{
-                title: '',
-                subTitle: '',
-                image: '',
-                author: '',
-              }}
-              isEdit={isEdit}
-              isOption={isOption}
-              data={data}
-            />
-          </div>
+          <Song
+            className={{
+              title: '',
+              subTitle: '',
+              image: '',
+              author: '',
+            }}
+            isEdit={isEdit}
+            isOption={isOption}
+            data={data}
+          />
         </div>
       );
 
@@ -154,7 +151,7 @@ const Song = ({
   return (
     <div className="h-full w-full flex justify-between gap-4 p-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] relative rounded-lg">
       <section className="flex sm:flex-col xs:flex-col gap-4">
-        <div className="relative max-w-40 max-h-40">
+        <Link href="/song" className="relative max-w-40 max-h-40">
           <img
             src="/img/song-lyrics.png"
             alt="song"
@@ -164,14 +161,15 @@ const Song = ({
             <ClockIcon />
             <p>03:09</p>
           </span>
-        </div>
+        </Link>
         <div className="flex flex-col gap-1 justify-center">
           <span className="flex gap-4">
-            <p
+            <Link
+              href="/song"
               className={`text-gray-100 text-2xl font-normal ${className.title}`}
             >
               Whispers in the Wind
-            </p>
+            </Link>
             <button>
               <LikeIcon size={className.icon ?? undefined} color="white" />
             </button>

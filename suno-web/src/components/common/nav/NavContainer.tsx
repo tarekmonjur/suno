@@ -19,7 +19,7 @@ export default function NavbarContainer({ children} : Readonly<{
               alt={process.env.APP_DISPLAY_NAME as string}
               className="max-w-[58px] max-h-[50px] h-full w-full"
             />
-            <h2 className="xs:text-2xl sm:text-2xl md:text-4xl">Music</h2>
+            <h2 className="xs:hidden sm:text-2xl md:text-4xl">Music</h2>
           </Link>
         </div>
 

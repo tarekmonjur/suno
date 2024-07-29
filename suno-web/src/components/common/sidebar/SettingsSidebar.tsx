@@ -2,7 +2,6 @@
 
 import React from 'react';
 import { SocialMediaIcon } from '@/components/common/Icons';
-import Link from 'next/link';
 import { SidebarItem } from './SidebarItem';
 
 interface ISideBarProps {}

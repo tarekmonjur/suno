@@ -1,8 +1,8 @@
 import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
-import MusicSection from '@/components/common/MusicSection';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
+import SongCard from '@/components/song/songs';
 
 const PlaylistDetails = () => {
   return (
@@ -18,9 +18,13 @@ const PlaylistDetails = () => {
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
             <div className="xl:ml-[2rem] xl:w-[95%] md:ml-[1rem] xs:ml-0 sm:ml-0 xs:w-[100%] sm:w-[100%] xs:px-1 sm:px-1">
-              <MusicSection variant="popular" />
-              <MusicSection variant="popular" />
-              <MusicSection variant="popular" />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
+              <SongCard variant="playlist" isEdit isOption />
             </div>
           </div>
         </MainContainerWrapper>

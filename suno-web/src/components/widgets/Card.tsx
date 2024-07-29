@@ -8,6 +8,7 @@ import {
   AddPlaylistIcon,
   SubsFollowingsIcon,
 } from '@/components/common/Icons';
+import Link from 'next/link';
 
 interface IPlaylistCardProps {
   variant: string;
@@ -106,12 +107,12 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                 </div>
                 <div className="max-w-sm mx-auto">
                   <div className="flex flex-col xl:mt-[50%] mt-[55%] items-center text-white p-4 text-center font-poppins ">
-                    <h3 className="font-normal text-xl md:text-xs lg:text-xs xl:text-sm 2xl:text-lg ">
+                    <Link href="/playlist-details" className="font-normal text-xl md:text-xs lg:text-xs xl:text-sm 2xl:text-lg ">
                       Vibe Master Mike
-                    </h3>
-                    <p className="font-medium text-2xl md:text-sm lg:text-xs xl:text-xl 2xl:text-2xl ">
+                    </Link>
+                    <Link href="/playlist-details" className="font-medium text-2xl md:text-sm lg:text-xs xl:text-xl 2xl:text-2xl ">
                       Late Night Grooves
-                    </p>
+                    </Link>
                   </div>
                 </div>
               </div>
