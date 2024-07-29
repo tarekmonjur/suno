@@ -1,24 +1,23 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
 import Card from '@/components/widgets/Card';
 import {
-  ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/ui/wrappers';
+  MainWrapper,
+  MainContainerWrapper,
+  ScrollWrapper,
+} from '@/components/wrapper';
 
 const Playlist = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv>
+        <MainContainerWrapper>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv variant={'playlist'}>
+          <ScrollWrapper variant={'playlist'}>
             {/* Create Playlist */}
             <Card variant="add-playlist" />
 
@@ -36,11 +35,11 @@ const Playlist = () => {
             <Card variant="playlist" />
             <Card variant="playlist" />
             {/* Repeat above block for more cards */}
-          </ScrollContainerDiv>
-        </MainContainerContentsDiv>
+          </ScrollWrapper>
+        </MainContainerWrapper>
 
         <BottomMusicPlayer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { EditIcon, LikeIcon, PlayIcon } from '../ui/icons';
+import { EditIcon, LikeIcon, PlayIcon } from '@/components/common/Icons';
 
 interface IMusicSectionProps {
   variant?: string;

@@ -3,10 +3,11 @@
 import { useState, ChangeEvent } from 'react';
 import {
   SearchIcon,
-  CrossIcon,
+  SearchCrossIcon,
   SortByIcon,
-} from '@/components/ui/icons';
-import { GlobeIcon, LikeIcon } from '@/components/common';
+  GlobeIcon,
+  LikeIcon,
+} from '@/components/common/Icons';
 
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
@@ -41,7 +42,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
             className="absolute right-4 top-0 h-full flex items-center cursor-pointer"
             onClick={handleClearSearch}
           >
-            <CrossIcon />
+            <SearchCrossIcon />
           </div>
         )}
       </div>
@@ -67,7 +68,7 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
           </button>
 
           <button className="flex items-center border-gray-300 border rounded-lg text-gray-500 p-2 gap-1">
-            <LikeIcon color='#868686' />
+            <LikeIcon color="#868686" />
             Liked
           </button>
         </div>

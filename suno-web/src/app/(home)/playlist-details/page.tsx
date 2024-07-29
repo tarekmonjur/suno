@@ -1,35 +1,31 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
 import MusicSection from '@/components/common/MusicSection';
-import {
-  // ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/ui/wrappers';
+import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 
 const PlaylistDetails = () => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv variant="with-banner">
+        <MainContainerWrapper withBanner>
           <DetailsBanner />
           {/* content */}
           <div
-            className="scroll-vertical overflow-y-auto"
+            className="xl:scroll-vertical xl:overflow-y-auto xs:overflow-y-hidden"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
-            <div className="ml-[2rem] w-[95%]">
+            <div className="xl:ml-[2rem] xl:w-[95%] md:ml-[1rem] xs:ml-0 sm:ml-0 xs:w-[100%] sm:w-[100%] xs:px-1 sm:px-1">
               <MusicSection variant="popular" />
               <MusicSection variant="popular" />
               <MusicSection variant="popular" />
             </div>
           </div>
-        </MainContainerContentsDiv>
+        </MainContainerWrapper>
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

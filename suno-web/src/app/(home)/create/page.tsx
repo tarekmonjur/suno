@@ -2,39 +2,34 @@ import React from 'react';
 import CreateInput from '@/components/common/CreateInput';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import MusicSection from '@/components/common/MusicSection';
-import SideBar from '@/components/common/SideBar';
+import { CreateSideBar } from '@/components/common/sidebar';
 import {
-  MainContainerContentsDiv,
-  MainContainerDiv,
-  ScrollContainerDiv,
-} from '@/components/ui/wrappers';
+  MainWrapper,
+  MainContainerWrapper,
+  ScrollWrapper,
+} from '@/components/wrapper';
 
-const CreateSection = (): React.ReactElement => {
+const CreatePage = (): React.ReactElement => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <CreateSideBar />
 
-        <MainContainerContentsDiv>
-          {/* <SearchWithSortby variant={'sort'} /> */}
+        <MainContainerWrapper>
           <CreateInput />
 
-          {/* <MainMusicSection> */}
-          {/* Create Playlist */}
-          <ScrollContainerDiv variant="musicsection">
+          <ScrollWrapper variant="songs">
             <MusicSection variant="popular" />
             <MusicSection variant="recent" isEdit />
             <MusicSection variant="popular" />
-          </ScrollContainerDiv>
+          </ScrollWrapper>
 
-          {/* Repeat above block for more cards */}
-          {/* </MainMusicSection> */}
-        </MainContainerContentsDiv>
+        </MainContainerWrapper>
 
         <BottomMusicPlayer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };
 
-export default CreateSection;
+export default CreatePage;

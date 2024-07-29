@@ -1,24 +1,23 @@
-import SideBar from '@/components/common/SideBar';
+import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
-import '@/app/(home)/style/style.css';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
 import Card from '@/components/widgets/Card';
 import {
-  ScrollContainerDiv,
-  MainContainerContentsDiv,
-  MainContainerDiv,
-} from '@/components/ui/wrappers';
+  MainWrapper,
+  MainContainerWrapper,
+  ScrollWrapper,
+} from '@/components/wrapper';
 
 const Following = (): React.ReactElement => {
   return (
     <>
-      <MainContainerDiv>
-        <SideBar />
+      <MainWrapper>
+        <LibrarySideBar />
 
-        <MainContainerContentsDiv>
+        <MainContainerWrapper>
           <SearchWithSortby variant={'sort'} />
 
-          <ScrollContainerDiv variant="following">
+          <ScrollWrapper variant="following">
             <Card variant="following" />
             <Card variant="followings" />
             <Card variant="following" />
@@ -38,11 +37,11 @@ const Following = (): React.ReactElement => {
             <Card variant="followings" />
             <Card variant="following" />
             <Card variant="following" />
-          </ScrollContainerDiv>
-        </MainContainerContentsDiv>
+          </ScrollWrapper>
+        </MainContainerWrapper>
 
         <Footer />
-      </MainContainerDiv>
+      </MainWrapper>
     </>
   );
 };

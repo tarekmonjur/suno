@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, Poppins } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import { Toastify } from '@/components/common';
 
-const inter = Inter({ subsets: ['latin'] });
+// const inter = Inter({ subsets: ['latin'] });
+const poppin = Poppins({ subsets: ['latin'], weight: '500' });
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME}`,
@@ -20,7 +21,7 @@ export default function RootLayout({
   return (
     <Providers>
       <html lang="en">
-        <body className={`${inter.className} `}>
+        <body className={`${poppin.className} `}>
           <Toastify />
           {children}
         </body>

@@ -1,6 +1,5 @@
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import '@/app/(home)/style/style.css';
-import { ScrollContainerDiv } from '@/components/ui/wrappers';
+import { ScrollWrapper } from '@/components/wrapper';
 
 import SearchSongs from '@/components/home/SearchSongs';
 import SongCard from '@/components/song';
@@ -11,13 +10,13 @@ const Playlist = () => {
     <>
       <HomeWrapper className="xs:h-[calc(100vh-100px)] sm:h-[calc(100vh-100px)] md:h-[calc(100vh-100px)]">
         <SearchSongs className="xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14" />
-        <ScrollContainerDiv variant="search" className="pb-10">
+        <ScrollWrapper variant="search" className="pb-10">
           <SongCard variant="search" />
           <SongCard variant="search" />
           <SongCard variant="search" />
           <SongCard variant="search" />
           <SongCard variant="search" />
-        </ScrollContainerDiv>
+        </ScrollWrapper>
       </HomeWrapper>
       <BottomMusicPlayer />
     </>

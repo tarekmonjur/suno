@@ -12,8 +12,8 @@ const config: Config = {
   prefix: '',
   theme: {
     screens: {
-      xs: { min: '380px', max: '480px' },
-      sm: { min: '480px', max: '768px' },
+      xs: { min: '375px', max: '479px' },
+      sm: { min: '480px', max: '767px' },
       md: '768px',
       lg: '1024px',
       xl: '1280px',
