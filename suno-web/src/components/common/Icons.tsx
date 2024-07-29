@@ -798,7 +798,7 @@ export const GlobeIcon = ({ color = '#868686', size = 24 }: IIcon) => {
  * @param param0
  * @returns
  */
- export const MuteIcon = () => {
+export const MuteIcon = () => {
   return (
     <svg
       width="24"
@@ -2124,6 +2124,98 @@ export const RepeatIcon = ({ isRepeating = false }) => {
         stroke-linecap="round"
         stroke-linejoin="round"
       />
+    </svg>
+  );
+};
+
+/**
+ // #region CREATE ICONS 
+ * @param param0
+ * @returns
+ */
+export const CreateMusicIcon = ({
+  width = 33,
+  height = 33,
+  color = '#F0F0F0',
+}) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 33 33"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M15.125 9.81308V23.375M15.125 9.81308C17.7276 12.1234 20.0346 13.7558 22.0087 14.6875C22.9538 15.1335 23.8102 15.2188 24.7772 14.7884C27.1908 13.7145 28.875 11.2837 28.875 8.45687C26.2233 10.325 22.9454 9.311 20.1915 7.57004C17.9374 6.14513 16.8105 5.43266 16.3032 5.50501C15.9199 5.55968 15.7139 5.67078 15.4605 5.95954C15.125 6.34172 15.125 7.49884 15.125 9.81308Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M15.125 23.375C15.125 26.4125 12.6626 28.875 9.625 28.875C6.58743 28.875 4.125 26.4125 4.125 23.375C4.125 20.3375 6.58743 17.875 9.625 17.875C12.6626 17.875 15.125 20.3375 15.125 23.375Z"
+        stroke={color}
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+/**
+ // #region EDIT ICON
+ * @param param0
+ * @returns
+ */
+export const EditIcon = () => {
+  return (
+    <svg
+      width="40"
+      height="40"
+      viewBox="0 0 40 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx="20" cy="20" r="20" fill="white" />
+      <path
+        d="M23.6761 14.3187L24.8442 13.1506C25.4894 12.5055 26.5354 12.5055 27.1806 13.1506C27.8256 13.7957 27.8256 14.8417 27.1806 15.4869L26.0124 16.655M23.6761 14.3187L19.3146 18.6803C18.4435 19.5514 18.0079 19.9869 17.7114 20.5177C17.4148 21.0484 17.1164 22.3017 16.8311 23.5001C18.0295 23.2147 19.2827 22.9163 19.8135 22.6197C20.3442 22.3232 20.7797 21.8877 21.6508 21.0166L26.0124 16.655M23.6761 14.3187L26.0124 16.655"
+        stroke="url(#paint0_linear_775_872)"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M27.666 20.1667C27.666 23.7022 27.666 25.4701 26.5677 26.5684C25.4693 27.6667 23.7015 27.6667 20.166 27.6667C16.6305 27.6667 14.8627 27.6667 13.7644 26.5684C12.666 25.4701 12.666 23.7022 12.666 20.1667C12.666 16.6312 12.666 14.8634 13.7644 13.7651C14.8627 12.6667 16.6305 12.6667 20.166 12.6667"
+        stroke="url(#paint1_linear_775_872)"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <defs>
+        <linearGradient
+          id="paint0_linear_775_872"
+          x1="19.4681"
+          y1="23.5001"
+          x2="19.4681"
+          y2="12.6667"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#E2335E" />
+          <stop offset="1" stop-color="#FF99B2" />
+        </linearGradient>
+        <linearGradient
+          id="paint1_linear_775_872"
+          x1="16.3173"
+          y1="27.6667"
+          x2="16.3173"
+          y2="12.6667"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stop-color="#E2335E" />
+          <stop offset="1" stop-color="#FF99B2" />
+        </linearGradient>
+      </defs>
     </svg>
   );
 };

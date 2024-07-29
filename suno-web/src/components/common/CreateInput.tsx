@@ -18,7 +18,6 @@
 
 // // export default CreateInput;
 
-
 // // File: src/components/CreateInput.tsx
 // "use client"
 // import React, { useState } from 'react';
@@ -38,7 +37,7 @@
 //   };
 
 //   return (
-    
+
 //       <form onSubmit={handleSubmit} className="  bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
 //       <input
 //         type="text"
@@ -60,11 +59,10 @@
 
 // export default CreateInput;
 
-
 // File: src/components/CreateInput.tsx
-"use client"
+'use client';
 import React, { useState } from 'react';
-import { CreateMusicIcon } from '../ui/icons';
+import { CreateMusicIcon } from '../common/Icons';
 
 const CreateInput: React.FC = () => {
   const [inputValue, setInputValue] = useState<string>('');
@@ -80,7 +78,6 @@ const CreateInput: React.FC = () => {
   };
 
   return (
-    
     <form
       onSubmit={handleSubmit}
       className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center sticky top-0 z-10 sm:flex sm:flex-col sm:w-[100vw sm:justify-between]"
