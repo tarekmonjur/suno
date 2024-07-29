@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { EditIcon } from '../ui/icons';
+import { EditIcon } from '../common/Icons';
 import {
   ClockIcon,
   LikeIcon,
