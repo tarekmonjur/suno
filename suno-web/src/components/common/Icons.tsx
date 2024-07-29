@@ -1208,6 +1208,245 @@ export const UPloadIcon = () => {
 };
 
 /**
+ * BIG PLAY ICON
+ // #region Big Play Icon
+ * @param param0 
+ * @returns 
+ */
+export const BigPlayIcon = ({ size = 80 }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 80 80"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <circle cx={40} cy={40} r={40} fill="white" />
+      <path
+        d="M53.7812 41.692C53.0742 44.378 49.7334 46.276 43.0514 50.0722C36.592 53.7418 33.3624 55.5768 30.7597 54.8392C29.6836 54.5342 28.7032 53.9552 27.9125 53.1574C26 51.2278 26 47.4852 26 40C26 32.5148 26 28.7722 27.9125 26.8426C28.7032 26.0449 29.6836 25.4658 30.7597 25.1608C33.3624 24.4233 36.592 26.2581 43.0514 29.9279C49.7334 33.7239 53.0742 35.622 53.7812 38.308C54.073 39.4168 54.073 40.5832 53.7812 41.692Z"
+        stroke="url(#paint0_linear_789_8023)"
+        strokeWidth={4}
+        strokeLinejoin="round"
+      />
+      <defs>
+        <linearGradient
+          id="paint0_linear_789_8023"
+          x1="32.8158"
+          y1="55.0001"
+          x2="32.8158"
+          y2={25}
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#E2335E" />
+          <stop offset={1} stopColor="#FF99B2" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+};
+
+/**
+ * PUBLIC PEOPLES ICON
+ // #region Public Peoples Icon
+ * @param param0 
+ * @returns 
+ */
+export const PublicPeoplesIcon = ({
+  width = 20,
+  height = 16,
+  color = 'white',
+}) => {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 20 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M8.75 15.5C8.75 15.5 7.5 15.5 7.5 14.25C7.5 13 8.75 9.25 13.75 9.25C18.75 9.25 20 13 20 14.25C20 15.5 18.75 15.5 18.75 15.5H8.75ZM13.75 8C14.7446 8 15.6984 7.60491 16.4017 6.90165C17.1049 6.19839 17.5 5.24456 17.5 4.25C17.5 3.25544 17.1049 2.30161 16.4017 1.59835C15.6984 0.895088 14.7446 0.5 13.75 0.5C12.7554 0.5 11.8016 0.895088 11.0983 1.59835C10.3951 2.30161 10 3.25544 10 4.25C10 5.24456 10.3951 6.19839 11.0983 6.90165C11.8016 7.60491 12.7554 8 13.75 8ZM6.52 15.5C6.33478 15.1097 6.24237 14.6819 6.25 14.25C6.25 12.5562 7.1 10.8125 8.67 9.6C7.88648 9.35805 7.06997 9.23996 6.25 9.25C1.25 9.25 0 13 0 14.25C0 15.5 1.25 15.5 1.25 15.5H6.52ZM5.625 8C6.4538 8 7.24866 7.67076 7.83471 7.08471C8.42076 6.49866 8.75 5.7038 8.75 4.875C8.75 4.0462 8.42076 3.25134 7.83471 2.66529C7.24866 2.07924 6.4538 1.75 5.625 1.75C4.7962 1.75 4.00134 2.07924 3.41529 2.66529C2.82924 3.25134 2.5 4.0462 2.5 4.875C2.5 5.7038 2.82924 6.49866 3.41529 7.08471C4.00134 7.67076 4.7962 8 5.625 8Z"
+        fill={color}
+      />
+    </svg>
+  );
+};
+
+/**
+ * LIGHT ICON
+ // #region Light Icon
+ * @param param0 
+ * @returns 
+ */
+export const LightIcon = ({ size = 24, color = 'white' }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 25"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M6.08938 15.499C5.71097 14.6484 5.5 13.7021 5.5 12.7049C5.5 9.00135 8.41015 5.99902 12 5.99902C15.5899 5.99902 18.5 9.00135 18.5 12.7049C18.5 13.7021 18.289 14.6484 17.9106 15.499"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M12 2.49902V3.49902"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M22 12.499H21"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M3 12.499H2"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M19.0704 5.42773L18.3633 6.13484"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M5.6368 6.13582L4.92969 5.42871"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14.5165 19.8055C15.5269 19.4786 15.9321 18.5538 16.0461 17.6236C16.0801 17.3458 15.8515 17.1152 15.5715 17.1152L8.47637 17.1154C8.18677 17.1155 7.95419 17.3612 7.98877 17.6488C8.10042 18.5771 8.38222 19.2553 9.45297 19.8055M14.5165 19.8055C14.5165 19.8055 9.62923 19.8055 9.45297 19.8055M14.5165 19.8055C14.395 21.7505 13.8333 22.5207 12.0063 22.4991C10.0521 22.5352 9.60255 21.5831 9.45297 19.8055"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+/**
+ * SONGS ICON
+ // #region Songs Icon
+ * @returns 
+ */
+export const SongsIcon = ({ size = 24, color = 'white' }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 25"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M2 3.5H20"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M2 10.5H15"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M2 17.5H9"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M18.25 19.5C18.25 21.1569 16.8509 22.5 15.125 22.5C13.3991 22.5 12 21.1569 12 19.5C12 17.8431 13.3991 16.5 15.125 16.5C16.8509 16.5 18.25 17.8431 18.25 19.5ZM18.25 19.5V10.5C18.6667 11.1 19 13.62 22 14.1"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+/**
+ // #region FOLLOW ICON
+ * @returns
+ */
+export const FollowIcon = ({ size = 24, color = '#232323' }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M5.18007 15.2964C3.92249 16.0335 0.625212 17.5386 2.63348 19.422C3.6145 20.342 4.7071 21 6.08077 21H13.9192C15.2929 21 16.3855 20.342 17.3665 19.422C19.3748 17.5386 16.0775 16.0335 14.8199 15.2964C11.8709 13.5679 8.12906 13.5679 5.18007 15.2964Z"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M14 7C14 9.20914 12.2091 11 10 11C7.79086 11 6 9.20914 6 7C6 4.79086 7.79086 3 10 3C12.2091 3 14 4.79086 14 7Z"
+        stroke={color}
+        strokeWidth="1.5"
+      />
+      <path
+        d="M19.5 4V9M22 6.5H17"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};
+
+/**
+ // #region SIMPLE PLAY ICON
+ * @param param0 
+ * @returns 
+ */
+export const SimplePlayIcon = ({ size = 20, color = 'white' }) => {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M15.7425 10.705C15.4479 11.8242 14.0559 12.615 11.2717 14.1968C8.58032 15.7258 7.23466 16.4903 6.15018 16.183C5.70183 16.0559 5.29332 15.8147 4.96386 15.4822C4.16699 14.6782 4.16699 13.1188 4.16699 10C4.16699 6.88117 4.16699 5.32175 4.96386 4.51777C5.29332 4.18538 5.70183 3.94407 6.15018 3.81702C7.23466 3.50971 8.58032 4.27423 11.2717 5.80328C14.0559 7.38498 15.4479 8.17583 15.7425 9.295C15.8641 9.757 15.8641 10.243 15.7425 10.705Z"
+        stroke={color}
+        stroke-width="1.5"
+        stroke-linejoin="round"
+      />
+    </svg>
+  );
+};
+
+/**
 // #region SEARCH ICON
  * @returns
  */
