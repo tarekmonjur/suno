@@ -13,14 +13,22 @@ interface INavItemsProp {
   onClick?: () => void;
 }
 
-export function NavItemSignUp() {
+interface INavItemProp {
+  name?: string;
+  path?: string;
+}
+
+export function NavItemSignUp({
+  name = 'Sign Up',
+  path = 'signup',
+}: INavItemProp) {
   return (
     <div className="flex justify-between">
       <Link
-        href={'/signup'}
+        href={path}
         className="text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] max-w-[100px] min-w-[85px] xl:min-w-[100px] rounded-[5px] text-center font-medium text-lg p-2"
       >
-        Sign Up
+        {name}
       </Link>
     </div>
   );
@@ -30,7 +38,7 @@ export default function NavItems({
   icon,
   name,
   path,
-  className,
+  className = 'xs:text-4xl sm:text-4xl md:text-4xl',
 }: INavItemsProp) {
   const currentPath = usePathname();
   let activeClass = 'text-black';
@@ -57,7 +65,7 @@ export default function NavItems({
         </span>
         <span className="relative">
           <p
-            className={`${activeClass} xs:text-4xl sm:text-4xl lg:text-[18px] md:text-4xl xl:text-[20px] 2xl:text-[22px] font-medium`}
+            className={`${activeClass} font-medium xl:text-[20px] 2xl:text-[22px] lg:text-[18px] ${className}`}
           >
             {name || 'Home'}
           </p>

@@ -19,7 +19,7 @@ interface IMobileNavOption {
 export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
   const [navToggle, setNavToggle] = useState<boolean>(false);
   const handleClick = () => {
-    setNavToggle(!navToggle)
+    setNavToggle(!navToggle);
   };
 
   return (
@@ -27,8 +27,23 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
       <section className="w-full justify-end items-center space-x-6 flex lg:hidden pr-7">
         <NavLangs />
         {isLoggedIn && <NavProfile />}
-        {!isLoggedIn && <NavItems name="Login" path="/signin" />}
-        {!isLoggedIn && <NavItemSignUp />}
+        {!isLoggedIn && (
+          <>
+            <div className="xs:hidden sm:hidden">
+              <NavItems
+                name="Login"
+                path="/signin"
+                className="xs:text-xl sm:text-2xl md:text-xl"
+              />
+            </div>
+            <div className="md:hidden">
+              <NavItemSignUp name="Login" path="/signin" />
+            </div>
+            <div className="xs:hidden sm:hidden">
+              <NavItemSignUp />
+            </div>
+          </>
+        )}
         <button className="w-[25px]" onClick={handleClick}>
           <BarIcon />
         </button>
@@ -40,23 +55,56 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
       >
         <div className="pt-10 pr-16 flex justify-end">
           <span onClick={handleClick}>
-            <CrossIcon size={50}/>
+            <CrossIcon size={50} />
           </span>
         </div>
         <div className="flex flex-col w-full h-full items-center relative">
-          <div
-            className="flex flex-col items-center min-w-[20%] gap-10"
-          >
-            <MobileNavItems icon={EIconName.HOME} name="Home" path="/" onClick={handleClick}/>
-            <MobileNavItems icon={EIconName.CREATE} name="Create" path="/create" onClick={handleClick} />
-            <MobileNavItems icon={EIconName.LIBRARY} name="Library" path="/playlist" onClick={handleClick} />
-            <MobileNavItems icon={EIconName.EXPLORE} name="Explore" path="/explore" onClick={handleClick} />
+          <div className="flex flex-col items-center min-w-[20%] gap-10">
+            <MobileNavItems
+              icon={EIconName.HOME}
+              name="Home"
+              path="/"
+              onClick={handleClick}
+            />
+            <MobileNavItems
+              icon={EIconName.CREATE}
+              name="Create"
+              path="/create"
+              onClick={handleClick}
+            />
+            <MobileNavItems
+              icon={EIconName.LIBRARY}
+              name="Library"
+              path="/playlist"
+              onClick={handleClick}
+            />
+            <MobileNavItems
+              icon={EIconName.EXPLORE}
+              name="Explore"
+              path="/explore"
+              onClick={handleClick}
+            />
           </div>
 
           <div className="flex items-center min-w-[20%] gap-10 absolute bottom-[calc(100vh-85vh)]">
-            <Image src={facebookPic} quality={100} alt='Facebook icon' placeholder='blur' />
-            <Image src={twitterPic} quality={100} alt='Twitter icon' placeholder='blur' />
-            <Image src={instagramPic} quality={100} alt='Instagram icon' placeholder='blur' />
+            <Image
+              src={facebookPic}
+              quality={100}
+              alt="Facebook icon"
+              placeholder="blur"
+            />
+            <Image
+              src={twitterPic}
+              quality={100}
+              alt="Twitter icon"
+              placeholder="blur"
+            />
+            <Image
+              src={instagramPic}
+              quality={100}
+              alt="Instagram icon"
+              placeholder="blur"
+            />
           </div>
         </div>
       </section>

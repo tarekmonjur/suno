@@ -10,7 +10,7 @@ import NavProfile from './NavProfile';
 import NavbarContainer from './NavContainer';
 
 export default function MainNavbar(): React.ReactElement {
-  const isLoggedIn = true;
+  const isLoggedIn = false;
   return (
     <NavbarContainer>
       <div className="w-full justify-between items-center lg:space-x-4 hidden lg:flex">
