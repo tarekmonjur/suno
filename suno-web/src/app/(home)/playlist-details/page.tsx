@@ -14,14 +14,14 @@ const PlaylistDetails = () => {
       <MainContainerDiv>
         <SideBar />
 
-        <MainContainerContentsDiv variant="with-banner">
+        <MainContainerContentsDiv withBanner>
           <DetailsBanner />
           {/* content */}
           <div
-            className="scroll-vertical overflow-y-auto"
+            className="xl:scroll-vertical xl:overflow-y-auto xs:overflow-y-hidden"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
-            <div className="ml-[2rem] w-[95%]">
+            <div className="xl:ml-[2rem] xl:w-[95%] md:ml-[1rem] xs:ml-0 sm:ml-0 xs:w-[100%] sm:w-[100%] xs:px-1 sm:px-1">
               <MusicSection variant="popular" />
               <MusicSection variant="popular" />
               <MusicSection variant="popular" />

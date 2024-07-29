@@ -24,6 +24,7 @@ interface IWrapperProps {
   isSearchable?: boolean;
   isCreateSong?: boolean;
   variant?: 'playlist' | 'songs' | 'following' | 'with-banner' | 'search';
+  withBanner?: boolean;
 }
 
 /**
@@ -95,10 +96,10 @@ export const MainContainerDiv: React.FC<IWrapperProps> = (props) => {
  * @returns
  */
 export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
-  if (props?.variant?.toUpperCase() === 'WITH-BANNER') {
+  if (props?.withBanner === true) {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] ${props.className ?? ''}`}
+        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] xs:h-[100vh] sm:h-[100vh] md:h-auto ${props.className ?? ''}`}
       >
         {props.children}
       </main>

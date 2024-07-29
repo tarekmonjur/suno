@@ -14,7 +14,7 @@ const SongDetails = () => {
       <MainContainerDiv>
         <SideBar />
 
-        <MainContainerContentsDiv variant="with-banner">
+        <MainContainerContentsDiv withBanner>
           <DetailsBanner />
           {/* content */}
           <div className="ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] xl:ml-[2rem] w-[95%] md:w-[98%] xl:w-[96%] flex xs:flex-col sm:flex-col justify-start mt-5 xs:mt-2 sm:mt-2 md:mt-1 xl:mt-5">

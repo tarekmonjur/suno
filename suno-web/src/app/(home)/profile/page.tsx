@@ -15,11 +15,11 @@ const Profile = () => {
       <MainContainerDiv>
         <SideBar />
 
-        <MainContainerContentsDiv variant="with-banner">
+        <MainContainerContentsDiv withBanner>
           <Banner />
           {/* content */}
           <div
-            className="scroll-vertical overflow-y-auto"
+            className="scroll-vertical overflow-y-auto md:ml-[2rem]"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
             <div className="flex justify-between mt-8 mb-3 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
@@ -47,7 +47,7 @@ const Profile = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
               {/* Playlist Card */}
               <Card variant="profile-playlist" />
               <Card variant="profile-playlist" />
