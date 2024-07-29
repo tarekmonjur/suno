@@ -3,10 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { CiSearch } from 'react-icons/ci';
 import { HiMiniXMark } from 'react-icons/hi2';
 
-export default function SearchSongs() {
-  const [universalSearchData, setUniversalSearchData] = useState<Array<any>>([
-    '',
-  ]);
+export default function SearchSongs({ className }: { className: string }) {
   const [search, setSearch] = useState('');
   const handleClearSearch = () => {
     if (search) {
@@ -20,8 +17,7 @@ export default function SearchSongs() {
   return (
     <>
       <div
-        id="hero-input-div"
-        className="sm:max-w-[100%] xs:max-w-[90%] md:max-w-[80%] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[60%] max-h-[60px] mb-3  w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4]"
+        className={`m:max-w-[100%] xs:max-w-[90%] md:max-w-[80%] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[60%] max-h-[60px] mb-3  w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4] ${className}`}
       >
         <div className="flex items-center max-h-6 w-full h-full mx-4 gap-2 z-40">
           <CiSearch className="min-w-[24px] min-h-[24px]" color="black" />

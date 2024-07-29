@@ -23,7 +23,7 @@ interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
-  variant?: 'playlist' | 'musicsection' | 'following' | 'with-banner';
+  variant?: 'playlist' | 'songs' | 'following' | 'with-banner' | 'search';
   withBanner?: boolean;
 }
 
@@ -48,9 +48,12 @@ export const ScrollContainerDiv: React.FC<IWrapperProps> = (props) => {
     case 'FOLLOWING':
       gridClasses = `grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
       break;
-    case 'MUSICSECTIONS':
-    case 'MUSICSECTION':
-      gridClasses = 'grid grid-cols-1 gap-6';
+    case 'SONGS':
+    case 'SONG':
+      gridClasses = 'grid grid-cols-1 gap-4';
+      break;
+    case 'SEARCH':
+      gridClasses = 'grid grid-cols-1 pr-3';
       break;
 
     default:
@@ -104,7 +107,7 @@ export const MainContainerContentsDiv: React.FC<IWrapperProps> = (props) => {
   } else {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right p-8 lg:w-[80%] xl:w-[84%] pt-[80px] xs:pt-[40px] ${props.className ?? ''}`}
+        className={`w-full md:w-3/4 float-none md:float-right p-8 lg:w-[80%] xl:w-[84%] pt-[70px] xs:pt-[40px] ${props.className ?? ''}`}
       >
         {props.children}
       </main>

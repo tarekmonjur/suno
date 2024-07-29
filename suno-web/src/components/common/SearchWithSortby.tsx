@@ -1,11 +1,12 @@
 'use client';
+
 import { useState, ChangeEvent } from 'react';
 import {
   SearchIcon,
   SearchCrossIcon,
   SortByIcon,
-  PublicIcon,
-  LikedIcons,
+  GlobeIcon,
+  LikeIcon,
 } from '@/components/common/Icons';
 
 type ISearchWithFiltersProps = {
@@ -24,14 +25,14 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
   };
 
   return (
-    <div className="flex flex-col md:flex-row justify-between items-center mb-2 mx-2 md:ml-0 md:h-[40px]">
+    <div className="flex flex-col md:flex-row justify-between items-center mb-4 mx-4 md:ml-0 md:h-[40px]">
       <div className="relative w-full md:w-1/2 mb-4 md:mb-0">
         <input
           type="text"
           placeholder="Search Here"
           value={searchTerm}
           onChange={handleInputChange}
-          className="w-full text-base font-poppins py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 pr-8 pl-10 bg-gray-100"
+          className="w-full text-base font-poppins py-2 border border-gray-300 rounded-lg focus:outline-none pr-8 pl-10 bg-gray-100"
         />
         <div className="absolute left-0 top-0 h-full flex items-center pl-3 pointer-events-none">
           <SearchIcon />
@@ -60,18 +61,16 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
       )}
 
       {variant === 'public-like' && (
-        <div className="flex items-center space-x-4">
-          <div className="text-base text-gray-500 font-poppins">
-            <span>
-              <PublicIcon />
-            </span>
-          </div>
+        <div className="flex items-center justify-start gap-4">
+          <button className="flex items-center border-gray-300 border rounded-lg text-gray-500 p-2 gap-1">
+            <GlobeIcon />
+            Public
+          </button>
 
-          <div className="text-base text-gray-500 font-poppins">
-            <button className="flex items-center space-x-1 text-blue-600">
-              <LikedIcons />
-            </button>
-          </div>
+          <button className="flex items-center border-gray-300 border rounded-lg text-gray-500 p-2 gap-1">
+            <LikeIcon color="#868686" />
+            Liked
+          </button>
         </div>
       )}
 
