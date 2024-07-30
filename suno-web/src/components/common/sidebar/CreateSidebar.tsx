@@ -2,8 +2,12 @@
 
 import React, { useState, useRef } from 'react';
 import {
+  CrossXIcon,
+  FacebookIcon,
   GradientCoinIcon,
-  SocialMediaIcon,
+  InfoIcon,
+  InstagramIcon,
+  TwitterIcon,
   UPloadIcon,
 } from '@/components/common/Icons';
 
@@ -57,37 +61,43 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
 
   return (
     <div
-      className={`max-sm:w-full max-sm:mb-7 md:flex-row lg:flex-row lg:justify-between max-sm:basis-full md:h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] p-8 xl:pl-6 xl:pr-6 lg:pl-4 lg:pr-4 bg-[#efeded] sm:flex sm:flex-col max-sm:flex-col sm:h-[30%] sm:w-full lg:w-[20%] xl:w-[16%] pt-[70px] sm:p-2 sm:pl-0 sm:pr-0 xs:p-2 xs:pl-0 xs:pr-0`}
+      className={`bg-[#f0f0f0] p-4 pt-[70px] flex relative
+        xs:flex-col xs:p-4 xs:gap-8
+        sm:gap-8 max-sm:basis-full max-sm:w-full max-sm:mb-7 sm:flex-col max-sm:flex-col sm:h-[30%] sm:w-full sm:p-4 
+        md:flex-col md:gap-8 md:h-[calc(100vh-80px)] 
+        lg:flex-col lg:gap-8 lg:h-[calc(100vh-90px)]]`}
     >
-      <>
-        <div className="flex items-center justify-between ml-8 max-md:justify-around">
-          <label className="flex items-center relative bottom-3">
+      <div className="flex flex-col gap-4">
+        {/* Custom Section */}
+        <div className="flex justify-between">
+          <div className="flex gap-2 items-center">
             <div
               onClick={handleToggle}
-              className={`w-10 h-6 border-2 border-black flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 ${
-                isToggled ? 'bg-blue-500' : 'bg-gray-100'
-              }`}
+              className={`w-10 h-6 border-2 border-black flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 ${isToggled ? 'bg-white' : 'bg-gray-100'}`}
             >
-              <div
-                className={`bg-black w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${
-                  isToggled ? 'translate-x-3' : ''
-                }`}
+              <span
+                className={` w-4 h-4 rounded-full shadow-md transform transition-transform duration-300 ${isToggled ? 'translate-x-3 bg-blue-500' : 'bg-black'}`}
               />
             </div>
-            <span className="ml-2 text-gray-700 font-bold">Custom</span>
-          </label>
-          <div className="text-gray-700 flex relative 2xl:mt-10">
-            <GradientCoinIcon />
-            <span className="font-extrabold relative right-5 h-[10vh]">10</span>
+            <span
+              className={`${isToggled ? 'text-gray-900' : 'text-gray-500'} text-2xl font-medium`}
+            >
+              Custom
+            </span>
+          </div>
+          <div className="text-gray-700 flex items-center">
+            <GradientCoinIcon size={35} />
+            <span className="font-medium text-xl">10</span>
           </div>
         </div>
-        <div>
+        {/* Upload Section */}
+        <div className="flex">
           <button
             onClick={handleButtonClick}
-            className="w-36 mt-6 sm:mr-64 sm:relative sm:left-10 text-gray-500 flex items-center justify-between"
+            className={`flex items-center gap-4 pl-2 text-2xl font-medium ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
           >
-            Upload Audio
             <UPloadIcon />
+            Upload Audio
           </button>
           <input
             type="file"
@@ -104,83 +114,84 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
             </div>
           )}
         </div>
+      </div>
 
-        <div className="max-w-md bg-gray-100 p-6 rounded-lg space-y-6 flex flex-col">
-          {/* Style Section */}
-          <div>
-            <h2 className="text-lg font-semibold mb-2 flex items-center">
-              Style
-              <span className="ml-1 text-gray-400" title="Information">
-                ⓘ
-              </span>
-            </h2>
-            <div className="w-full p-2 mb-2 bg-gray-50 rounded-md">
-              <textarea
-                placeholder="Enter Style Of Music...."
-                value={inputValue}
-                onChange={handleInputChange}
-                onKeyPress={handleKeyPress}
-                className="w-full p-2 bg-gray-50 rounded mb-2 resize-none outline-none"
-              ></textarea>
-              <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <span
-                    key={tag}
-                    onClick={() => removeTag(tag)}
-                    className="px-2 py-1 flex justify-between rounded cursor-pointer bg-gray-200"
-                  >
-                    {tag}
-                    <svg
-                      onClick={() => removeTag(tag)}
-                      className="ml-2 mt-2 text-gray-500 w-4 h-4"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M15 1L1 15M1 1L15 15"
-                        stroke="#4D4D4D"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
+      <div className="flex flex-col space-y-6">
+        {/* Style Section */}
+        <div className="">
+          <span
+            className={`text-2xl font-medium mb-2 flex items-center ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
+          >
+            Style
+            <span className="ml-1" title="Information">
+              <InfoIcon color={isToggled ? '#111827' : '#6b7280'} />
+            </span>
+          </span>
+          <div className="w-full p-2 mb-2 bg-gray-50 rounded-md">
+            <textarea
+              placeholder="Enter Style Of Music...."
+              value={inputValue}
+              onChange={handleInputChange}
+              onKeyPress={handleKeyPress}
+              className="w-full p-2 bg-gray-50 rounded resize-none outline-none"
+            ></textarea>
+            <div className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <div
+                  key={tag}
+                  onClick={() => removeTag(tag)}
+                  className="flex justify-between items-center px-2 py-1 text-md rounded cursor-pointer bg-gray-200 gap-1"
+                >
+                  <span>{tag}</span>
+                  <span onClick={() => removeTag(tag)}>
+                    <CrossXIcon />
                   </span>
-                ))}
-              </div>
+                </div>
+              ))}
             </div>
           </div>
+        </div>
 
-          {/* Title Section */}
-          <div className="flex flex-col">
-            <h2 className="text-lg font-semibold mb-2 flex items-center">
-              Title
-              <span className="ml-1 text-gray-400" title="Information">
-                ⓘ
-              </span>
-            </h2>
-            <div className="w-full p-2 rounded mb-2 bg-gray-50">
-              <textarea
-                placeholder="Give Your Song A Beautiful Title......."
-                className="w-full p-2 mb-2 resize-none outline-none bg-gray-50"
-              ></textarea>
-              <button className="w-full py-2 text-white  bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] font-semibold rounded">
-                Generate Random
-              </button>
-            </div>
+        {/* Title Section */}
+        <div className="flex flex-col">
+          <span
+            className={`text-2xl font-medium mb-2 flex items-center ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
+          >
+            Title
+            <span className="ml-1" title="Information">
+              <InfoIcon color={isToggled ? '#111827' : '#6b7280'} />
+            </span>
+          </span>
+          <div className="w-full p-2 rounded mb-2 bg-gray-50">
+            <textarea
+              placeholder="Give Your Song A Beautiful Title......."
+              className="w-full p-2 mb-2 resize-none outline-none bg-gray-50"
+            ></textarea>
+            <button className="w-full py-2 text-white text-xl bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] font-normal rounded">
+              Generate Random
+            </button>
           </div>
         </div>
-        <div className="mt-6 text-center">
-          <p className="text-white-700  bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-2 rounded-md md:w-3/4 md:ml-8">
+      </div>
+
+      <div className="text-center md:absolute bottom-32 left-[20%] md:left-[15%] lg:left-[20%]">
+        <div className="w-full flex flex-col gap-4 justify-center items-center">
+          <span className="text-white text-xl font-normal bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4 rounded-md">
             Credits Left: 233/500
-          </p>
+          </span>
           <div className="mt-4 flex justify-center space-x-4">
-            <SocialMediaIcon />
+            <span>
+              <FacebookIcon />
+            </span>
+            <span>
+              <TwitterIcon />
+            </span>
+            <span>
+              <InstagramIcon />
+            </span>
           </div>
         </div>
-      </>
+      </div>
     </div>
   );
 };

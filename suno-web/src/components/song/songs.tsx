@@ -37,6 +37,23 @@ const SongCard: React.FC<ISongsCardProps> = ({
   isOption = false,
 }) => {
   switch (variant?.toUpperCase()) {
+    case 'CREATE':
+      return (
+        <div className="">
+          <Song
+            className={{
+              title: 'md:text-2xl',
+              subTitle: 'md:text-lg md:font-light',
+              image: '',
+              author: 'hidden',
+            }}
+            isEdit={isEdit}
+            isOption={isOption}
+            data={data}
+          />
+        </div>
+      );
+
     case 'SEARCH':
       return (
         <div className="mt-5">
@@ -163,19 +180,21 @@ const Song = ({
           </span>
         </Link>
         <div className="flex flex-col gap-1 justify-center">
-          <span className="flex gap-4">
+          <span className="flex gap-4 md:flex-col lg:flex-row">
             <Link
               href="/song"
               className={`text-gray-100 text-2xl font-normal ${className.title}`}
             >
               Whispers in the Wind
             </Link>
-            <button>
-              <LikeIcon size={className.icon ?? undefined} color="white" />
-            </button>
-            <button>
-              <SharedIcon size={className.icon ?? undefined} color="white" />
-            </button>
+            <span className="flex md:flex-row md:gap-4">
+              <button>
+                <LikeIcon size={className.icon ?? undefined} color="white" />
+              </button>
+              <button>
+                <SharedIcon size={className.icon ?? undefined} color="white" />
+              </button>
+            </span>
           </span>
           <p
             className={`text-gray-300 text-md font-normal ${className.subTitle}`}
@@ -198,7 +217,7 @@ const Song = ({
           </span>
         </div>
       </section>
-      <section className="flex justify-between items-center gap-4 pr-4 md:relative sm:absolute sm:right-0 sm:top-[10%] xs:absolute xs:right-0 xs:top-[10%]">
+      <section className="flex justify-between items-center gap-4 pr-4 md:pr-0 lg:pr-4 md:relative sm:absolute sm:right-0 sm:top-[10%] xs:absolute xs:right-0 xs:top-[10%]">
         {isEdit && (
           <button className="text-white">
             <EditIcon />
