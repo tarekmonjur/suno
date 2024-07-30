@@ -21,6 +21,13 @@ export interface IWrapperProps {
   className?: string;
   isSearchable?: boolean;
   isCreateSong?: boolean;
-  variant?: 'playlist' | 'songs' | 'following' | 'with-banner' | 'search';
+  variant?:
+    | 'playlist'
+    | 'songs'
+    | 'song'
+    | 'following'
+    | 'with-banner'
+    | 'search'
+    | 'create';
   withBanner?: boolean;
 }

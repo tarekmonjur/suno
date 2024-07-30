@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 import { Toastify } from '@/components/common';
 
-// const inter = Inter({ subsets: ['latin'] });
-const poppin = Poppins({ subsets: ['latin'], weight: '500' });
+const poppin = Poppins({
+  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+});
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME}`,
