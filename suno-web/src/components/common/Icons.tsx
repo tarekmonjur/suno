@@ -2434,7 +2434,6 @@ export const EditIconTwo = ({ size = 24 }) => {
         fill="white"
       />
     </svg>
-
   );
 };
 
@@ -2479,13 +2478,14 @@ export const Tick = ({ size = 24 }) => {
         fill="url(#paint0_linear_1166_6238)"
       />
       <defs>
-        <linearGradient 
-        id="paint0_linear_1166_6238" 
-        x1="19.7489" 
-        y1="8.22275" 
-        x2="2.66451" 
-        y2="8.22275" 
-        gradientUnits="userSpaceOnUse">
+        <linearGradient
+          id="paint0_linear_1166_6238"
+          x1="19.7489"
+          y1="8.22275"
+          x2="2.66451"
+          y2="8.22275"
+          gradientUnits="userSpaceOnUse"
+        >
           <stop stop-color="#24AFD5" />
           <stop offset="0.510417" stop-color="#3E41F1" />
           <stop offset="1" stop-color="#E2335E" />
