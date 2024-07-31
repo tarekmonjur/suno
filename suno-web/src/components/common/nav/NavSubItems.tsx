@@ -9,14 +9,21 @@ interface INavItemsProp {
     size?: number;
     color?: string;
   };
+  onClick?: () => void;
 }
 
-export default function NavSubItems({ name, path, icon }: INavItemsProp) {
+export default function NavSubItems({
+  name,
+  path,
+  icon,
+  onClick,
+}: INavItemsProp) {
   return (
     <Link
       href={path}
       id="custom-nav-hover"
       className="flex items-center relative"
+      onClick={onClick}
     >
       {icon && (
         <span className="pr-2">
