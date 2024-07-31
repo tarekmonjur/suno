@@ -3,7 +3,6 @@ import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/common/Icons';
-import MusicSection from '@/components/common/MusicSection';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 
@@ -63,7 +62,9 @@ const Profile = () => {
                   <span>Sort By</span>
                   <select className="p-2 border border-gray-300 rounded-lg">
                     <option>Latest</option>
-                    <option>Popular</option>
+                    <option>Most Popular</option>
+                    <option>Favourites</option>
+                    <option>Name (A-Z)</option>
                   </select>
                 </div>
               </div>
