@@ -16,6 +16,7 @@ import {
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
 
 const AuthSliceName = 'authSlice';
 
@@ -190,8 +191,10 @@ export const authUserSelector = createSelector(authState, (auth) => {
 });
 
 export function useFirebaseAuthUser() {
+  const user = useSelector(userSelector);
   const [authState, setAuthState] = useState<any>({
-    data: null,
+    data: user,
+    isLoggedIn: user ? true : false,
     loading: true,
   });
   const router = useRouter();
@@ -200,14 +203,13 @@ export function useFirebaseAuthUser() {
   const authRedirect = useCallback(() => {
     FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
       if (authUser?.uid) {
-        const token = await authUser.getIdToken();
-        setAuthTokenToCookie(token);
-        const result = prepareAuthResponse({ ...authUser, accessToken: token });
-        setAuthState({ data: result, loading: false });
+        const result = prepareAuthResponse(authUser);
+        setAuthTokenToCookie(result?.accessToken);
+        setAuthState({ data: result, isLoggedIn: true, loading: false });
         dispatch(AuthSlice.actions.updateUser(result));
       } else {
         removeAuthTokenFromCookie();
-        setAuthState({ data: null, loading: false });
+        setAuthState({ data: null, isLoggedIn: false, loading: false });
         dispatch(AuthSlice.actions.updateUser(null));
         return router.push('/signin');
       }
