@@ -1,66 +1,5 @@
-// // import { CreateMusicIcon } from '../ui/icons';
-
-// // const CreateInput = () => {
-// //   return (
-// //     <div className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
-// //       <input
-// //         type="text"
-// //         placeholder="An electronic ballad song about wanting to be with you"
-// //         className="flex-1 p-2 border rounded"
-// //       />
-// //       <button className="ml-4 py-2 px-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white rounded flex items-center">
-// //         Create
-// //         <CreateMusicIcon />
-// //       </button>
-// //     </div>
-// //   );
-// // };
-
-// // export default CreateInput;
-
-// // File: src/components/CreateInput.tsx
-// "use client"
-// import React, { useState } from 'react';
-// import { CreateMusicIcon } from '../ui/icons';
-
-// const CreateInput: React.FC = () => {
-//   const [inputValue, setInputValue] = useState<string>('');
-
-//   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-//     setInputValue(event.target.value);
-//   };
-
-//   const handleSubmit = (event: React.FormEvent) => {
-//     event.preventDefault();
-//     // Handle form submission logic here
-//     console.log('Form submitted with value:', inputValue);
-//   };
-
-//   return (
-
-//       <form onSubmit={handleSubmit} className="  bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
-//       <input
-//         type="text"
-//         value={inputValue}
-//         onChange={handleInputChange}
-//         placeholder="An electronic ballad song about wanting to be with you"
-//         className="flex-1 p-2 border rounded"
-//       />
-//       <button
-//         type="submit"
-//         className="ml-4 py-2 px-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white rounded flex items-center"
-//       >
-//         Create
-//         <CreateMusicIcon />
-//       </button>
-//     </form>
-//   );
-// };
-
-// export default CreateInput;
-
-// File: src/components/CreateInput.tsx
 'use client';
+
 import React, { useState } from 'react';
 import { CreateMusicIcon } from '../common/Icons';
 
@@ -80,21 +19,23 @@ const CreateInput: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center sticky top-0 z-10 sm:flex sm:flex-col sm:w-[100vw sm:justify-between]"
-      style={{ top: '20px' }} // Adjust the value of `top` to position it as desired
+      className="w-full flex items-center bg-gray-100 border-2 border-gray-300 rounded-md p-2 sticky top-0 
+        xs:my-4 xs:mx-2 sm:my-4 sm:mx-2"
+      style={{ top: '20px' }}
     >
-      <input
+      <textarea
         type="text"
         value={inputValue}
         onChange={handleInputChange}
         placeholder="An electronic ballad song about wanting to be with you"
-        className="flex-1 p-2 border rounded sm:w-full"
+        className="flex-auto bg-gray-100 font-normal text-md sm:w-full focus:outline-none resize-none"
       />
       <button
         type="submit"
-        className="ml-4 py-2 px-4 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-white rounded flex items-center"
+        className="flex items-center text-white text-lg gap-2 rounded ml-4 py-4 px-6 bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
+          xs:py-2 xs:px-2 sm:py-2 sm:px-2 md:py-2 md:px-2 lg:py-4 lg:px-4"
       >
-        Create
+        <span>Create</span>
         <CreateMusicIcon />
       </button>
     </form>

@@ -33,6 +33,9 @@ export const ScrollWrapper: React.FC<IWrapperProps> = (props) => {
     case 'SEARCH':
       gridClasses = 'grid grid-cols-1 pr-3';
       break;
+    case 'CREATE':
+      gridClasses = 'grid grid-cols-1 gap-4 md:mt-4';
+      break;
 
     default:
       gridClasses = ``;

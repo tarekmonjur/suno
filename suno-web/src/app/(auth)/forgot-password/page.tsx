@@ -13,39 +13,25 @@ export const metadata: Metadata = {
 
 export default function page() {
   return (
-    <div
-      className="flex justify-center items-center min-h-screen bg-gray-900
-
-    "
-    >
-      <div
-        className="flex w-auto lg:w-full h-full lg:max-w-[980px] lg:max-h-[602px] lg:mx-[12.5%] lg:my-[6.25%] shadow-lg  lg:flex-row
-       rounded-lg mx-4 md:flex-row flex-col max-w-[490px] md:min-w-full justify-center
-      "
-      >
+    <div className="flex min-h-screen items-center justify-center bg-gray-900">
+      <div className="mx-4 flex h-full w-auto max-w-[490px] flex-col justify-center rounded-lg shadow-lg md:min-w-full md:flex-row lg:mx-[12.5%] lg:my-[6.25%] lg:max-h-[602px] lg:w-full lg:max-w-[980px] lg:flex-row">
         <AuthCard />
-        <div
-          className="md:w-1/2 p-10 md:max-h-[602px] md:max-w-[490px] 
-        
-        md:mt-0
-        rounded-lg bg-white
-        "
-        >
-          <h2 className="text-4xl text-neutral-950 font-medium mt-[15%]">
+        <div className="rounded-lg bg-white p-10 md:mt-0 md:max-h-[602px] md:w-1/2 md:max-w-[490px]">
+          <h2 className="mt-[15%] text-4xl font-medium text-neutral-950">
             Forgot Password?
           </h2>
-          <p className="text-black mt-2 text-[18px] leading-[27px] font-normal">
+          <p className="mt-2 text-[18px] font-normal leading-[27px] text-black">
             Enter Your Mail and we will send you a temporary password{' '}
           </p>
 
           <ForgotPasswordForm />
-          
-          <div className="flex justify-center mt-6">
-            <div className="text-center flex justify-between text-black rounded-lg bg-[#EBEBEB] w-[140px] text-[14px] leading-[21px] h-10">
-              <div className="flex items-center ml-2">
+
+          <div className="mt-6 flex justify-center">
+            <div className="flex h-10 w-[auto] justify-between rounded-lg bg-[#EBEBEB] text-center text-[14px] leading-[21px] text-black">
+              <div className="ml-2 flex items-center">
                 <MdArrowBackIosNew size={20} className="" />
               </div>
-              <Link href="/signin" className="flex items-center mr-5">
+              <Link href="/signin" className="mr-5 flex items-center">
                 <p className="text-center">Back to Login</p>
               </Link>
             </div>

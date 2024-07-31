@@ -10,6 +10,8 @@ import {
   NotificationIcon,
   PrivacyIcon,
   SubscriptionIcon,
+  SignOutIcon,
+  LoadingIcon
 } from '@/components/common/Icons';
 
 export enum EIconName {
@@ -22,6 +24,8 @@ export enum EIconName {
   NOTIFICATION = 'notification',
   PRIVACY = 'privacy',
   SUBSCRIPTION = 'subscription',
+  SIGNOUT = 'singout',
+  LOADING = 'loading',
 }
 
 export default function NavIcons({
@@ -54,5 +58,9 @@ export default function NavIcons({
       return <PrivacyIcon color={color} size={size} />;
     case 'subscription':
       return <SubscriptionIcon color={color} size={size} />;
+    case 'singout':
+      return <SignOutIcon color={color} size={size} />;
+    case 'loading':
+      return <LoadingIcon size={size} />;
   }
 }

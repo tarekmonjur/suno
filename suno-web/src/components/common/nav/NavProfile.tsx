@@ -1,13 +1,37 @@
 'use client';
 
+import { authAction, useAppDispatch } from '@/store';
+import { toast } from 'react-toastify';
 import NavIcons, { EIconName } from './NavIcons';
 import NavSubItems from './NavSubItems';
-
-interface IMobileNavOption {
-  isLoggedIn?: boolean;
-}
+import { authSignout } from '@/store/actions';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function NavProfile() {
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useAppDispatch();
+
+  const handleSingOut = async () => {
+    try {
+      setIsLoading(true);
+      const result = await dispatch(authSignout()).unwrap();
+      if (result?.success) {
+        toast(result?.message as string);
+        dispatch(authAction.reset({ result: true }));
+        router.push('/');
+      } else {
+        toast.error(result?.message as string);
+      }
+      setIsLoading(false);
+    } catch (error) {
+      setIsLoading(false);
+      const { message } = error as unknown as any;
+      toast.error(message as string);
+    }
+  };
+
   return (
     <div className="w-[auto] h-[auto]">
       <div
@@ -28,7 +52,7 @@ export default function NavProfile() {
           <NavSubItems
             icon={{ name: EIconName.PROFILE }}
             name="Profile"
-            path="/profile"
+            path="/me"
           />
           <NavSubItems
             icon={{ name: EIconName.NOTIFICATION }}
@@ -44,6 +68,16 @@ export default function NavProfile() {
             icon={{ name: EIconName.SUBSCRIPTION }}
             name="Subscription"
             path="/subscription"
+          />
+          <NavSubItems
+            icon={
+              isLoading
+                ? { name: EIconName.LOADING, size: 6 }
+                : { name: EIconName.SIGNOUT }
+            }
+            name="Sign Out"
+            path="#"
+            onClick={handleSingOut}
           />
         </div>
       </div>
