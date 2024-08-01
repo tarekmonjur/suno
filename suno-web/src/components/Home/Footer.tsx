@@ -69,7 +69,7 @@ export default function Footer() {
                 About
               </Link>
 
-              <Link href={'/pricing'} className="hover:underline">
+              <Link href={'/subscription'} className="hover:underline">
                 Pricing
               </Link>
 
