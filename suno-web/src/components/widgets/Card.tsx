@@ -26,11 +26,13 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
           <div className="w-full rounded-lg overflow-hidden">
             <div className="relative text-center">
               {/* Background Image */}
+             <Link href={'/profile'}>
               <img
                 src="/assets/img/card-bg-img-headphone.jpeg"
                 alt="Background Image"
                 className="w-full h-auto"
-              />
+                />
+             </Link>
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 w-full h-full">
                 <div className=" text-center">
                   <div className="flex justify-between">
@@ -70,9 +72,11 @@ const Card = ({ variant }: IPlaylistCardProps): React.ReactElement => {
                     3327
                   </span>
                 </p>
-                <h3 className="font-poppins text-2xl xl:text-lg md:text-base 2xl:text-2xl font-medium text-white">
-                  Vibe Master Mike
-                </h3>
+                <Link href={'/profile'}>
+                  <h3 className="font-poppins text-2xl xl:text-lg md:text-base 2xl:text-2xl font-medium text-white">
+                    Vibe Master Mike
+                  </h3>
+                </Link>
                 <p className="font-poppins md:text-xs xl:text-xs 2xl:text-sm max-w-[90%] font-normal text-slate-200">
                   A music enthusiast and songwriter blending rock and electronic
                   genres.

@@ -14,10 +14,10 @@ export const SettingsSideBar: React.FC<ISideBarProps> = ({}) => {
       <div className="w-full text-black flex flex-col justify-between h-full">
         <div className="">
           <ul className="space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none items-center">
-            <SidebarItem name="Profile" path="/profile" />
+            <SidebarItem name="Profile" path="/me" />
             <SidebarItem name="Notification" path="/notification" />
             <SidebarItem name="Privacy" path="/privacy" />
-            <SidebarItem name="Subscription" path="/subscription" />
+            <SidebarItem name="Subscription" path="/pricing" />
           </ul>
         </div>
         <div className="flex justify-center sm:mb-[2em] relative sm:hidden xs:hidden">
