@@ -1,9 +1,9 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { CiSearch } from 'react-icons/ci';
 import { HiMiniXMark } from 'react-icons/hi2';
 
-export default function SearchSongs({ className }: { className: string }) {
+export default function SearchSongs({ className }: { className?: string }) {
   const [search, setSearch] = useState('');
   const handleClearSearch = () => {
     if (search) {
@@ -17,19 +17,19 @@ export default function SearchSongs({ className }: { className: string }) {
   return (
     <>
       <div
-        className={`m:max-w-[100%] xs:max-w-[90%] md:max-w-[80%] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[60%] max-h-[60px] mb-3  w-full flex justify-center items-center rounded-xl h-[60px] bg-[#F5F5F5] border border-[#C4C4C4] ${className}`}
+        className={`m:max-w-[100%] mb-3 flex h-[60px] max-h-[60px] w-full items-center justify-center rounded-xl border border-[#C4C4C4] bg-[#F5F5F5] xs:max-w-[90%] md:max-w-[80%] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[60%] ${className}`}
       >
-        <div className="flex items-center max-h-6 w-full h-full mx-4 gap-2 z-40">
-          <CiSearch className="min-w-[24px] min-h-[24px]" color="black" />
+        <div className="z-40 mx-4 flex h-full max-h-6 w-full items-center gap-2">
+          <CiSearch className="min-h-[24px] min-w-[24px]" color="black" />
           <input
             type="text"
             placeholder="Search for your favourite music(eg: A relaxing Song)"
-            className="placeholder:text-[#4D4D4D] w-full bg-transparent outline-none text-[#4D4D4D]"
+            className="w-full bg-transparent text-[#4D4D4D] outline-none placeholder:text-[#4D4D4D]"
             value={search}
             onChange={handleInputOnChange}
           />
           <button className="block outline-none" onClick={handleClearSearch}>
-            <HiMiniXMark className="min-w-[24px] min-h-[24px]" color="black" />
+            <HiMiniXMark className="min-h-[24px] min-w-[24px]" color="black" />
           </button>
         </div>
       </div>

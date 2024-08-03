@@ -7,8 +7,8 @@ import NavbarContainer from './NavContainer';
 export default function DefaultNavbar(): React.ReactElement {
   return (
     <NavbarContainer>
-      <div className="w-full justify-end items-center flex">
-        <div className="w-full justify-end items-center flex">
+      <div className="flex w-full items-center justify-end">
+        <div className="flex w-full items-center justify-end">
           <NavLangs />
         </div>
       </div>

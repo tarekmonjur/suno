@@ -17,7 +17,6 @@ import {
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useSelector } from 'react-redux';
 
 const AuthSliceName = 'authSlice';
 
@@ -60,7 +59,7 @@ export const AuthSlice = createSlice({
     });
     builder.addCase(authSignin.fulfilled, (state, action) => {
       state.isLoading = false;
-      state.user = state.user = action.payload?.data;
+      state.user = action.payload?.data;
       state.result = { ...action.payload, redirectTo: '/' };
     });
     builder.addCase(authSignin.rejected, (state, action) => {
@@ -200,22 +199,30 @@ export function useFirebaseAuthUser() {
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const authRedirect = useCallback((authToken: string | undefined) => {
-    setAuthState((state: IUnsafeObject) => ({ ...state, isLoggedIn: authToken ? true : false }));
-    FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
-      if (authUser?.uid) {
-        const result = prepareAuthResponse(authUser);
-        setAuthTokenToCookie(result?.accessToken);
-        setAuthState({ data: result, isLoggedIn: true, loading: false });
-        dispatch(AuthSlice.actions.updateUser(result));
-      } else {
-        removeAuthTokenFromCookie();
-        setAuthState({ data: null, isLoggedIn: false, loading: false });
-        dispatch(AuthSlice.actions.updateUser(null));
-        return router.push('/signin');
+  const authRedirect = useCallback(
+    (authToken: string | undefined) => {
+      setAuthState((state: IUnsafeObject) => ({
+        ...state,
+        isLoggedIn: authToken ? true : false,
+      }));
+      if (authToken) {
+        FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+          if (authUser?.uid) {
+            const result = prepareAuthResponse(authUser);
+            setAuthTokenToCookie(result?.accessToken);
+            setAuthState({ data: result, isLoggedIn: true, loading: false });
+            dispatch(AuthSlice.actions.updateUser(result));
+          } else {
+            removeAuthTokenFromCookie();
+            setAuthState({ data: null, isLoggedIn: false, loading: false });
+            dispatch(AuthSlice.actions.updateUser(null));
+            return router.push('/signin');
+          }
+        });
       }
-    });
-  }, [router]);
+    },
+    [router],
+  );
 
   useEffect(() => {
     const authToken = getAuthTokenFromCookie();

@@ -4,45 +4,38 @@ import SearchSongs from '@/components/home/SearchSongs';
 
 export default function Hero() {
   return (
-    <section className="w-full max-h-[635px] h-full xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14">
-      <div className="w-full h-full text-white">
+    <section className="h-full max-h-[635px] w-full xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14">
+      <div className="h-full w-full text-white">
         <SearchSongs />
         <div
           id="meta-div"
-          className="max-h-[599px] h-[520px] xl:h-[550px] 2xl:h-[590px] bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
-            rounded-lg md:mt-7 relative"
+          className="relative h-[520px] max-h-[599px] rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] md:mt-7 xl:h-[550px] 2xl:h-[590px]"
         >
-          <div className="w-full h-full flex flex-col items-items-start md:gap-7 gap-10">
-            <h1 className="font-semibold text-5xl sm:text-4xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-[5rem] max-w-[637px] lg:max-w-[480px] xl:max-w-[60%] text-center md:text-start sm:mt-16 md:ml-10 lg:ml-7 mt-10 lg:mt-20 xl:pl-5">
+          <div className="items-items-start flex h-full w-full flex-col gap-10 md:gap-7">
+            <h1 className="mt-10 max-w-[637px] text-center text-5xl font-semibold sm:mt-16 sm:text-4xl md:ml-10 md:text-start md:text-6xl lg:ml-7 lg:mt-20 lg:max-w-[480px] lg:text-5xl xl:max-w-[60%] xl:pl-5 xl:text-6xl 2xl:text-[5rem]">
               Calling All Creators and Music Lovers
             </h1>
-            <p className="font-medium text-lg sm:text-2xl md:text-3xl lg:text-2xl xl:text-3xl font-normal max-w-[516px] lg:max-w-[480px] xl:max-w-[55%] text-center md:text-start lg:pl-0 sm:pl-5 sm:pr-5 xs:pl-5 xs:pr-5 md:ml-10 lg:ml-7 xl:pl-5">
+            <p className="max-w-[516px] text-center text-lg font-medium font-normal xs:pl-5 xs:pr-5 sm:pl-5 sm:pr-5 sm:text-2xl md:ml-10 md:text-start md:text-3xl lg:ml-7 lg:max-w-[480px] lg:pl-0 lg:text-2xl xl:max-w-[55%] xl:pl-5 xl:text-3xl">
               Explore New Artists, Create Playlists, and Join a Vibrant
               Community.
             </p>
-            <div
-              className="max-w-[352px] max-h-[55px] flex h-[55px] items-center justify-center bg-[#FFFFFF] gap-2 rounded
-              drop-shadow-2xl shadow-xl sm:ml-14 xs:ml-5 ml-12"
-            >
+            <div className="ml-12 flex h-[55px] max-h-[55px] max-w-[352px] items-center justify-center gap-2 rounded bg-[#FFFFFF] shadow-xl drop-shadow-2xl xs:ml-5 sm:ml-14">
               <img src="magic-icon.png" alt="" />
-              <p
-                className="font-medium text-transparent bg-clip-text bg-gradient-to-tr from-[#0400BB] to-[#0066FF]
-                max-w-[270px] sm:w-[270px]"
-              >
+              <p className="max-w-[270px] bg-gradient-to-tr from-[#0400BB] to-[#0066FF] bg-clip-text font-medium text-transparent sm:w-[270px]">
                 Create Your Own Songs Easily
               </p>
             </div>
           </div>
 
-          <div className="z-0 hidden lg:block xl:block max-h-[700px] absolute md:right-2 xl:right-4 2xl:right-6 lg:-mt-[640px] xl:-mt-[670px] 2xl:-mt-[710px]">
-            <div className="overflow-hidden h-[640px] xl:h-[670px] 2xl:h-[710px]">
+          <div className="absolute z-0 hidden max-h-[700px] md:right-2 lg:-mt-[640px] lg:block xl:right-4 xl:-mt-[670px] xl:block 2xl:right-6 2xl:-mt-[710px]">
+            <div className="h-[640px] overflow-hidden xl:h-[670px] 2xl:h-[710px]">
               <img
                 src="hero-section-image.png"
-                className="max-h-[800px] h-[700px] xl:h-[750px] 2xl:h-[800px] object-cover"
+                className="h-[700px] max-h-[800px] object-cover xl:h-[750px] 2xl:h-[800px]"
               />
             </div>
           </div>
-          <div className="absolute w-full flex justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px] mt-[-110px]">
+          <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
             <TopArtist
               arr={['', '', '', '', '', '', '', '', '', '', '', '', '', '']}
             />

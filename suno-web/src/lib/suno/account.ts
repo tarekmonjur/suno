@@ -34,7 +34,8 @@ export async function syncSunoDefaultAccounts() {
         doc.credit_remain = +sunoPackage.credits_left;
         doc.credit_limit = +sunoPackage.monthly_limit;
         doc.credit_usage = +sunoPackage.monthly_usage;
-        doc.account_identifier = suno.session?.public_user_data?.identifier;
+        doc.account_identifier = suno.session?.public_user_data
+          ?.identifier as string;
         const docRef = firestore.collection('sunoAccounts').doc(doc.account_id);
         batch.set(docRef, doc, { merge: true });
         accountLength = accountLength - 1;

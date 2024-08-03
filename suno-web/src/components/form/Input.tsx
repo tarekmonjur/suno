@@ -55,7 +55,7 @@ function InputComponent(
           <input
             placeholder={placeholder}
             type={type}
-            className={`w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 max-h-50px ${className} ${error && 'border-red-700'}`}
+            className={`max-h-50px w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${className} ${error && 'border-red-700'}`}
             ref={ref}
             id={id}
             onChange={onChange}
@@ -64,7 +64,7 @@ function InputComponent(
             {...props}
             name={name}
           />
-          <span className="text-red-700 text-sm">{error}</span>
+          <span className="text-sm text-red-700">{error}</span>
           {children}
         </>
       ) : (

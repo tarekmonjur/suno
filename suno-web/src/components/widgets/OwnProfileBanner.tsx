@@ -49,20 +49,20 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
   };
 
   return (
-    <div className="w-full h-64 px-8 xs:py-2 sm:py-3 flex flex-col md:flex-row justify-between items-center  bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover text-white">
-      <div className="hero-content flex flex-col items-center gap-5 xs:gap-1 sm:gap-0 xl:gap-5 pt-12 xs:pt-1 sm:pt-1 md:flex-row">
+    <div className="flex h-64 w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:py-2 sm:py-3 md:flex-row">
+      <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-1 xs:pt-1 sm:gap-0 sm:pt-1 md:flex-row xl:gap-5">
         <div className="flex flex-wrap">
-          <div className="grid justify-center items-center gap-2">
-            <div className="flex items-center justify-center rounded-full relative">
+          <div className="grid items-center justify-center gap-2">
+            <div className="relative flex items-center justify-center rounded-full">
               <div className="relative">
                 <img
                   src={data?.profileImage}
-                  className="object-cover lg:h-24 lg:w-24 xl:h-32 xl:w-32 xs:w-16 xs:h-16 sm:w-16 sm:h-16 md:w-24 md:h-24 rounded-full bg-white bg-cover"
+                  className="rounded-full bg-white bg-cover object-cover xs:h-16 xs:w-16 sm:h-16 sm:w-16 md:h-24 md:w-24 lg:h-24 lg:w-24 xl:h-32 xl:w-32"
                   alt="Selected or default"
                 />
 
                 <div
-                  className="flex items-center justify-center w-full h-1/2 bg-gray-800 bg-opacity-60 absolute bottom-0"
+                  className="absolute bottom-0 flex h-1/2 w-full items-center justify-center bg-gray-800 bg-opacity-60"
                   style={{ borderRadius: '50% / 0 0 100% 100%' }}
                 >
                   <button onClick={handleClickCameraToChangeImage}>
@@ -80,16 +80,16 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
               </div>
             </div>
 
-            <button className="md:w-20 md:h-6 rounded text-black bg-white text-center text-base xs:text-xs sm:text-sm md:text-sm md:ml-2 xl:ml-5 font-medium xl:text-base">
+            <button className="rounded bg-white text-center text-base font-medium text-black xs:text-xs sm:text-sm md:ml-2 md:h-6 md:w-20 md:text-sm xl:ml-5 xl:text-base">
               Beginner
             </button>
           </div>
         </div>
-        <div className="py-6 xs:py-0 sm:py-0 sm:pt-1 md:py-12 text-side text-center md:text-left">
-          <div className="ml-4 md:ml-0 flex flex-row md:flex-row md:items-center sm:justify-center xs:justify-center">
+        <div className="text-side py-6 text-center xs:py-0 sm:py-0 sm:pt-1 md:py-12 md:text-left">
+          <div className="ml-4 flex flex-row xs:justify-center sm:justify-center md:ml-0 md:flex-row md:items-center">
             {isEditName ? (
               <input
-                className="font-semibold xs:text-lg sm:text-lg md:text-lg lg:text-4xl leading-tight md:leading-13 bg-transparent border border-inherit border-white-100 rounded pl-1"
+                className="md:leading-13 border-white-100 rounded border border-inherit bg-transparent pl-1 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl"
                 placeholder="Type your name"
                 type="text"
                 value={data?.name}
@@ -98,20 +98,20 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                 onBlur={() => setEditName(false)}
               />
             ) : (
-              <h2 className="font-semibold xs:text-lg sm:text-lg md:text-lg lg:text-4xl leading-tight md:leading-13">
+              <h2 className="md:leading-13 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl">
                 {data?.name}
               </h2>
             )}
-            <div className="mt-1 ml-2 md:mt-0 lg:mt-0">
+            <div className="ml-2 mt-1 md:mt-0 lg:mt-0">
               <button onClick={() => setEditName(!isEditName)}>
                 <EditIconTwo />
               </button>
             </div>
           </div>
-          <div className="ml-4 md:ml-0 flex flex-row md:flex-row md:items-center sm:justify-center xs:justify-center">
+          <div className="ml-4 flex flex-row xs:justify-center sm:justify-center md:ml-0 md:flex-row md:items-center">
             {isEditDescription ? (
               <textarea
-                className="w-[350px] xs:w-[240px] md:w-[250px] lg:w-[330px] xl:w-[350px] lg:text-lg xs:text-xs sm:text-sm md:text-sm font-light mt-1 md:text-justify lg:text-start bg-transparent border border-inherit border-white-100 rounded mr-2.5 pl-1"
+                className="border-white-100 mr-2.5 mt-1 w-[350px] rounded border border-inherit bg-transparent pl-1 font-light xs:w-[240px] xs:text-xs sm:text-sm md:w-[250px] md:text-justify md:text-sm lg:w-[330px] lg:text-start lg:text-lg xl:w-[350px]"
                 value={data?.description}
                 placeholder="Type your description"
                 onChange={handleChangeDescription}
@@ -119,11 +119,11 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                 onKeyDown={handleKeyPressDescription}
               />
             ) : (
-              <p className="w-[350px] xs:w-[240px] md:w-[250px] lg:w-[330px] xl:w-[350px] lg:text-lg xs:text-xs sm:text-sm md:text-sm font-light mt-1 md:text-justify lg:text-start">
+              <p className="mt-1 w-[350px] font-light xs:w-[240px] xs:text-xs sm:text-sm md:w-[250px] md:text-justify md:text-sm lg:w-[330px] lg:text-start lg:text-lg xl:w-[350px]">
                 {data?.description}
               </p>
             )}
-            <div className="mt-[-25px] xs:mt-0 sm:mt-1 md:mt-[-38px] lg:mt-[-23px] ml-[-27px] xs:ml-[-8px] sm:ml-1 md:ml-2 lg:ml-[-7px]">
+            <div className="ml-[-27px] mt-[-25px] xs:ml-[-8px] xs:mt-0 sm:ml-1 sm:mt-1 md:ml-2 md:mt-[-38px] lg:ml-[-7px] lg:mt-[-23px]">
               <button onClick={() => setEditDescription(!isEditDescription)}>
                 <EditIconTwo />
               </button>
@@ -132,19 +132,19 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
         </div>
       </div>
 
-      <div className="mt-5 xs:mt-0 sm:mt-0 md:mt-20 lg:mt-20 md:ml-[-214px]">
-        <div className="flex gap-2 md:gap-6 lg:gap-8 mt-20 xs:mt-4 sm:mt-0">
-          <div className="flex justify-center items-center gap-1">
+      <div className="mt-5 xs:mt-0 sm:mt-0 md:ml-[-214px] md:mt-20 lg:mt-20">
+        <div className="mt-20 flex gap-2 xs:mt-4 sm:mt-0 md:gap-6 lg:gap-8">
+          <div className="flex items-center justify-center gap-1">
             <AvatarIcon size={16} />
             <span className="text-sm">230897</span>
           </div>
 
-          <div className="flex justify-center items-center gap-1">
+          <div className="flex items-center justify-center gap-1">
             <SimplePlayIcon />
             <span className="text-sm">919054</span>
           </div>
 
-          <div className="flex justify-center items-center gap-1">
+          <div className="flex items-center justify-center gap-1">
             <LikeIcon size={20} color={'white'} />
             <span className="text-sm">23282</span>
           </div>

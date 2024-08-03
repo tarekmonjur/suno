@@ -120,7 +120,7 @@ export default function SignInForm() {
             <input
               id="remember-me"
               type="checkbox"
-              className="h-4 w-4 accent-black border-gray-300 rounded"
+              className="h-4 w-4 rounded border-gray-300 accent-black"
             />
             <label
               htmlFor="remember-me"
@@ -129,7 +129,7 @@ export default function SignInForm() {
               &nbsp;Remember me
             </label>
           </span>
-          <Link href={'/forgot-password'} className="text-black text-sm">
+          <Link href={'/forgot-password'} className="text-sm text-black">
             Forget Password ?
           </Link>
         </div>

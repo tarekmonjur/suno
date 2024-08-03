@@ -1,5 +1,5 @@
 import EventEmitter from 'node:events';
-import type { Suno } from 'Suno';
+import type { Suno } from './types/Suno';
 import * as undici from 'undici';
 
 import * as Errors from './errors';

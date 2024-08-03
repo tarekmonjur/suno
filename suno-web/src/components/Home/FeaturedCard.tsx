@@ -1,11 +1,11 @@
 import { Clock5, Ellipsis, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
-interface colors {
+interface IColors {
   color?: 'blue' | 'green' | 'purple' | 'pink' | 'orange' | 'red';
   className?: string;
   cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6;
 }
-export default function FeaturedCard({ color, cardImageNo }: colors) {
+export default function FeaturedCard({ color, cardImageNo }: IColors) {
   let bgGradient: string = 'from-[#24AFD4] to-[#3E41F1]';
   const gradientList: Record<string, string> = {
     blue: 'from-[#24AFD4] to-[#3E41F1]',
@@ -34,19 +34,19 @@ export default function FeaturedCard({ color, cardImageNo }: colors) {
   }
   return (
     <div
-      className={`2xl:w-[460px] xl:w-[32%] lg:w-[32%] md:w-[250px] sm:w-[230px] w-[380px] p-5 max-h-full rounded-xl bg-gradient-to-b  ${bgGradient} sh max-h-[326px] min-h-[326px] box-border`}
+      className={`max-h-full w-[380px] rounded-xl bg-gradient-to-b p-5 sm:w-[230px] md:w-[250px] lg:w-[32%] xl:w-[32%] 2xl:w-[460px] ${bgGradient} sh box-border max-h-[326px] min-h-[326px]`}
     >
-      <div className="w-full h-full flex flex-col justify-between">
-        <div className="w-full relative">
-          <button className="absolute right-2 ">
+      <div className="flex h-full w-full flex-col justify-between">
+        <div className="relative w-full">
+          <button className="absolute right-2">
             <Ellipsis color="white" size={32} />
           </button>
           <img
             src={`${CardDummyImage[cardImageNo || 1]}.png`}
-            className="object-cover rounded max-h-[160px] w-full"
+            className="max-h-[160px] w-full rounded object-cover"
             alt=""
           />
-          <span className="flex items-center gap-[3px] absolute bottom-3 left-2">
+          <span className="absolute bottom-3 left-2 flex items-center gap-[3px]">
             <svg
               width="16"
               height="16"
@@ -67,7 +67,7 @@ export default function FeaturedCard({ color, cardImageNo }: colors) {
                 stroke-width="1.5"
               />
             </svg>
-            <p className="text-white text-[16px] font-normal">Bruno Mars</p>
+            <p className="text-[16px] font-normal text-white">Bruno Mars</p>
           </span>
         </div>
 
@@ -75,25 +75,25 @@ export default function FeaturedCard({ color, cardImageNo }: colors) {
           <h3 className="text-[22px] font-medium text-[#F0F0F0]">
             Whispers in the Wind
           </h3>
-          <p className="text-[14px] font-medium text-[#D3D3D3] text-start">
+          <p className="text-start text-[14px] font-medium text-[#D3D3D3]">
             bossa nova, uk drill, electric piano, male singer, lofi song, best
             song
           </p>
         </div>
 
         <div className="flex justify-between">
-          <span className="flex items-center text-white gap-1">
-            <Clock5 className="w-[14px] h-[14px]" />
+          <span className="flex items-center gap-1 text-white">
+            <Clock5 className="h-[14px] w-[14px]" />
             <p className="text-[14px]">03:09</p>
           </span>
 
-          <span className="flex items-center text-white gap-1">
-            <Triangle className="w-[14px] h-[14px] rotate-90" />
+          <span className="flex items-center gap-1 text-white">
+            <Triangle className="h-[14px] w-[14px] rotate-90" />
             <p className="text-[14px]">919054</p>
           </span>
 
-          <span className="flex items-center text-white gap-1">
-            <ThumbsUp className="w-[14px] h-[14px]" />
+          <span className="flex items-center gap-1 text-white">
+            <ThumbsUp className="h-[14px] w-[14px]" />
             <p className="text-[14px]">23282</p>
           </span>
         </div>
