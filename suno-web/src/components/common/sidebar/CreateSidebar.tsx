@@ -66,7 +66,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         ? window.innerHeight
         : window.innerHeight - 90 - 90;
     seMaxHight(maxHeight);
-  });
+  }, []);
 
   return (
     <div
@@ -187,10 +187,10 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         </div>
 
         <div
-          className={`bottom-${maxHeight > 800 ? 28 : 0} left-[20%] text-center md:absolute md:left-[15%] lg:left-[20%]`}
+          className={`${maxHeight > 800 ? 'bottom-28' : 'bottom-0'} left-[20%] text-center md:absolute md:left-[15%] lg:left-[20%]`}
         >
           <div
-            className={`flex w-full flex-col items-center justify-center gap-${maxHeight > 800 ? 4 : 0}`}
+            className={`flex w-full flex-col items-center justify-center ${maxHeight > 800 ? 'gap-4' : 'gap-0'}`}
           >
             <span className="rounded-md bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4 text-xl font-normal text-white">
               Credits Left: 233/500
