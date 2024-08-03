@@ -64,11 +64,11 @@ export default function NavItems({
           {icon && <NavIcons name={icon} active={isActive} />}
         </span>
         <span className="relative">
-          <p
+          <span
             className={`${activeClass} font-medium xl:text-[20px] 2xl:text-[22px] lg:text-[18px] ${className}`}
           >
             {name || 'Home'}
-          </p>
+          </span>
           {icon !== EIconName.LIBRARY && (
             <hr
               className={`${isActive ? 'visible' : 'invisible'} group-hover:visible bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] absolute p-[1px] w-[30px] border-none -bottom-[4px] left-[2px] rounded-2xl`}
@@ -124,11 +124,11 @@ export function MobileNavItems({ icon, name, path, onClick }: INavItemsProp) {
           {icon && <NavIcons name={icon} size={40} color={isActive ? 'white': undefined} />}
         </span>
         <span className="relative">
-          <p
+          <span
             className={`text-4xl font-normal`}
           >
             {name || 'Home'}
-          </p>
+          </span>
           {!isActive && (
             <hr
               className={`invisible group-hover:visible bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] absolute p-[2px] w-[50px] border-none -bottom-[4px] left-[2px] rounded-2xl`}

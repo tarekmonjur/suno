@@ -18,6 +18,15 @@ export const removeAuthTokenFromCookie = () => {
   Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
 };
 
+export const getAuthTokenFromCookie = (): string | undefined => {
+  try {
+    return Cookies.get(X_NEXT_TOKEN);
+  } catch (err) {
+    return undefined;
+  }
+};
+
+
 export const authSignin = createAsyncThunk(
   'auth/signin',
   async (payload: IUnsafeObject, thunkAPI) => {

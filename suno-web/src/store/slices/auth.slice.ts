@@ -12,6 +12,7 @@ import {
   authSendForgotPasswordEmail,
   setAuthTokenToCookie,
   removeAuthTokenFromCookie,
+  getAuthTokenFromCookie,
 } from '@/store/actions';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
@@ -191,16 +192,16 @@ export const authUserSelector = createSelector(authState, (auth) => {
 });
 
 export function useFirebaseAuthUser() {
-  const user = useSelector(userSelector);
-  const [authState, setAuthState] = useState<any>({
-    data: user,
-    isLoggedIn: user ? true : false,
+  const [authState, setAuthState] = useState<IUnsafeObject<any>>({
+    data: null,
+    isLoggedIn: false,
     loading: true,
   });
   const router = useRouter();
   const dispatch = useAppDispatch();
 
-  const authRedirect = useCallback(() => {
+  const authRedirect = useCallback((authToken: string | undefined) => {
+    setAuthState((state: IUnsafeObject) => ({ ...state, isLoggedIn: authToken ? true : false }));
     FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
       if (authUser?.uid) {
         const result = prepareAuthResponse(authUser);
@@ -217,7 +218,8 @@ export function useFirebaseAuthUser() {
   }, [router]);
 
   useEffect(() => {
-    authRedirect();
+    const authToken = getAuthTokenFromCookie();
+    authRedirect(authToken);
   }, []);
 
   return authState;

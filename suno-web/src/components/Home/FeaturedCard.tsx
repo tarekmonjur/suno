@@ -5,7 +5,7 @@ interface colors {
   className?: string;
   cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6;
 }
-export default function SunoFeaturedCard({ color, cardImageNo }: colors) {
+export default function FeaturedCard({ color, cardImageNo }: colors) {
   let bgGradient: string = 'from-[#24AFD4] to-[#3E41F1]';
   const gradientList: Record<string, string> = {
     blue: 'from-[#24AFD4] to-[#3E41F1]',

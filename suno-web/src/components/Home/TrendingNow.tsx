@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import SunoFeaturedCard from './SunoFeaturedCard';
+import FeaturedCard from './FeaturedCard';
 
 export default function TrendingNow() {
   return (
@@ -27,10 +27,9 @@ export default function TrendingNow() {
         justify-center
         "
         >
-          <SunoFeaturedCard color="pink" cardImageNo={4} />
-          <SunoFeaturedCard color="orange" cardImageNo={5} />
-
-          <SunoFeaturedCard color="red" cardImageNo={6} />
+          <FeaturedCard color="pink" cardImageNo={4} />
+          <FeaturedCard color="orange" cardImageNo={5} />
+          <FeaturedCard color="red" cardImageNo={6} />
         </div>
       </div>
     </section>
