@@ -33,7 +33,7 @@ export class PrepareApiResponse implements IApiResponse {
     this.data = (
       Object.hasOwn(response, 'data') && response.data === undefined
         ? (response as unknown as IUnsafeObject)
-        : response.data ?? null
+        : (response.data ?? null)
     ) as TData;
 
     if (response?.message) {

@@ -19,7 +19,7 @@ const CreatePage = (): React.ReactElement => {
 
         <CreateSideBar />
 
-        <MainContainerWrapper className="xs:p-3 xs:pt-3 sm:p-4 md:w-[80%]">
+        <MainContainerWrapper className="xs:p-3 xs:pt-3 sm:p-4 md:w-[70%] lg:w-[80%]">
           <div className="xs:hidden sm:hidden md:flex">
             <CreateInput />
           </div>

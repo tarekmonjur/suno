@@ -81,7 +81,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-# Suno account endpoint
+# region - Suno account endpoint
   /api/suno:
     get:
       description: It will sync the suno account information and get the list of the suno accounts.
@@ -123,7 +123,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-# Products endpoint
+# region - Products endpoint
   /api/products:
     get:
       description: It will show all products item for the subscription plan.
@@ -158,7 +158,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-# User endpoint
+# region - User endpoint
   /api/user:
     get:
       description: It will retrieve the current user details.
@@ -279,7 +279,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'             
 
-# Playlist endpoint
+# region - Playlist endpoint
   /api/playlist:
     get:
       description: It will retrieve public playlist.
@@ -314,7 +314,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-# Songs endpoint
+# region - Songs endpoint
   /api/songs:
     get:
       description: It will retrieve public songs.
@@ -331,6 +331,7 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
+# region - Song endpoint
   /api/songs/{song_id}:
     get:
       description: It will retrieve a public song.

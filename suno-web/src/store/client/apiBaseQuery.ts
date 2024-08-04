@@ -4,6 +4,7 @@ import { AxiosRequestConfig } from 'axios';
 import { authAction } from '@/store';
 import { IApiResponse, IAuthSliceState } from '@/shared/types';
 import apiClient from './apiClient';
+import { getAuthTokenFromCookie } from '@/store/actions';
 
 export interface IBaseQueryApi {
   signal: AbortSignal;
@@ -30,16 +31,17 @@ export const axiosBaseQuery =
     { url, method, data, params, headers, extraConfig },
     api: IBaseQueryApi,
   ) => {
-    console.log('baseUrl', baseUrl);
     try {
       const state = api.getState() as { authSlice: IAuthSliceState };
-      const accessToken = state?.authSlice?.user?.access_token ?? '';
+      const accessToken =
+        state?.authSlice?.user?.accessToken || getAuthTokenFromCookie();
+      console.log({ accessToken, baseUrl: baseUrl + url });
       headers = {
         ...headers,
         Authorization: `bearer ${accessToken}`,
       };
       const result = await apiClient.request({
-        url,
+        url: baseUrl + url,
         method,
         data,
         params,
@@ -47,7 +49,7 @@ export const axiosBaseQuery =
         ...extraConfig,
       });
 
-      return result;
+      return { data: result?.data };
     } catch (errors) {
       const error = errors as IApiResponse;
       // console.log('axiosBaseQuery', error);
