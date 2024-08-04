@@ -10,20 +10,30 @@ import {
   TwitterIcon,
   UPloadIcon,
 } from '@/components/common/Icons';
+import TooltipWrapper from '@/components/ui/tooltip';
+import { useSelector } from 'react-redux';
+import { contextSelector, contextData, useAppDispatch } from '@/store';
 
 interface ISideBarProps {}
 
 export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
+  const creteSong = useSelector(contextSelector).creteSong;
+  const dispatch = useAppDispatch();
   const [maxHeight, seMaxHight] = useState(0);
-  const [isToggled, setIsToggled] = useState<boolean>(false);
-  const [tags, setTags] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [inputValue, setInputValue] = useState<string>('');
+  const [inputStyle, setInputStyle] = useState<string>('');
   const [audioSrc, setAudioSrc] = useState<string | null>(null);
 
   const addTag = (tag: string) => {
-    if (!tags.includes(tag)) {
-      setTags([...tags, tag]);
+    let addTag = creteSong?.tags ?? [];
+    if (!addTag.includes(tag)) {
+      addTag = [...addTag, tag];
+      dispatch(
+        contextData({
+          type: 'creteSong',
+          payload: { ...creteSong, tags: addTag },
+        }),
+      );
     }
   };
 
@@ -41,36 +51,59 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   };
 
   const removeTag = (tag: string) => {
-    setTags(tags.filter((t) => t !== tag));
+    let addTag = creteSong?.tags ?? [];
+    addTag = addTag.filter((t: any) => t !== tag);
+    dispatch(
+      contextData({
+        type: 'creteSong',
+        payload: { ...creteSong, tags: addTag },
+      }),
+    );
   };
 
   const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setInputValue(event.target.value);
+    if (event.target.name === 'title') {
+      dispatch(
+        contextData({
+          type: 'creteSong',
+          payload: { ...creteSong, title: event.target.value },
+        }),
+      );
+    } else {
+      setInputStyle(event.target.value);
+    }
   };
 
-  const handleKeyPress = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === 'Enter' && inputValue.trim()) {
-      addTag(inputValue.trim());
-      setInputValue('');
+  const handleInputStyleKeyPress = (
+    event: React.KeyboardEvent<HTMLTextAreaElement>,
+  ) => {
+    if (event.key === 'Enter' && inputStyle.trim()) {
+      addTag(inputStyle.trim());
+      setInputStyle('');
       event.preventDefault(); // Prevents new line from being added in textarea
     }
   };
 
   const handleToggle = () => {
-    setIsToggled(!isToggled);
+    dispatch(
+      contextData({
+        type: 'creteSong',
+        payload: { ...creteSong, custom: !creteSong?.custom },
+      }),
+    );
   };
 
   useEffect(() => {
     const maxHeight =
       window.innerHeight > 800
         ? window.innerHeight
-        : window.innerHeight - 90 - 90;
+        : window.innerHeight - 90 - 30;
     seMaxHight(maxHeight);
   }, []);
 
   return (
     <div
-      className=""
+      className="md:w-[350px] lg:w-[350px]"
       style={{
         maxHeight: maxHeight,
         overflowY: 'auto',
@@ -85,14 +118,14 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
             <div className="flex items-center gap-2">
               <div
                 onClick={handleToggle}
-                className={`flex h-6 w-10 cursor-pointer items-center rounded-full border-2 border-black p-1 transition-colors duration-300 ${isToggled ? 'bg-white' : 'bg-gray-100'}`}
+                className={`flex h-6 w-10 cursor-pointer items-center rounded-full border-2 border-black p-1 transition-colors duration-300 ${creteSong?.custom ? 'bg-white' : 'bg-gray-100'}`}
               >
                 <span
-                  className={`h-4 w-4 transform rounded-full shadow-md transition-transform duration-300 ${isToggled ? 'translate-x-3 bg-blue-500' : 'bg-black'}`}
+                  className={`h-4 w-4 transform rounded-full shadow-md transition-transform duration-300 ${creteSong?.custom ? 'translate-x-3 bg-blue-500' : 'bg-black'}`}
                 />
               </div>
               <span
-                className={`${isToggled ? 'text-gray-900' : 'text-gray-500'} text-xl font-medium`}
+                className={`${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} text-xl font-medium`}
               >
                 Custom
               </span>
@@ -106,7 +139,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           <div className="flex">
             <button
               onClick={handleButtonClick}
-              className={`flex items-center gap-4 pl-2 text-xl font-medium ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`flex items-center gap-4 pl-2 text-xl font-medium text-gray-900`}
             >
               <UPloadIcon />
               Upload Audio
@@ -132,23 +165,30 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           {/* Style Section */}
           <div className="">
             <span
-              className={`mb-2 flex items-center text-xl font-medium ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`mb-2 flex items-center text-xl font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
             >
               Style
-              <span className="ml-1" title="Information">
-                <InfoIcon color={isToggled ? '#111827' : '#6b7280'} />
+              <span className="ml-1">
+                <TooltipWrapper
+                  className="w-[300px]"
+                  content="Describe the style of the music that you want, e.g: trap, pop, swing, ambient, vocaloid, guitar"
+                >
+                  <InfoIcon color={creteSong?.custom ? '#111827' : '#6b7280'} />
+                </TooltipWrapper>
               </span>
             </span>
             <div className="mb-2 w-full rounded-md bg-gray-50 p-2">
               <textarea
+                name="style"
                 placeholder="Enter Style Of Music...."
-                value={inputValue}
+                value={inputStyle}
                 onChange={handleInputChange}
-                onKeyPress={handleKeyPress}
+                onKeyUp={handleInputStyleKeyPress}
+                disabled={!creteSong?.custom}
                 className="w-full resize-none rounded bg-gray-50 p-2 outline-none"
               ></textarea>
               <div className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
+                {(creteSong?.tags ?? []).map((tag: any) => (
                   <div
                     key={tag}
                     onClick={() => removeTag(tag)}
@@ -167,32 +207,38 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           {/* Title Section */}
           <div className="flex flex-col">
             <span
-              className={`mb-2 flex items-center text-xl font-medium ${isToggled ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`mb-2 flex items-center text-xl font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
             >
               Title
-              <span className="ml-1" title="Information">
-                <InfoIcon color={isToggled ? '#111827' : '#6b7280'} />
+              <span className="ml-1 cursor-pointer">
+                <TooltipWrapper
+                  className="max-w-[300px]"
+                  content="Give your song title for sharing"
+                >
+                  <InfoIcon color={creteSong?.custom ? '#111827' : '#6b7280'} />
+                </TooltipWrapper>
               </span>
             </span>
             <div className="mb-2 w-full rounded bg-gray-50 p-2">
               <textarea
+                name="title"
+                value={creteSong?.title}
+                onChange={handleInputChange}
                 placeholder="Give Your Song A Beautiful Title......."
                 className="mb-2 w-full resize-none bg-gray-50 p-2 outline-none"
+                disabled={!creteSong?.custom}
               ></textarea>
-              <button className="w-full rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] py-2 text-xl font-normal text-white">
-                Generate Random
-              </button>
             </div>
           </div>
         </div>
 
         <div
-          className={`${maxHeight > 800 ? 'bottom-28' : 'bottom-0'} left-[20%] text-center md:absolute md:left-[15%] lg:left-[20%]`}
+          className={`${maxHeight > 800 ? 'bottom-32' : 'bottom-16'} left-16 text-center md:absolute md:left-6 lg:left-12`}
         >
           <div
             className={`flex w-full flex-col items-center justify-center ${maxHeight > 800 ? 'gap-4' : 'gap-0'}`}
           >
-            <span className="rounded-md bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4 text-xl font-normal text-white">
+            <span className="rounded-md bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-4 py-2 text-xl font-normal text-white">
               Credits Left: 233/500
             </span>
             <div className="mt-4 flex justify-center space-x-4">

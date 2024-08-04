@@ -3,7 +3,7 @@ import { ISunoAccount, IUnsafeObject, TSunoAccountType } from '@/shared/types';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
 
-const sunoDefaultAccounts: ISunoAccount[] = [
+export const sunoDefaultAccounts: ISunoAccount[] = [
   {
     account_id: 'free_account_1',
     account_name: 'suno app',
