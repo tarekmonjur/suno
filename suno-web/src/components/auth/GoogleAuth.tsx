@@ -1,7 +1,7 @@
 'use client';
 
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
-import { EAuthAction } from '@/shared/types';
+import { EAuthAction, IUnsafeObject } from '@/shared/types';
 import { useAppDispatch } from '@/store';
 import { authProviderSignin, authProviderSignup } from '@/store/actions';
 import { useState } from 'react';
@@ -31,23 +31,23 @@ export function GoogleAuth({ authAction }: { authAction: EAuthAction }) {
       }
       setLoading(false);
     } catch (error) {
-      toast.error(error?.message as string);
+      const { message } = error as unknown as IUnsafeObject;
+      toast.error(message as string);
       setLoading(false);
     }
   };
 
   return (
     <>
-      <div className="border-2 bg-white hover:border-indigo-500 rounded-lg mt-6 w-full flex justify-center font-medium max-w-[400px] max-h-12 min-w-full text-[#232323]">
-   
-        <button className="flex items-center" onClick={handleGoogleAuth} disabled={loading}>
-          { loading && <Loading />}
+      <div className="mt-6 flex max-h-12 w-full min-w-full max-w-[400px] justify-center rounded-lg border-2 bg-white font-medium text-[#232323] hover:border-indigo-500">
+        <button
+          className="flex items-center"
+          onClick={handleGoogleAuth}
+          disabled={loading}
+        >
+          {loading && <Loading />}
           <p>{buttonText} with Google</p>
-          <Image
-            src={googlePic}
-            alt="Google login"
-            className="w-9 h-9"
-          />
+          <Image src={googlePic} alt="Google login" className="h-9 w-9" />
         </button>
       </div>
     </>

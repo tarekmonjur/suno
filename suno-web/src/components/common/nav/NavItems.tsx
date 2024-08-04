@@ -26,7 +26,7 @@ export function NavItemSignUp({
     <div className="flex justify-between">
       <Link
         href={path}
-        className="text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] max-w-[100px] min-w-[85px] xl:min-w-[100px] rounded-[5px] text-center font-medium text-lg p-2"
+        className="min-w-[85px] max-w-[100px] rounded-[5px] bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-2 text-center text-lg font-medium text-white xl:min-w-[100px]"
       >
         {name}
       </Link>
@@ -54,24 +54,24 @@ export default function NavItems({
   }
 
   return (
-    <div className={`w-[auto] flex items-center justify-center relative group`}>
+    <div className={`group relative flex w-[auto] items-center justify-center`}>
       <Link
         id="custom-nav-hover"
         href={path || '/'}
-        className="flex justify-between gap-2 text-white  rounded-[5px] text-center font-medium"
+        className="flex justify-between gap-2 rounded-[5px] text-center font-medium text-white"
       >
         <span className="m-[auto]">
           {icon && <NavIcons name={icon} active={isActive} />}
         </span>
         <span className="relative">
           <span
-            className={`${activeClass} font-medium xl:text-[20px] 2xl:text-[22px] lg:text-[18px] ${className}`}
+            className={`${activeClass} font-medium lg:text-[18px] xl:text-[20px] 2xl:text-[22px] ${className}`}
           >
             {name || 'Home'}
           </span>
           {icon !== EIconName.LIBRARY && (
             <hr
-              className={`${isActive ? 'visible' : 'invisible'} group-hover:visible bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] absolute p-[1px] w-[30px] border-none -bottom-[4px] left-[2px] rounded-2xl`}
+              className={`${isActive ? 'visible' : 'invisible'} absolute -bottom-[4px] left-[2px] w-[30px] rounded-2xl border-none bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-[1px] group-hover:visible`}
             />
           )}
         </span>
@@ -79,12 +79,9 @@ export default function NavItems({
 
       {icon === EIconName.LIBRARY && (
         <>
-          <span
-            className="invisible group-hover:visible top-[34px] left-[-30px] absolute bg-white w-[181px]
-              text-[#232323] font-medium flex-col px-5 py-5 space-y-[14px] z-30 rounded-b-lg rounded-tb-lg"
-          >
+          <span className="rounded-tb-lg invisible absolute left-[-30px] top-[34px] z-30 w-[181px] flex-col space-y-[14px] rounded-b-lg bg-white px-5 py-5 font-medium text-[#232323] group-hover:visible">
             <span
-              className={`absolute top-1 left-[50%] invisible group-hover:visible`}
+              className={`invisible absolute left-[50%] top-1 group-hover:visible`}
             >
               <NavIcons name={EIconName.TRIANGLE} />
             </span>
@@ -98,7 +95,6 @@ export default function NavItems({
     </div>
   );
 }
-
 
 export function MobileNavItems({ icon, name, path, onClick }: INavItemsProp) {
   const currentPath = usePathname();
@@ -114,24 +110,26 @@ export function MobileNavItems({ icon, name, path, onClick }: INavItemsProp) {
   }
 
   return (
-    <div className={`w-[auto] flex items-center justify-center relative group`}>
+    <div className={`group relative flex w-[auto] items-center justify-center`}>
       <Link
         href={path || '/'}
         onClick={onClick}
         className={`flex justify-between gap-2 text-center font-medium ${activeClass}`}
       >
         <span className="m-[auto]">
-          {icon && <NavIcons name={icon} size={40} color={isActive ? 'white': undefined} />}
+          {icon && (
+            <NavIcons
+              name={icon}
+              size={40}
+              color={isActive ? 'white' : undefined}
+            />
+          )}
         </span>
         <span className="relative">
-          <span
-            className={`text-4xl font-normal`}
-          >
-            {name || 'Home'}
-          </span>
+          <span className={`text-4xl font-normal`}>{name || 'Home'}</span>
           {!isActive && (
             <hr
-              className={`invisible group-hover:visible bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] absolute p-[2px] w-[50px] border-none -bottom-[4px] left-[2px] rounded-2xl`}
+              className={`invisible absolute -bottom-[4px] left-[2px] w-[50px] rounded-2xl border-none bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-[2px] group-hover:visible`}
             />
           )}
         </span>

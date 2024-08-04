@@ -20,7 +20,7 @@ export function SidebarItem({ name, path }: ISidebarItemProp) {
     <li>
       <Link
         href={path}
-        className={`${activeClass} flex items-center rounded py-2 pl-6 xl:text-lg 2xl:text-xl md:pl-3 sm:p-3 xs:p-3 sm:text-sm`}
+        className={`${activeClass} flex items-center rounded py-2 pl-6 xs:p-3 sm:p-3 sm:text-sm md:pl-3 xl:text-lg 2xl:text-xl`}
       >
         {name}
       </Link>

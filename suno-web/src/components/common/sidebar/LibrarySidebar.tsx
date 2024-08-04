@@ -9,19 +9,19 @@ interface ISideBarProps {}
 export const LibrarySideBar: React.FC<ISideBarProps> = ({}) => {
   return (
     <div
-      className={`max-sm:w-full max-sm:mb-7 md:flex-row lg:flex-row lg:justify-between max-sm:basis-full md:h-[calc(100vh-60px)] lg:h-[calc(100vh-80px)] p-8 xl:pl-6 xl:pr-6 lg:pl-4 lg:pr-4 bg-[#efeded] sm:flex sm:flex-col max-sm:flex-col sm:h-[30%] sm:w-full lg:w-[20%] xl:w-[16%] pt-[70px] sm:p-2 sm:pl-0 sm:pr-0 xs:p-2 xs:pl-0 xs:pr-0`}
+      className={`max-sm:w-full max-sm:mb-7 max-sm:basis-full max-sm:flex-col bg-[#efeded] p-8 pt-[70px] xs:p-2 xs:pl-0 xs:pr-0 sm:flex sm:h-[30%] sm:w-full sm:flex-col sm:p-2 sm:pl-0 sm:pr-0 md:h-[calc(100vh-60px)] md:flex-row lg:h-[calc(100vh-80px)] lg:w-[20%] lg:flex-row lg:justify-between lg:pl-4 lg:pr-4 xl:w-[16%] xl:pl-6 xl:pr-6`}
     >
-      <div className="w-full text-black flex flex-col justify-between h-full">
+      <div className="flex h-full w-full flex-col justify-between text-black">
         <div className="">
-          <ul className="space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none items-center">
+          <ul className="items-center space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none">
             <SidebarItem name="Songs" path="/songs" />
             <SidebarItem name="Playlist" path="/playlist" />
             <SidebarItem name="Following" path="/following" />
             <SidebarItem name="Followers" path="/followers" />
           </ul>
         </div>
-        <div className="flex justify-center sm:mb-[2em] relative sm:hidden xs:hidden">
-          <div className=" absolute bottom-20">
+        <div className="relative flex justify-center xs:hidden sm:mb-[2em] sm:hidden">
+          <div className="absolute bottom-20">
             <SocialMediaIcon />
           </div>
         </div>

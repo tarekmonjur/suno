@@ -37,33 +37,33 @@ class GenerateError extends SunoError {
 class RatelimitError extends GenerateError {
   constructor() {
     super(
-      "Rate limited",
-      "Please wait.",
-      "Please wait for your other generations to finish."
+      'Rate limited',
+      'Please wait.',
+      'Please wait for your other generations to finish.',
     );
   }
 }
 class InsufficientCreditsError extends GenerateError {
   constructor() {
     super(
-      "Insufficient credits",
-      "Need at least 10 credits to create.",
-      "Upgrade your account to get more credits!"
+      'Insufficient credits',
+      'Need at least 10 credits to create.',
+      'Upgrade your account to get more credits!',
     );
   }
 }
 class ElevatedUsageError extends GenerateError {
   constructor() {
     super(
-      "Elevated usage",
-      "We are seeing elevated usage.",
-      "Generations are currently only available for Pro and Premier subscribers."
+      'Elevated usage',
+      'We are seeing elevated usage.',
+      'Generations are currently only available for Pro and Premier subscribers.',
     );
   }
 }
 class UnknownError extends GenerateError {
   constructor() {
-    super("Unknown error", "An error occurred.", "A system error occurred.");
+    super('Unknown error', 'An error occurred.', 'A system error occurred.');
   }
 }
 

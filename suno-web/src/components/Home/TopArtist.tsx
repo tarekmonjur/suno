@@ -20,22 +20,21 @@ export default function TopArtist({ arr }: { arr: any }) {
       className="w-full"
     >
       <CarouselContent>
-        {arr.map((_: Object, index: number) => (
+        {arr.map((_: any, index: number) => (
           <CarouselItem
             key={index}
-            className="basis-1/3 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/5 2xl:basis-1/6 flex justify-center group"
+            className="group flex basis-1/3 justify-center sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/5 2xl:basis-1/6"
           >
-            <button
-              className="w-[150px] h-[150px] 
-             md:w-[180px] md:h-[180px] sm:w-[95%] sm:h-[95%] xs:w-[98%] xs:h-[99%] lg:w-[95%] lg:h-[97%] relative"
-            >
+            <button className="relative h-[150px] w-[150px] xs:h-[99%] xs:w-[98%] sm:h-[95%] sm:w-[95%] md:h-[180px] md:w-[180px] lg:h-[97%] lg:w-[95%]">
               <img
                 src="/crousel-image.png"
-                className="object-cover bg-[#F27400] border-4 rounded-[50%] h-full w-full"
+                className="h-full w-full rounded-[50%] border-4 bg-[#F27400] object-cover"
                 alt=""
               />
-              <div className="flex h-full w-full border-4 rounded-[50%] absolute text-white bottom-0 justify-center invisible group-hover:visible bg-black bg-opacity-40">
-                <span className="text-center pt-[60%] text-base">Artist Name</span>
+              <div className="invisible absolute bottom-0 flex h-full w-full justify-center rounded-[50%] border-4 bg-black bg-opacity-40 text-white group-hover:visible">
+                <span className="pt-[60%] text-center text-base">
+                  Artist Name
+                </span>
               </div>
             </button>
           </CarouselItem>

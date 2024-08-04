@@ -7,7 +7,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { Plus } from 'lucide-react';
 
 export default function TopPlaylist() {
   const dummyDataForTopPlaylistCard = [
@@ -54,10 +53,10 @@ export default function TopPlaylist() {
   ];
 
   return (
-    <section className="w-full mt-14">
-      <div className="w-full h-full">
-        <div className="w-full flex items-center justify-between relative min-h-[38px] h-full bg-">
-          <h3 className="text-start text-2xl sm:text-3xl font-medium  absolute sm:left-2 top-0">
+    <section className="mt-14 w-full">
+      <div className="h-full w-full">
+        <div className="bg- relative flex h-full min-h-[38px] w-full items-center justify-between">
+          <h3 className="absolute top-0 text-start text-2xl font-medium sm:left-2 sm:text-3xl">
             Top Playlist
           </h3>
         </div>
@@ -66,23 +65,23 @@ export default function TopPlaylist() {
           opts={{
             align: 'start',
           }}
-          className="w-full max-h-[280px] h-full mt-5"
+          className="mt-5 h-full max-h-[280px] w-full"
         >
-          <CarouselContent className="flex lg:gap-3 xl:gap-4 2xl:gap-5 gap-5">
+          <CarouselContent className="flex gap-5 lg:gap-3 xl:gap-4 2xl:gap-5">
             {dummyDataForTopPlaylistCard.map(
               ({ name, description, img }, index: number) => (
                 <CarouselItem
                   key={index}
                   className="xs:w-[99.7%] sm:w-[49.7%] md:w-[48.8%] lg:w-[32.3%] xl:w-[23.8%] 2xl:w-[23.96%]"
                 >
-                  <div className="rounded-xl bg-gradient-to-t from-[#000000] top-[#000000] relative">
+                  <div className="relative top-[#000000] rounded-xl bg-gradient-to-t from-[#000000]">
                     <img
                       src={img || 'Playlist-card-1.png'}
-                      className="object-cover max-h-[280px] h-[280px] w-full rounded-xl mix-blend-overlay"
+                      className="h-[280px] max-h-[280px] w-full rounded-xl object-cover mix-blend-overlay"
                       alt=""
                     />
 
-                    <span className="absolute w-full bottom-6 text-white">
+                    <span className="absolute bottom-6 w-full text-white">
                       <span className="flex items-center justify-center gap-[3px]">
                         <svg
                           width="16"
@@ -104,11 +103,11 @@ export default function TopPlaylist() {
                             stroke-width="1.5"
                           />
                         </svg>
-                        <p className="xl:text-[16px] md:text-[14px] text-center font-normal">
+                        <p className="text-center font-normal md:text-[14px] xl:text-[16px]">
                           {name || 'VibeMaster Mike'}
                         </p>
                       </span>
-                      <h3 className="text-[#F0F0F0] xl:text-[22px] md:text-[20px] text-center font-medium">
+                      <h3 className="text-center font-medium text-[#F0F0F0] md:text-[20px] xl:text-[22px]">
                         {description || 'Late Night Grooves'}
                       </h3>
                     </span>

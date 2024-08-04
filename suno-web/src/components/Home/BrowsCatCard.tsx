@@ -1,5 +1,5 @@
 import React from 'react';
-interface iconName {
+interface IIconName {
   iconName?:
     | 'Pop'
     | 'Rock'
@@ -19,7 +19,7 @@ interface iconName {
     | 'light-orange'
     | 'light-blue';
 }
-export default function BrowsCatCard({ iconName, color }: iconName) {
+export default function BrowsCatCard({ iconName, color }: IIconName) {
   const iconList: Record<string, JSX.Element> = {
     Pop: (
       <svg
@@ -806,17 +806,14 @@ export default function BrowsCatCard({ iconName, color }: iconName) {
 
   return (
     <div
-      className={`bg-gradient-to-b ${gradient} md:w-[48.6%] lg:w-[32%] xl:w-[23.5%] 2xl:w-[23.9%] max-h-[100px] min-h-[100px]
-      flex justify-center
-      rounded-lg relative
-      `}
+      className={`bg-gradient-to-b ${gradient} relative flex max-h-[100px] min-h-[100px] justify-center rounded-lg md:w-[48.6%] lg:w-[32%] xl:w-[23.5%] 2xl:w-[23.9%]`}
     >
       <img
         src="browse-cat-card.png"
-        className={`object-cover w-full rounded-lg mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
+        className={`w-full rounded-lg object-cover mix-blend-overlay`} // if the card sharpness is too much then add the opacity-60 in className of image to make it lighter
         alt=""
       />
-      <span className="absolute top-[32px] flex gap-3 items-center text-[#F0F0F0]  mr-4">
+      <span className="absolute top-[32px] mr-4 flex items-center gap-3 text-[#F0F0F0]">
         {icon}
         <p className="text-[24px]">{iconName || 'Default'}</p>
       </span>

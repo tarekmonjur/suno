@@ -11,7 +11,7 @@ import {
   PrivacyIcon,
   SubscriptionIcon,
   SignOutIcon,
-  LoadingIcon
+  LoadingIcon,
 } from '@/components/common/Icons';
 
 export enum EIconName {

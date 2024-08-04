@@ -11,11 +11,11 @@ import NavbarContainer from './NavContainer';
 import { useFirebaseAuthUser } from '@/store';
 
 export default function MainNavbar(): React.ReactElement {
-  const { data, loading, isLoggedIn } = useFirebaseAuthUser();
+  const { isLoggedIn } = useFirebaseAuthUser();
   return (
     <NavbarContainer>
-      <div className="w-full justify-between items-center lg:space-x-4 hidden lg:flex">
-        <div className="w-full justify-between items-center lg:space-x-6 space-x-8 flex">
+      <div className="hidden w-full items-center justify-between lg:flex lg:space-x-4">
+        <div className="flex w-full items-center justify-between space-x-8 lg:space-x-6">
           <NavItems icon={EIconName.HOME} name="Home" path="/" />
           <NavItems icon={EIconName.CREATE} name="Create" path="/create" />
           <NavItems icon={EIconName.LIBRARY} name="Library" path="/songs" />

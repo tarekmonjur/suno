@@ -33,20 +33,14 @@ export default function NavProfile() {
   };
 
   return (
-    <div className="w-[auto] h-[auto]">
-      <div
-        className="bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
-        rounded-full w-[46px] h-[45px] flex items-center justify-center relative group"
-      >
+    <div className="h-[auto] w-[auto]">
+      <div className="group relative flex h-[45px] w-[46px] items-center justify-center rounded-full bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
         <span id="profile" className="ml-2 cursor-pointer">
           <NavIcons name={EIconName.PROFILE} color="white" />
         </span>
 
-        <div
-          className="invisible group-hover:visible top-[45px] left-[-30px] absolute bg-white w-[200px]
-              text-[#232323] font-medium flex-col px-5 py-5 space-y-[14px] z-30 rounded-b-lg rounded-tb-lg"
-        >
-          <span className="absolute top-1 left-[48px] invisible group-hover:visible">
+        <div className="rounded-tb-lg invisible absolute left-[-30px] top-[45px] z-30 w-[200px] flex-col space-y-[14px] rounded-b-lg bg-white px-5 py-5 font-medium text-[#232323] group-hover:visible">
+          <span className="invisible absolute left-[48px] top-1 group-hover:visible">
             <NavIcons name={EIconName.TRIANGLE} />
           </span>
           <NavSubItems
