@@ -211,40 +211,6 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-  /api/user/playlist:
-    get:
-      description: It will retrieve the user playlist.
-      summary: get user playlist
-      tags:
-        - User
-      security:
-        - BearerAuth: [bearer]  
-      responses:
-        200:
-          description: playlist response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DefaultResponse'
-        default:
-          $ref: '#/components/schemas/DefaultResponse'
-    post:
-      description: create the user playlist.
-      summary: create playlist
-      tags:
-        - User
-      security:
-        - BearerAuth: [bearer]
-      responses:
-        200:
-          description: playlist response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DefaultResponse'
-        default:
-          $ref: '#/components/schemas/DefaultResponse'      
-
   /api/user/songs:
     get:
       description: It will retrieve the user songs.
@@ -295,6 +261,23 @@ paths:
                 $ref: '#/components/schemas/DefaultResponse'
         default:
           $ref: '#/components/schemas/DefaultResponse'
+
+    post:
+      description: create the user playlist.
+      summary: create playlist
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DefaultResponse'
+        default:
+          $ref: '#/components/schemas/DefaultResponse'     
 
   /api/playlist/{playlist_id}:
     get:
