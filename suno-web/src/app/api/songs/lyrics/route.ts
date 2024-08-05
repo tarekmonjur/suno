@@ -1,17 +1,26 @@
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
-import { IsAuthenticated } from '@/app/api/helpers';
+import { getSunoOperationAccount, IsAuthenticated } from '@/app/api/helpers';
+import { generateLyrics } from '@/lib/suno/sunoService';
+import { EActionType } from '@/shared/types';
+import { validateCreateLyricsRequest } from '@/shared/validations';
 
 export async function POST(request: NextRequest) {
   try {
-    await IsAuthenticated();
-    //prompt
+    const userSession = await IsAuthenticated();
     const payload = await request.json();
-    console.log(payload);
+    await validateCreateLyricsRequest(payload);
+    const sunoAccount = await getSunoOperationAccount(
+      userSession?.uid,
+      EActionType.SONG,
+    );
+    await generateLyrics(sunoAccount?.session_client, {
+      prompt: payload?.prompt,
+    });
     return PrepareApiResponse.response({
       data: {
         title: 'asd fsdaf sadf sadfasd fasdf sadf',
-        description: 'as fsad fsadf sda fa sfasd fsdaf adsf',
+        description: sunoAccount?.session_client,
       },
       message: 'Generated Lyrics',
     });

@@ -1,5 +1,9 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUnsafeObject, IUserProfile } from '@/shared/types';
+import {
+  ESubscriptionStatus,
+  IUnsafeObject,
+  IUserProfile,
+} from '@/shared/types';
 
 export async function updateProfile(profileInfo: IUserProfile) {
   const firebase = FirebaseAdmin.init();
@@ -17,15 +21,62 @@ export async function updateProfile(profileInfo: IUserProfile) {
   }
 }
 
-export async function getProfile(uid: string) {
+export async function getProfile<T = IUserProfile>(uid: string): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
-    const result = await firestore.collection('profiles').doc(uid).get();
-    return result.data();
+    const result = await firestore
+      .collection(firebase.collections.profiles)
+      .doc(uid)
+      .get();
+    return result.data() as T;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
+    console.error('Profile get error:', message);
+    throw error;
+  }
+}
+
+export async function getProfileSubscription(uid: string) {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const profile: IUserProfile = (
+      await firestore.collection(firebase.collections.profiles).doc(uid).get()
+    ).data() as IUserProfile;
+    const { subscription } = profile;
+    if (!subscription) {
+      throw Error('Subscription not found');
+    }
+
+    const status = (subscription?.status ?? '') as ESubscriptionStatus;
+    const isExpired =
+      new Date(String(subscription?.endDate)).getTime() < Date.now();
+
+    if (
+      [ESubscriptionStatus.ACTIVE, ESubscriptionStatus.COMPLETED].includes(
+        status,
+      )
+    ) {
+      subscription.status = ESubscriptionStatus.ACTIVE;
+    }
+
+    if (isExpired) {
+      const inactiveDate = new Date();
+      inactiveDate.setDate(inactiveDate.getDate() + 7);
+      const isInactive = inactiveDate.getTime() < Date.now();
+
+      if (isInactive) {
+        subscription.status = ESubscriptionStatus.EXPIRED;
+      } else {
+        subscription.status = ESubscriptionStatus.EXPIRED;
+      }
+    }
+
+    return { ...profile, subscription };
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile get error:', message);
     throw error;
   }
 }

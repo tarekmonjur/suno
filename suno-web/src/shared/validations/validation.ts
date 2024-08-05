@@ -10,6 +10,21 @@ export function validateSunoAccountRequest(payload: IUnsafeObject) {
     });
     schema.parse(payload);
   } catch (error) {
-    throw new ValidationError(error as z.ZodError, 'validation errors!');
+    throw new ValidationError(
+      error as z.ZodError,
+      'Suno account request errors!',
+    );
+  }
+}
+
+export const CreateLyricsRequestSchema = z.object({
+  prompt: createStringSchema('Prompt', 10, 1000),
+});
+
+export function validateCreateLyricsRequest(payload: IUnsafeObject) {
+  try {
+    CreateLyricsRequestSchema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Generate lyrics errors!');
   }
 }

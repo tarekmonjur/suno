@@ -4,3 +4,14 @@ export const API_BASE_URL =
     : 'http://dev.suno.com/api';
 
 export const X_NEXT_TOKEN = 'x-next-token';
+
+export const SUBSCRIPTION_CREDIT_BASE = 5;
+
+export const SUBSCRIPTION_INACTIVE_MESSAGE =
+  'Your subscription status not active';
+export const SUBSCRIPTION_EXPIRED_MESSAGE =
+  'Your subscription has been expired';
+export const SUBSCRIPTION_JOB_LIMIT_MESSAGE =
+  'Your subscription job limit exceeded';
+export const SUBSCRIPTION_SONG_LIMIT_MESSAGE =
+  'Your subscription song limit exceeded';
