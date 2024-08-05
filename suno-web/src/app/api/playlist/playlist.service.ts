@@ -1,5 +1,5 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUnsafeObject, IPlaylist } from '@/shared/types';
+import { IUnsafeObject, IPlaylist, IPlaylistUpdate } from '@/shared/types';
 
 /**
  * CREATE PLAYLIST
@@ -15,7 +15,7 @@ export async function createPlaylist(playlistInfo: IPlaylist) {
     return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
+    console.error('Create Playlist ERROR: ', message);
     throw error;
   }
 }
@@ -37,7 +37,7 @@ export async function getPlaylists(userId: string) {
     return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
+    console.error('Get Playlists ERROR: ', message);
     throw error;
   }
 }
@@ -50,7 +50,7 @@ export async function getPlaylists(userId: string) {
  */
 export async function updatePlaylist(
   playlistId: string,
-  playlistInfo: IPlaylist,
+  playlistInfo: IPlaylistUpdate,
 ) {
   const firebase = FirebaseAdmin.init();
   try {
@@ -58,11 +58,31 @@ export async function updatePlaylist(
     const result = firestore
       .collection('playlists')
       .doc(playlistId)
-      .update(playlistInfo);
+      .update(playlistInfo as IUnsafeObject);
     return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
+    console.error('Update Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region DETAILS PLAYLIST
+ * @param playlistId 
+ * @returns 
+ */
+export async function getPlaylistDetails(playlistId: string) {
+  const firebase = FirebaseAdmin.init();
+
+  try {
+    const firestore = firebase.getFireStore();
+    const result = firestore.collection('playlists').doc(playlistId).get();
+    console.log('RESULT -- ', result);
+    return result;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Details Playlist ERROR: ', message);
     throw error;
   }
 }
