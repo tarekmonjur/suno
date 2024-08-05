@@ -1,21 +1,24 @@
-import { ISunoAccount, IUnsafeObject, TSunoAccountType } from '@/shared/types';
-import { FirebaseAdmin } from '@/lib/firebase';
+import { IUnsafeObject, TCreateLyrics } from '@/shared/types';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
-import { sunoDefaultAccounts } from './account';
+import { validateSunoAccountRequest } from '@/shared/validations';
 
-export async function getSunoSongs() {
+export async function getSunoSongs(session_client: string) {
   try {
-    const firestore = FirebaseAdmin.init().getFireStore();
-    const sunoAccount = (
-      await firestore
-        .collection('sunoAccounts')
-        .doc(sunoDefaultAccounts[0].account_id)
-        .get()
-    ).data();
+    const suno: SunoSDK = await SunoSDK.authenticate(session_client);
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno accounts', message);
+    throw error;
+  }
+}
 
-    const suno: SunoSDK = await SunoSDK.authenticate(
-      String(sunoAccount?.session_client),
-    );
+export async function generateLyrics(
+  session_client: string,
+  payload: TCreateLyrics,
+) {
+  try {
+    await validateSunoAccountRequest({ session_client });
+    const suno: SunoSDK = await SunoSDK.authenticate(session_client);
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.log('failed get suno accounts', message);

@@ -114,8 +114,8 @@ export class PrepareApiResponse implements IApiResponse {
       response = {
         error: {
           message: error?.error?.message ?? message,
-          name: error?.error.name ?? name,
-          code: error?.error.code ?? code,
+          name: error?.error?.name ?? name,
+          code: error?.error?.code ?? code,
         },
         message: typeof message === 'string' ? message : String(message),
         statusCode:

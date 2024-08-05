@@ -1,11 +1,17 @@
 import firebaseAdmin from 'firebase-admin';
 import serviceAccount from './suno-firebase-adminsdk.json';
+import { ECollections, ICollections } from '@/shared/types';
 
 export class FirebaseAdmin {
   static instance = null as unknown as FirebaseAdmin;
   private FbAdmin = null as unknown as firebaseAdmin.app.App;
   private auth = null as unknown as firebaseAdmin.auth.Auth;
   private db = null as unknown as firebaseAdmin.firestore.Firestore;
+  collections: ICollections = {
+    [ECollections.PROFILE]: ECollections.PROFILE,
+    [ECollections.SUNO_ACCOUNT]: ECollections.SUNO_ACCOUNT,
+    [ECollections.PLAYLIST]: ECollections.PLAYLIST,
+  } as ICollections;
 
   static init() {
     if (this.instance && this.instance?.FbAdmin) {
