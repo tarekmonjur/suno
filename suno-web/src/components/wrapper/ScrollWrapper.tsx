@@ -45,7 +45,7 @@ export const ScrollWrapper: React.FC<IWrapperProps> = (props) => {
     <div
       className={`${gridClasses} ${className ?? ''}`}
       style={{
-        maxHeight: `calc(100vh - 90px - 123px - 90px)`,
+        maxHeight: `calc(100vh - 90px - ${variant?.toUpperCase() === 'CREATE' ? '190px' : '124px'} - 90px)`,
         overflowY: 'auto',
       }}
     >

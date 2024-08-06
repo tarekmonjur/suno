@@ -18,7 +18,7 @@ import {
 
 export function FeatureRadioCarousel() {
   return (
-    <Carousel className="w-full justify-center relative">
+    <Carousel className="relative w-full justify-center">
       <CarouselContent className="">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="flex w-full">
@@ -61,7 +61,7 @@ function RadioTitle() {
         </svg>
       </div>
       <div className="">
-        <h1 className="text-5xl xs:text-xl sm:text-3xl md:text-4xl ml-5 text-white">
+        <h1 className="ml-5 text-5xl text-white xs:text-xl sm:text-3xl md:text-4xl">
           Midnight Whispers
         </h1>
       </div>
@@ -71,67 +71,58 @@ function RadioTitle() {
 
 function RadioSong() {
   return (
-    <div className="p-6 h-full rounded bg-white flex justify-between flex-col md:flex-row w-full">
-      <section className="flex md:flex-row xs:flex-col sm:flex-col gap-4">
-        <div className="bg-gradient-to-r from-gray-500 to-gray-500 relative md:max-w-[120px] sm:max-w-full max-h-[88px] xl:h-[177px] sm:h-full w-full rounded">
+    <div className="flex h-full w-full flex-col justify-between rounded bg-white p-6 md:flex-row">
+      <section className="flex gap-4 xs:flex-col sm:flex-col md:flex-row">
+        <div className="relative max-h-[88px] w-full rounded bg-gradient-to-r from-gray-500 to-gray-500 sm:h-full sm:max-w-full md:max-w-[120px] xl:h-[177px]">
           <img
             src={'card-1.png'}
-            className="object-cover mix-blend-overlay
-                lg:max-w-[120px] md:max-h-[120px] sm:max-h-[120px] h-full w-full rounded"
+            className="h-full w-full rounded object-cover mix-blend-overlay sm:max-h-[120px] md:max-h-[120px] lg:max-w-[120px]"
             alt=""
           />
-          <span className="absolute bottom-2 left-[24%] text-white flex items-center gap-1">
+          <span className="absolute bottom-2 left-[24%] flex items-center gap-1 text-white">
             <ClockIcon />
             <p>03:09</p>
           </span>
 
-          <span className="absolute p-5 md:hidden sm:visible top-0 right-0 gap-5 flex flex-row-reverse">
+          <span className="absolute right-0 top-0 flex flex-row-reverse gap-5 p-5 sm:visible md:hidden">
             <button className="bottom-0 sm:bottom-[100%]">
               <OptionIcon />
             </button>
-            <button
-              className="bg-gradient-to-r max-w-10 max-h-10 w-10 h-10
-                from-[#24AFD4] via-[#3E41F1] to-[#E2335E] rounded-full
-                flex justify-center items-center"
-            >
+            <button className="flex h-10 max-h-10 w-10 max-w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E]">
               <PlayIcon />
             </button>
           </span>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="flex xs:flex-col justify-between">
-            <h2 className="text-[#232323] text-[22px]">Whispers in the Wind</h2>
+          <span className="flex justify-between xs:flex-col">
+            <h2 className="text-[22px] text-[#232323]">Whispers in the Wind</h2>
             <div className="flex gap-3">
-              <button className="lg:flex items-center">
+              <button className="items-center lg:flex">
                 <LikeIcon />
               </button>
-              <button className="lg:flex items-center">
+              <button className="items-center lg:flex">
                 <SharedIcon />
               </button>
             </div>
           </span>
-          <p className="text-gray-400 text-sm font-light">
+          <p className="text-sm font-light text-gray-400">
             bossa nova, uk drill, electric piano, male singer
           </p>
 
           <span className="flex">
             <ProfileIcon size={16} />
-            <p className="text-[#232323] font-normal text-sm">
+            <p className="text-sm font-normal text-[#232323]">
               VibeMaster Mike
             </p>
           </span>
         </div>
       </section>
-      <div className="flex justify-between items-center relative p-5 xs:hidden sm:hidden md:block">
-        <button
-          className="bg-gradient-to-r max-w-10 max-h-10 w-10 h-10
-                from-[#24AFD4] via-[#3E41F1] to-[#E2335E] rounded-full
-                flex justify-center items-center"
-        >
+      <div className="relative flex items-center justify-between p-5 xs:hidden sm:hidden md:block">
+        <button className="flex h-10 max-h-10 w-10 max-w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E]">
           <PlayIcon />
         </button>
 
-        <button className="absolute md:top-0 right-0">
+        <button className="absolute right-0 md:top-0">
           <OptionIcon color="black" />
         </button>
       </div>

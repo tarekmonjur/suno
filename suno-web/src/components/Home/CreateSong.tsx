@@ -1,29 +1,19 @@
-import Link from 'next/link';
 import React from 'react';
 
 export default function CreateSong() {
   return (
-    <section
-      className="full-w mt-16 bg-gradient-to-l from-[#3E41F1] to-[#24AFD4]
-      rounded-[10px] flex justify-center items-center h-[308px] p-6"
-    >
-      <div className="h-full w-full max-w-[90%] sm:max-h-[148px] flex flex-col sm:justify-between justify-center gap-4">
-        <h2 className="text-3xl md:text-4xl font-medium text-white">
+    <section className="full-w mt-16 flex h-[308px] items-center justify-center rounded-[10px] bg-gradient-to-l from-[#3E41F1] to-[#24AFD4] p-6">
+      <div className="flex h-full w-full max-w-[90%] flex-col justify-center gap-4 sm:max-h-[148px] sm:justify-between">
+        <h2 className="text-3xl font-medium text-white md:text-4xl">
           Create Your Own Songs Easily
         </h2>
-        <div
-          className="max-h-[84px] w-full h-full pl-4 sm:pl-8 pr-4 bg-white rounded-[10px]
-          flex justify-between items-center"
-        >
+        <div className="flex h-full max-h-[84px] w-full items-center justify-between rounded-[10px] bg-white pl-4 pr-4 sm:pl-8">
           <input
             type="text"
-            className="md:text-[16px] h-full text-[#4D4D4D] truncate outline-none p-4 xs:p-2 sm:p-2 w-[80%] xs:w-[65%] sm:w-[65%]"
+            className="h-full w-[80%] truncate p-4 text-[#4D4D4D] outline-none xs:w-[65%] xs:p-2 sm:w-[65%] sm:p-2 md:text-[16px]"
             placeholder="ex: An infectious indie song about when you're not around..."
           />
-          <button
-            className="bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E]
-            flex gap-1 h-[44px] w-[20%] xs:w-[30%] sm:w-[30%] items-center justify-center rounded p-2"
-          >
+          <button className="flex h-[44px] w-[20%] items-center justify-center gap-1 rounded bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E] p-2 xs:w-[30%] sm:w-[30%]">
             <p className="text-[#F0F0F0]">Create</p>
             <svg
               width="24"

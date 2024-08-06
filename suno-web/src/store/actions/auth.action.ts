@@ -7,18 +7,26 @@ import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import Cookies from 'js-cookie';
 import { X_NEXT_TOKEN } from '@/shared/const';
 
-export const setAuthTokenToCookie = (accessToken: string) => {
+const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
     expires: 30, // days
     path: process.env.NEXT_PUBLIC_API_URL,
   });
 };
 
-export const removeAuthTokenFromCookie = () => {
+const removeAuthTokenFromCookie = () => {
   Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
 };
 
-export const authSignin = createAsyncThunk(
+const getAuthTokenFromCookie = (): string | undefined => {
+  try {
+    return Cookies.get(X_NEXT_TOKEN);
+  } catch (err) {
+    return undefined;
+  }
+};
+
+const authSignin = createAsyncThunk(
   'auth/signin',
   async (payload: IUnsafeObject, thunkAPI) => {
     try {
@@ -50,7 +58,7 @@ export const authSignin = createAsyncThunk(
   },
 );
 
-export const authSignup = createAsyncThunk(
+const authSignup = createAsyncThunk(
   'auth/signup',
   async (payload: IUnsafeObject, thunkAPI) => {
     try {
@@ -68,7 +76,7 @@ export const authSignup = createAsyncThunk(
   },
 );
 
-export const authProviderSignin = createAsyncThunk(
+const authProviderSignin = createAsyncThunk(
   'auth/providerSignin',
   async (providerToken: string, thunkAPI) => {
     try {
@@ -102,7 +110,7 @@ export const authProviderSignin = createAsyncThunk(
   },
 );
 
-export const authProviderSignup = createAsyncThunk(
+const authProviderSignup = createAsyncThunk(
   'auth/providerSignup',
   async (providerToken: string, thunkAPI) => {
     try {
@@ -136,7 +144,7 @@ export const authProviderSignup = createAsyncThunk(
   },
 );
 
-export const authSignout = createAsyncThunk(
+const authSignout = createAsyncThunk(
   'auth/signout',
   async (_payload, thunkAPI) => {
     try {
@@ -160,7 +168,7 @@ export const authSignout = createAsyncThunk(
   },
 );
 
-export const authSendForgotPasswordEmail = createAsyncThunk(
+const authSendForgotPasswordEmail = createAsyncThunk(
   'auth/sendForgotPasswordEmail',
   async (email: string, thunkAPI) => {
     try {
@@ -177,3 +185,15 @@ export const authSendForgotPasswordEmail = createAsyncThunk(
     }
   },
 );
+
+export {
+  setAuthTokenToCookie,
+  removeAuthTokenFromCookie,
+  getAuthTokenFromCookie,
+  authSignin,
+  authSignup,
+  authProviderSignin,
+  authProviderSignup,
+  authSignout,
+  authSendForgotPasswordEmail,
+};

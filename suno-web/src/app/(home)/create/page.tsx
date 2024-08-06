@@ -13,13 +13,13 @@ const CreatePage = (): React.ReactElement => {
   return (
     <>
       <MainWrapper>
-        <div className="w-full xs:flex sm:flex justify-center md:hidden">
+        <div className="w-full justify-center xs:flex sm:flex md:hidden">
           <CreateInput />
         </div>
 
         <CreateSideBar />
 
-        <MainContainerWrapper className="xs:p-3 xs:pt-3 sm:p-4 md:w-[80%]">
+        <MainContainerWrapper className="xs:p-3 xs:pt-3 sm:p-4 md:w-[70%] lg:w-[80%]">
           <div className="xs:hidden sm:hidden md:flex">
             <CreateInput />
           </div>

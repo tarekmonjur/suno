@@ -8,8 +8,8 @@ const CreateSection = () => {
         href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
         rel="stylesheet"
       />
-      <div className="flex flex-col align-top md:flex-row md:justify-between bg-gray-100 flex-shrink">
-        <div className="w-[230px] h-[424px] mt-[50px] md:w-1/4 lg:w-[320px] p-4 bg-gray-100 rounded-lg shadow-md overflow-y-auto max-h-screen">
+      <div className="flex flex-shrink flex-col bg-gray-100 align-top md:flex-row md:justify-between">
+        <div className="mt-[50px] h-[424px] max-h-screen w-[230px] overflow-y-auto rounded-lg bg-gray-100 p-4 shadow-md md:w-1/4 lg:w-[320px]">
           <div className="flex items-center justify-between">
             <label className="flex items-center">
               {/* <input type="checkbox" className="form-checkbox" /> */}
@@ -179,7 +179,7 @@ const CreateSection = () => {
               </svg>
             </div>
           </div>
-          <button className="w-[150px] mt-6 ml-9 text-gray-500 flex items-center justify-between">
+          <button className="ml-9 mt-6 flex w-[150px] items-center justify-between text-gray-500">
             Upload Audio
             <svg
               width="21"
@@ -196,32 +196,32 @@ const CreateSection = () => {
           </button>
 
           <div className="mt-6">
-            <h3 className="text-gray-700 font-semibold">Style</h3>
+            <h3 className="font-semibold text-gray-700">Style</h3>
             <input
               type="text"
               placeholder="Enter Style Of Music..."
-              className="w-full mt-2 p-2 border rounded"
+              className="mt-2 w-full rounded border p-2"
             />
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <button className="py-1 px-2 bg-gray-200 rounded">Jazz</button>
-              <button className="py-1 px-2 bg-gray-200 rounded">Rock</button>
-              <button className="py-1 px-2 bg-gray-200 rounded">Beat</button>
-              <button className="py-1 px-2 bg-gray-200 rounded">
+              <button className="rounded bg-gray-200 px-2 py-1">Jazz</button>
+              <button className="rounded bg-gray-200 px-2 py-1">Rock</button>
+              <button className="rounded bg-gray-200 px-2 py-1">Beat</button>
+              <button className="rounded bg-gray-200 px-2 py-1">
                 Vocaloid
               </button>
-              <button className="py-1 px-2 bg-gray-200 rounded">
+              <button className="rounded bg-gray-200 px-2 py-1">
                 Acoustic
               </button>
             </div>
           </div>
           <div className="mt-6">
-            <h3 className="text-gray-700 font-semibold">Title</h3>
+            <h3 className="font-semibold text-gray-700">Title</h3>
             <input
               type="text"
               placeholder="Give Your Song A Beautiful Title..."
-              className="w-full mt-2 p-2 border rounded"
+              className="mt-2 w-full rounded border p-2"
             />
-            <button className="w-full mt-4 py-2 bg-blue-500 text-white rounded">
+            <button className="mt-4 w-full rounded bg-blue-500 py-2 text-white">
               Generate Random
             </button>
           </div>
@@ -242,15 +242,15 @@ const CreateSection = () => {
         </div>
 
         {/* Main Content */}
-        <div className="w-full md:w-3/4 p-4 md:mt-5 overflow-y-auto h-[490px]">
+        <div className="h-[490px] w-full overflow-y-auto p-4 md:mt-5 md:w-3/4">
           {/* Create Section */}
-          <div className="bg-gray-300 mt-[30px] rounded-lg shadow-md p-4 flex items-center">
+          <div className="mt-[30px] flex items-center rounded-lg bg-gray-300 p-4 shadow-md">
             <input
               type="text"
               placeholder="An electronic ballad song about wanting to be with you"
-              className="flex-1 p-2 border rounded"
+              className="flex-1 rounded border p-2"
             />
-            <button className="ml-4 py-2 px-4 bg-gradient-to-r from-blue-400 to-purple-600 text-white rounded flex items-center">
+            <button className="ml-4 flex items-center rounded bg-gradient-to-r from-blue-400 to-purple-600 px-4 py-2 text-white">
               Create
               <svg
                 width="33"
@@ -277,27 +277,27 @@ const CreateSection = () => {
             </button>
           </div>
           {/* Recent Creations */}
-          <div className="mt-6 ">
+          <div className="mt-6">
             {/* <h3 className="text-gray-700 font-semibold">Recent Creation</h3> */}
             <div className="mt-4 space-y-4">
-              <div className="bg-gradient-to-r from-blue-400 to-purple-600 rounded-lg shadow-md p-4 flex items-center">
+              <div className="flex items-center rounded-lg bg-gradient-to-r from-blue-400 to-purple-600 p-4 shadow-md">
                 <img
                   src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
                   alt="cover"
-                  className="w-12 h-12 rounded"
+                  className="h-12 w-12 rounded"
                 />
                 <div className="ml-4">
                   <h4 className="text-white">Whispers in the Wind</h4>
-                  <p className="text-white text-sm">
+                  <p className="text-sm text-white">
                     bossa nova, uk drill, electric piano, male singer, lofi
                     song, best song
                   </p>
                 </div>
-                <div className="ml-auto flex space-x-2 items-center">
+                <div className="ml-auto flex items-center space-x-2">
                   <span className="text-white">03:09</span>
                   <button className="text-white">
                     <svg
-                      className="w-6 h-6"
+                      className="h-6 w-6"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -319,7 +319,7 @@ const CreateSection = () => {
                   </button>
                   <button className="text-white">
                     <svg
-                      className="w-6 h-6"
+                      className="h-6 w-6"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -341,7 +341,7 @@ const CreateSection = () => {
                   </button>
                   <button className="text-white">
                     <svg
-                      className="w-6 h-6"
+                      className="h-6 w-6"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -368,22 +368,22 @@ const CreateSection = () => {
           </div>
           <div className="overflow-y max-h-screen">
             <div className="mt-6">
-              <h3 className="text-gray-700 font-semibold">Recent Creation</h3>
+              <h3 className="font-semibold text-gray-700">Recent Creation</h3>
               <div className="mt-4 space-y-4">
-                <div className="bg-gradient-to-r from-blue-400 to-purple-600 rounded-lg shadow-md p-4 flex items-center">
+                <div className="flex items-center rounded-lg bg-gradient-to-r from-blue-400 to-purple-600 p-4 shadow-md">
                   <img
                     src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
                     alt="cover"
-                    className="w-12 h-12 rounded"
+                    className="h-12 w-12 rounded"
                   />
                   <div className="ml-4">
                     <h4 className="text-white">Whispers in the Wind</h4>
-                    <p className="text-white text-sm">
+                    <p className="text-sm text-white">
                       bossa nova, uk drill, electric piano, male singer, lofi
                       song, best song
                     </p>
                   </div>
-                  <div className="ml-auto flex space-x-2 items-center">
+                  <div className="ml-auto flex items-center space-x-2">
                     <span className="text-white">03:09</span>
                     <button className="text-white">
                       <svg
@@ -411,7 +411,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -433,7 +433,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -460,24 +460,24 @@ const CreateSection = () => {
             </div>
             <div className="mt-6">
               <div className="mt-4 space-y-4">
-                <div className="bg-gradient-to-r from-blue-400 to-purple-600 rounded-lg shadow-md p-4 flex items-center">
+                <div className="flex items-center rounded-lg bg-gradient-to-r from-blue-400 to-purple-600 p-4 shadow-md">
                   <img
                     src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
                     alt="cover"
-                    className="w-12 h-12 rounded"
+                    className="h-12 w-12 rounded"
                   />
                   <div className="ml-4">
                     <h4 className="text-white">Whispers in the Wind</h4>
-                    <p className="text-white text-sm">
+                    <p className="text-sm text-white">
                       bossa nova, uk drill, electric piano, male singer, lofi
                       song, best song
                     </p>
                   </div>
-                  <div className="ml-auto flex space-x-2 items-center">
+                  <div className="ml-auto flex items-center space-x-2">
                     <span className="text-white">03:09</span>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -499,7 +499,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -521,7 +521,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -549,26 +549,26 @@ const CreateSection = () => {
           </div>
           <div className="overflow-y max-h-screen">
             <div className="mt-6">
-              <h3 className="text-gray-700 font-semibold">Recent Creation</h3>
+              <h3 className="font-semibold text-gray-700">Recent Creation</h3>
               <div className="mt-4 space-y-4">
-                <div className="bg-gradient-to-r from-blue-400 to-purple-600 rounded-lg shadow-md p-4 flex items-center">
+                <div className="flex items-center rounded-lg bg-gradient-to-r from-blue-400 to-purple-600 p-4 shadow-md">
                   <img
                     src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
                     alt="cover"
-                    className="w-12 h-12 rounded"
+                    className="h-12 w-12 rounded"
                   />
                   <div className="ml-4">
                     <h4 className="text-white">Whispers in the Wind</h4>
-                    <p className="text-white text-sm">
+                    <p className="text-sm text-white">
                       bossa nova, uk drill, electric piano, male singer, lofi
                       song, best song
                     </p>
                   </div>
-                  <div className="ml-auto flex space-x-2 items-center">
+                  <div className="ml-auto flex items-center space-x-2">
                     <span className="text-white">03:09</span>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -590,7 +590,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -612,7 +612,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -639,24 +639,24 @@ const CreateSection = () => {
             </div>
             <div className="mt-6">
               <div className="mt-4 space-y-4">
-                <div className="bg-gradient-to-r from-blue-400 to-purple-600 rounded-lg shadow-md p-4 flex items-center">
+                <div className="flex items-center rounded-lg bg-gradient-to-r from-blue-400 to-purple-600 p-4 shadow-md">
                   <img
                     src="https://via.placeholder.com/50"
                     alt="cover"
-                    className="w-12 h-12 rounded"
+                    className="h-12 w-12 rounded"
                   />
                   <div className="ml-4">
                     <h4 className="text-white">Whispers in the Wind</h4>
-                    <p className="text-white text-sm">
+                    <p className="text-sm text-white">
                       bossa nova, uk drill, electric piano, male singer, lofi
                       song, best song
                     </p>
                   </div>
-                  <div className="ml-auto flex space-x-2 items-center">
+                  <div className="ml-auto flex items-center space-x-2">
                     <span className="text-white">03:09</span>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -678,7 +678,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -700,7 +700,7 @@ const CreateSection = () => {
                     </button>
                     <button className="text-white">
                       <svg
-                        className="w-6 h-6"
+                        className="h-6 w-6"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -729,12 +729,12 @@ const CreateSection = () => {
         </div>
       </div>
       {/* Bottom Player */}
-      <div className="fixed bottom-0 left-0 right-0 bg-gradient-to-r from-pink-500 to-purple-600 p-4 flex items-center justify-between">
+      <div className="fixed bottom-0 left-0 right-0 flex items-center justify-between bg-gradient-to-r from-pink-500 to-purple-600 p-4">
         <div className="flex items-center">
           <img
             src="https://s3-alpha-sig.figma.com/img/8f3a/7b51/71172a0a5a6735fa66f19499fb9dab54?Expires=1721001600&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=M1ZuDrKQJqX0Aop9ppC43uCUNcGpJxFWcoz05FeQELPkqFBupGFTDSDiqXyzGL1-fL3Hcxv-1SDPUxCJZRJHsteiDBEvcJ2XKKstMo4b07zkPewJtUZFlgGjFzXrlV3dtzclsXUQL2SCvugaovmUgRSuKpDWYcjZNgXmXTfR9FyLQJ7UyvwkNpBr0TnSqTyqxEisjpWQWhXRCASQJSpXzMgbPFR96EwHV3WMRWjv2M2j3WkoD2EY4GUHqIWbyxPRFyO4DNAW6qPTFSSfzqTX25cAb1OnGOpQXKvBJmpAkll95AG7NO778ljs4mTRvavHSiQ09OMVwOHM06cqEQ8FtA__"
             alt="cover"
-            className="w-12 h-12 rounded"
+            className="h-12 w-12 rounded"
           />
           <div className="ml-4 text-white">
             <h4>Magenta Riddim</h4>
@@ -764,7 +764,7 @@ const CreateSection = () => {
         <div className="flex items-center space-x-4">
           <button className="text-white">
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -884,7 +884,7 @@ const CreateSection = () => {
         <div className="flex items-center space-x-4">
           <button className="text-white">
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -906,7 +906,7 @@ const CreateSection = () => {
           </button>
           <button className="text-white">
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

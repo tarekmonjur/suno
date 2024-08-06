@@ -14,10 +14,10 @@ const PlaylistDetails = () => {
           <DetailsBanner />
           {/* content */}
           <div
-            className="xl:scroll-vertical xl:overflow-y-auto xs:overflow-y-hidden"
+            className="xl:scroll-vertical xs:overflow-y-hidden xl:overflow-y-auto"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
-            <div className="xl:ml-[2rem] xl:w-[95%] md:ml-[1rem] xs:ml-0 sm:ml-0 xs:w-[100%] sm:w-[100%] xs:px-1 sm:px-1">
+            <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
               <SongCard variant="playlist" isEdit isOption />
               <SongCard variant="playlist" isEdit isOption />
               <SongCard variant="playlist" isEdit isOption />

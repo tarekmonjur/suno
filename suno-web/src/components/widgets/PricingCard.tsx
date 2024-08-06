@@ -21,7 +21,7 @@ const PricingCard: React.FC<IPricingCardProps> = (props) => {
       return (
         <li key={index} className="flex items-center space-x-3">
           <Tick />
-          <p className="font-normal text-lg">{item}</p>
+          <p className="text-lg font-normal">{item}</p>
         </li>
       );
     });
@@ -29,27 +29,27 @@ const PricingCard: React.FC<IPricingCardProps> = (props) => {
 
   return (
     <div>
-      <div className="flex flex-col lg:w-[93%] xl:w-[93%] md:w-[93%] h-[auto] pb-5 bg-white rounded-lg border shadow">
-        <button className="w-full h-20 text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-lg text-center text-2xl font-semibold">
+      <div className="flex h-[auto] flex-col rounded-lg border bg-white pb-5 shadow md:w-[93%] lg:w-[93%] xl:w-[93%]">
+        <button className="h-20 w-full rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-2xl font-semibold text-white">
           {props.title}
         </button>
 
         <div className="flex items-baseline gap-2 p-6">
-          <h1 className="text-6xl font-medium ">
+          <h1 className="text-6xl font-medium">
             $<span>{props.price}</span>
           </h1>
-          <p className="font-normal text-lg">
+          <p className="text-lg font-normal">
             {props.isFree ? 'Free' : '/Monthly'}
           </p>
         </div>
 
-        <ul className="mb-8 space-y-4 text-left px-6">
+        <ul className="mb-8 space-y-4 px-6 text-left">
           {renderPriceBenifits(props.priceBenifits)}
         </ul>
 
         <div className="flex items-center justify-center">
           <button
-            className="w-[87%] h-[50px] text-white bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] rounded-lg text-center text-xl font-medium"
+            className="h-[50px] w-[87%] rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-xl font-medium text-white"
             onClick={props.onClick}
           >
             {props.isFree ? 'Active' : 'Subscribe'}

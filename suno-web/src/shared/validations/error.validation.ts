@@ -21,6 +21,12 @@ export class ValidationError extends Error {
       this.valid = false;
       this.format = errors.flatten().fieldErrors;
       this.error = errors.errors as unknown as IApiResError;
+    } else if (error instanceof Error) {
+      this.error = {
+        message: error.message,
+        name: this.name ?? error?.name,
+        cause: error?.cause,
+      } as IApiResError;
     }
   }
 }

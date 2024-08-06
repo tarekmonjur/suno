@@ -3,7 +3,7 @@ import { ISunoAccount, IUnsafeObject, TSunoAccountType } from '@/shared/types';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
 
-const sunoDefaultAccounts: ISunoAccount[] = [
+export const sunoDefaultAccounts: ISunoAccount[] = [
   {
     account_id: 'free_account_1',
     account_name: 'suno app',
@@ -34,7 +34,8 @@ export async function syncSunoDefaultAccounts() {
         doc.credit_remain = +sunoPackage.credits_left;
         doc.credit_limit = +sunoPackage.monthly_limit;
         doc.credit_usage = +sunoPackage.monthly_usage;
-        doc.account_identifier = suno.session?.public_user_data?.identifier;
+        doc.account_identifier = suno.session?.public_user_data
+          ?.identifier as string;
         const docRef = firestore.collection('sunoAccounts').doc(doc.account_id);
         batch.set(docRef, doc, { merge: true });
         accountLength = accountLength - 1;

@@ -4,9 +4,19 @@ import { FormEvent, useEffect, useState } from 'react';
 import { Input, InputPassword } from '@/components/form';
 import { getFormData } from '@/shared/utils/helpers.utils';
 import { validateSignupRequest } from '@/shared/validations';
-import { EAuthAction, HttpStatus, IUnsafeObject, TSingUp } from '@/shared/types';
+import {
+  EAuthAction,
+  HttpStatus,
+  IUnsafeObject,
+  TSingUp,
+} from '@/shared/types';
 import { toast } from 'react-toastify';
-import { authAction, authLoadingSelector, authResultSelector, useAppDispatch } from '@/store';
+import {
+  authAction,
+  authLoadingSelector,
+  authResultSelector,
+  useAppDispatch,
+} from '@/store';
 import { authSignup } from '@/store/actions';
 import { useSelector } from 'react-redux';
 import { Button } from '@/components/common';
@@ -14,7 +24,7 @@ import { useRouter } from 'next/navigation';
 import { GoogleAuth } from '@/components/auth';
 
 export default function SignUpForm() {
-  const router = useRouter()
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const authResult = useSelector(authResultSelector);
   const authLoading = useSelector(authLoadingSelector);
@@ -58,7 +68,7 @@ export default function SignUpForm() {
         });
         toast.error(authResult?.message as string);
       }
-      dispatch(authAction.reset({result: true}));
+      dispatch(authAction.reset({ result: true }));
     }
   }, [authResult]);
 

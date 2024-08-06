@@ -2635,11 +2635,10 @@ export const RectangleIcon = () => {
 // #region Round Rectangle Icon
  */
 
-export const RoundRectangleIcon = () => {
+export const RoundRectangleIcon = ({ className = 'w-[176] h-[176]' }: any) => {
   return (
     <svg
-      width="176"
-      height="176"
+      className={className}
       viewBox="0 0 176 176"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -2724,11 +2723,10 @@ export const RoundRectangleIcon = () => {
 // #region Round Play Icon
  */
 
-export const RoundPlayIcon = () => {
+export const RoundPlayIcon = ({ className = 'w-[176] h-[176]' }: any) => {
   return (
     <svg
-      width="176"
-      height="176"
+      className={className}
       viewBox="0 0 176 176"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

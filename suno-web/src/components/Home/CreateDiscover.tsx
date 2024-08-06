@@ -3,53 +3,40 @@ import React from 'react';
 export default function CreateDiscover() {
   return (
     <section className="full-w mt-16 h-full p-1 md:p-0">
-      <div className="min-h-[480px] flex xl:flex-nowrap flex-wrap p-1 xl:p-0 pb-0 relative overflow-hidden xl:gap-[7rem]">
+      <div className="relative flex min-h-[480px] flex-wrap overflow-hidden p-1 pb-0 xl:flex-nowrap xl:gap-[7rem] xl:p-0">
         <div
           id="first-half-section"
-          className="xl:max-w-[55%] justify-start w-full flex flex-col gap-8 sm:p-0 mt-4 relative"
+          className="relative mt-4 flex w-full flex-col justify-start gap-8 sm:p-0 xl:max-w-[55%]"
         >
-          <span
-            className="max-h-[280px] w-full
-              bg-gradient-to-r from-[#0B9B76] to-[#0FC29A]
-              p-5 pr-[16%] xl:pr-[10%] 2xl:pr-[15%] rounded-l-[10px] xl:w-full"
-          >
-            <h2 className="font-semibold text-5xl sm:text-5xl md:text-6xl xl:text-[3.5rem] 2xl:text-7xl lg:leading-tight text-white z-20">
+          <span className="max-h-[280px] w-full rounded-l-[10px] bg-gradient-to-r from-[#0B9B76] to-[#0FC29A] p-5 pr-[16%] xl:w-full xl:pr-[10%] 2xl:pr-[15%]">
+            <h2 className="z-20 text-5xl font-semibold text-white sm:text-5xl md:text-6xl lg:leading-tight xl:text-[3.5rem] 2xl:text-7xl">
               Create and Discover Music on the Go
             </h2>
           </span>
-          <p className="text-lg text-start xl:max-w-[70%] pb-10 overflow-hidden w-full h-full">
-            Take your music experience anywhere with our mobile app. Available
+          <p className="h-full w-full overflow-hidden pb-10 text-start text-lg xl:max-w-[70%]">
+            {`Take your music experience anywhere with our mobile app. Available
             on both Google Play Store and Apple App Store, our app ensures you
             never miss a beat, whether you're creating new tracks or discovering
-            fresh music.
+            fresh music.`}
           </p>
           <img
             src="create-discover.png"
-            className="absolute object-cover max-w-[395px] max-h-[565px] sm:h-[536px] lg:h-[570px] lg:h-[550px]
-             -top-7 xl:-top-8 left-[410px] xl:left-[70%] 2xl:left-[530px] xl:block hidden"
+            className="absolute -top-7 left-[410px] hidden max-h-[565px] max-w-[395px] object-cover sm:h-[536px] lg:h-[550px] lg:h-[570px] xl:-top-8 xl:left-[70%] xl:block 2xl:left-[530px]"
             alt=""
           />
         </div>
 
         <div
           id="second-half-section"
-          className="w-full xl:max-w-[40%] flex items-center max-h-[496px]
-          justify-end xl:mt-0 sm:mt-10 mt-4 relative overflow-hidden"
+          className="relative mt-4 flex max-h-[496px] w-full items-center justify-end overflow-hidden sm:mt-10 xl:mt-0 xl:max-w-[40%]"
         >
           <img
             src="create-discover.png"
-            className="object-cover lg:object-contain lg:overflow-visible w-[80%] h-[100%]
-              xl:hidden hidden md:block absolute -left-28 -bottom-5"
+            className="absolute -bottom-5 -left-28 hidden h-[100%] w-[80%] object-cover md:block lg:overflow-visible lg:object-contain xl:hidden"
             alt=""
           />
-          <div
-            className="w-full flex flex-col justify-between items-end
-              max-h-[370px] md:max-w-[65%] lg:max-w-[60%] xl:max-w-[90%] h-[370px]"
-          >
-            <span
-              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[85%]
-              w-full h-full items-center flex justify-center"
-            >
+          <div className="flex h-[370px] max-h-[370px] w-full flex-col items-end justify-between md:max-w-[65%] lg:max-w-[60%] xl:max-w-[90%]">
+            <span className="relative flex h-full max-h-[70px] w-full items-center justify-center rounded-[10px] bg-white sm:max-w-[85%]">
               <span className="flex items-center gap-1">
                 <svg
                   width="40"
@@ -196,23 +183,14 @@ export default function CreateDiscover() {
                     </linearGradient>
                   </defs>
                 </svg>
-                <p className="text-black font-medium w-full text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
+                <p className="w-full text-lg font-medium text-black sm:text-[22px] lg:text-[20px] 2xl:text-[22px]">
                   Seamless Music Creation
                 </p>
-                <span
-                  className="absolute rounded-full 
-                max-w-6 max-h-6 w-full h-full
-                bg-gradient-to-b from-[#63B0FF] to-[#3B6999]
-                top-[30%] -left-[10px] outline outline-6 outline-white
-                "
-                ></span>
+                <span className="outline-6 absolute -left-[10px] top-[30%] h-full max-h-6 w-full max-w-6 rounded-full bg-gradient-to-b from-[#63B0FF] to-[#3B6999] outline outline-white"></span>
               </span>
             </span>
 
-            <span
-              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[75%] w-[90%]
-              sm:w-full h-full items-center flex justify-center"
-            >
+            <span className="relative flex h-full max-h-[70px] w-[90%] items-center justify-center rounded-[10px] bg-white sm:w-full sm:max-w-[75%]">
               <span className="flex items-center gap-1">
                 <svg
                   width="32"
@@ -240,23 +218,14 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px] w-full">
+                <p className="w-full text-lg font-medium text-black sm:text-[22px] lg:text-[20px] 2xl:text-[22px]">
                   High-Quality Streaming
                 </p>
-                <span
-                  className="absolute rounded-full 
-                max-w-6 max-h-6 w-full h-full
-                bg-gradient-to-b from-[#68FF89] to-[#3E9952]
-                top-[30%] -left-[10px] outline outline-6 outline-white
-                "
-                ></span>
+                <span className="outline-6 absolute -left-[10px] top-[30%] h-full max-h-6 w-full max-w-6 rounded-full bg-gradient-to-b from-[#68FF89] to-[#3E9952] outline outline-white"></span>
               </span>
             </span>
 
-            <span
-              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[65%] w-[80%]
-              sm:w-full h-full items-center flex justify-center"
-            >
+            <span className="relative flex h-full max-h-[70px] w-[80%] items-center justify-center rounded-[10px] bg-white sm:w-full sm:max-w-[65%]">
               <span className="flex items-center gap-1">
                 <svg
                   width="32"
@@ -284,23 +253,14 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium w-full text-lg 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
+                <p className="w-full text-lg font-medium text-black sm:text-[22px] lg:text-[20px] 2xl:text-[22px]">
                   Sync Across Devices
                 </p>
-                <span
-                  className="absolute rounded-full 
-                max-w-6 max-h-6 w-full h-full
-                bg-gradient-to-b from-[#C57AFF] to-[#764999]
-                top-[30%] -left-[10px] outline outline-6 outline-white
-                "
-                ></span>
+                <span className="outline-6 absolute -left-[10px] top-[30%] h-full max-h-6 w-full max-w-6 rounded-full bg-gradient-to-b from-[#C57AFF] to-[#764999] outline outline-white"></span>
               </span>
             </span>
 
-            <span
-              className="bg-white relative rounded-[10px] max-h-[70px] sm:max-w-[55%] w-[70%]
-              sm:w-full h-full items-center flex justify-center mb-5"
-            >
+            <span className="relative mb-5 flex h-full max-h-[70px] w-[70%] items-center justify-center rounded-[10px] bg-white sm:w-full sm:max-w-[55%]">
               <span className="flex items-center gap-1">
                 <svg
                   width="32"
@@ -328,24 +288,18 @@ export default function CreateDiscover() {
                   </defs>
                 </svg>
 
-                <p className="text-black font-medium text-lg w-full 2xl:text-[22px] sm:text-[22px] lg:text-[20px]">
+                <p className="w-full text-lg font-medium text-black sm:text-[22px] lg:text-[20px] 2xl:text-[22px]">
                   Offline Mode
                 </p>
-                <span
-                  className="absolute rounded-full 
-                max-w-6 max-h-6 w-full h-full
-                bg-gradient-to-b from-[#E2335E] to-[#FF99B2]
-                top-[30%] -left-[10px] outline outline-6 outline-white
-                "
-                ></span>
+                <span className="outline-6 absolute -left-[10px] top-[30%] h-full max-h-6 w-full max-w-6 rounded-full bg-gradient-to-b from-[#E2335E] to-[#FF99B2] outline outline-white"></span>
               </span>
             </span>
           </div>
         </div>
       </div>
-      <div className="bg-gradient-to-r from-[#6E5EA9] to-[#8275BD] rounded-[10px] flex items-center justify-center z-50">
-        <div className="w-full flex md:flex-row xs:flex-col sm:flex-col justify-center gap-10 items-center text-white py-7 px-4">
-          <span className="max-w-[425px] flex gap-5 items-center">
+      <div className="z-50 flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#6E5EA9] to-[#8275BD]">
+        <div className="flex w-full items-center justify-center gap-10 px-4 py-7 text-white xs:flex-col sm:flex-col md:flex-row">
+          <span className="flex max-w-[425px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Download on The App Store</h2>
             <svg
               width="74"
@@ -391,7 +345,7 @@ export default function CreateDiscover() {
             </svg>
           </span>
 
-          <span className="max-w-[425px] flex gap-5 items-center h-full">
+          <span className="flex h-full max-w-[425px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Get it On Google Play Store</h2>
             <svg
               width="74"

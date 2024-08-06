@@ -1,3 +1,7 @@
+import { z } from 'zod';
+import { CreateLyricsRequestSchema } from '@/shared/validations';
+import { IDBQuery } from '@/shared/types';
+
 export enum TSunoAccountType {
   MONTHLY = 'monthly',
   YEARLY = 'yearly',
@@ -19,4 +23,16 @@ export interface ISunoAccount {
   user_usage: number;
   user_remain: number;
   assignUser?: any;
+}
+
+export type TCreateLyrics = z.infer<typeof CreateLyricsRequestSchema>;
+
+export enum EActionType {
+  LYRICS = 'lyrics',
+  SONG = 'song',
+  OTHER = 'other',
+}
+
+export interface ISunoAccountQuery extends IDBQuery {
+  accountId?: string;
 }

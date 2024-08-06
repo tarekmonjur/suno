@@ -1,4 +1,5 @@
 import { IUnsafeObject } from '@shared/types';
+import { AxiosHeaders } from 'axios';
 
 export enum HttpStatus {
   CONTINUE = 100,
@@ -69,6 +70,12 @@ export interface IApiResponse<T = unknown> {
   data: T;
   message: string;
   success: boolean;
+}
+
+export interface ITransformResponse<T = IApiResponse> {
+  result: T;
+  headers: AxiosHeaders;
+  status: number;
 }
 
 export interface IValidation {

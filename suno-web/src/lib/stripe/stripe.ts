@@ -1,4 +1,8 @@
-import { ESubscriptionStatus, ICreateCustomer } from '@/shared/types';
+import {
+  ESubscriptionStatus,
+  ICreateCustomer,
+  ISubscription,
+} from '@/shared/types';
 import Stripe from 'stripe';
 import StripeError from './stripeError';
 
@@ -19,7 +23,7 @@ export default class StripeService {
     return this.instance;
   }
 
-  preparePlanDetails(product = {} as Stripe.Product) {
+  preparePlanDetails(product = {} as Stripe.Product, isFree = false) {
     const endDate = new Date();
     endDate.setDate(endDate.getDate() + 30);
 
@@ -28,16 +32,21 @@ export default class StripeService {
       planName: product?.name ?? 'Basic Plan',
       startDate: new Date().toISOString(),
       endDate: endDate.toISOString(),
-      status: product?.active
-        ? ESubscriptionStatus.PENDING
-        : ESubscriptionStatus.FREE,
+      status: isFree
+        ? ESubscriptionStatus.FREE
+        : product?.active
+          ? ESubscriptionStatus.PENDING
+          : ESubscriptionStatus.FREE,
       creditsLimit: +(product?.metadata?.credits_limit ?? 50),
+      creditsUsage: 0,
       creditsRemain: +(product?.metadata?.credits_limit ?? 50),
       songsLimit: +(product?.metadata?.songs_limit ?? 10),
+      songsUsage: 0,
       songsRemain: +(product?.metadata?.songs_limit ?? 10),
       jobsLimit: +(product?.metadata?.jobs_at_once ?? 2),
+      jobsUsage: 0,
       jobsRemain: +(product?.metadata?.jobs_at_once ?? 2),
-    };
+    } as ISubscription;
   }
 
   async getFreePlanDetails() {
@@ -45,7 +54,7 @@ export default class StripeService {
       const product = await this.getProduct(
         String(process.env.STRIPE_FREE_PRODUCT_ID),
       );
-      return this.preparePlanDetails(product);
+      return this.preparePlanDetails(product, true);
     } catch (error) {
       console.warn('Stripe plan details error:', error);
       return this.preparePlanDetails();

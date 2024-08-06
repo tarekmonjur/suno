@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function IndexPage() {
   const spec = await getApiDocs();
   return (
-    <section className="bg-gray-50 pt-10 pb-10">
+    <section className="bg-gray-50 pb-10 pt-10">
       <ReactSwagger spec={spec} />
     </section>
   );

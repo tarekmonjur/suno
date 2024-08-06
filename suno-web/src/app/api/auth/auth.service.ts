@@ -95,13 +95,7 @@ export async function authPostProcess(userProfile: IUserProfile) {
       },
     });
     userProfile.stripeCustomerId = customer?.id;
-    const subPlan = await stripe.getFreePlanDetails();
-    userProfile.subscription = subPlan;
-    userProfile.usage = {
-      creditsUse: 0,
-      songsUse: 0,
-      jobsUse: 0,
-    };
+    userProfile.subscription = await stripe.getFreePlanDetails();
     const sunoAccount = await assignUserToSunoAccount(userProfile.uid);
     userProfile.sunoAccountID = sunoAccount?.account_id;
     await usersService.updateProfile(userProfile);

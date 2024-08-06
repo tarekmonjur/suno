@@ -24,7 +24,7 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
 
   return (
     <>
-      <section className="w-full justify-end items-center space-x-6 flex lg:hidden pr-7">
+      <section className="flex w-full items-center justify-end space-x-6 pr-7 lg:hidden">
         <NavLangs />
         {isLoggedIn && <NavProfile />}
         {!isLoggedIn && (
@@ -50,16 +50,15 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
       </section>
 
       <section
-        className={`absolute w-full h-[100vh] lg:hidden ${!navToggle ? 'hidden' : 'flex:block'}
-        top-[90px] left-0 flex flex-col gap-20 bg-[#F0F0F0] bg-opacity-[.97]`}
+        className={`absolute h-[100vh] w-full lg:hidden ${!navToggle ? 'hidden' : 'flex:block'} left-0 top-[90px] flex flex-col gap-20 bg-[#F0F0F0] bg-opacity-[.97]`}
       >
-        <div className="pt-10 pr-16 flex justify-end">
+        <div className="flex justify-end pr-16 pt-10">
           <span onClick={handleClick}>
             <CrossIcon size={50} />
           </span>
         </div>
-        <div className="flex flex-col w-full h-full items-center relative">
-          <div className="flex flex-col items-center min-w-[20%] gap-10">
+        <div className="relative flex h-full w-full flex-col items-center">
+          <div className="flex min-w-[20%] flex-col items-center gap-10">
             <MobileNavItems
               icon={EIconName.HOME}
               name="Home"
@@ -86,7 +85,7 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
             />
           </div>
 
-          <div className="flex items-center min-w-[20%] gap-10 absolute bottom-[calc(100vh-85vh)]">
+          <div className="absolute bottom-[calc(100vh-85vh)] flex min-w-[20%] items-center gap-10">
             <Image
               src={facebookPic}
               quality={100}
