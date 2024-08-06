@@ -127,7 +127,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  # region - Products endpoint
+# region - Products endpoint
   /api/products:
     get:
       description: It will show all products item for the subscription plan.
@@ -162,7 +162,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  # region - User endpoint
+# region - User endpoint
   /api/user:
     get:
       description: It will retrieve the current user details.
@@ -215,17 +215,78 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/user/songs:
+# region - Lyrics endpoint
+  /api/lyrics:
+    post:
+      description: Crate a lyrics to generate a song.
+      summary: create song lyrics
+      tags:
+        - Lyrics
+      security:
+        - BearerAuth: [bearer]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LyricsRequest"  
+      responses:
+        200:
+          description: lyrics response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+  
+  /api/lyrics/{lyrics_id}: 
     get:
-      description: It will retrieve the user songs.
+      description: get generated lyrics data.
+      summary: get lyrics
+      tags:
+        - Lyrics
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/LyricsParameter"  
+      responses:
+        200:
+          description: get lyrics response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  # region - Songs endpoint
+  /api/songs/me:
+    get:
+      description: It will retrieve the user songs list.
       summary: get user songs
       tags:
-        - User
+        - Songs
       security:
         - BearerAuth: [bearer]
       responses:
         200:
-          description: songs response
+          description: user songs response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  /api/songs:
+    get:
+      description: It will retrieve songs list.
+      summary: get public songs
+      tags:
+        - Songs
+      responses:
+        200:
+          description: get songs response
           content:
             application/json:
               schema:
@@ -233,12 +294,30 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
     post:
-      description: create the user songs.
-      summary: create songs
+      description: create the song.
+      summary: create a song
       tags:
-        - User
+        - Songs
       security:
         - BearerAuth: [bearer]
+      responses:
+        200:
+          description: create song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  /api/songs/{song_id}:
+    get:
+      description: It will retrieve a public or private song based on the authentication.
+      summary: get a song
+      tags:
+        - Songs
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"
       responses:
         200:
           description: song response
@@ -247,7 +326,43 @@ paths:
               schema:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
+          $ref: '#/components/schemas/DefaultResponse'
+    put:
+      description: update the song.
+      summary: update a song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"  
+      responses:
+        200:
+          description: update song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
           $ref: "#/components/schemas/DefaultResponse"
+    delete:
+      description: delete the song.
+      summary: delete a song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"  
+      responses:
+        200:
+          description: delete song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"                 
 
   # region - Playlist endpoint
   /api/playlist:
@@ -342,41 +457,6 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  # region - Songs endpoint
-  /api/songs:
-    get:
-      description: It will retrieve public songs.
-      summary: get songs
-      tags:
-        - Songs
-      responses:
-        200:
-          description: songs response
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/DefaultResponse"
-        default:
-          $ref: "#/components/schemas/DefaultResponse"
-
-  # region - Song endpoint
-  /api/songs/{song_id}:
-    get:
-      description: It will retrieve a public song.
-      summary: get a song
-      tags:
-        - Songs
-      parameters:
-        - $ref: "#/components/parameters/SongParameter"
-      responses:
-        200:
-          description: song response
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/DefaultResponse"
-        default:
-          $ref: '#/components/schemas/DefaultResponse'
 
 # region - Subscription endpoint
   /api/subscription:

@@ -431,6 +431,80 @@ export class SunoSDK {
       monthly_usage: result.monthly_usage as number,
     };
   }
+
+  public async generateSongLyrics(payload: {
+    prompt: string;
+  }): Promise<IUnsafeObject> {
+    const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: JSON.stringify(payload),
+      method: 'POST',
+    });
+
+    // If non-ok, throw custom errors
+    if (!res.ok) {
+      switch (res.status) {
+        case 429:
+          throw new Errors.RatelimitError();
+        case 402:
+          throw new Errors.InsufficientCreditsError();
+        case 503:
+          throw new Errors.ElevatedUsageError();
+        default:
+          throw new Errors.UnknownError(res.status);
+      }
+    }
+
+    const result = (await res.json()) as unknown as IUnsafeObject;
+    console.log('generateSongLyrics ', result);
+    return result;
+  }
+
+  public async getSongLyrics(id: string): Promise<IUnsafeObject> {
+    const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/${id}`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: null,
+      method: 'GET',
+    });
+
+    if (!res.ok) throw new Errors.SunoError('Failed to fetch lyrics');
+
+    const result = (await res.json()) as unknown as IUnsafeObject;
+    console.log('getSongLyrics ', result);
+    return result;
+  }
 }
 
 export const sunoError = Errors;

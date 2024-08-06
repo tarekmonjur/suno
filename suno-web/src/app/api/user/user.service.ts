@@ -1,8 +1,5 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import {
-  IUnsafeObject,
-  IUserProfile,
-} from '@/shared/types';
+import { IUnsafeObject, IUserProfile } from '@/shared/types';
 
 export async function updateProfile(profileInfo: IUserProfile) {
   const firebase = FirebaseAdmin.init();

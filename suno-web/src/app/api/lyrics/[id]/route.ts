@@ -1,28 +1,30 @@
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { generateLyrics } from '@/lib/suno/sunoService';
+import { getLyrics } from '@/lib/suno/sunoService';
 import { EActionType } from '@/shared/types';
-import { validateCreateLyricsRequest } from '@/shared/validations';
+import { ValidationError } from '@/shared/validations';
 import { getSunoOperationAccount } from '@/app/api/suno/suno.service';
 
-export async function POST(request: NextRequest) {
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: { id: string } },
+) {
   try {
     const userSession = await IsAuthenticated();
-    const payload = await request.json();
-    await validateCreateLyricsRequest(payload);
+    const id = params?.id as string;
+    if (!id) {
+      throw new ValidationError(Error('Lyrics id is required'));
+    }
+
     const sunoAccount = await getSunoOperationAccount(
       userSession?.uid,
-      EActionType.SONG,
+      EActionType.OTHER,
     );
-    await generateLyrics(sunoAccount?.session_client, {
-      prompt: payload?.prompt,
-    });
+    const result = await getLyrics(sunoAccount?.session_client, id);
+
     return PrepareApiResponse.response({
-      data: {
-        title: 'asd fsdaf sadf sadfasd fasdf sadf',
-        description: sunoAccount?.session_client,
-      },
+      data: result,
       message: 'Generated Lyrics',
     });
   } catch (error) {

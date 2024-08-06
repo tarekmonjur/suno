@@ -19,8 +19,42 @@ export async function generateLyrics(
   try {
     await validateSunoAccountRequest({ session_client });
     const suno: SunoSDK = await SunoSDK.authenticate(session_client);
+    await suno.generateSongLyrics(payload);
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: get suno account credit', message);
+    } else {
+      console.error('failed get suno account credit', message);
+    }
+    throw error;
+  }
+}
+
+export async function getLyrics(session_client: string, id: string) {
+  try {
+    await validateSunoAccountRequest({ session_client });
+    const suno: SunoSDK = await SunoSDK.authenticate(session_client);
+    return await new Promise((resolve, reject) => {
+      const intervalId = setInterval(async () => {
+        try {
+          const result = await suno.getSongLyrics(id);
+          if (result?.status === 'complete') {
+            clearInterval(intervalId);
+            resolve(result);
+          }
+        } catch (error) {
+          reject(error);
+        }
+      }, 5_000);
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: get suno accounts', message);
+    } else {
+      console.error('failed get suno accounts', message);
+    }
     console.log('failed get suno accounts', message);
     throw error;
   }

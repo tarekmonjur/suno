@@ -48,5 +48,11 @@ components:
       name: song_id
       description: Use song id to get specific song.
       required: true     
+
+    LyricsParameter:
+      in: path
+      name: lyrics_id
+      description: Lyrics id to get specific lyrics.
+      required: true        
            
 

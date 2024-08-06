@@ -233,4 +233,11 @@ components:
             message:
               example: User token verified success
             error:
-              example: null            
+              example: null
+
+    LyricsRequest:
+      type: object
+      properties:
+        prompt:
+          type: string
+          required: true
