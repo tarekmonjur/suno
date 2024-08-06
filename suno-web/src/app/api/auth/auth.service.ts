@@ -1,7 +1,7 @@
 import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
 import * as usersService from '@api/user/user.service';
 import StripeService from '@/lib/stripe/stripe';
-import { assignUserToSunoAccount } from '@/lib/suno/account';
+
 import {
   IAdditionalClaims,
   IAuthUser,
@@ -9,6 +9,7 @@ import {
   IUserProfile,
   TSingUp,
 } from '@/shared/types';
+import { assignUserToSunoAccount } from '@/app/api/suno/suno.service';
 
 export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
