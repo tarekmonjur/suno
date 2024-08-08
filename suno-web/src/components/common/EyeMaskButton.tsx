@@ -12,7 +12,7 @@ export function EyeMaskButton({
 }) {
   const [show, setShow] = useState(eyeOff);
   return (
-    <button className="bg-red-200 h-0 absolute right-0 top-3">
+    <button className="absolute right-0 top-3 h-0 bg-red-200">
       {!show ? (
         <IoEyeSharp
           className="bottom-10 mr-2"

@@ -166,3 +166,73 @@
   border-radius: 50%;
   cursor: pointer;
 }
+
+@keyframes rotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rotating {
+  animation: rotate360 3s linear infinite;
+}
+
+@keyframes backgroundSlide {
+  0% {
+    background: linear-gradient(90deg, #E2335E, #3E41F1, #24AFD4);
+    transform: translateX(0%);
+  }
+  25% {
+    background: linear-gradient(90deg, #9d167f, #2225b8, #24AFD4);
+    transform: translateX(25%);
+  }
+  50% {
+    background: linear-gradient(90deg, #3E41F1, #3E41F1, #24AFD4);
+    transform: translateX(50%);
+  }
+  75% {
+    background: linear-gradient(90deg, #166bac, #24AFD4, #24AFD4);
+    transform: translateX(75%);
+  }
+  100% {
+    background: linear-gradient(90deg, #24AFD4, #24AFD4, #24AFD4);
+    transform: translateX(100%);
+  }
+}
+
+.song-progress-bar {
+  opacity: 0.8;
+  overflow: hidden;
+  position: relative;
+}
+
+.song-progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0.5;  
+  animation: backgroundSlide 5s linear infinite;
+}
+
+.song-play {
+  overflow: hidden;
+  position: relative;
+}
+
+
+.song-play::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  opacity: 0.5;  
+  animation: backgroundSlide 5s linear infinite;
+}

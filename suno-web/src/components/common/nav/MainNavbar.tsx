@@ -8,16 +8,14 @@ import { EIconName } from './NavIcons';
 import NavLangs from './NavLangs';
 import NavProfile from './NavProfile';
 import NavbarContainer from './NavContainer';
-import { userSelector } from '@/store';
-import { useSelector } from 'react-redux';
+import { useFirebaseAuthUser } from '@/store';
 
 export default function MainNavbar(): React.ReactElement {
-  const user = useSelector(userSelector);
-  const isLoggedIn = !!user;
+  const { isLoggedIn } = useFirebaseAuthUser();
   return (
     <NavbarContainer>
-      <div className="w-full justify-between items-center lg:space-x-4 hidden lg:flex">
-        <div className="w-full justify-between items-center lg:space-x-6 space-x-8 flex">
+      <div className="hidden w-full items-center justify-between lg:flex lg:space-x-4">
+        <div className="flex w-full items-center justify-between space-x-8 lg:space-x-6">
           <NavItems icon={EIconName.HOME} name="Home" path="/" />
           <NavItems icon={EIconName.CREATE} name="Create" path="/create" />
           <NavItems icon={EIconName.LIBRARY} name="Library" path="/songs" />

@@ -2,9 +2,9 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { Input } from '@/components/form';
-import { getFormData } from '@/shared/utils/helpers.utils';
+import { getFormData } from '@/shared/utils/helpers.util';
 import { validateForgotPasswordRequest } from '@/shared/validations';
-import { HttpStatus, IUnsafeObject } from '@/shared/types';
+import { IUnsafeObject } from '@/shared/types';
 import { toast } from 'react-toastify';
 import {
   authAction,
@@ -79,7 +79,7 @@ export default function ForgotPasswordForm() {
 
   return (
     <>
-      <form className='space-y-2' onSubmit={handleSubmit}>
+      <form className="space-y-2" onSubmit={handleSubmit}>
         <div className="mt-16">
           <p className={formData?.valid ? 'text-green-500' : 'text-red-500'}>
             {formData?.message}

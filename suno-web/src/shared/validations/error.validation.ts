@@ -11,16 +11,22 @@ export class ValidationError extends Error {
     super(message ?? error?.message);
     this.name = 'ValidationError';
     this.message = `${this.name}: ${this.message}`;
-    this.handle(error);
+    this.handle(error, message);
     return this;
   }
 
-  handle(error: z.ZodError | Error) {
+  handle(error: z.ZodError | Error, message?: string) {
     if (error instanceof z.ZodError) {
       const errors = error as z.ZodError;
       this.valid = false;
       this.format = errors.flatten().fieldErrors;
       this.error = errors.errors as unknown as IApiResError;
+    } else if (error instanceof Error) {
+      this.error = {
+        message: error.message ?? message,
+        name: this.name ?? error?.name,
+        cause: error?.cause,
+      } as IApiResError;
     }
   }
 }

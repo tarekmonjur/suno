@@ -8,6 +8,7 @@ import {
 } from '@shared/types';
 import { FirebaseErrorHandler } from '@/lib/firebase';
 import { ValidationError } from '../validations/error.validation';
+import { sunoError } from '@/lib/suno/suno';
 
 type TData = IUnsafeObject | null;
 
@@ -33,7 +34,7 @@ export class PrepareApiResponse implements IApiResponse {
     this.data = (
       Object.hasOwn(response, 'data') && response.data === undefined
         ? (response as unknown as IUnsafeObject)
-        : response.data ?? null
+        : (response.data ?? null)
     ) as TData;
 
     if (response?.message) {
@@ -106,6 +107,21 @@ export class PrepareApiResponse implements IApiResponse {
         data: error?.format,
         statusCode: error?.code,
       };
+    } else if (error instanceof sunoError.SunoError) {
+      const { message, title, description, reason, code } =
+        error as unknown as IUnsafeObject;
+      const statusCode = Number(code ?? 0) as number;
+      response = {
+        message: (description ?? message) as string,
+        error: {
+          name: reason as string,
+          message: title as string,
+        },
+        statusCode:
+          statusCode > HttpStatus.BAD_REQUEST
+            ? statusCode
+            : HttpStatus.INTERNAL_SERVER_ERROR,
+      };
     } else {
       const { message, name, stack, code } =
         error as unknown as IUnsafeObject<string>;
@@ -114,8 +130,8 @@ export class PrepareApiResponse implements IApiResponse {
       response = {
         error: {
           message: error?.error?.message ?? message,
-          name: error?.error.name ?? name,
-          code: error?.error.code ?? code,
+          name: error?.error?.name ?? name,
+          code: error?.error?.code ?? code,
         },
         message: typeof message === 'string' ? message : String(message),
         statusCode:

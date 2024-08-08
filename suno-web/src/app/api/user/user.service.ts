@@ -6,7 +6,7 @@ export async function updateProfile(profileInfo: IUserProfile) {
   try {
     const firestore = firebase.getFireStore();
     const result = await firestore
-      .collection('profiles')
+      .collection(firebase.collections.profiles)
       .doc(profileInfo?.uid)
       .set(profileInfo, { merge: true });
     return result;
@@ -17,46 +17,18 @@ export async function updateProfile(profileInfo: IUserProfile) {
   }
 }
 
-export async function getProfile(uid: string) {
+export async function getProfile<T = IUserProfile>(uid: string): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
-    const result = await firestore.collection('profiles').doc(uid).get();
-    return result.data();
-  } catch (error) {
-    const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
-    throw error;
-  }
-}
-
-export async function updateSubscriptionAndUses(profileInfo: IUserProfile) {
-  if (!profileInfo?.uid) {
-    throw Error('User id is require.');
-  }
-
-  try {
-    const firebase = FirebaseAdmin.init();
-    const firestore = firebase.getFireStore();
-
-    const user = await firestore
-      .collection('profiles')
-      .doc(profileInfo?.uid)
+    const result = await firestore
+      .collection(firebase.collections.profiles)
+      .doc(uid)
       .get();
-
-    console.log(user);
-
-    if (Object.keys(profileInfo).length) {
-      const result = await firestore
-        .collection('profiles')
-        .doc(profileInfo?.uid)
-        .set(profileInfo, { merge: true });
-      console.log(result);
-      return result;
-    }
+    return result.data() as T;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Profile update error:', message);
+    console.error('Profile get error:', message);
     throw error;
   }
 }

@@ -9,9 +9,9 @@ import { IWrapperProps } from './type';
  */
 export const MainWrapper: React.FC<IWrapperProps> = (props) => {
   return (
-    <div className="w-full flex sm:justify-center 2xl:justify-around bg-[#F5F5F5]">
+    <div className="flex w-full bg-[#F5F5F5] sm:justify-center 2xl:justify-around">
       <div
-        className={`xs:flex-col sm:flex-col xs:ml-0 xs:mr-0 sm:ml-0 sm:mr-0 md:ml-0 md:mr-0 h-full xs:w-[100%] sm:w-[100%] md:w-[96%] lg:w-[98%] xl:w-[98%] 2xl:w-[1640px] flex lg:mt-[80px] md:mt-[60px] sm:mt-[90px] xs:mt-[90px] ${props.className ?? ''}`}
+        className={`flex h-full xs:ml-0 xs:mr-0 xs:mt-[90px] xs:w-[100%] xs:flex-col sm:ml-0 sm:mr-0 sm:mt-[90px] sm:w-[100%] sm:flex-col md:ml-0 md:mr-0 md:mt-[60px] md:w-[96%] lg:mt-[80px] lg:w-[98%] xl:w-[98%] 2xl:w-[1640px] ${props.className ?? ''}`}
       >
         {props.children}
       </div>
@@ -28,7 +28,7 @@ export const MainContainerWrapper: React.FC<IWrapperProps> = (props) => {
   if (props?.withBanner === true) {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right lg:w-[80%] xl:w-[84%] xs:h-[100vh] sm:h-[100vh] md:h-auto ${props.className ?? ''}`}
+        className={`float-none w-full xs:h-[100vh] sm:h-[100vh] md:float-right md:h-auto md:w-3/4 lg:w-[80%] xl:w-[84%] ${props.className ?? ''}`}
       >
         {props.children}
       </main>
@@ -36,7 +36,7 @@ export const MainContainerWrapper: React.FC<IWrapperProps> = (props) => {
   } else {
     return (
       <main
-        className={`w-full md:w-3/4 float-none md:float-right pl-8 pr-4 2xl:pr-16 3xl:pr-4 lg:w-[80%] xl:w-[84%] pt-[70px] xs:pt-[40px] ${props.className ?? ''}`}
+        className={`float-none w-full pl-8 pr-4 pt-[70px] xs:pt-[40px] md:float-right md:w-3/4 lg:w-[80%] xl:w-[84%] 2xl:pr-16 3xl:pr-4 ${props.className ?? ''}`}
       >
         {props.children}
       </main>

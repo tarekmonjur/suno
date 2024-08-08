@@ -1,28 +1,7 @@
-import { ESubscriptionStatus } from './subscription.type';
+import { ISubscription } from './subscription.type';
 
 export type TUserType = 'free' | 'premium';
 export type TUserRole = 'user' | 'admin';
-
-export interface IUserSubscription {
-  subscriptionId?: string;
-  productId?: string;
-  planName?: string;
-  startDate?: string;
-  endDate?: string;
-  status?: ESubscriptionStatus;
-  creditsLimit?: number;
-  creditsRemain?: number;
-  songsLimit?: number;
-  songsRemain?: number;
-  jobsLimit?: number;
-  jobsRemain?: number;
-}
-
-export interface IUsage {
-  creditsUse: number;
-  songsUse: number;
-  jobsUse: number;
-}
 
 export interface IUserProfile {
   uid: string;
@@ -34,7 +13,7 @@ export interface IUserProfile {
   photoUrl?: string;
   isVerified?: boolean;
   createdAt?: string | number;
-  subscription?: IUserSubscription;
-  usage?: IUsage;
+  subscription?: ISubscription;
   sunoAccountID?: string;
+  lastSunoAccountID?: string;
 }

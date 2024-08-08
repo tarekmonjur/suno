@@ -137,6 +137,40 @@ components:
               example: Your account has been successfully created
             error:
               example: null  
+    
+    PlaylistRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          required: false
+        image_url:
+          type: string
+          required: false
+        description:
+          type: string
+          required: false
+        is_public:
+          type: boolean
+          required: false
+        is_trashed:
+          type: boolean
+          required: false
+        songs:
+          type: array
+          required: false
+        likes:
+          type: array
+          required: false
+        like_count:
+          type: number
+          required: false
+        play_count:
+          type: number
+          required: false
+        createAt:
+          type: string
+          required: false
 
     SignupRequest:
       type: object
@@ -199,4 +233,11 @@ components:
             message:
               example: User token verified success
             error:
-              example: null            
+              example: null
+
+    LyricsRequest:
+      type: object
+      properties:
+        prompt:
+          type: string
+          required: true

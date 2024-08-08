@@ -1,0 +1,168 @@
+import {
+  ISunoAccount,
+  IUnsafeObject,
+  TCreateLyrics,
+  TCreateSong,
+} from '@/shared/types';
+import { sunoError, SunoSDK } from '@/lib/suno/suno';
+import { validateSunoAccountRequest } from '@/shared/validations';
+import { getSunoAccountCredit, updateSunoAccount } from '@/lib/suno/account';
+import { Suno } from './types/Suno';
+
+// region Generate Lyrics
+export async function generateLyrics(
+  sunoAccount: ISunoAccount,
+  payload: TCreateLyrics,
+) {
+  try {
+    await validateSunoAccountRequest({
+      session_client: sunoAccount?.session_client,
+    });
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+    );
+    await updateSunoAccount(sunoAccount, { job: true });
+    const result = await suno.generateSongLyrics(payload);
+    await updateSunoAccount(sunoAccount, { job: false });
+    return result;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: failed generate lyrics', message);
+    } else {
+      console.error('failed generate lyrics', message);
+    }
+    throw error;
+  }
+}
+
+// region Get Lyrics
+export async function getLyrics(session_client: string, id: string) {
+  try {
+    await validateSunoAccountRequest({ session_client });
+    const suno: SunoSDK = await SunoSDK.authenticate(session_client);
+    return await new Promise((resolve, reject) => {
+      const intervalId = setInterval(async () => {
+        try {
+          const result = await suno.getSongLyrics(id);
+          if (result?.status === 'complete') {
+            clearInterval(intervalId);
+            resolve(result);
+          }
+        } catch (error) {
+          reject(error);
+        }
+      }, 5_000);
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: get song lyrics', message);
+    } else {
+      console.error('failed get song lyrics', message);
+    }
+    throw error;
+  }
+}
+
+// region Get Songs
+export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
+  try {
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+    );
+
+    const result = await suno.getFeed(...Ids);
+    return (result?.clips ?? []) as Suno.TClip[];
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno accounts', message);
+    throw error;
+  }
+}
+
+// region Generate Song
+export async function generateSong(
+  sunoAccount: ISunoAccount,
+  payload: TCreateSong,
+) {
+  try {
+    await validateSunoAccountRequest({
+      session_client: sunoAccount?.session_client,
+    });
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+    );
+    await updateSunoAccount(sunoAccount, { job: true });
+    const result = await suno.generateSong(
+      payload.prompt as string,
+      payload?.title,
+      payload?.tags,
+    );
+    const { sunoPackage } = await getSunoAccountCredit(
+      sunoAccount.session_client,
+      suno,
+    );
+    sunoAccount.credit_remain = sunoPackage.credits_left;
+    await updateSunoAccount(sunoAccount, { credit: true });
+    return (result?.clips ?? []) as Suno.TClip[];
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: failed generate song', message);
+    } else {
+      console.error('failed generate song', message);
+    }
+    throw error;
+  }
+}
+
+// region Get Generated Songs
+export async function getGeneratedSongs(
+  sunoAccount: ISunoAccount,
+  Ids: string[],
+) {
+  try {
+    await validateSunoAccountRequest({
+      session_client: sunoAccount?.session_client,
+    });
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+    );
+    return await new Promise((resolve, reject) => {
+      const intervalId = setInterval(async () => {
+        try {
+          const result = (await suno.getFeed(...Ids))?.clips || [];
+          let totalSongs = 0;
+          let totalCompleteSongs = 0;
+          if (Array.isArray(result) && result.length) {
+            totalSongs = result.length;
+            result.forEach((song) => {
+              if (song?.status === 'complete') {
+                totalCompleteSongs = totalCompleteSongs + 1;
+              }
+            });
+            if (totalSongs === totalCompleteSongs) {
+              await updateSunoAccount(sunoAccount, { job: false });
+              clearInterval(intervalId);
+              resolve(result);
+            }
+          } else {
+            clearInterval(intervalId);
+            resolve(result);
+          }
+        } catch (error) {
+          reject(error);
+        }
+      }, 5_000);
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: get generated song', error);
+    } else {
+      console.error('failed get generated song', message);
+    }
+    throw error;
+  }
+}

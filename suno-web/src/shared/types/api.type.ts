@@ -1,4 +1,5 @@
 import { IUnsafeObject } from '@shared/types';
+import { AxiosHeaders } from 'axios';
 
 export enum HttpStatus {
   CONTINUE = 100,
@@ -59,7 +60,10 @@ export interface IApiError {
 export type IApiResError = IApiError | IApiError[] | string | null;
 
 export interface IApiResponseMetadata extends IUnsafeObject {
-  timestamp: string;
+  timestamp?: string;
+  total?: number;
+  perPage?: number;
+  page?: number;
 }
 
 export interface IApiResponse<T = unknown> {
@@ -69,6 +73,12 @@ export interface IApiResponse<T = unknown> {
   data: T;
   message: string;
   success: boolean;
+}
+
+export interface ITransformResponse<T = IApiResponse> {
+  result: T;
+  headers: AxiosHeaders;
+  status: number;
 }
 
 export interface IValidation {

@@ -1,2 +1,2 @@
 export * from './apiResponse.util';
-export * from './helpers.utils';
+export * from './helpers.util';

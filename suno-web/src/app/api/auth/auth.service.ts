@@ -1,7 +1,7 @@
 import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
 import * as usersService from '@api/user/user.service';
 import StripeService from '@/lib/stripe/stripe';
-import { assignUserToSunoAccount } from '@/lib/suno/account';
+
 import {
   IAdditionalClaims,
   IAuthUser,
@@ -9,15 +9,16 @@ import {
   IUserProfile,
   TSingUp,
 } from '@/shared/types';
+import { assignUserToSunoAccount } from '@/app/api/suno/suno.service';
 
 export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
   try {
     const userRecord = await firebase.getAuth().createUser({
-      email: payload?.email,
+      email: payload?.email as string,
       emailVerified: false,
-      displayName: payload?.name,
-      password: payload?.password,
+      displayName: payload?.name as string,
+      password: payload?.password as string,
       photoURL: `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
       disabled: false,
     });
@@ -95,13 +96,7 @@ export async function authPostProcess(userProfile: IUserProfile) {
       },
     });
     userProfile.stripeCustomerId = customer?.id;
-    const subPlan = await stripe.getFreePlanDetails();
-    userProfile.subscription = subPlan;
-    userProfile.usage = {
-      creditsUse: 0,
-      songsUse: 0,
-      jobsUse: 0,
-    };
+    userProfile.subscription = await stripe.getFreePlanDetails();
     const sunoAccount = await assignUserToSunoAccount(userProfile.uid);
     userProfile.sunoAccountID = sunoAccount?.account_id;
     await usersService.updateProfile(userProfile);

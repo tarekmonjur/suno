@@ -3,7 +3,6 @@ import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/common/Icons';
-import MusicSection from '@/components/common/MusicSection';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 
@@ -20,10 +19,10 @@ const Profile = () => {
             className="scroll-vertical overflow-y-auto md:ml-[2rem]"
             style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
           >
-            <div className="flex justify-between mt-8 mb-3 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
-              <h3 className="font-medium text-3xl">Playlists</h3>
+            <div className="mb-3 ml-[2rem] mt-8 flex w-[95%] justify-between xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem]">
+              <h3 className="text-3xl font-medium">Playlists</h3>
               <div className="flex items-center gap-1">
-                <p className="font-normal text-sm">Show More</p>
+                <p className="text-sm font-normal">Show More</p>
                 <svg
                   width="16"
                   height="17"
@@ -45,7 +44,7 @@ const Profile = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:mr-2 ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
+            <div className="ml-[2rem] grid w-[95%] grid-cols-1 gap-6 xs:ml-[0.5rem] sm:ml-[0.5rem] sm:grid-cols-2 md:ml-[0.5rem] md:mr-2 md:grid-cols-2 lg:grid-cols-4">
               {/* Playlist Card */}
               <Card variant="profile-playlist" />
               <Card variant="profile-playlist" />
@@ -53,17 +52,19 @@ const Profile = () => {
               <Card variant="profile-playlist" />
             </div>
 
-            <div className="ml-[2rem] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem] w-[95%]">
-              <div className="flex justify-between mt-8 mb-3">
-                <h3 className="font-medium text-3xl">Songs</h3>
-                <div className="text-base text-gray-500 font-poppins flex items-center space-x-2">
+            <div className="ml-[2rem] w-[95%] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem]">
+              <div className="mb-3 mt-8 flex justify-between">
+                <h3 className="text-3xl font-medium">Songs</h3>
+                <div className="font-poppins flex items-center space-x-2 text-base text-gray-500">
                   <span>
                     <SortByIcon />
                   </span>
                   <span>Sort By</span>
-                  <select className="p-2 border border-gray-300 rounded-lg">
+                  <select className="rounded-lg border border-gray-300 p-2">
                     <option>Latest</option>
-                    <option>Popular</option>
+                    <option>Most Popular</option>
+                    <option>Favourites</option>
+                    <option>Name (A-Z)</option>
                   </select>
                 </div>
               </div>

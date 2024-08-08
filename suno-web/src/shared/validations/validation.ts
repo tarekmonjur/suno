@@ -10,6 +10,46 @@ export function validateSunoAccountRequest(payload: IUnsafeObject) {
     });
     schema.parse(payload);
   } catch (error) {
-    throw new ValidationError(error as z.ZodError, 'validation errors!');
+    throw new ValidationError(
+      error as z.ZodError,
+      'Suno account request errors!',
+    );
+  }
+}
+
+export const CreateLyricsRequestSchema = z.object({
+  prompt: createStringSchema('Prompt', 10, 1000, true),
+});
+
+export function validateCreateLyricsRequest(payload: IUnsafeObject) {
+  try {
+    payload = { ...payload };
+    if (payload?.prompt === '') {
+      delete payload.prompt;
+    }
+    CreateLyricsRequestSchema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Generate lyrics!');
+  }
+}
+
+export const CreateSongRequestSchema = z.object({
+  prompt: createStringSchema('Lyrics/Description', 10, 2000),
+  title: createStringSchema('Title', 5, 100, true),
+  tags: createStringSchema('Style', 3, 100, true),
+});
+
+export function validateCreateSongRequest(payload: IUnsafeObject) {
+  try {
+    payload = { ...payload };
+    if (payload?.title === '') {
+      delete payload.title;
+    }
+    if (payload?.tags === '') {
+      delete payload.tags;
+    }
+    CreateSongRequestSchema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Generate song!');
   }
 }

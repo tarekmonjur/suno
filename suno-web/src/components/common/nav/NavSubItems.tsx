@@ -22,7 +22,7 @@ export default function NavSubItems({
     <Link
       href={path}
       id="custom-nav-hover"
-      className="flex items-center relative"
+      className="relative flex items-center"
       onClick={onClick}
     >
       {icon && (
@@ -30,13 +30,11 @@ export default function NavSubItems({
           <NavIcons name={icon?.name} size={icon?.size} color={icon?.color} />
         </span>
       )}
-      <span className="text-[16px] xl:text-[18px] 2xl:text-[20px] font-medium">
+      <span className="text-[16px] font-medium xl:text-[18px] 2xl:text-[20px]">
         {name}
       </span>
       <hr
-        className={`bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]
-        absolute p-[1px] w-[30px] border-none -bottom-[4px] rounded-2xl hidden ${icon ? 'left-[40px]' : 'left-[2px]'}
-        `}
+        className={`absolute -bottom-[4px] hidden w-[30px] rounded-2xl border-none bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-[1px] ${icon ? 'left-[40px]' : 'left-[2px]'} `}
       />
     </Link>
   );

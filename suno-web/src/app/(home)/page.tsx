@@ -4,7 +4,7 @@ import CreateDiscover from '@/components/home/CreateDiscover';
 import CreateSong from '@/components/home/CreateSong';
 import FeatureRadio from '@/components/home/FeatureRadio';
 import Footer from '@/components/home/Footer';
-import SunoFeature from '@/components/home/SunoFeature';
+import Features from '@/components/home/Features';
 import TopPlaylist from '@/components/home/TopPlaylist';
 import TrendingNow from '@/components/home/TrendingNow';
 import { Metadata } from 'next/types';
@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <HomeWrapper className="z-30">
         <Hero />
-        <SunoFeature />
+        <Features />
         <TrendingNow />
         <BrowsCat />
         <TopPlaylist />

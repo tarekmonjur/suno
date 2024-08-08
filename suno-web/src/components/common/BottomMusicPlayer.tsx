@@ -113,26 +113,26 @@ const BottomMusicPlayer: React.FC = () => {
   };
 
   return (
-    <div className="w-full fixed bottom-0 left-0 right-0 flex justify-center md:flex-col sm:flex-col lg:flex-row xl:flex-row 2xl:flex-row bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
-      <div className="xs:w-full sm:w-full md:w-full lg:w-[92%] xl:w-[96%] 2xl:w-[1640px] p-8 xs:p-2 sm:p-2 md:p-2 flex justify-between md:h-[30%] lg:h-[90px] lg:flex-row md:flex-col sm:flex-col xs:flex-col">
-        <div className="flex lg:items-center md:justify-between sm:justify-between xs:justify-between lg:justify-normal">
+    <div className="fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row">
+      <div className="flex justify-between p-8 xs:w-full xs:flex-col xs:p-2 sm:w-full sm:flex-col sm:p-2 md:h-[30%] md:w-full md:flex-col md:p-2 lg:h-[90px] lg:w-[92%] lg:flex-row xl:w-[96%] 2xl:w-[1640px]">
+        <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
           <div className="flex items-center">
             <img
               src="/img/song.png"
               alt="cover"
-              className="w-14 h-14 lg:w-16 lg:h-16 rounded"
+              className="h-14 w-14 rounded lg:h-16 lg:w-16"
             />
-            <div className="ml-4 text-white flex flex-col items-start">
-              <span className="text-xl xs:text-sm sm:text-md md:text-md">
+            <div className="ml-4 flex flex-col items-start text-white">
+              <span className="sm:text-md md:text-md text-xl xs:text-sm">
                 Magenta Riddim
               </span>
-              <span className="text-md xs:text-xs sm:text-xs flex gap-1">
+              <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
                 <MusicSmallICon />
                 <span> DJ Snake</span>
               </span>
             </div>
           </div>
-          <div className="md:flex md:gap-4 sm:flex sm:gap-4 xs:flex xs:gap-2 xs:mb-5 sm:mb-5 md:mb-5 lg:hidden">
+          <div className="xs:mb-5 xs:flex xs:gap-2 sm:mb-5 sm:flex sm:gap-4 md:mb-5 md:flex md:gap-4 lg:hidden">
             <button onClick={handleClick} disabled={currentIndex === 0}>
               <Previous />
             </button>
@@ -144,8 +144,8 @@ const BottomMusicPlayer: React.FC = () => {
             </button>
           </div>
         </div>
-        <div className="flex md:flex-row lg:flex-row items-center xs:justify-between sm:justify-between md:justify-center space-x-4 mt-2 md:mt-0">
-          <div className="md:hidden sm:hidden xs:hidden lg:flex lg:gap-2">
+        <div className="mt-2 flex items-center space-x-4 xs:justify-between sm:justify-between md:mt-0 md:flex-row md:justify-center lg:flex-row">
+          <div className="xs:hidden sm:hidden md:hidden lg:flex lg:gap-2">
             <button onClick={handleClick} disabled={currentIndex === 0}>
               <Previous />
             </button>
@@ -164,7 +164,7 @@ const BottomMusicPlayer: React.FC = () => {
               <ShareIconToggle isShared={isShared} />
             </button>
           </div>
-          <div className="flex gap-4 items-center">
+          <div className="flex items-center gap-4">
             <audio
               ref={audioRef}
               src={`path/to/your/media/${items[currentIndex]}.mp3`}
@@ -173,7 +173,7 @@ const BottomMusicPlayer: React.FC = () => {
             />
             <span className="text-white">{formatTime(currentTime)}</span>
             <input
-              className="slider xs:w-[auto] w-[250px] lg:w-[200px] h-[5px]"
+              className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
               type="range"
               min="0"
               max="1"
@@ -187,13 +187,13 @@ const BottomMusicPlayer: React.FC = () => {
             <RepeatIcon isRepeating={isRepeating} />
           </button>
         </div>
-        <div className="flex items-center space-x-4 mt-2 md:mt-0 xs:hidden sm:hidden md:hidden lg:flex">
+        <div className="mt-2 flex items-center space-x-4 xs:hidden sm:hidden md:mt-0 md:hidden lg:flex">
           <button className="text-white" onClick={toggleMute}>
             {isMuted ? <MuteIcon /> : <UnMutedIcon />}
           </button>
           <div className="volume-slider">
             <input
-              className="slider w-[100px] h-[5px] mb-4 accent-white"
+              className="slider mb-4 h-[5px] w-[100px] accent-white"
               type="range"
               min="0"
               max="1"

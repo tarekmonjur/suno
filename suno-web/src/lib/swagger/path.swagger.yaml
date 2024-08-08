@@ -1,27 +1,29 @@
 paths:
+# region - SignUp endpoint
   /api/auth/signup:
-   post:
-     description: Signup a new user using credentials or providers
-     summary: Signup new user
-     tags:
-       - Authentication
-     parameters:
-       - $ref: '#/components/parameters/SignupParameter'
-     requestBody:
-       content:
-         application/json:
-           schema:
-             $ref: '#/components/schemas/SignupRequest'
-     responses:
-       200:
-         description: signup success response
-         content:
-           application/json:
-             schema:
-               $ref: '#/components/schemas/SignupResponse'
-       default:
-         $ref: '#/components/schemas/DefaultResponse'
+    post:
+      description: Signup a new user using credentials or providers
+      summary: Signup new user
+      tags:
+        - Authentication
+      parameters:
+        - $ref: "#/components/parameters/SignupParameter"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupRequest"
+      responses:
+        200:
+          description: signup success response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignupResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
 
+# region - SignIn endpoint
   /api/auth/signin:
     post:
       description: Sign-in a user using credentials or providers
@@ -29,22 +31,23 @@ paths:
       tags:
         - Authentication
       parameters:
-        - $ref: '#/components/parameters/SigninParameter'
+        - $ref: "#/components/parameters/SigninParameter"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SigninRequest'
+              $ref: "#/components/schemas/SigninRequest"
       responses:
         200:
           description: Sing-in success response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SigninResponse'
+                $ref: "#/components/schemas/SigninResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
+# region - SignOut endpoint
   /api/auth/signout:
     get:
       description: Sign-out a user using authentication header
@@ -59,10 +62,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SignOutResponse'
+                $ref: "#/components/schemas/SignOutResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
+# region - Verify Token endpoint
   /api/auth/verify-token:
     get:
       description: verity a user token using authentication header
@@ -77,11 +81,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/VerifyTokenResponse'
+                $ref: "#/components/schemas/VerifyTokenResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
-# Suno account endpoint
+# region - Suno account sync endpoint
   /api/suno:
     get:
       description: It will sync the suno account information and get the list of the suno accounts.
@@ -89,17 +93,17 @@ paths:
       tags:
         - Suno
       parameters:
-        - $ref: '#/components/parameters/SecretParameter'
-        - $ref: '#/components/parameters/SunoSyncParameter'
+        - $ref: "#/components/parameters/SecretParameter"
+        - $ref: "#/components/parameters/SunoSyncParameter"
       responses:
         200:
           description: suno sync response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SunoAccountsResponse'
+                $ref: "#/components/schemas/SunoAccountsResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
     post:
       description: Add new suno account to our system with suno session client.
@@ -107,23 +111,23 @@ paths:
       tags:
         - Suno
       parameters:
-        - $ref: '#/components/parameters/SecretParameter'
+        - $ref: "#/components/parameters/SecretParameter"
       requestBody:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/SunoAccountRequest'
+              $ref: "#/components/schemas/SunoAccountRequest"
       responses:
         200:
           description: suno account response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/SunoAccountResponse'
+                $ref: "#/components/schemas/SunoAccountResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
-# Products endpoint
+# region - Products endpoint
   /api/products:
     get:
       description: It will show all products item for the subscription plan.
@@ -136,9 +140,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResultResponse'
+                $ref: "#/components/schemas/DefaultResultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
   /api/products/{product_id}:
     get:
@@ -147,18 +151,18 @@ paths:
       tags:
         - Products
       parameters:
-        - $ref: '#/components/parameters/ProductParameter'
+        - $ref: "#/components/parameters/ProductParameter"
       responses:
         200:
           description: product response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResultResponse'
+                $ref: "#/components/schemas/DefaultResultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
-# User endpoint
+# region - User endpoint
   /api/user:
     get:
       description: It will retrieve the current user details.
@@ -173,9 +177,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
     put:
       description: update user profile information.
       summary: update user
@@ -189,97 +193,184 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'      
+          $ref: "#/components/schemas/DefaultResponse"
 
-  /api/user/profile:
+  /api/user/{user_name}:
     get:
       description: It will retrieve the user profile information.
       summary: get user profile
       tags:
         - User
       parameters:
-        - $ref: '#/components/parameters/UsersProfileParameter'
+        - $ref: "#/components/parameters/UsersProfileParameter"
       responses:
         200:
           description: profile response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
-  /api/user/playlist:
-    get:
-      description: It will retrieve the user playlist.
-      summary: get user playlist
+# region - Lyrics endpoint
+  /api/lyrics:
+    post:
+      description: Crate a lyrics to generate a song.
+      summary: create song lyrics
       tags:
-        - User
+        - Lyrics
       security:
-        - BearerAuth: [bearer]  
+        - BearerAuth: [bearer]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LyricsRequest"  
       responses:
         200:
-          description: playlist response
+          description: lyrics response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
-    post:
-      description: create the user playlist.
-      summary: create playlist
+          $ref: "#/components/schemas/DefaultResponse"
+  
+  /api/lyrics/{lyrics_id}: 
+    get:
+      description: get generated lyrics data.
+      summary: get lyrics
       tags:
-        - User
+        - Lyrics
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/LyricsParameter"  
+      responses:
+        200:
+          description: get lyrics response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  # region - Songs endpoint
+  /api/songs/me:
+    get:
+      description: It will retrieve the user songs list.
+      summary: get user songs
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongsSyncParameter"
+      responses:
+        200:
+          description: user songs response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  /api/songs:
+    get:
+      description: It will retrieve songs list.
+      summary: get public songs
+      tags:
+        - Songs
+      parameters:
+        - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongsSourceParameter"
+      responses:
+        200:
+          description: get songs response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+    post:
+      description: create the song.
+      summary: create a song
+      tags:
+        - Songs
       security:
         - BearerAuth: [bearer]
       responses:
         200:
-          description: playlist response
+          description: create song response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'      
+          $ref: "#/components/schemas/DefaultResponse"
 
-  /api/user/songs:
+  /api/songs/{song_id}:
     get:
-      description: It will retrieve the user songs.
-      summary: get user songs
+      description: It will retrieve a public or private song based on the authentication.
+      summary: get a song
       tags:
-        - User
-      security:
-        - BearerAuth: [bearer]  
-      responses:
-        200:
-          description: songs response
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/DefaultResponse'
-        default:
-          $ref: '#/components/schemas/DefaultResponse'
-    post:
-      description: create the user songs.
-      summary: create songs
-      tags:
-        - User
-      security:
-        - BearerAuth: [bearer]  
+        - Songs
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"
       responses:
         200:
           description: song response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'             
+          $ref: '#/components/schemas/DefaultResponse'
+    put:
+      description: update the song.
+      summary: update a song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"  
+      responses:
+        200:
+          description: update song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+    delete:
+      description: delete the song.
+      summary: delete a song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongParameter"  
+      responses:
+        200:
+          description: delete song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"                 
 
-# Playlist endpoint
+  # region - Playlist endpoint
   /api/playlist:
     get:
       description: It will retrieve public playlist.
@@ -292,9 +383,67 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
+
+    post:
+      description: create the user playlist.
+      summary: create playlist
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+    put:
+      description: Update the user playlist.
+      summary: Updat playlist
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: [bearer]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaylistRequest"
+      responses:
+        200:
+          description: playlist response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  /api/playlist/me:
+    get:
+      description: Profile Details for own Signed In User
+      summary: Profile Details
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: Playlist Details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
 
   /api/playlist/{playlist_id}:
     get:
@@ -303,27 +452,30 @@ paths:
       tags:
         - Playlist
       parameters:
-        - $ref: '#/components/parameters/PlaylistParameter'
+        - $ref: "#/components/parameters/PlaylistParameter"
       responses:
         200:
           description: playlist response
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/DefaultResponse'
+                $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: '#/components/schemas/DefaultResponse'
+          $ref: "#/components/schemas/DefaultResponse"
 
-# Songs endpoint
-  /api/songs:
+
+# region - Subscription endpoint
+  /api/subscription:
     get:
-      description: It will retrieve public songs.
-      summary: get songs
+      description: It will current user subscription.
+      summary: get user subscription
       tags:
-        - Songs
+        - Subscription
+      security:
+        - BearerAuth: [bearer]
       responses:
         200:
-          description: songs response
+          description: subscription response
           content:
             application/json:
               schema:
@@ -331,20 +483,19 @@ paths:
         default:
           $ref: '#/components/schemas/DefaultResponse'
 
-  /api/songs/{song_id}:
-    get:
-      description: It will retrieve a public song.
-      summary: get a song
+    put:
+      description: It will update the current user subscription.
+      summary: update user subscription
       tags:
-        - Songs
-      parameters:
-        - $ref: '#/components/parameters/SongParameter'
+        - Subscription
+      security:
+        - BearerAuth: [bearer]
       responses:
         200:
-          description: song response
+          description: subscription response
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/DefaultResponse'
         default:
-          $ref: '#/components/schemas/DefaultResponse'          
+          $ref: '#/components/schemas/DefaultResponse'

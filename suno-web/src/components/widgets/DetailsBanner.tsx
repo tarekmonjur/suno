@@ -2,7 +2,6 @@
 
 import React from 'react';
 import {
-  PublicPeoplesIcon,
   AvatarIcon,
   OptionsIcon,
   ClockIcon,
@@ -13,27 +12,27 @@ import {
 
 const DetailsBanner: React.FC = () => {
   return (
-    <div className="w-full h-64 xs:h-fit sm:h-fit px-8 lg:px-8 md:px-3 flex flex-col md:flex-row justify-between xs:justify-normal  sm:justify-normal items-center  bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover text-white">
-      <div className="hero-content flex flex-col items-center gap-5 xs:gap-0 sm:gap-0 pt-12 xs:pt-4 sm:pt-4 md:flex-row">
+    <div className="flex h-64 w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:h-fit xs:justify-normal sm:h-fit sm:justify-normal md:flex-row md:px-3 lg:px-8">
+      <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row">
         <div className="mt-5 xs:mt-2 sm:mt-2">
           <img
             src="/assets/img/musicLyrics.jpeg"
-            className="object-cover h-[150px] w-[140px] lg:h-[150px] lg:w-[140px] xs:h-24 xs:w-24 sm:h-24 sm:w-24 md:h-24 md:w-24 bg-white bg-cover rounded"
+            className="h-[150px] w-[140px] rounded bg-white bg-cover object-cover xs:h-24 xs:w-24 sm:h-24 sm:w-24 md:h-24 md:w-24 lg:h-[150px] lg:w-[140px]"
             alt="no nothing"
           />
 
-          <div className="flex gap-2 items-center text-sm justify-center relative bottom-8 pb-2 bg-[#00000026] pt-1 rounded">
+          <div className="relative bottom-8 flex items-center justify-center gap-2 rounded bg-[#00000026] pb-2 pt-1 text-sm">
             <ClockIcon />
             <span>{'03:09'}</span>
           </div>
         </div>
 
-        <div className="xs:mt-[-20px] sm:mt-[-20px] py-6 xs:py-0 sm:py-0 xs:flex xs:flex-col xs:items-center sm:flex sm:flex-col sm:items-center md:py-12 text-side text-center md:text-left">
-          <div className="ml-4 md:ml-0 flex flex-row xs:flex-col sm:flex-col md:flex-row md:items-center sm:items-center xs:items-center gap-4 xs:gap-2 sm:gap-0 md:gap-0 xl:gap-4">
-            <h2 className="font-semibold text-4xl xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl leading-tight md:leading-13">
+        <div className="text-side py-6 text-center xs:mt-[-20px] xs:flex xs:flex-col xs:items-center xs:py-0 sm:mt-[-20px] sm:flex sm:flex-col sm:items-center sm:py-0 md:py-12 md:text-left">
+          <div className="ml-4 flex flex-row gap-4 xs:flex-col xs:items-center xs:gap-2 sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
+            <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
               Daniel Gregor Laure
             </h2>
-            <div className="mt-1 ml-2 flex gap-4 xs:gap-2 md:gap-2 xl:gap-4 items-center">
+            <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               <svg
                 width="24"
                 height="24"
@@ -62,37 +61,37 @@ const DetailsBanner: React.FC = () => {
               </button>
             </div>
           </div>
-          <p className="text-lg xs:text-sm sm:text-sm md:text-sm xl:text-lg font-light mt-1 w-[350px] md:w-44 lg:w-72 xl:w-80 text-neutral-200">
+          <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:w-44 md:text-sm lg:w-72 xl:w-80 xl:text-lg">
             A short Description about playlist will be added here
           </p>
 
-          <div className="flex items-center gap-1 mt-2 text-base xl:text-lg">
+          <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
             <AvatarIcon size={22} />
             <span>Bruno Mars</span>
           </div>
         </div>
       </div>
 
-      <div className="grid justify-items-end gap-y-15 sm:gap-y-0 md:gap-y-8 lg:gap-y-6 xl:gap-y-4 mt-5 xs:mt-2 sm:mt-2 xs:flex xs:flex-col-reverse xs:items-center sm:flex sm:flex-col-reverse sm:items-center xs:gap-2 sm:gap-0 xs:pb-4 sm:pb-4">
-        <button className="mr-20 md:mr-0 flex items-center justify-center relative top-9 xs:invisible sm:invisible md:invisible lg:visible lg:top-16">
+      <div className="gap-y-15 mt-5 grid justify-items-end xs:mt-2 xs:flex xs:flex-col-reverse xs:items-center xs:gap-2 xs:pb-4 sm:mt-2 sm:flex sm:flex-col-reverse sm:items-center sm:gap-0 sm:gap-y-0 sm:pb-4 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
+        <button className="relative top-9 mr-20 flex items-center justify-center xs:invisible sm:invisible md:invisible md:mr-0 lg:visible lg:top-16">
           <PlaySongIcon size={80} />
         </button>
-        <button className="sm:mt-3 mr-20 md:mr-0 md:top-16 xs:mr-0 sm:mr-0 flex items-center justify-center relative top-9 xs:top-0 sm:top-0 xs:visible sm:visible md:visible lg:invisible">
+        <button className="relative top-9 mr-20 flex items-center justify-center xs:visible xs:top-0 xs:mr-0 sm:visible sm:top-0 sm:mr-0 sm:mt-3 md:visible md:top-16 md:mr-0 lg:invisible">
           <PlaySongIcon size={60} />
         </button>
 
-        <div className="flex xs:flex-col sm:flex-col md:flex-col xl:flex-row lg:items-center xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5 md:mb-14 md:mr-0 mt-20 xs:mt-0 sm:mt-0 items-center md:items-start">
+        <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mb-14 md:mr-0 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <p className="xs:text-xs md:text-xs xl:text-sm">
             February 24, 2024 at 10:59 AM
           </p>
 
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">
-            <div className="flex justify-center items-center gap-1">
+            <div className="flex items-center justify-center gap-1">
               <SimplePlayIcon />
               <span className="text-sm">919054</span>
             </div>
 
-            <div className="flex justify-center items-center gap-1">
+            <div className="flex items-center justify-center gap-1">
               <LikeIcon size={20} color="white" />
               <span className="text-sm">230897</span>
             </div>
