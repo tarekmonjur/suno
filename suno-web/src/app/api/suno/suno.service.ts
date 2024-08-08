@@ -166,7 +166,7 @@ export const findSunoAccount = async (condition: ISunoAccountQuery) => {
 
 export const getSunoOperationAccount = async (
   userId: string,
-  actionType?: EActionType,
+  actionType: EActionType = EActionType.OTHER,
 ) => {
   try {
     const user = await getSubscription(userId);

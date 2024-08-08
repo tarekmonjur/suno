@@ -93,7 +93,7 @@ export class SunoSDK {
     // Ensure that we found an active (not expired) session
     if (!session) {
       throw new Errors.SessionError(
-        'No active sessions found',
+        'Auth: No active sessions found',
         clerkAuthResponse,
       );
     }
@@ -299,13 +299,17 @@ export class SunoSDK {
    */
   async generateSong(
     prompt: string,
+    title?: string,
+    tags?: string,
     model: 'chirp-v3-0' | 'chirp-v2-xxl-alpha' = 'chirp-v3-0',
     make_instrumental = false,
   ) {
     const payload = {
       gpt_description_prompt: prompt,
       mv: model,
-      prompt: '',
+      title: title,
+      prompt: prompt,
+      tags: tags,
       make_instrumental: make_instrumental,
     };
 
@@ -433,7 +437,7 @@ export class SunoSDK {
   }
 
   public async generateSongLyrics(payload: {
-    prompt: string;
+    prompt?: string;
   }): Promise<IUnsafeObject> {
     const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/`, {
       headers: {

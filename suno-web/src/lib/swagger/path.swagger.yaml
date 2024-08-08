@@ -284,6 +284,10 @@ paths:
       summary: get public songs
       tags:
         - Songs
+      parameters:
+        - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongsSourceParameter"
+        - $ref: "#/components/parameters/SongsCheckParameter"
       responses:
         200:
           description: get songs response

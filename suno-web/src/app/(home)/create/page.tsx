@@ -14,7 +14,7 @@ const CreatePage = (): React.ReactElement => {
     <>
       <MainWrapper>
         <div className="w-full justify-center xs:flex sm:flex md:hidden">
-          <CreateInput />
+          {/* <CreateInput /> */}
         </div>
 
         <CreateSideBar />

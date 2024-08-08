@@ -15,12 +15,23 @@ export const createStringSchema = (
   fieldName: string,
   minLength: number = 0,
   maxLength: number = 0,
+  isOptional: boolean = false,
 ) => {
-  const schema = z
-    .string({ required_error: requiredMessage(fieldName) })
-    .trim()
-    .min(minLength, { message: minLengthMessage(fieldName, minLength) })
-    .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
+  let schema;
+  if (!isOptional) {
+    schema = z
+      .string({ required_error: requiredMessage(fieldName) })
+      .trim()
+      .min(minLength, { message: minLengthMessage(fieldName, minLength) })
+      .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
+  } else {
+    schema = z
+      .string({ required_error: requiredMessage(fieldName) })
+      .trim()
+      .min(minLength, { message: minLengthMessage(fieldName, minLength) })
+      .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) })
+      .optional();
+  }
   return schema;
 };
 

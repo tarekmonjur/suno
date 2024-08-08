@@ -6,7 +6,7 @@ export async function updateProfile(profileInfo: IUserProfile) {
   try {
     const firestore = firebase.getFireStore();
     const result = await firestore
-      .collection('profiles')
+      .collection(firebase.collections.profiles)
       .doc(profileInfo?.uid)
       .set(profileInfo, { merge: true });
     return result;

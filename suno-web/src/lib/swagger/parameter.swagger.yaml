@@ -43,6 +43,29 @@ components:
       description: Use playlist id to get specific playlist.
       required: true  
 
+    SongIdsParameter:
+      in: query
+      name: song_ids
+      description: Use song ids to get songs.
+      required: false
+
+    SongsSourceParameter:
+      in: query
+      name: is_source
+      description: Use source to get songs from source.
+      required: false
+      schema:
+        type: boolean
+        default: 'false'
+    SongsCheckParameter:
+      in: query
+      name: status_check
+      description: Use this to check songs source status.
+      required: false
+      schema:
+        type: boolean
+        default: 'false'    
+
     SongParameter:
       in: path
       name: song_id
