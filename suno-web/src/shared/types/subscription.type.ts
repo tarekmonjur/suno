@@ -19,12 +19,12 @@ export interface ISubscription {
   endDate?: string;
   status?: ESubscriptionStatus;
   creditsLimit?: number;
-  creditsUsage: number;
+  creditsUsage?: number;
   creditsRemain?: number;
   songsLimit?: number;
-  songsUsage: number;
+  songsUsage?: number;
   songsRemain?: number;
   jobsLimit?: number;
-  jobsUsage: number;
+  jobsUsage?: number;
   jobsRemain?: number;
 }

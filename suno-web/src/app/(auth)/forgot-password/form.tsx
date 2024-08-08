@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { Input } from '@/components/form';
-import { getFormData } from '@/shared/utils/helpers.utils';
+import { getFormData } from '@/shared/utils/helpers.util';
 import { validateForgotPasswordRequest } from '@/shared/validations';
 import { IUnsafeObject } from '@/shared/types';
 import { toast } from 'react-toastify';

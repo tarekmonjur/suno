@@ -18,7 +18,11 @@ export class AuthenticationError extends Error {
 }
 
 export const IsAuthenticated = async (token?: string) => {
-  token = token ?? headers().get('authorization')?.split('bearer ')[1];
+  if (!token) {
+    token = (headers().get('authorization') ??
+      headers().get('Authorization')) as string;
+    token = token?.split('bearer ')[1] || token?.split('Bearer ')[1];
+  }
   if (!token) {
     throw new AuthenticationError(
       'Access Denied. Authorization token is required.',

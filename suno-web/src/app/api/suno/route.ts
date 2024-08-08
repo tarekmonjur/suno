@@ -1,7 +1,4 @@
-import {
-  syncSunoDefaultAccounts,
-  syncSunoAccounts,
-} from '@/lib/suno/account';
+import { syncSunoDefaultAccounts, syncSunoAccounts } from '@/lib/suno/account';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { headers } from 'next/headers';

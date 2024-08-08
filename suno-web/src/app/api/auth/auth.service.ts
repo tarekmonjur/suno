@@ -15,10 +15,10 @@ export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
   try {
     const userRecord = await firebase.getAuth().createUser({
-      email: payload?.email,
+      email: payload?.email as string,
       emailVerified: false,
-      displayName: payload?.name,
-      password: payload?.password,
+      displayName: payload?.name as string,
+      password: payload?.password as string,
       photoURL: `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
       disabled: false,
     });

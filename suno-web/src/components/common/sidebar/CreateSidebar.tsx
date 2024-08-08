@@ -12,7 +12,12 @@ import {
 } from '@/components/common/Icons';
 import TooltipWrapper from '@/components/ui/tooltip';
 import { useSelector } from 'react-redux';
-import { contextSelector, contextData, useAppDispatch } from '@/store';
+import {
+  contextSelector,
+  contextData,
+  useAppDispatch,
+  CREATE_SONG_TYPE,
+} from '@/store';
 
 interface ISideBarProps {}
 
@@ -25,38 +30,25 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const [audioSrc, setAudioSrc] = useState<string | null>(null);
 
   const addTag = (tag: string) => {
-    let addTag = creteSong?.tags ?? [];
+    let addTag = creteSong?.tags ? creteSong?.tags.split(',') : [];
     if (!addTag.includes(tag)) {
       addTag = [...addTag, tag];
       dispatch(
         contextData({
-          type: 'creteSong',
-          payload: { ...creteSong, tags: addTag },
+          type: CREATE_SONG_TYPE,
+          payload: { ...creteSong, tags: addTag.join(',') },
         }),
       );
     }
   };
 
-  const handleButtonClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const fileURL = URL.createObjectURL(file);
-      setAudioSrc(fileURL);
-      console.log('Selected file:', file);
-    }
-  };
-
   const removeTag = (tag: string) => {
-    let addTag = creteSong?.tags ?? [];
+    let addTag = creteSong?.tags ? creteSong?.tags.split(',') : [];
     addTag = addTag.filter((t: any) => t !== tag);
     dispatch(
       contextData({
-        type: 'creteSong',
-        payload: { ...creteSong, tags: addTag },
+        type: CREATE_SONG_TYPE,
+        payload: { ...creteSong, tags: addTag.join(',') },
       }),
     );
   };
@@ -65,7 +57,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     if (event.target.name === 'title') {
       dispatch(
         contextData({
-          type: 'creteSong',
+          type: CREATE_SONG_TYPE,
           payload: { ...creteSong, title: event.target.value },
         }),
       );
@@ -87,10 +79,23 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const handleToggle = () => {
     dispatch(
       contextData({
-        type: 'creteSong',
+        type: CREATE_SONG_TYPE,
         payload: { ...creteSong, custom: !creteSong?.custom },
       }),
     );
+  };
+
+  const handleButtonClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const fileURL = URL.createObjectURL(file);
+      setAudioSrc(fileURL);
+      console.log('Selected file:', file);
+    }
   };
 
   useEffect(() => {
@@ -177,7 +182,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 </TooltipWrapper>
               </span>
             </span>
-            <div className="mb-2 w-full rounded-md bg-gray-50 p-2">
+            <div
+              className={`mb-2 w-full rounded-md bg-gray-50 p-2 ${creteSong?.validation?.error?.tags && 'border-2 border-red-500'}`}
+            >
               <textarea
                 name="style"
                 placeholder="Enter Style Of Music...."
@@ -188,19 +195,24 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 className="w-full resize-none rounded bg-gray-50 p-2 outline-none"
               ></textarea>
               <div className="flex flex-wrap gap-2">
-                {(creteSong?.tags ?? []).map((tag: any) => (
-                  <div
-                    key={tag}
-                    onClick={() => removeTag(tag)}
-                    className="text-md flex cursor-pointer items-center justify-between gap-1 rounded bg-gray-200 px-2 py-1"
-                  >
-                    <span>{tag}</span>
-                    <span onClick={() => removeTag(tag)}>
-                      <CrossXIcon />
-                    </span>
-                  </div>
-                ))}
+                {(creteSong?.tags ? creteSong?.tags.split(',') : []).map(
+                  (tag: any) => (
+                    <div
+                      key={tag}
+                      onClick={() => removeTag(tag)}
+                      className="text-md flex cursor-pointer items-center justify-between gap-1 rounded bg-gray-200 px-2 py-1"
+                    >
+                      <span>{tag}</span>
+                      <span onClick={() => removeTag(tag)}>
+                        <CrossXIcon />
+                      </span>
+                    </div>
+                  ),
+                )}
               </div>
+              <span className="text-xs text-red-500">
+                {creteSong?.validation?.error?.tags?.[0]}
+              </span>
             </div>
           </div>
 
@@ -219,7 +231,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 </TooltipWrapper>
               </span>
             </span>
-            <div className="mb-2 w-full rounded bg-gray-50 p-2">
+            <div
+              className={`mb-2 w-full rounded bg-gray-50 p-2 ${creteSong?.validation?.error?.title && 'border-2 border-red-500'}`}
+            >
               <textarea
                 name="title"
                 value={creteSong?.title}
@@ -228,6 +242,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 className="mb-2 w-full resize-none bg-gray-50 p-2 outline-none"
                 disabled={!creteSong?.custom}
               ></textarea>
+              <span className="text-xs text-red-500">
+                {creteSong?.validation?.error?.title?.[0]}
+              </span>
             </div>
           </div>
         </div>

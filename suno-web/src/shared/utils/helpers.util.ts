@@ -23,3 +23,11 @@ export function getFormData(event: any) {
 
   return { data, formData };
 }
+
+export function getShortText(text: string, wordCount = 12) {
+  const words = text ? text.split(' ') : [];
+  return (
+    words.slice(0, wordCount).join(' ') +
+    (words.length > wordCount ? '...' : '')
+  );
+}

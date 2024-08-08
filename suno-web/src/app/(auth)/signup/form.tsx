@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { Input, InputPassword } from '@/components/form';
-import { getFormData } from '@/shared/utils/helpers.utils';
+import { getFormData } from '@/shared/utils/helpers.util';
 import { validateSignupRequest } from '@/shared/validations';
 import {
   EAuthAction,
