@@ -7,6 +7,7 @@ import {
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
 import { validateSunoAccountRequest } from '@/shared/validations';
 import { getSunoAccountCredit, updateSunoAccount } from '@/lib/suno/account';
+import { Suno } from './types/Suno';
 
 // region Generate Lyrics
 export async function generateLyrics(
@@ -70,7 +71,9 @@ export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
     const suno: SunoSDK = await SunoSDK.authenticate(
       sunoAccount?.session_client,
     );
-    return await suno.getFeed(...Ids);
+
+    const result = await suno.getFeed(...Ids);
+    return (result?.clips ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.log('failed get suno accounts', message);
@@ -102,7 +105,7 @@ export async function generateSong(
     );
     sunoAccount.credit_remain = sunoPackage.credits_left;
     await updateSunoAccount(sunoAccount, { credit: true });
-    return result?.clips ?? [];
+    return (result?.clips ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     if (error instanceof sunoError.SunoError) {
@@ -129,7 +132,7 @@ export async function getGeneratedSongs(
     return await new Promise((resolve, reject) => {
       const intervalId = setInterval(async () => {
         try {
-          const result = await suno.getFeed(...Ids);
+          const result = (await suno.getFeed(...Ids))?.clips || [];
           let totalSongs = 0;
           let totalCompleteSongs = 0;
           if (Array.isArray(result) && result.length) {
@@ -144,6 +147,9 @@ export async function getGeneratedSongs(
               clearInterval(intervalId);
               resolve(result);
             }
+          } else {
+            clearInterval(intervalId);
+            resolve(result);
           }
         } catch (error) {
           reject(error);
@@ -153,7 +159,7 @@ export async function getGeneratedSongs(
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     if (error instanceof sunoError.SunoError) {
-      console.error('SunoError: get generated song', message);
+      console.error('SunoError: get generated song', error);
     } else {
       console.error('failed get generated song', message);
     }

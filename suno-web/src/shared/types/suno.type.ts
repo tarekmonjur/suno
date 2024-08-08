@@ -34,6 +34,7 @@ export type TCreateSong = z.infer<typeof CreateSongRequestSchema>;
 
 export enum EActionType {
   LYRICS = 'lyrics',
+  SONG_CREATE = 'song_create',
   SONG = 'song',
   OTHER = 'other',
 }

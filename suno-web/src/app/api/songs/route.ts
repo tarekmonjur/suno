@@ -1,16 +1,19 @@
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { EActionType, ISong } from '@/shared/types';
-import {
-  generateSong,
-  getGeneratedSongs,
-  getSunoSongs,
-} from '@/lib/suno/sunoService';
+import { EActionType, IApiResponseMetadata, ISong } from '@/shared/types';
+import { generateSong, getSunoSongs } from '@/lib/suno/sunoService';
 import { validateCreateSongRequest } from '@/shared/validations/validation';
-import { getSunoOperationAccount } from '@/app/api/suno/suno.service';
+import {
+  getSunoAccount,
+  getSunoOperationAccount,
+} from '@/app/api/suno/suno.service';
 import { updateSubscription } from '@/app/api/subscription/subscription.service';
-import { createSong } from '@/app/api/songs/songs.service';
+import {
+  getSongs,
+  prepareSunoSongs,
+  upsertSunoSongs,
+} from '@/app/api/songs/songs.service';
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,19 +22,24 @@ export async function POST(request: NextRequest) {
     validateCreateSongRequest(payload);
     const sunoAccount = await getSunoOperationAccount(
       userSession?.uid,
-      EActionType.SONG,
+      EActionType.SONG_CREATE,
     );
     const result = await generateSong(sunoAccount, payload);
     await updateSubscription(
-      { uid: userSession?.uid },
+      { uid: userSession?.uid, lastSunoAccountID: sunoAccount?.account_id },
       { job: true, song: result.length },
     );
-    const songIds = await createSong(
+    const { ids: songIds, data } = await upsertSunoSongs(
       userSession?.uid,
-      result as unknown as ISong[],
+      result,
     );
+
     return PrepareApiResponse.response({
-      data: songIds.join(','),
+      metadata: {
+        total: data?.length,
+        ids: songIds.join(','),
+      },
+      data: data,
       message: 'Generate song request success',
     });
   } catch (error) {
@@ -43,32 +51,25 @@ export async function GET(request: NextRequest) {
   try {
     const ids = request.nextUrl.searchParams.get('song_ids');
     const songIds: string[] = ids ? ids.split(',') : [];
-    const isSuno = Boolean(request.nextUrl.searchParams.get('is_source'));
-    const isSatusCheck = Boolean(
-      request.nextUrl.searchParams.get('status_check'),
-    );
+    const isSuno = request.nextUrl.searchParams.get('source') === 'true';
 
-    let results;
-    if (isSuno) {
-      const userSession = await IsAuthenticated();
-      const sunoAccount = await getSunoOperationAccount(
-        userSession?.uid,
-        EActionType.SONG,
-      );
-      if (isSatusCheck) {
-        const response = await getGeneratedSongs(sunoAccount, songIds);
-        // udpate songs
-        await updateSubscription({ uid: userSession?.uid }, { job: false });
-      } else {
-        results = await getSunoSongs(sunoAccount, songIds);
-      }
+    let songsData: ISong[];
+    const metadata = {} as IApiResponseMetadata;
+    if (isSuno === true) {
+      const sunoAccount = await getSunoAccount();
+      const sunoSongs = await getSunoSongs(sunoAccount, songIds);
+      songsData = prepareSunoSongs(sunoSongs);
+      metadata.total = songsData ? songsData?.length : 0;
     } else {
-      // do here own songs
+      songsData = await getSongs({
+        isPublic: true,
+      });
     }
 
     return PrepareApiResponse.response({
-      data: results,
-      message: 'Get songs success',
+      metadata,
+      data: songsData,
+      message: 'Get songs data',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

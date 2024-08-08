@@ -21,6 +21,7 @@ export const SongSlice = createApi({
   tagTypes: ['Songs', 'Song'],
   endpoints(build) {
     return {
+      // region Generate Lyrics
       generateLyrics: build.mutation({
         query: (payload) => {
           ToastMessage({
@@ -56,6 +57,7 @@ export const SongSlice = createApi({
           return response;
         },
       }),
+      // region Get Lyrics
       getLyrics: build.mutation({
         query: (id) => {
           return {
@@ -73,7 +75,7 @@ export const SongSlice = createApi({
           });
           toast.update(LyricsToastID, {
             type: 'success',
-            render: 'Generate Done',
+            render: 'Lyrics Generated Done',
             autoClose: 5000,
             isLoading: false,
           });
@@ -92,6 +94,7 @@ export const SongSlice = createApi({
           return response;
         },
       }),
+      // region Generate Song
       generateSong: build.mutation({
         query: (payload) => {
           ToastMessage({
@@ -112,6 +115,10 @@ export const SongSlice = createApi({
           ToastSuccessMessage({
             title: response?.message,
           });
+          toast.update(SongToastID, {
+            type: 'success',
+            render: 'Preparing Song...',
+          });
           return response;
         },
         transformErrorResponse: (
@@ -126,6 +133,75 @@ export const SongSlice = createApi({
           toast.dismiss(SongToastID);
           return response;
         },
+        invalidatesTags: ['Songs'],
+      }),
+      // region Get Generate Songs
+      getGenerateSongs: build.mutation({
+        query: (song_ids: string) => {
+          return {
+            url: `/songs/me`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: { song_ids, sync: true },
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          toast.update(SongToastID, {
+            type: 'success',
+            render: 'Song Generated Done',
+            autoClose: 5000,
+            isLoading: false,
+          });
+          return response;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          ToastErrorMessage({
+            title: response?.message,
+            message: response.data?.prompt as string,
+          });
+          toast.dismiss(SongToastID);
+          return response;
+        },
+        invalidatesTags: ['Songs'],
+      }),
+      // region Get User Songs
+      getUserSongs: build.query({
+        query: (query) => {
+          return {
+            url: `/songs/me`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: query,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          ToastErrorMessage({
+            title: response?.message,
+            message: response.data?.prompt as string,
+          });
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Songs'],
       }),
     };
   },
@@ -135,4 +211,6 @@ export const {
   useGenerateLyricsMutation,
   useGetLyricsMutation,
   useGenerateSongMutation,
+  useGetGenerateSongsMutation,
+  useGetUserSongsQuery,
 } = SongSlice;

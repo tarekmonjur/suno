@@ -15,7 +15,7 @@ import {
   SUBSCRIPTION_SONG_LIMIT_MESSAGE,
 } from '@/shared/const';
 import { ValidationError } from '@/shared/validations';
-import { getSunoAccountCredit } from '@/lib/suno/account';
+import { getSunoAccountCredit, sunoDefaultAccounts } from '@/lib/suno/account';
 
 export async function addSunoAccount(payload: Partial<ISunoAccount>) {
   try {
@@ -46,14 +46,16 @@ export async function addSunoAccount(payload: Partial<ISunoAccount>) {
   }
 }
 
-export async function getSunoAccount(accountId: string) {
+export async function getSunoAccount(
+  accountId: string = sunoDefaultAccounts[0].account_id,
+) {
   try {
     const firestore = FirebaseAdmin.init().getFireStore();
     const docRef = await firestore
       .collection('sunoAccounts')
       .doc(accountId)
       .get();
-    return docRef.data();
+    return docRef.data() as ISunoAccount;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.log('failed get suno account', message);
@@ -196,7 +198,7 @@ export const getSunoOperationAccount = async (
           });
         }
         break;
-      case EActionType.SONG:
+      case EActionType.SONG_CREATE:
         if (
           !user?.subscription?.jobsRemain ||
           !user?.subscription?.songsRemain
@@ -220,6 +222,17 @@ export const getSunoOperationAccount = async (
             orderBy: [{ field: 'job_remain', order: 'desc' }],
           });
         }
+        break;
+      case EActionType.SONG:
+        if (user?.lastSunoAccountID && user?.lastSunoAccountID !== '') {
+          const dbQuery: ISunoAccountQuery = {
+            accountId: user?.lastSunoAccountID as string,
+          };
+          sunoAccount = await findSunoAccount(dbQuery);
+        } else {
+          sunoAccount = await findSunoAccount(dbQuery);
+        }
+
         break;
       default:
         sunoAccount = await findSunoAccount(dbQuery);

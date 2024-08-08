@@ -1,3 +1,5 @@
+import { IDBQuery } from './type';
+
 export interface ISongMeta {
   tags?: string;
   prompt: string;
@@ -8,9 +10,16 @@ export interface ISongMeta {
   error_message?: string;
 }
 
+export interface ISongAuthor {
+  display_name: string;
+  avatar_image_url: string;
+  user_name: string;
+}
+
 export interface ISong {
   id: string;
   user_id: string;
+  author: ISongAuthor;
   audio_url: string;
   video_url?: string;
   image_url?: string;
@@ -27,4 +36,12 @@ export interface ISong {
   major_model_version?: string;
   is_trashed: boolean;
   created_at?: string | number;
+}
+
+export interface ISongsQuery extends IDBQuery {
+  userId?: string;
+  isPublic?: boolean;
+  isLike?: boolean;
+  isRecent?: boolean;
+  isTrashed?: boolean;
 }

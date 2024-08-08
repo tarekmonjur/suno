@@ -23,7 +23,7 @@ export class ValidationError extends Error {
       this.error = errors.errors as unknown as IApiResError;
     } else if (error instanceof Error) {
       this.error = {
-        message: error.message,
+        message: error.message ?? message,
         name: this.name ?? error?.name,
         cause: error?.cause,
       } as IApiResError;

@@ -1,56 +1,156 @@
 import { FirebaseAdmin } from '@/lib/firebase';
 import { v7 as uuidv7 } from 'uuid';
-import { ISong, IUnsafeObject } from '@/shared/types';
+import {
+  ISongsQuery,
+  ISong,
+  IUnsafeObject,
+  IUserProfile,
+} from '@/shared/types';
+import { Suno } from '@/lib/suno/types/Suno';
+import { getProfile } from '@/app/api/user/user.service';
 
-export async function createSong(uid: string, songs: ISong[]) {
+export function prepareSongData(
+  song: Suno.TClip,
+  songData: ISong,
+  user?: IUserProfile,
+) {
+  const { upvote_count: like_count } = song as unknown as any;
+  const songDoc: ISong = {
+    id: song?.id ?? songData?.id,
+    user_id: user?.uid ?? songData?.user_id ?? song?.user_id,
+    author: {
+      display_name: user?.displayName ?? song?.display_name ?? '',
+      avatar_image_url: user?.photoUrl ?? song?.avatar_image_url ?? '',
+      user_name: user?.userName ?? '',
+    },
+    audio_url: song?.audio_url ?? '',
+    video_url: song?.video_url ?? '',
+    image_url: song?.image_url ?? songData?.image_url ?? '',
+    image_large_url: song?.image_large_url ?? songData?.image_large_url ?? '',
+    title: songData?.title ?? song?.title ?? '',
+    status: song?.status,
+    metadata: {
+      tags: song?.metadata?.tags ?? '',
+      prompt: song?.metadata?.prompt ?? '',
+      gpt_description_prompt: song?.metadata.gpt_description_prompt ?? '',
+      audio_prompt_id: song?.metadata?.audio_prompt_id ?? '',
+      duration: song?.metadata?.duration ?? 0,
+      error_type: song?.metadata?.error_type ?? '',
+      error_message: song?.metadata?.error_message ?? '',
+    },
+    play_count: songData?.play_count ?? song?.play_count ?? 0,
+    like_count: songData?.play_count ?? like_count ?? 0,
+    is_public: songData?.is_public ?? song?.is_public ?? false,
+    is_video_pending: song?.is_video_pending ?? false,
+    major_model_version:
+      song?.major_model_version ?? songData?.major_model_version ?? '',
+    is_trashed: false,
+    created_at: new Date().toISOString(),
+  };
+  return songDoc;
+}
+
+export async function upsertSunoSongs(uid: string, songs: Suno.TClip[]) {
   try {
     const firebase = FirebaseAdmin.init();
     const firestore = firebase.getFireStore();
     const batch = firestore.batch();
 
     const songIds: string[] = [];
-    songs.forEach(async (song: ISong) => {
+    const data: ISong[] = [];
+    const user = await getProfile(uid);
+
+    for (const song of songs) {
       const songId = String(song?.id ?? uuidv7());
       const docRef = firestore
         .collection(firebase.collections.songs)
         .doc(songId);
-      const doc = {
-        id: songId,
-        user_id: song?.user_id ?? uid,
-        audio_url: song?.audio_url,
-        video_url: song?.video_url,
-        image_url: song?.image_url,
-        image_large_url: song?.image_large_url,
-        title: song?.title,
-        status: song?.status,
-        metadata: {
-          tags: song?.metadata?.tags,
-          prompt: song?.metadata?.prompt,
-          gpt_description_prompt: song?.metadata.gpt_description_prompt,
-          audio_prompt_id: song?.metadata?.audio_prompt_id,
-          duration: song?.metadata?.duration,
-          error_type: song?.metadata?.error_type,
-          error_message: song?.metadata?.error_message,
-        },
-        play_count: song?.play_count ?? 0,
-        like_count: song?.like_count ?? 0,
-        is_public: song?.is_public ?? false,
-        is_video_pending: song?.is_video_pending ?? false,
-        likes: [],
-        playlist: [],
-        major_model_version: song?.major_model_version,
-        is_trashed: false,
-        created_at: new Date().toISOString(),
-      };
-      songIds.push(doc?.id);
-      batch.set(docRef, doc);
-    });
+      const songData = ((await docRef.get()).data() ?? { id: songId }) as ISong;
+
+      if (songData?.user_id && songData?.user_id != uid) {
+        continue;
+      }
+
+      const songDoc = prepareSongData(song, songData, user);
+      songIds.push(songDoc?.id);
+      data.push(songDoc);
+      batch.set(docRef, songDoc, { merge: true });
+    }
     await batch.commit();
 
-    return songIds;
+    return { ids: songIds, data };
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
-    console.error('Create user error:', message);
+    console.error('Create/Update songs error:', message);
+    throw error;
+  }
+}
+
+export function prepareSunoSongs(songs: Suno.TClip[]) {
+  let data: ISong[] = [];
+  if (songs?.length) {
+    data = songs.map((song: Suno.TClip) => {
+      return prepareSongData(song, {} as ISong);
+    });
+  }
+  return data;
+}
+
+export async function getSongs(condition?: ISongsQuery) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+
+    let docRef: any = firestore.collection(firebase.collections.songs);
+
+    if (condition?.userId) {
+      docRef = docRef.where('user_id', '==', condition?.userId);
+    }
+
+    if (condition?.isPublic === true || condition?.isPublic === false) {
+      docRef = docRef.where('is_public', '==', condition?.isPublic);
+    }
+
+    if (condition?.isTrashed) {
+      docRef = docRef.where('is_public', '==', true);
+    }
+
+    if (condition?.isLike) {
+      docRef = docRef.where('like_count', '>', 0);
+    }
+
+    if (Array.isArray(condition?.where) && condition?.where?.length) {
+      for (const where of condition.where) {
+        docRef = docRef.where(where?.field, where?.operator, where?.value);
+      }
+    }
+
+    if (Array.isArray(condition?.orderBy) && condition?.orderBy?.length) {
+      for (const orderBy of condition.orderBy) {
+        docRef = docRef.orderBy(orderBy?.field, orderBy?.order);
+      }
+    }
+
+    if (condition?.isRecent) {
+      docRef = docRef.orderBy('created_at', 'desc');
+      if (!condition?.limit) {
+        docRef = docRef.limit(10);
+      }
+    }
+
+    if (condition?.limit) {
+      docRef = docRef.limit(condition?.limit);
+    }
+
+    const results = (await docRef.get()).docs;
+    const songs: ISong[] = results.map(
+      (songDoc: any) => songDoc.data() as ISong,
+    );
+
+    return songs;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get songs error:', message);
     throw error;
   }
 }

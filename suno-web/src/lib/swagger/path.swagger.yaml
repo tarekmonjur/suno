@@ -268,6 +268,9 @@ paths:
         - Songs
       security:
         - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongsSyncParameter"
       responses:
         200:
           description: user songs response
@@ -287,7 +290,6 @@ paths:
       parameters:
         - $ref: "#/components/parameters/SongIdsParameter"
         - $ref: "#/components/parameters/SongsSourceParameter"
-        - $ref: "#/components/parameters/SongsCheckParameter"
       responses:
         200:
           description: get songs response

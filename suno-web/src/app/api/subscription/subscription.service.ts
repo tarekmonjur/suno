@@ -76,30 +76,28 @@ export async function updateSubscription(
     }
 
     const subscription = (profileInfo?.subscription ?? {}) as ISubscription;
+
     if (usage?.job === true) {
-      subscription.jobsUsage =
-        subscription?.jobsUsage && subscription?.jobsUsage + 1;
+      subscription.jobsUsage = (subscription?.jobsUsage ?? 0) + 1;
       subscription.jobsRemain =
         subscription?.jobsRemain && subscription?.jobsRemain > 0
           ? subscription?.jobsRemain - 1
           : 0;
     }
     if (usage?.job === false) {
-      subscription.jobsRemain =
-        subscription?.jobsRemain && subscription?.jobsRemain + 1;
+      subscription.jobsRemain = (subscription?.jobsRemain ?? 0) + 1;
     }
 
     if (usage?.song && usage?.song > 0) {
       subscription.creditsUsage =
-        subscription.creditsUsage &&
-        subscription.creditsUsage + SUBSCRIPTION_CREDIT_BASE * usage?.song;
+        (subscription.creditsUsage ?? 0) +
+        SUBSCRIPTION_CREDIT_BASE * usage?.song;
       subscription.creditsRemain =
         subscription.creditsRemain && subscription.creditsRemain > 0
           ? subscription.creditsRemain - SUBSCRIPTION_CREDIT_BASE * usage?.song
           : 0;
 
-      subscription.songsUsage =
-        subscription.songsUsage && subscription.songsUsage + usage?.song;
+      subscription.songsUsage = (subscription.songsUsage ?? 0) + usage?.song;
       subscription.songsRemain =
         subscription.songsRemain && subscription.songsRemain > 0
           ? subscription.songsRemain - usage?.song
@@ -111,9 +109,9 @@ export async function updateSubscription(
         .collection(firebase.collections.profiles)
         .doc(profileInfo?.uid)
         .set(profileInfo, { merge: true });
-      console.log(result);
       return result;
     }
+    return profileInfo;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile update error:', message);

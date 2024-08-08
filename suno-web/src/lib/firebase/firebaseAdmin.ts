@@ -32,6 +32,9 @@ export class FirebaseAdmin {
             serviceAccount as firebaseAdmin.ServiceAccount,
           ),
         });
+        this.FbAdmin.firestore().settings({
+          ignoreUndefinedProperties: true,
+        });
       } else {
         this.FbAdmin = firebaseAdmin as unknown as firebaseAdmin.app.App;
       }

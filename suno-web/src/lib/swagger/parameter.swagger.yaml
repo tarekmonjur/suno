@@ -51,16 +51,16 @@ components:
 
     SongsSourceParameter:
       in: query
-      name: is_source
+      name: source
       description: Use source to get songs from source.
       required: false
       schema:
         type: boolean
         default: 'false'
-    SongsCheckParameter:
+    SongsSyncParameter:
       in: query
-      name: status_check
-      description: Use this to check songs source status.
+      name: sync
+      description: Use this to sync songs from source.
       required: false
       schema:
         type: boolean

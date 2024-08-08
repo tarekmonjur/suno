@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, FormEvent } from 'react';
+import React, { FormEvent } from 'react';
 import { CreateMusicIcon } from '@/components/common/Icons';
 import { useSelector } from 'react-redux';
 import {
@@ -54,8 +54,12 @@ const CreateInput: React.FC = () => {
       );
       const response = await generateSong({ ...creteSong });
       if (response.data?.success) {
-        const result = response?.data?.data as IUnsafeObject;
-        console.log('-----------------', result);
+        dispatch(
+          contextData({
+            type: CREATE_SONG_TYPE,
+            payload: { result: response?.data, loading: true },
+          }),
+        );
       }
     } catch (error) {
       if (error instanceof ValidationError) {

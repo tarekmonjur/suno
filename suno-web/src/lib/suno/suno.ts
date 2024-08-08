@@ -301,15 +301,17 @@ export class SunoSDK {
     prompt: string,
     title?: string,
     tags?: string,
-    model: 'chirp-v3-0' | 'chirp-v2-xxl-alpha' = 'chirp-v3-0',
+    generation_type = 'TEXT',
+    model: 'chirp-v3-0' | 'chirp-v2-xxl-alpha' | 'chirp-v3-5' = 'chirp-v3-5',
     make_instrumental = false,
   ) {
     const payload = {
-      gpt_description_prompt: prompt,
+      generation_type,
+      gpt_description_prompt: !title && !tags ? prompt : '',
       mv: model,
       title: title,
-      prompt: prompt,
-      tags: tags,
+      prompt: title || tags ? prompt : '',
+      tags: tags ?? '',
       make_instrumental: make_instrumental,
     };
 
@@ -369,7 +371,7 @@ export class SunoSDK {
     }`;
 
     const res = await this.fetch(
-      `https://studio-api.suno.ai/api/feed/${query ? `?${query}` : ''}`,
+      `https://studio-api.suno.ai/api/feed/v2${query ? `?ids=${query}` : ''}`,
       {
         headers: {
           accept: '*/*',
@@ -397,7 +399,8 @@ export class SunoSDK {
     if (!res.ok) throw new Errors.FeedError('Failed to fetch feed', res);
 
     // Get result
-    const result: Suno.TClip[] = (await res.json()) as Suno.TClip[];
+    const result: Suno.TGenerateResponse =
+      (await res.json()) as Suno.TGenerateResponse;
     return result;
   }
 

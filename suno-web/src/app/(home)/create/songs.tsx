@@ -1,0 +1,75 @@
+'use client';
+
+import React from 'react';
+import { ScrollWrapper } from '@/components/wrapper';
+import SongCard from '@/components/song/songs';
+import {
+  useAppDispatch,
+  useGetGenerateSongsMutation,
+  useGetUserSongsQuery,
+} from '@/store';
+import { IApiResponse, ISong } from '@/shared/types';
+import { Loading } from '@/components/common';
+
+const SongsPage = (): React.ReactElement => {
+  const dispatch = useAppDispatch();
+  const [getGenerateSong, getGenerateSongResult] =
+    useGetGenerateSongsMutation();
+  const { data, isLoading } = useGetUserSongsQuery({
+    recent: true,
+  });
+
+  const getSongsData = (
+    songData: IApiResponse | any,
+    isComplete: boolean,
+  ): ISong[] => {
+    let songs: ISong[] = [];
+    const songIds: string[] = [];
+
+    if (
+      songData?.data &&
+      Array.isArray(songData?.data) &&
+      songData?.data?.length
+    ) {
+      songs = [...songData?.data];
+      songs = songs.filter((song: any) => {
+        if (isComplete && song?.status === 'complete') {
+          return song;
+        }
+        if (!isComplete && song?.status !== 'complete') {
+          songIds.push(song?.id);
+          return song;
+        }
+      });
+    }
+
+    if (!isComplete && songIds.length && !getGenerateSongResult?.isLoading) {
+      getGenerateSong(songIds.join(',') as string);
+    }
+
+    return songs;
+  };
+
+  return (
+    <>
+      <ScrollWrapper variant="create">
+        {getSongsData(data, false).map((song: ISong) => (
+          <SongCard
+            key={song?.id}
+            variant="create"
+            data={song}
+            isLoading={true}
+          />
+        ))}
+
+        <h3 className="text-lg">Recent Created Songs</h3>
+        {isLoading && <Loading />}
+        {getSongsData(data, true).map((song: ISong) => (
+          <SongCard key={song?.id} variant="create" data={song} />
+        ))}
+      </ScrollWrapper>
+    </>
+  );
+};
+
+export default SongsPage;
