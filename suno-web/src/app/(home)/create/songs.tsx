@@ -1,18 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
-import {
-  useAppDispatch,
-  useGetGenerateSongsMutation,
-  useGetUserSongsQuery,
-} from '@/store';
+import { useGetGenerateSongsMutation, useGetUserSongsQuery } from '@/store';
 import { IApiResponse, ISong } from '@/shared/types';
 import { Loading } from '@/components/common';
 
 const SongsPage = (): React.ReactElement => {
-  const dispatch = useAppDispatch();
   const [getGenerateSong, getGenerateSongResult] =
     useGetGenerateSongsMutation();
   const { data, isLoading } = useGetUserSongsQuery({
@@ -50,23 +45,30 @@ const SongsPage = (): React.ReactElement => {
     return songs;
   };
 
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <>
       <ScrollWrapper variant="create">
-        {getSongsData(data, false).map((song: ISong) => (
-          <SongCard
-            key={song?.id}
-            variant="create"
-            data={song}
-            isLoading={true}
-          />
-        ))}
+        {isClient &&
+          getSongsData(data, false).map((song: ISong) => (
+            <SongCard
+              key={song?.id}
+              variant="create"
+              data={song}
+              isLoading={true}
+            />
+          ))}
 
         <h3 className="text-lg">Recent Created Songs</h3>
-        {isLoading && <Loading />}
-        {getSongsData(data, true).map((song: ISong) => (
-          <SongCard key={song?.id} variant="create" data={song} />
-        ))}
+        {isClient && isLoading && <Loading />}
+        {isClient &&
+          getSongsData(data, true).map((song: ISong) => (
+            <SongCard key={song?.id} variant="create" data={song} />
+          ))}
       </ScrollWrapper>
     </>
   );

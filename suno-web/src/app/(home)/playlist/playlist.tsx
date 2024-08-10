@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import SearchWithSortby, {
@@ -19,12 +19,13 @@ import {
   useUpdatePlaylistMutation,
 } from '@/store';
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
+import { IPlaylist } from '@/shared/types';
 
 const Playlist: React.FC = () => {
   const { data, isLoading, refetch } = useGetPlaylistsQuery();
+  const [playlist, setPlaylist] = useState<IPlaylist[]>([]);
   const [createPlaylist, playlistResults] = useCreatePlaylistMutation();
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
-  const [searchTerm, setSearchTerm] = useState('');
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(
     null,
@@ -32,20 +33,20 @@ const Playlist: React.FC = () => {
 
   // Filtered playlist data based on the search term
   // #region Search Filter
-  const filteredData = data?.filter((item: any) =>
-    item.name.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
 
   // Handle Search and filter
   const handleSearchFilter = (filter: IFilters) => {
-    setSearchTerm(filter?.search ?? '');
+    const result = data?.filter((item: IPlaylist) =>
+      item.name.toLowerCase().includes((filter?.search ?? '').toLowerCase()),
+    );
+    setPlaylist(result ?? []);
   };
 
   // Create Playlist handler
   // #region Create Playlist
   const handleCreatePlaylist = async () => {
     try {
-      await createPlaylist({}).unwrap();
+      await createPlaylist();
       refetch();
     } catch (error) {
       console.log('ERROR here while trying to create playlist -- ', error);
@@ -61,7 +62,7 @@ const Playlist: React.FC = () => {
           data: {
             is_trashed: true,
           },
-        }).unwrap();
+        });
         setOpenDeleteModal(false);
         refetch();
       } catch (error) {
@@ -80,20 +81,11 @@ const Playlist: React.FC = () => {
     setOpenDeleteModal(true);
   };
 
-  // Render Playlists
-  //  #region Render Playlist Cards
-  const renderPlaylistCards = () => {
-    if (filteredData && filteredData.length) {
-      return filteredData.map((item: any, index: number | string) => (
-        <PlaylistCard
-          key={index}
-          item={item}
-          setPlaylistIdToTrash={setPlaylistIdToTrash}
-        />
-      ));
-    }
-    return null;
-  };
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+    setPlaylist(data ?? []);
+  }, [data]);
 
   return (
     <>
@@ -111,7 +103,7 @@ const Playlist: React.FC = () => {
             isLoading={updatePlaylistResult?.isLoading}
           />
 
-          {isLoading ? (
+          {isClient && isLoading ? (
             <>
               <SkeletonLoading variant="multiple" />
               <SkeletonLoading variant="multiple" />
@@ -122,7 +114,14 @@ const Playlist: React.FC = () => {
                 onClick={handleCreatePlaylist}
                 isLoading={playlistResults?.isLoading}
               />
-              {renderPlaylistCards()}
+              {isClient &&
+                playlist.map((item: any, index: number | string) => (
+                  <PlaylistCard
+                    key={index}
+                    item={item}
+                    setPlaylistIdToTrash={setPlaylistIdToTrash}
+                  />
+                ))}
             </ScrollWrapper>
           )}
         </MainContainerWrapper>

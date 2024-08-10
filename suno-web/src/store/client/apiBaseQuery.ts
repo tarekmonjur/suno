@@ -56,7 +56,9 @@ export const axiosBaseQuery =
       const error = errors as IApiResponse;
       // console.log('axiosBaseQuery', error);
       if (error?.statusCode === 401) {
-        api.dispatch(authAction.reloadAuth(true));
+        console.log('auth.......');
+        error.message = 'Something was wrong.Try again.';
+        api.dispatch(authAction.refreshAuth(true));
       }
       return {
         error,

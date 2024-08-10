@@ -10,11 +10,6 @@ export enum EAuthAction {
   SIGNIN = 'signin',
   SIGNUP = 'singup',
 }
-export interface IAuthSliceState {
-  user: null | IUnsafeObject;
-  isLoading: boolean;
-  result: null | IUnsafeObject;
-}
 
 export interface ICreateCustomer extends Stripe.CustomerCreateParams {
   name: string;
@@ -38,4 +33,10 @@ export interface IAuthUser {
   disabled?: boolean;
   accessToken: string;
   tokenExpireAt?: number;
+}
+
+export interface IAuthSliceState {
+  user: null | IAuthUser;
+  isLoading: boolean;
+  result: null | IUnsafeObject;
 }
