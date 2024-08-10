@@ -2,7 +2,7 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, IPlaylist, IUnsafeObject } from '@/shared/types';
+import { IApiResponse, IPlaylist } from '@/shared/types';
 import { toast } from 'react-toastify';
 
 export const PlaylistSlice = createApi({
@@ -40,8 +40,8 @@ export const PlaylistSlice = createApi({
         invalidatesTags: ['Playlist'],
       }),
       // #region Get Playlists Query
-      getPlaylists: build.query<IPlaylist[], void>({
-        query: () => {
+      getPlaylists: build.query<IPlaylist[], object>({
+        query: (query: any) => {
           return {
             url: '/playlist/me',
             method: 'GET',
@@ -52,6 +52,7 @@ export const PlaylistSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            params: query,
           };
         },
         transformResponse: async (response: IApiResponse, _meta, _arg) => {
