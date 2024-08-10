@@ -256,6 +256,8 @@ paths:
       summary: get playlist
       tags:
         - Playlist
+      security:
+        - BearerAuth: [bearer]
       responses:
         200:
           description: playlist response
@@ -330,6 +332,8 @@ paths:
       summary: get a playlist
       tags:
         - Playlist
+      security:
+        - BearerAuth: [bearer]
       parameters:
         - $ref: "#/components/parameters/PlaylistParameter"
       responses:

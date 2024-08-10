@@ -1,6 +1,5 @@
 'use client';
-
-import { useState, ChangeEvent } from 'react';
+import { ChangeEvent } from 'react';
 import {
   SearchIcon,
   SearchCrossIcon,
@@ -11,11 +10,15 @@ import {
 
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
+  searchTerm: string;
+  setSearchTerm: (term: string) => void;
 };
 
-const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
-  const [searchTerm, setSearchTerm] = useState<string>('');
-
+const SearchWithSortby: React.FC<ISearchWithFiltersProps> = ({
+  variant,
+  searchTerm,
+  setSearchTerm,
+}) => {
   const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(event.target.value);
   };
@@ -79,4 +82,4 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({ variant }) => {
   );
 };
 
-export default SearchWithSortBy;
+export default SearchWithSortby;
