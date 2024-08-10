@@ -1,6 +1,5 @@
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
-// import { IsAuthenticated } from '@/app/api/helpers';
 import * as playlistService from '@/app/api/playlist/playlist.service';
 
 /**
@@ -14,14 +13,13 @@ export async function GET(
   { params }: { params: { playlist_id: string } },
 ) {
   try {
-    // await IsAuthenticated();
     const playlistId = params.playlist_id;
     const playlistDetails =
       await playlistService.getPlaylistDetails(playlistId);
 
     return PrepareApiResponse.response({
       data: playlistDetails,
-      message: 'User data',
+      message: 'Playlist details fetched successfully',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

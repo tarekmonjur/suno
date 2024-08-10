@@ -9,8 +9,9 @@ import {
   LikeIcon,
   SimplePlayIcon,
 } from '@/components/common/Icons';
+import { IPlaylist } from '@/shared/types';
 
-const DetailsBanner: React.FC = () => {
+const DetailsBanner: React.FC<any> = ({ details }: { details: IPlaylist }) => {
   return (
     <div className="flex h-64 w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:h-fit xs:justify-normal sm:h-fit sm:justify-normal md:flex-row md:px-3 lg:px-8">
       <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row">
@@ -30,7 +31,7 @@ const DetailsBanner: React.FC = () => {
         <div className="text-side py-6 text-center xs:mt-[-20px] xs:flex xs:flex-col xs:items-center xs:py-0 sm:mt-[-20px] sm:flex sm:flex-col sm:items-center sm:py-0 md:py-12 md:text-left">
           <div className="ml-4 flex flex-row gap-4 xs:flex-col xs:items-center xs:gap-2 sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
             <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
-              Daniel Gregor Laure
+              {details?.name}
             </h2>
             <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               <svg
@@ -62,7 +63,7 @@ const DetailsBanner: React.FC = () => {
             </div>
           </div>
           <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:w-44 md:text-sm lg:w-72 xl:w-80 xl:text-lg">
-            A short Description about playlist will be added here
+            {details?.description}
           </p>
 
           <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
@@ -82,7 +83,8 @@ const DetailsBanner: React.FC = () => {
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mb-14 md:mr-0 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <p className="xs:text-xs md:text-xs xl:text-sm">
-            February 24, 2024 at 10:59 AM
+            {/* February 24, 2024 at 10:59 AM */}
+            {details?.createdAt}
           </p>
 
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">

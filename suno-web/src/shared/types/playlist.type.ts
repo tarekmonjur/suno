@@ -9,7 +9,7 @@ export interface IPlaylist {
   like_count?: number;
   play_count: number;
   songs?: string[];
-  createdAt?: string | number;
+  createdAt?: string;
 }
 
 export interface IPlaylistUpdate {
@@ -22,5 +22,5 @@ export interface IPlaylistUpdate {
   likes?: string[];
   like_count?: number;
   play_count?: number;
-  createdAt?: string | number;
+  createdAt?: string;
 }

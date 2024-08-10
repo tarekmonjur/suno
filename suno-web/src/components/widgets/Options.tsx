@@ -1,0 +1,62 @@
+'use client';
+import React, { useEffect, useRef } from 'react';
+
+interface IOptionsProps {
+  showOptions: boolean;
+  setShowOptions: React.Dispatch<React.SetStateAction<boolean>>;
+  handleClickOptions: (event: any, option: string) => void;
+  options: string[]; // Add options array as a prop
+}
+
+const Options: React.FC<IOptionsProps> = ({
+  showOptions,
+  setShowOptions,
+  handleClickOptions,
+  options,
+}) => {
+  const optionsRef = useRef<HTMLDivElement>(null);
+
+  // Add event listener for click outside options
+  useEffect(() => {
+    if (showOptions) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [showOptions]);
+
+  // Handle Click Outside
+  const handleClickOutside = (event: MouseEvent) => {
+    if (
+      optionsRef.current &&
+      !optionsRef.current.contains(event.target as Node)
+    ) {
+      setShowOptions(false);
+    }
+  };
+
+  return (
+    <div
+      ref={optionsRef}
+      className="border-lightgray absolute right-[5px] top-[10px] z-10 w-[200px] rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)]"
+    >
+      <ul className="p-2">
+        {options.map((option, index) => (
+          <li
+            key={index}
+            className="cursor-pointer p-2 hover:bg-gray-100"
+            onClick={(event) => handleClickOptions(event, option)}
+          >
+            {option}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default Options;
