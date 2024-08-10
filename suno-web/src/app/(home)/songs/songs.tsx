@@ -81,6 +81,7 @@ const SongsPage = (): React.ReactElement => {
             isLoading={true}
             isPlay={currentTrack?.id == song?.id ? isPlay : false}
             onPlay={handleCurrentTrack}
+            isOption={true}
           />
         ))}
       </ScrollWrapper>

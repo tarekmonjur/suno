@@ -44,26 +44,6 @@ export async function POST(_request: NextRequest) {
 }
 
 /**
- * GET PLAYLIST
- // #region GET - api/playlist
- * @param _request 
- * @returns 
- */
-export async function GET(_request: NextRequest) {
-  try {
-    const authData = await IsAuthenticated();
-    const profile = await getProfile(authData?.uid);
-    const playlists = await playlistService.getPlaylists(profile?.uid);
-    return PrepareApiResponse.response({
-      data: playlists,
-      message: 'User data',
-    });
-  } catch (error) {
-    return PrepareApiResponse.errorsResponse(error);
-  }
-}
-
-/**
  * UPDATE PLAYLIST
  // #region PUT - api/playlist
  * @param _request 

@@ -2,6 +2,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { ShareIcon, OptionsIcon } from '@/components/common/Icons';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import Options from '@/components/widgets/Options';
 
 interface IPlaylistCardProps {
   item: {
@@ -20,6 +22,7 @@ const PlaylistCard = ({
 }: IPlaylistCardProps): React.ReactElement => {
   const [showOptions, setShowOptions] = useState(false);
   const optionsRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   // #region Handle Select Option
   const handleClickOptions = (event: any, option: string) => {
@@ -31,7 +34,9 @@ const PlaylistCard = ({
         break;
 
       case 'ADD-SONGS':
-        alert(option);
+        if (item?.id) {
+          router.push(`/songs?playlist_id=${item.id}`);
+        }
         break;
 
       case 'MOVE-TO-TRASH':

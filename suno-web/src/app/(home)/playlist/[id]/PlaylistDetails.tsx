@@ -34,23 +34,23 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     <MainWrapper>
       <LibrarySideBar />
       {!playlistDetailsResult?.isLoading ? (
-        <MainContainerWrapper withBanner>
-          <DetailsBanner details={playlistDetails} />
-          {playlistDetails?.songs && playlistDetails?.songs.length ? (
-            <div
-              className="xl:scroll-vertical xs:overflow-y-hidden xl:overflow-y-auto"
-              style={{ maxHeight: 'calc(100vh - 90px - 260px - 90px)' }}
-            >
-              <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
-                {playlistDetails.songs.map((songId) => (
-                  <SongCard key={songId} variant="playlist" isEdit isOption />
-                ))}
+          <MainContainerWrapper withBanner>
+            <DetailsBanner details={playlistDetails} />
+            {playlistDetails?.songs && playlistDetails?.songs.length ? (
+              <div
+                className="xl:scroll-vertical xs:overflow-y-hidden xl:overflow-y-auto"
+                style={{ maxHeight: 'calc(100vh - 90px - 260px - 90px)' }}
+              >
+                <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
+                  {playlistDetails.songs.map((songId) => (
+                    <SongCard key={songId} variant="playlist" isEdit isOption />
+                  ))}
+                </div>
               </div>
-            </div>
-          ) : (
-            <EmptyPlace />
-          )}
-        </MainContainerWrapper>
+            ) : (
+              <EmptyPlace />
+            )}
+          </MainContainerWrapper>
       ) : (
         <MainContainerWrapper withBanner>
           <SkeletonLoading />

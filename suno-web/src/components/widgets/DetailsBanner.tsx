@@ -10,7 +10,6 @@ import {
   SimplePlayIcon,
 } from '@/components/common/Icons';
 import { IPlaylist } from '@/shared/types';
-import { formatDate } from '@/shared/utils';
 
 const DetailsBanner: React.FC<any> = ({ details }: { details: IPlaylist }) => {
   return (
