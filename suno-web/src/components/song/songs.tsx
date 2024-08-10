@@ -9,6 +9,7 @@ import {
   ProfileIcon,
   PlaySongIcon,
   OptionIcon,
+  Pause,
 } from '@/components/common';
 import Link from 'next/link';
 import { ISong } from '@/shared/types';
@@ -20,6 +21,8 @@ interface ISongsCardProps {
   isEdit?: boolean;
   isOption?: boolean;
   isLoading?: boolean;
+  isPlay?: boolean;
+  onPlay?: (song: ISong, play: boolean) => void;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -33,11 +36,13 @@ interface ISongProps extends ISongsCardProps {
 }
 
 const SongCard: React.FC<ISongsCardProps> = ({
-  data = {},
+  data = {} as ISong,
   variant,
   isEdit = false,
   isOption = false,
   isLoading = false,
+  isPlay = false,
+  onPlay,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -54,6 +59,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isOption={isOption}
             data={data}
             isLoading={isLoading}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -71,6 +78,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -88,6 +97,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -106,6 +117,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
           />
         </div>
       );
@@ -124,6 +136,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -141,6 +155,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -158,6 +174,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
           isEdit={isEdit}
           isOption={isOption}
           data={data}
+          isPlay={isPlay}
+          onPlay={onPlay}
         />
       );
   }
@@ -169,7 +187,13 @@ const Song = ({
   isOption = false,
   data = {} as ISong,
   isLoading = false,
+  isPlay = false,
+  onPlay,
 }: ISongProps) => {
+  const handlePlayPause = () => {
+    onPlay && onPlay(data, !isPlay);
+  };
+
   return (
     <div
       className={`relative ${isLoading && 'song-progress-bar'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
@@ -232,8 +256,8 @@ const Song = ({
             <EditIcon />
           </button>
         )}
-        <button>
-          <PlaySongIcon />
+        <button onClick={handlePlayPause}>
+          {!isPlay ? <PlaySongIcon /> : <Pause size={40} />}
         </button>
         {isOption && (
           <button className="right-0 top-0 p-2 text-white md:absolute">
