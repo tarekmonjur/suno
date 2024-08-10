@@ -14,6 +14,7 @@ import {
   AuthReducer,
   SongSlice,
   ContextSlice,
+  PlaylistSlice,
   TrackSlice,
 } from './slices';
 
@@ -34,6 +35,7 @@ const rootReducer = combineReducers({
   [AuthSlice.name]: persistReducer(authPersistConfig, AuthReducer),
   [ContextSlice.name]: ContextSlice.reducer,
   [SongSlice.reducerPath]: SongSlice.reducer,
+  [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
   [TrackSlice.name]: TrackSlice.reducer,
 });
 
@@ -44,6 +46,7 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware: (options: any) => any) =>
     getDefaultMiddleware({ serializableCheck: false }).concat([
       SongSlice.middleware,
+      PlaylistSlice.middleware,
     ]),
   devTools: process.env.NODE_ENV === 'development' ? true : false,
 });
