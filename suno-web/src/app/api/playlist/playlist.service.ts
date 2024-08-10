@@ -93,18 +93,9 @@ export async function getPlaylistDetails(playlistId: string) {
       playlist.createdAt = formatDate(playlist.createdAt);
     }
 
-    if (playlist?.songs && playlist?.songs?.length) {
-      // Fetch song IDs from the playlist's sub-collection..
-      const songsCollection = await playlistCollection
-        .doc(playlistId)
-        .collection('songs')
-        .get();
-
-      // Fetch song details for each song ID..
-      // Also it will remove the duplicates..
-      const songIds = Array.from(
-        new Set(songsCollection.docs.map((doc) => doc.data().song_id)),
-      );
+    if (playlist && playlist?.songs?.length > 0) {
+      // it will remove the duplicates..
+      const songIds = Array.from(new Set(playlist?.songs)) as string[];
 
       // Fetch song details from the songs collection..
       const songs = await getPlaylistSongsByIds(songIds);
