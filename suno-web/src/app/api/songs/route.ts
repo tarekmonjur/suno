@@ -64,6 +64,7 @@ export async function GET(request: NextRequest) {
       songsData = await getSongs({
         isPublic: true,
       });
+      metadata.total = songsData ? songsData?.length : 0;
     }
 
     return PrepareApiResponse.response({

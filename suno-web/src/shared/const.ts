@@ -15,3 +15,6 @@ export const SUBSCRIPTION_JOB_LIMIT_MESSAGE =
   'Your subscription job limit exceeded';
 export const SUBSCRIPTION_SONG_LIMIT_MESSAGE =
   'Your subscription song limit exceeded';
+
+export const BG_GRADIENT =
+  'bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]';
