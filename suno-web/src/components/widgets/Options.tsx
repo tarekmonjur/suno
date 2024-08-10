@@ -2,9 +2,9 @@
 import React, { useEffect, useRef } from 'react';
 
 interface IOptionsProps {
-  showOptions: boolean;
-  setShowOptions: React.Dispatch<React.SetStateAction<boolean>>;
-  handleClickOptions: (event: any, option: string) => void;
+  showOptions?: boolean;
+  setShowOptions?: React.Dispatch<React.SetStateAction<boolean>>;
+  handleClickOptions?: (event: any, option: string) => void;
   options: string[];
 }
 
@@ -40,7 +40,7 @@ const Options: React.FC<IOptionsProps> = ({
       optionsRef.current &&
       !optionsRef.current.contains(event.target as Node)
     ) {
-      setShowOptions(false);
+      setShowOptions && setShowOptions(false);
     }
   };
 
@@ -54,7 +54,11 @@ const Options: React.FC<IOptionsProps> = ({
           <li
             key={index}
             className="cursor-pointer p-2 hover:bg-gray-100"
-            onClick={(event) => handleClickOptions(event, formatOption(option))}
+            onClick={(event) =>
+              handleClickOptions
+                ? handleClickOptions(event, formatOption(option))
+                : setShowOptions && setShowOptions(false)
+            }
           >
             {option}
           </li>

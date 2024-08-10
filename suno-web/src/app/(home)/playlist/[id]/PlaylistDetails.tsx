@@ -42,8 +42,14 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
               style={{ maxHeight: 'calc(100vh - 90px - 260px - 90px)' }}
             >
               <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
-                {playlistDetails.songs.map((songId) => (
-                  <SongCard key={songId} variant="playlist" isEdit isOption />
+                {playlistDetails?.songs?.map((song, index) => (
+                  <SongCard 
+                    key={index} 
+                    variant="playlist" 
+                    data={song}
+                    isEdit 
+                    isOption 
+                  />
                 ))}
               </div>
             </div>

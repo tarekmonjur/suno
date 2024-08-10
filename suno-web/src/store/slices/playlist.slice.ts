@@ -116,11 +116,11 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['Playlist'],
       }),
-      // #region Update Playlist Mutation
+      // #region Add Song to Playlist
       addSongToPlaylist: build.mutation({
         query: (payload) => {
           return {
-            url: `/playlist/add-song/${payload?.playlistId}`,
+            url: `/playlist/${payload?.playlistId}/add-song`,
             method: 'POST',
             headers: {
               accept: 'application/json',

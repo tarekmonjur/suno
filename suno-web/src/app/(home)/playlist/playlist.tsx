@@ -22,7 +22,9 @@ import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import { IPlaylist } from '@/shared/types';
 
 const Playlist: React.FC = () => {
-  const { data, isLoading, refetch } = useGetPlaylistsQuery({ sortBy: 'desc' });
+  const { data, isLoading, refetch } = useGetPlaylistsQuery({
+    sort_by: 'desc',
+  });
   const [playlist, setPlaylist] = useState<IPlaylist[]>([]);
   const [createPlaylist, playlistResults] = useCreatePlaylistMutation();
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
@@ -84,7 +86,7 @@ const Playlist: React.FC = () => {
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
     setIsClient(true);
-    setPlaylist(data?.length ? data : []);
+    setPlaylist(data ?? []);
   }, [data]);
 
   return (
