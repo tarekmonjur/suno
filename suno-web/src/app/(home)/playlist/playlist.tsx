@@ -2,7 +2,9 @@
 import React, { useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import SearchWithSortby from '@/components/common/SearchWithSortby';
+import SearchWithSortby, {
+  IFilters,
+} from '@/components/common/SearchWithSortby';
 import PlaylistCard from '@/components/widgets/PlaylistCard';
 import AddPlaylistButton from '@/components/widgets/AddPlaylistButton';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
@@ -19,7 +21,7 @@ import {
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 
 const Playlist: React.FC = () => {
-  const { data, isLoading, isError, refetch } = useGetPlaylistsQuery();
+  const { data, isLoading, refetch } = useGetPlaylistsQuery();
   const [createPlaylist, playlistResults] = useCreatePlaylistMutation();
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
   const [searchTerm, setSearchTerm] = useState('');
@@ -33,6 +35,11 @@ const Playlist: React.FC = () => {
   const filteredData = data?.filter((item: any) =>
     item.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
+
+  // Handle Search and filter
+  const handleSearchFilter = (filter: IFilters) => {
+    setSearchTerm(filter?.search ?? '');
+  };
 
   // Create Playlist handler
   // #region Create Playlist
@@ -76,10 +83,6 @@ const Playlist: React.FC = () => {
   // Render Playlists
   //  #region Render Playlist Cards
   const renderPlaylistCards = () => {
-    if (isError) {
-      return <div>Error: Failed to fetch data</div>;
-    }
-
     if (filteredData && filteredData.length) {
       return filteredData.map((item: any, index: number | string) => (
         <PlaylistCard
@@ -98,11 +101,7 @@ const Playlist: React.FC = () => {
         <LibrarySideBar />
 
         <MainContainerWrapper>
-          <SearchWithSortby
-            variant={'sort'}
-            searchTerm={searchTerm}
-            setSearchTerm={setSearchTerm}
-          />
+          <SearchWithSortby variant={'sort'} onFilter={handleSearchFilter} />
 
           <DeleteConfirmationModal
             isOpen={openDeleteModal}

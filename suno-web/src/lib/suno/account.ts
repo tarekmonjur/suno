@@ -1,6 +1,7 @@
-import { ISunoAccount, TSunoAccountType } from '@/shared/types';
+import { ISunoAccount, IUnsafeObject, TSunoAccountType } from '@/shared/types';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
+import { SUBSCRIPTION_CREDIT_BASE } from '@/shared/const';
 
 export const sunoDefaultAccounts: ISunoAccount[] = [
   {
@@ -98,9 +99,53 @@ export async function syncSunoAccounts() {
   }
 }
 
-export async function getSunoAccountCredit(session_client: string) {
+export async function updateSunoAccount(
+  payload: ISunoAccount,
+  usage?: { job?: boolean; credit?: boolean },
+) {
   try {
-    const suno: SunoSDK = await SunoSDK.authenticate(String(session_client));
+    if (!payload?.account_id) {
+      throw Error();
+    }
+    const firestore = FirebaseAdmin.init().getFireStore();
+
+    if (usage?.job === true) {
+      payload.job_usage = payload?.job_usage + 1;
+      payload.job_remain =
+        payload?.job_remain > 0 ? payload?.job_remain - 1 : 0;
+    }
+    if (usage?.job === false) {
+      payload.job_remain = payload?.job_remain + 1;
+    }
+
+    if (usage?.credit === true) {
+      payload.credit_usage = payload?.credit_usage + SUBSCRIPTION_CREDIT_BASE;
+      payload.credit_remain =
+        payload?.credit_remain > 0
+          ? payload?.credit_remain - SUBSCRIPTION_CREDIT_BASE
+          : 0;
+    }
+
+    await firestore
+      .collection('sunoAccounts')
+      .doc(payload?.account_id as string)
+      .set(payload, { merge: true });
+    return payload?.account_id;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed update suno account:', message);
+    throw error;
+  }
+}
+
+export async function getSunoAccountCredit(
+  session_client: string,
+  suno?: SunoSDK,
+) {
+  try {
+    if (!suno) {
+      suno = await SunoSDK.authenticate(String(session_client));
+    }
     const sunoPackage = await suno.getCredits();
 
     if (sunoPackage?.credits_left <= 0) {

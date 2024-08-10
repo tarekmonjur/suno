@@ -54,7 +54,7 @@ export const PlaylistSlice = createApi({
         query: () => {
           const authToken = getCookie('authToken');
           return {
-            url: '/playlist',
+            url: '/playlist/me',
             method: 'GET',
             extraConfig: {
               responseType: 'json',
@@ -127,6 +127,34 @@ export const PlaylistSlice = createApi({
           return response?.data;
         },
       }),
+       // #region Update Playlist Mutation
+       addSongToPlaylist: build.mutation({
+        query: (payload) => {
+          const authToken = getCookie('authToken');
+          return {
+            url: `/playlist/add-song/${payload?.playlistId}`,
+            method: 'POST',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            Authorization: `Bearer ${authToken}`,
+            data: { songId: payload?.songId },
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            toast.success(response?.message as string);
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
+          return response?.data;
+        },
+      }),
     };
   },
 });
@@ -136,4 +164,5 @@ export const {
   useGetPlaylistsQuery,
   useGetPlaylistDetailsMutation,
   useUpdatePlaylistMutation,
+  useAddSongToPlaylistMutation,
 } = PlaylistSlice;

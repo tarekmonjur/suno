@@ -40,12 +40,27 @@ export namespace Suno {
     video_url: string;
     audio_url: string;
     image_url: null | string;
-    metadata: unknown;
+    image_large_url: null | string;
+    display_name: string;
+    avatar_image_url: string;
+    metadata: {
+      tags?: string;
+      prompt: string;
+      gpt_description_prompt?: string;
+      audio_prompt_id?: string;
+      duration: string | number;
+      error_type?: string;
+      error_message?: string;
+    };
+    title: string;
     model_name: string;
+    is_public: boolean;
     play_count: number;
     status: 'submitted' | 'queued' | 'streaming' | 'complete';
     created_at: string;
     user_id: string;
+    is_video_pending?: boolean;
+    major_model_version?: string;
   };
 
   export type TGenerateResponse = {

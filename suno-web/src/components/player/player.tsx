@@ -1,0 +1,262 @@
+'use client';
+
+import React from 'react';
+import {
+  LikedIconToggle,
+  MusicSmallICon,
+  MuteIcon,
+  Next,
+  Pause,
+  Play,
+  Previous,
+  RepeatIcon,
+  ShareIconToggle,
+  UnMutedIcon,
+} from '@/components/common/Icons';
+import { useState, useRef, useEffect, ChangeEvent } from 'react';
+import { useSelector } from 'react-redux';
+import {
+  addCurrentTrack,
+  isPlaySelector,
+  playTrack,
+  trackSelector,
+  useAppDispatch,
+} from '@/store';
+import { Loading } from '@/components/common';
+
+export const MusicPlayer: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const trackSlice = useSelector(trackSelector);
+  const isPlay = useSelector(isPlaySelector);
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isReady, setIsReady] = React.useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const [volume, setVolume] = useState(0.5); // Initial volume
+  const [isRepeating, setIsRepeating] = useState(false); // Repeat state
+  const audioRef = useRef<HTMLAudioElement>(null); // Reference to the <audio> element
+  const progressBarRef = useRef<HTMLDivElement>(null); // Reference to the progress bar element
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isLiked, setIsLiked] = useState<boolean>(false);
+  const [isShared, setIsShared] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      if (isPlay) {
+        audioRef.current.play();
+      } else {
+        audioRef.current.pause();
+      }
+    }
+  }, [isPlay]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
+
+  const handleCanPlay = () => {
+    if (trackSlice?.isPlay) {
+      audioRef?.current?.play();
+      setIsReady(true);
+    }
+  };
+
+  const togglePlay = () => {
+    if (audioRef.current) {
+      if (isPlay) {
+        audioRef.current.pause();
+      } else {
+        audioRef.current.play();
+      }
+      dispatch(playTrack(!isPlay));
+    }
+  };
+
+  const handlePrevious = () => {
+    if (currentIndex > 0) {
+      const index = currentIndex - 1;
+      setCurrentIndex(index);
+      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+    }
+  };
+
+  const handleNext = () => {
+    if (currentIndex < trackSlice?.tracks.length - 1) {
+      const index = currentIndex + 1;
+      setCurrentIndex(index);
+      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+    }
+  };
+
+  const toggleLike = () => {
+    setIsLiked(!isLiked);
+  };
+
+  const toggleShare = () => {
+    setIsShared(!isShared);
+  };
+
+  const handleSeek = (e: ChangeEvent<HTMLInputElement>) => {
+    const newTime = parseFloat(e.target.value);
+    if (audioRef.current) {
+      audioRef.current.currentTime = newTime;
+      setCurrentTime(newTime);
+    }
+  };
+
+  const toggleRepeat = () => {
+    setIsRepeating(!isRepeating);
+  };
+
+  const handleDurationUpdate = () => {
+    if (audioRef.current) {
+      setCurrentTime(audioRef.current.currentTime);
+      setDuration(audioRef.current.duration);
+      // Update progress bar
+      if (progressBarRef.current) {
+        const progress =
+          (audioRef.current.currentTime / audioRef.current.duration) * 100;
+        progressBarRef.current.style.width = `${progress}%`;
+      }
+    }
+  };
+
+  const toggleMute = () => {
+    setIsMuted(!isMuted);
+    setVolume(0.5);
+    if (audioRef.current) {
+      audioRef.current.muted = !isMuted;
+    }
+  };
+
+  const formatTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  };
+
+  const handleVolumeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newVolume = parseFloat(event.target.value);
+    setVolume(newVolume);
+  };
+
+  if (!trackSlice?.currentTrack) {
+    return <></>;
+  }
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row">
+      <div className="flex justify-between p-8 xs:w-full xs:flex-col xs:p-2 sm:w-full sm:flex-col sm:p-2 md:h-[30%] md:w-full md:flex-col md:p-2 lg:h-[90px] lg:w-[92%] lg:flex-row xl:w-[96%] 2xl:w-[1640px]">
+        <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
+          <div className="flex items-center">
+            <img
+              src="/img/song.png"
+              alt="cover"
+              className="h-14 w-14 rounded lg:h-16 lg:w-16"
+            />
+            <div className="ml-4 flex flex-col items-start text-white">
+              <span className="sm:text-md md:text-md text-xl xs:text-sm">
+                Magenta Riddim
+              </span>
+              <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
+                <MusicSmallICon />
+                <span> DJ Snake</span>
+              </span>
+            </div>
+          </div>
+          {/* Small device */}
+          <div className="xs:mb-5 xs:flex xs:gap-2 sm:mb-5 sm:flex sm:gap-4 md:mb-5 md:flex md:gap-4 lg:hidden">
+            <button onClick={handlePrevious} disabled={currentIndex === 0}>
+              <Previous />
+            </button>
+            <button onClick={togglePlay}>
+              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+            </button>
+            <button onClick={handleNext}>
+              <Next />
+            </button>
+          </div>
+        </div>
+        <div className="mt-2 flex items-center space-x-4 xs:justify-between sm:justify-between md:mt-0 md:flex-row md:justify-center lg:flex-row">
+          {/* Large device */}
+          <div className="xs:hidden sm:hidden md:hidden lg:flex lg:gap-2">
+            <button onClick={handlePrevious} disabled={currentIndex === 0}>
+              <Previous />
+            </button>
+            <button onClick={togglePlay}>
+              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+            </button>
+            <button
+              onClick={handleNext}
+              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+            >
+              <Next />
+            </button>
+          </div>
+          {/* Small device */}
+          <div className="flex gap-5 lg:hidden">
+            <button className="text-white" onClick={toggleLike}>
+              <LikedIconToggle isLiked={isLiked} />
+            </button>
+            <button className="text-white" onClick={toggleShare}>
+              <ShareIconToggle isShared={isShared} />
+            </button>
+          </div>
+          <div className="flex items-center gap-4">
+            <audio
+              ref={audioRef}
+              preload="metadata"
+              src={trackSlice.currentTrack?.audio_url}
+              onCanPlay={handleCanPlay}
+              onDurationChange={handleDurationUpdate}
+              onLoadedMetadata={handleDurationUpdate}
+              onPlaying={() => dispatch(playTrack(true))}
+              onPause={() => dispatch(playTrack(false))}
+            />
+            <span className="text-white">{formatTime(currentTime)}</span>
+            <input
+              className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={currentTime}
+              onChange={handleSeek}
+            />
+            <span className="text-white">{formatTime(duration)}</span>
+          </div>
+          <button onClick={toggleRepeat}>
+            <RepeatIcon isRepeating={isRepeating} />
+          </button>
+        </div>
+        {/* Large device */}
+        <div className="mt-2 flex items-center space-x-4 xs:hidden sm:hidden md:mt-0 md:hidden lg:flex">
+          <button className="text-white" onClick={toggleMute}>
+            {isMuted ? <MuteIcon /> : <UnMutedIcon />}
+          </button>
+          <div className="volume-slider">
+            <input
+              className="slider mb-4 h-[5px] w-[100px] accent-white"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value={volume}
+              onChange={handleVolumeChange}
+            />
+          </div>
+          <button className="text-white" onClick={toggleLike}>
+            <LikedIconToggle isLiked={isLiked} />
+          </button>
+          <button className="text-white" onClick={toggleShare}>
+            <ShareIconToggle isShared={isShared} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -6,12 +6,14 @@ export enum ECollections {
   PROFILE = 'profiles',
   SUNO_ACCOUNT = 'sunoAccounts',
   PLAYLIST = 'playlists',
+  SONGS = 'songs',
 }
 
 export interface ICollections {
   [ECollections.PROFILE]: ECollections;
   [ECollections.SUNO_ACCOUNT]: ECollections;
   [ECollections.PLAYLIST]: ECollections;
+  [ECollections.SONGS]: ECollections;
 }
 
 export interface IWhereQuery {

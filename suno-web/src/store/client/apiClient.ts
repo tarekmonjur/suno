@@ -1,7 +1,9 @@
+'use client';
+
 import axios, { AxiosError } from 'axios';
 import { IApiResponse } from '@/shared/types';
 import { API_BASE_URL } from '@/shared/const';
-const DEFAULT_TIMEOUT = 30_000;
+const DEFAULT_TIMEOUT = 300_000;
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

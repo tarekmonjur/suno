@@ -1,5 +1,5 @@
 'use client';
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useState } from 'react';
 import {
   SearchIcon,
   SearchCrossIcon,
@@ -7,24 +7,29 @@ import {
   GlobeIcon,
   LikeIcon,
 } from '@/components/common/Icons';
+import { BG_GRADIENT } from '@/shared/const';
+
+export interface IFilters {
+  search?: string;
+  is_public?: boolean;
+  is_like?: boolean;
+}
 
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
-  searchTerm: string;
-  setSearchTerm: (term: string) => void;
+  onFilter?: (filters: IFilters) => void;
 };
 
-const SearchWithSortby: React.FC<ISearchWithFiltersProps> = ({
+const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({
   variant,
-  searchTerm,
-  setSearchTerm,
+  onFilter,
 }) => {
-  const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(event.target.value);
-  };
+  const [filter, setFilter] = useState<IFilters>({});
 
-  const handleClearSearch = () => {
-    setSearchTerm('');
+  const handleFilter = (filters: IFilters) => {
+    const filterData = { ...filter, ...filters };
+    setFilter(filterData);
+    onFilter && onFilter(filterData);
   };
 
   return (
@@ -33,17 +38,19 @@ const SearchWithSortby: React.FC<ISearchWithFiltersProps> = ({
         <input
           type="text"
           placeholder="Search Here"
-          value={searchTerm}
-          onChange={handleInputChange}
+          value={filter?.search}
+          onChange={(event: ChangeEvent<HTMLInputElement>) => {
+            handleFilter({ search: event.target.value });
+          }}
           className="font-poppins w-full rounded-lg border border-gray-300 bg-gray-100 py-2 pl-10 pr-8 text-base focus:outline-none"
         />
         <div className="pointer-events-none absolute left-0 top-0 flex h-full items-center pl-3">
           <SearchIcon />
         </div>
-        {searchTerm && (
+        {filter?.search && (
           <div
             className="absolute right-4 top-0 flex h-full cursor-pointer items-center"
-            onClick={handleClearSearch}
+            onClick={() => handleFilter({ search: '' })}
           >
             <SearchCrossIcon />
           </div>
@@ -65,13 +72,19 @@ const SearchWithSortby: React.FC<ISearchWithFiltersProps> = ({
 
       {variant === 'public-like' && (
         <div className="flex items-center justify-start gap-4">
-          <button className="flex items-center gap-1 rounded-lg border border-gray-300 p-2 text-gray-500">
-            <GlobeIcon />
+          <button
+            onClick={() => handleFilter({ is_public: !filter?.is_public })}
+            className={`${filter?.is_public ? `${BG_GRADIENT} text-white` : 'text-gray-500'} flex items-center gap-1 rounded-lg border border-gray-300 p-2`}
+          >
+            <GlobeIcon color={filter?.is_public ? '#ffffff' : '#868686'} />
             Public
           </button>
 
-          <button className="flex items-center gap-1 rounded-lg border border-gray-300 p-2 text-gray-500">
-            <LikeIcon color="#868686" />
+          <button
+            onClick={() => handleFilter({ is_like: !filter?.is_like })}
+            className={`${filter?.is_like ? `${BG_GRADIENT} text-white` : 'text-gray-500'} flex items-center gap-1 rounded-lg border border-gray-300 p-2 text-gray-500`}
+          >
+            <LikeIcon color={filter?.is_like ? '#ffffff' : '#868686'} />
             Liked
           </button>
         </div>
@@ -82,4 +95,4 @@ const SearchWithSortby: React.FC<ISearchWithFiltersProps> = ({
   );
 };
 
-export default SearchWithSortby;
+export default SearchWithSortBy;

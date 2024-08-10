@@ -60,7 +60,10 @@ export interface IApiError {
 export type IApiResError = IApiError | IApiError[] | string | null;
 
 export interface IApiResponseMetadata extends IUnsafeObject {
-  timestamp: string;
+  timestamp?: string;
+  total?: number;
+  perPage?: number;
+  page?: number;
 }
 
 export interface IApiResponse<T = unknown> {

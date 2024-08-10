@@ -4,6 +4,7 @@ import { IUnsafeObject } from '@/shared/types';
 import { REHYDRATE } from 'redux-persist';
 
 const ContextSliceName = 'contextSlice';
+export const CREATE_SONG_TYPE = 'creteSong';
 
 const initialState: IUnsafeObject<any> = {
   isLoading: {},

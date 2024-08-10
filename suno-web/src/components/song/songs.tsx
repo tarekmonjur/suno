@@ -9,15 +9,20 @@ import {
   ProfileIcon,
   PlaySongIcon,
   OptionIcon,
+  Pause,
 } from '@/components/common';
 import Link from 'next/link';
-import { IUnsafeObject } from '@/shared/types';
+import { ISong } from '@/shared/types';
+import { getShortText } from '@/shared/utils/helpers.util';
 
 interface ISongsCardProps {
-  data?: IUnsafeObject;
+  data?: ISong;
   variant?: string;
   isEdit?: boolean;
   isOption?: boolean;
+  isLoading?: boolean;
+  isPlay?: boolean;
+  onPlay?: (song: ISong, play: boolean) => void;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -31,10 +36,13 @@ interface ISongProps extends ISongsCardProps {
 }
 
 const SongCard: React.FC<ISongsCardProps> = ({
-  data = {},
+  data = {} as ISong,
   variant,
   isEdit = false,
   isOption = false,
+  isLoading = false,
+  isPlay = false,
+  onPlay,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -50,6 +58,9 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isLoading={isLoading}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -67,6 +78,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -84,6 +97,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -102,6 +117,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
           />
         </div>
       );
@@ -120,6 +136,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -137,6 +155,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            isPlay={isPlay}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -154,6 +174,8 @@ const SongCard: React.FC<ISongsCardProps> = ({
           isEdit={isEdit}
           isOption={isOption}
           data={data}
+          isPlay={isPlay}
+          onPlay={onPlay}
         />
       );
   }
@@ -163,21 +185,29 @@ const Song = ({
   className = {},
   isEdit = false,
   isOption = false,
-  data = {},
+  data = {} as ISong,
+  isLoading = false,
+  isPlay = false,
+  onPlay,
 }: ISongProps) => {
-  console.log(data);
+  const handlePlayPause = () => {
+    onPlay && onPlay(data, !isPlay);
+  };
+
   return (
-    <div className="relative flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4">
+    <div
+      className={`relative ${isLoading && 'song-progress-bar'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
+    >
       <section className="flex gap-4 xs:flex-col sm:flex-col">
         <Link href="/song" className="relative max-h-40 max-w-40">
           <img
-            src="/img/song-lyrics.png"
-            alt="song"
+            src={data?.image_url ?? '/img/song-lyrics.png'}
+            alt={data?.title}
             className={`h-24 max-h-28 w-36 max-w-40 rounded object-cover xs:max-h-28 xs:max-w-36 sm:max-h-28 sm:max-w-40 ${className.image}`}
           />
           <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
             <ClockIcon />
-            <p>03:09</p>
+            <p>{data?.metadata?.duration ?? '00:00'}</p>
           </span>
         </Link>
         <div className="flex flex-col justify-center gap-1">
@@ -186,7 +216,7 @@ const Song = ({
               href="/song"
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
-              Whispers in the Wind
+              {data?.title ?? 'Whispers in the Wind'}
             </Link>
             <span className="flex md:flex-row md:gap-4">
               <button>
@@ -200,7 +230,9 @@ const Song = ({
           <p
             className={`text-md font-normal text-gray-300 ${className.subTitle}`}
           >
-            bossa nova, uk drill, electric piano, male singer, lofi song
+            {data?.metadata?.prompt
+              ? getShortText(data?.metadata?.prompt)
+              : 'bossa nova, uk drill, electric piano, male singer'}
           </p>
           <span className="flex">
             <Link
@@ -213,7 +245,7 @@ const Song = ({
                   color="white"
                 />
               </span>
-              VibeMaster Mike
+              {data?.author?.display_name ?? 'VibeMaster Mike'}
             </Link>
           </span>
         </div>
@@ -224,8 +256,8 @@ const Song = ({
             <EditIcon />
           </button>
         )}
-        <button>
-          <PlaySongIcon />
+        <button onClick={handlePlayPause}>
+          {!isPlay ? <PlaySongIcon /> : <Pause size={40} />}
         </button>
         {isOption && (
           <button className="right-0 top-0 p-2 text-white md:absolute">
