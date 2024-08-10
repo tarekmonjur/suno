@@ -1,14 +1,13 @@
 import {
   syncSunoDefaultAccounts,
   syncSunoAccounts,
-  getSunoAccounts,
-  addSunoAccount,
 } from '@/lib/suno/account';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { headers } from 'next/headers';
 import { AuthenticationError } from '@api/helpers';
 import { validateSunoAccountRequest } from '@/shared/validations/validation';
+import { addSunoAccount, getSunoAccounts } from '@/app/api/suno/suno.service';
 
 export async function GET(request: NextRequest) {
   try {

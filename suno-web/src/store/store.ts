@@ -9,7 +9,13 @@ import { persistReducer, persistStore } from 'redux-persist';
 import type { TypedUseSelectorHook } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import storage from './storage';
-import { AuthSlice, AuthReducer, SongSlice, ContextSlice } from './slices';
+import {
+  AuthSlice,
+  AuthReducer,
+  SongSlice,
+  ContextSlice,
+  PlaylistSlice,
+} from './slices';
 
 const rootPersistConfig = {
   key: 'root',
@@ -28,6 +34,7 @@ const rootReducer = combineReducers({
   [AuthSlice.name]: persistReducer(authPersistConfig, AuthReducer),
   [ContextSlice.name]: ContextSlice.reducer,
   [SongSlice.reducerPath]: SongSlice.reducer,
+  [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
@@ -37,6 +44,7 @@ export const store = configureStore({
   middleware: (getDefaultMiddleware: (options: any) => any) =>
     getDefaultMiddleware({ serializableCheck: false }).concat([
       SongSlice.middleware,
+      PlaylistSlice.middleware,
     ]),
   devTools: process.env.NODE_ENV === 'development' ? true : false,
 });
