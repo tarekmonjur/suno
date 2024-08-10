@@ -22,6 +22,7 @@ import {
   useAppDispatch,
 } from '@/store';
 import { useSelector } from 'react-redux';
+import Options from '../widgets/Options';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -31,6 +32,7 @@ interface ISongsCardProps {
   isLoading?: boolean;
   isPlay?: boolean;
   onPlay?: (song: ISong, play: boolean) => void;
+  handleAddToPlaylist?: (song: any) => void;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -41,15 +43,17 @@ interface ISongProps extends ISongsCardProps {
     author?: string;
     icon?: number | undefined;
   };
+  handleAddToPlaylist?: (song: any) => void;
 }
 
-const SongCard: React.FC<ISongsCardProps> = ({
+const SongCard: React.FC<ISongsCardProps | any> = ({
   data = {} as ISong,
   variant,
   isEdit = false,
   isOption = false,
   isLoading = false,
   onPlay,
+  handleAddToPlaylist,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -103,6 +107,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isOption={isOption}
             data={data}
             onPlay={onPlay}
+            handleAddToPlaylist={handleAddToPlaylist}
           />
         </div>
       );
@@ -188,11 +193,36 @@ const Song = ({
   data = {} as ISong,
   isLoading = false,
   onPlay,
+  handleAddToPlaylist,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = currentTrack?.id == data?.id && isPlay;
+  const [showOptions, setShowOptions] = React.useState(false);
+
+  // #region Handle Select Option
+  const handleClickOptions = (event: any, option: string) => {
+    event.preventDefault();
+
+    switch (option?.toUpperCase()) {
+      case 'ADD-TO-PLAYLIST':
+        handleAddToPlaylist && handleAddToPlaylist(data?.id);
+        break;
+
+      case 'DOWNLOAD':
+        alert(option);
+        break;
+
+      case 'MOVE-TO-TRASH':
+        alert(option);
+        break;
+
+      default:
+        break;
+    }
+    setShowOptions(false);
+  };
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
@@ -269,10 +299,22 @@ const Song = ({
           {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
         </button>
         {isOption && (
-          <button className="right-0 top-0 p-2 text-white md:absolute">
+          <button
+            className="right-0 top-0 p-2 text-white md:absolute"
+            onClick={() => setShowOptions(!showOptions)}
+          >
             <OptionIcon />
           </button>
         )}
+
+        {showOptions ? (
+          <Options
+            showOptions={showOptions}
+            setShowOptions={setShowOptions}
+            handleClickOptions={handleClickOptions}
+            options={['Add to Playlist', 'Download', 'Move to Trash']}
+          />
+        ) : null}
       </section>
     </div>
   );

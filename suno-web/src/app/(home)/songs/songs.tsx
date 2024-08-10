@@ -1,7 +1,12 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { MainContainerWrapper, ScrollWrapper } from '@/components/wrapper';
+import {
+  MainContainerWrapper,
+  ScrollWrapper,
+  ToastMessage,
+  ToastWarningMessage,
+} from '@/components/wrapper';
 import SearchWithSortby, {
   IFilters,
 } from '@/components/common/SearchWithSortby';
@@ -11,15 +16,22 @@ import {
   useAppDispatch,
   useFirebaseAuthUser,
   useGetUserSongsQuery,
+  useAddSongToPlaylistMutation,
 } from '@/store';
 import { ISong } from '@/shared/types';
 import { Loading } from '@/components/common';
+import { useSearchParams, useRouter } from 'next/navigation';
 
 const SongsPage = (): React.ReactElement => {
   useFirebaseAuthUser();
   const dispatch = useAppDispatch();
+  const router = useRouter();
   const [songs, setSongs] = useState<ISong[]>([]);
   const { data, isLoading } = useGetUserSongsQuery({});
+  const [addSongToPlaylist, playlistUpdated] = useAddSongToPlaylistMutation();
+  const searchParams = useSearchParams();
+  const selectedPlaylistId =
+    (searchParams.get('playlist_id') as string) ?? undefined;
 
   const handleFilter = (filter: IFilters) => {
     const songsData = data?.data ?? [];
@@ -46,6 +58,35 @@ const SongsPage = (): React.ReactElement => {
     dispatch(addTracks(results));
   };
 
+  // #region Add Song to Playlist
+  const handleAddToPlaylist = async (songId: string | undefined) => {
+    if (!selectedPlaylistId) {
+      ToastWarningMessage({
+        type: 'warning',
+        title: 'Add from Playlist',
+        message: 'Please select from playlist option to add song.',
+      });
+    }
+
+    if (selectedPlaylistId && songId) {
+      await addSongToPlaylist({ playlistId: selectedPlaylistId, songId });
+    }
+  };
+
+  // Redirect after song added to playlist..
+  useEffect(() => {
+    if (playlistUpdated?.isSuccess && selectedPlaylistId) {
+      router.push(`/playlist/${selectedPlaylistId}`);
+    }
+
+    if (playlistUpdated?.isLoading) {
+      ToastMessage({
+        title: 'Adding to playlist...',
+        message: 'Please wait while song is being added to playlist.',
+      });
+    }
+  }, [playlistUpdated]);
+
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
     dispatch(addTracks(data?.data ?? []));
@@ -65,6 +106,7 @@ const SongsPage = (): React.ReactElement => {
             isOption={true}
             variant="songs"
             data={song}
+            handleAddToPlaylist={handleAddToPlaylist}
           />
         ))}
       </ScrollWrapper>

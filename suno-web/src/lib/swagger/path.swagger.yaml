@@ -463,7 +463,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/playlist/add-song/{playlist_id}:
+  /api/playlist/{playlist_id}/add-song:
     post:
       description: Adds a song to the specified playlist by its ID.
       summary: Add a song to a playlist
