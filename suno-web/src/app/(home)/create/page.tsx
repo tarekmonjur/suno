@@ -2,12 +2,8 @@ import React from 'react';
 import CreateInput from '@/components/common/CreateInput';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import { CreateSideBar } from '@/components/common/sidebar';
-import {
-  MainWrapper,
-  MainContainerWrapper,
-  ScrollWrapper,
-} from '@/components/wrapper';
-import SongCard from '@/components/song/songs';
+import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
+import SongsPage from './songs';
 
 const CreatePage = (): React.ReactElement => {
   return (
@@ -23,13 +19,7 @@ const CreatePage = (): React.ReactElement => {
           <div className="xs:hidden sm:hidden md:flex">
             <CreateInput />
           </div>
-          <ScrollWrapper variant="create">
-            <SongCard variant="create" />
-            <SongCard variant="create" />
-            <SongCard variant="create" />
-            <SongCard variant="create" />
-            <SongCard variant="create" />
-          </ScrollWrapper>
+          <SongsPage />
         </MainContainerWrapper>
 
         <BottomMusicPlayer />

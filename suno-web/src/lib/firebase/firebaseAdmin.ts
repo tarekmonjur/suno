@@ -11,6 +11,7 @@ export class FirebaseAdmin {
     [ECollections.PROFILE]: ECollections.PROFILE,
     [ECollections.SUNO_ACCOUNT]: ECollections.SUNO_ACCOUNT,
     [ECollections.PLAYLIST]: ECollections.PLAYLIST,
+    [ECollections.SONGS]: ECollections.SONGS,
   } as ICollections;
 
   static init() {
@@ -30,6 +31,9 @@ export class FirebaseAdmin {
           credential: firebaseAdmin.credential.cert(
             serviceAccount as firebaseAdmin.ServiceAccount,
           ),
+        });
+        this.FbAdmin.firestore().settings({
+          ignoreUndefinedProperties: true,
         });
       } else {
         this.FbAdmin = firebaseAdmin as unknown as firebaseAdmin.app.App;

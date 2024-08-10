@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { CreateLyricsRequestSchema } from '@/shared/validations';
+import {
+  CreateLyricsRequestSchema,
+  CreateSongRequestSchema,
+} from '@/shared/validations';
 import { IDBQuery } from '@/shared/types';
 
 export enum TSunoAccountType {
@@ -27,8 +30,11 @@ export interface ISunoAccount {
 
 export type TCreateLyrics = z.infer<typeof CreateLyricsRequestSchema>;
 
+export type TCreateSong = z.infer<typeof CreateSongRequestSchema>;
+
 export enum EActionType {
   LYRICS = 'lyrics',
+  SONG_CREATE = 'song_create',
   SONG = 'song',
   OTHER = 'other',
 }

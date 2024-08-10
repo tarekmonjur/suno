@@ -15,4 +15,5 @@ export interface IUserProfile {
   createdAt?: string | number;
   subscription?: ISubscription;
   sunoAccountID?: string;
+  lastSunoAccountID?: string;
 }

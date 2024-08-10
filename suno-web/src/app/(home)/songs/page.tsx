@@ -1,33 +1,15 @@
-import {
-  MainWrapper,
-  MainContainerWrapper,
-  ScrollWrapper,
-} from '@/components/wrapper';
-import SearchWithSortby from '@/components/common/SearchWithSortby';
+import { MainWrapper } from '@/components/wrapper';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import SongCard from '@/components/song';
+import SongsPage from './songs';
+import { MusicPlayer } from '@/components/player';
 
 const Songs = () => {
   return (
     <>
       <MainWrapper>
         <LibrarySideBar />
-
-        <MainContainerWrapper>
-          <SearchWithSortby variant={'public-like'} />
-
-          <ScrollWrapper variant="songs">
-            <SongCard variant="songs" isEdit isOption />
-            <SongCard variant="songs" isEdit isOption />
-            <SongCard variant="songs" isEdit isOption />
-            <SongCard variant="songs" isEdit isOption />
-            <SongCard variant="songs" isEdit isOption />
-            <SongCard variant="songs" isEdit isOption />
-          </ScrollWrapper>
-        </MainContainerWrapper>
-
-        <BottomMusicPlayer />
+        <SongsPage />
+        <MusicPlayer />
       </MainWrapper>
     </>
   );

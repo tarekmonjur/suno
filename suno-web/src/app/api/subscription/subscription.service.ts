@@ -1,6 +1,8 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
+import { SUBSCRIPTION_CREDIT_BASE } from '@/shared/const';
 import {
   ESubscriptionStatus,
+  ISubscription,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
@@ -49,7 +51,10 @@ export async function getSubscription(uid: string) {
   }
 }
 
-export async function updateSubscriptionAndUses(profileInfo: IUserProfile) {
+export async function updateSubscription(
+  profileInfo: IUserProfile,
+  usage?: { job?: boolean; song?: number },
+) {
   if (!profileInfo?.uid) {
     throw Error('User id is require.');
   }
@@ -58,21 +63,55 @@ export async function updateSubscriptionAndUses(profileInfo: IUserProfile) {
     const firebase = FirebaseAdmin.init();
     const firestore = firebase.getFireStore();
 
-    const user = await firestore
-      .collection('profiles')
-      .doc(profileInfo?.uid)
-      .get();
+    if (
+      !profileInfo?.subscription ||
+      !Object.keys(profileInfo?.subscription).length
+    ) {
+      profileInfo = (
+        await firestore
+          .collection(firebase.collections.profiles)
+          .doc(profileInfo?.uid)
+          .get()
+      ).data() as IUserProfile;
+    }
 
-    console.log(user);
+    const subscription = (profileInfo?.subscription ?? {}) as ISubscription;
+
+    if (usage?.job === true) {
+      subscription.jobsUsage = (subscription?.jobsUsage ?? 0) + 1;
+      subscription.jobsRemain =
+        subscription?.jobsRemain && subscription?.jobsRemain > 0
+          ? subscription?.jobsRemain - 1
+          : 0;
+    }
+    if (usage?.job === false) {
+      subscription.jobsRemain = (subscription?.jobsRemain ?? 0) + 1;
+    }
+
+    if (usage?.song && usage?.song > 0) {
+      subscription.creditsUsage =
+        (subscription.creditsUsage ?? 0) +
+        SUBSCRIPTION_CREDIT_BASE * usage?.song;
+      subscription.creditsRemain =
+        subscription.creditsRemain && subscription.creditsRemain > 0
+          ? subscription.creditsRemain - SUBSCRIPTION_CREDIT_BASE * usage?.song
+          : 0;
+
+      subscription.songsUsage = (subscription.songsUsage ?? 0) + usage?.song;
+      subscription.songsRemain =
+        subscription.songsRemain && subscription.songsRemain > 0
+          ? subscription.songsRemain - usage?.song
+          : 0;
+    }
 
     if (Object.keys(profileInfo).length) {
       const result = await firestore
-        .collection('profiles')
+        .collection(firebase.collections.profiles)
         .doc(profileInfo?.uid)
         .set(profileInfo, { merge: true });
-      console.log(result);
       return result;
     }
+    return profileInfo;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile update error:', message);

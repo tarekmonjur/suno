@@ -15,12 +15,13 @@ import {
   SongSlice,
   ContextSlice,
   PlaylistSlice,
+  TrackSlice,
 } from './slices';
 
 const rootPersistConfig = {
   key: 'root',
   storage,
-  blacklist: [AuthSlice.name, ContextSlice.name],
+  blacklist: [AuthSlice.name, ContextSlice.name, TrackSlice.name],
   whiteList: [],
 };
 
@@ -35,6 +36,7 @@ const rootReducer = combineReducers({
   [ContextSlice.name]: ContextSlice.reducer,
   [SongSlice.reducerPath]: SongSlice.reducer,
   [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
+  [TrackSlice.name]: TrackSlice.reducer,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
