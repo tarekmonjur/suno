@@ -1,2 +1,3 @@
 export * from './apiResponse.util';
+export * from './date.util';
 export * from './helpers.util';

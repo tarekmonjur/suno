@@ -2,7 +2,7 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse } from '@/shared/types';
+import { IApiResponse, IPlaylist, IUnsafeObject } from '@/shared/types';
 import { toast } from 'react-toastify';
 
 export const PlaylistSlice = createApi({
@@ -13,52 +13,142 @@ export const PlaylistSlice = createApi({
   tagTypes: ['Playlist'],
   endpoints(build) {
     return {
-      createPlaylist: build.mutation({
-        query: (payload) => {
+      // #region Create Playlist Mutation
+      createPlaylist: build.mutation<IApiResponse, void>({
+        query: () => {
           return {
-            url: `/playlists`,
-            method: 'post',
+            url: '/playlist',
+            method: 'POST',
             headers: {
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
-            data: payload,
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
-          toast.success(response?.message as string);
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            toast.success(response?.message as string);
+          }
           return response;
         },
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
-          toast.error(response?.message as string);
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
           return response;
+        },
+        invalidatesTags: ['Playlist'],
+      }),
+      // #region Get Playlists Query
+      getPlaylists: build.query<IPlaylist[], void>({
+        query: () => {
+          return {
+            url: '/playlist/me',
+            method: 'GET',
+            extraConfig: {
+              responseType: 'json',
+            },
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          const responseData = response?.data as IPlaylist[];
+          return responseData;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Playlist'],
+      }),
+      // #region Details Playlist Mutation
+      getPlaylistDetails: build.mutation({
+        query: (payload) => {
+          return {
+            url: `/playlist/${payload}`,
+            method: 'GET',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
+          return response?.data;
         },
       }),
-
-      getPlaylists: build.mutation({
+      // #region Update Playlist Mutation
+      updatePlaylist: build.mutation({
         query: (payload) => {
           return {
-            url: `/playlists`,
-            method: 'get',
+            url: `/playlist?playlist_id=${payload?.playlistId}`,
+            method: 'PUT',
             headers: {
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
-            data: payload,
+            data: payload?.data,
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
-          toast.success(response?.message as string);
-          return response;
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            toast.success(response?.message as string);
+          }
+          return response?.data;
         },
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
-          toast.error(response?.message as string);
-          return response;
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Playlist'],
+      }),
+      // #region Update Playlist Mutation
+      addSongToPlaylist: build.mutation({
+        query: (payload) => {
+          return {
+            url: `/playlist/add-song/${payload?.playlistId}`,
+            method: 'POST',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: { songId: payload?.songId },
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            toast.success(response?.message as string);
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
+          return response?.data;
         },
       }),
     };
   },
 });
 
-export const { useCreatePlaylistMutation, useGetPlaylistsMutation } =
-  PlaylistSlice;
+export const {
+  useCreatePlaylistMutation,
+  useGetPlaylistsQuery,
+  useGetPlaylistDetailsMutation,
+  useUpdatePlaylistMutation,
+  useAddSongToPlaylistMutation,
+} = PlaylistSlice;

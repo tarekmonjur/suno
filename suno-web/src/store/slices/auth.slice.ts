@@ -18,6 +18,19 @@ import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
+export function prepareAuthResponse(userRecord: IUnsafeObject<any>): IAuthUser {
+  return {
+    uid: userRecord?.uid,
+    displayName: userRecord?.name ?? userRecord?.displayName,
+    email: userRecord?.email,
+    photoUrl: userRecord?.picture ?? userRecord?.photoURL,
+    emailVerified: userRecord?.email_verified ?? userRecord?.emailVerified,
+    tokenExpireAt:
+      userRecord?.exp ?? userRecord?.stsTokenManager?.expirationTime,
+    accessToken: userRecord?.customToken ?? userRecord?.accessToken,
+  };
+}
+
 const AuthSliceName = 'authSlice';
 
 const initialState: IAuthSliceState = {
@@ -34,8 +47,18 @@ export const AuthSlice = createSlice({
       console.log(action);
       state.user = null;
     },
-    reloadAuth(state, action) {
-      state.isLoading = action.payload ?? true;
+    refreshAuth(state, action) {
+      FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+        if (authUser?.uid) {
+          const newToken = await authUser.getIdTokenResult();
+          setAuthTokenToCookie(newToken.token);
+          state.user = {
+            ...(state.user ?? {}),
+            accessToken: newToken.token,
+          } as IAuthUser;
+          state.isLoading = action.payload ?? true;
+        }
+      });
     },
     reset(state, action) {
       if (action?.payload?.result) {
@@ -148,19 +171,6 @@ export const AuthSlice = createSlice({
     });
   },
 });
-
-export function prepareAuthResponse(userRecord: IUnsafeObject<any>): IAuthUser {
-  return {
-    uid: userRecord?.uid,
-    displayName: userRecord?.name ?? userRecord?.displayName,
-    email: userRecord?.email,
-    photoUrl: userRecord?.picture ?? userRecord?.photoURL,
-    emailVerified: userRecord?.email_verified ?? userRecord?.emailVerified,
-    tokenExpireAt:
-      userRecord?.exp ?? userRecord?.stsTokenManager?.expirationTime,
-    accessToken: userRecord?.customToken ?? userRecord?.accessToken,
-  };
-}
 
 const authState = (state: TAppState) => state.authSlice;
 export const authLoadingSelector = createSelector(

@@ -9,10 +9,19 @@ import {
   ProfileIcon,
   PlaySongIcon,
   OptionIcon,
+  Pause,
 } from '@/components/common';
 import Link from 'next/link';
 import { ISong } from '@/shared/types';
 import { getShortText } from '@/shared/utils/helpers.util';
+import {
+  addCurrentTrack,
+  currentTrackSelector,
+  isPlaySelector,
+  playTrack,
+  useAppDispatch,
+} from '@/store';
+import { useSelector } from 'react-redux';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -20,6 +29,8 @@ interface ISongsCardProps {
   isEdit?: boolean;
   isOption?: boolean;
   isLoading?: boolean;
+  isPlay?: boolean;
+  onPlay?: (song: ISong, play: boolean) => void;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -33,11 +44,12 @@ interface ISongProps extends ISongsCardProps {
 }
 
 const SongCard: React.FC<ISongsCardProps> = ({
-  data = {},
+  data = {} as ISong,
   variant,
   isEdit = false,
   isOption = false,
   isLoading = false,
+  onPlay,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -54,6 +66,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isOption={isOption}
             data={data}
             isLoading={isLoading}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -71,6 +84,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -88,6 +102,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -124,6 +139,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -141,6 +157,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            onPlay={onPlay}
           />
         </div>
       );
@@ -158,6 +175,7 @@ const SongCard: React.FC<ISongsCardProps> = ({
           isEdit={isEdit}
           isOption={isOption}
           data={data}
+          onPlay={onPlay}
         />
       );
   }
@@ -169,12 +187,27 @@ const Song = ({
   isOption = false,
   data = {} as ISong,
   isLoading = false,
+  onPlay,
 }: ISongProps) => {
+  const dispatch = useAppDispatch();
+  const currentTrack = useSelector(currentTrackSelector);
+  const isPlay = useSelector(isPlaySelector);
+  const isPlaying = currentTrack?.id == data?.id && isPlay;
+
+  const handlePlayPause = () => {
+    dispatch(playTrack(!isPlay));
+    onPlay && onPlay(data, !isPlay);
+
+    if (currentTrack?.id !== data?.id) {
+      dispatch(addCurrentTrack(data));
+    }
+  };
+
   return (
     <div
-      className={`relative ${isLoading && 'song-progress-bar'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
+      className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
     >
-      <section className="flex gap-4 xs:flex-col sm:flex-col">
+      <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
         <Link href="/song" className="relative max-h-40 max-w-40">
           <img
             src={data?.image_url ?? '/img/song-lyrics.png'}
@@ -226,14 +259,14 @@ const Song = ({
           </span>
         </div>
       </section>
-      <section className="flex items-center justify-between gap-4 pr-4 xs:absolute xs:right-0 xs:top-[10%] sm:absolute sm:right-0 sm:top-[10%] md:relative md:pr-0 lg:pr-4">
+      <section className="z-20 flex items-center justify-between gap-4 pr-4 xs:absolute xs:right-0 xs:top-[10%] sm:absolute sm:right-0 sm:top-[10%] md:relative md:pr-0 lg:pr-4">
         {isEdit && (
           <button className="text-white">
             <EditIcon />
           </button>
         )}
-        <button>
-          <PlaySongIcon />
+        <button onClick={handlePlayPause}>
+          {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
         </button>
         {isOption && (
           <button className="right-0 top-0 p-2 text-white md:absolute">

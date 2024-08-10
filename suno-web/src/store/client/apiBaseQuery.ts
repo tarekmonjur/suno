@@ -1,3 +1,5 @@
+'use client';
+
 import { ThunkDispatch } from '@reduxjs/toolkit';
 import { BaseQueryFn } from '@reduxjs/toolkit/query/react';
 import { AxiosRequestConfig } from 'axios';
@@ -54,7 +56,9 @@ export const axiosBaseQuery =
       const error = errors as IApiResponse;
       // console.log('axiosBaseQuery', error);
       if (error?.statusCode === 401) {
-        api.dispatch(authAction.reloadAuth(true));
+        console.log('auth.......');
+        error.message = 'Something was wrong.Try again.';
+        api.dispatch(authAction.refreshAuth(true));
       }
       return {
         error,

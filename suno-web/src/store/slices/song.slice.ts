@@ -2,7 +2,7 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, IUnsafeObject } from '@/shared/types';
+import { IApiResponse, ISong, IUnsafeObject } from '@/shared/types';
 import {
   ToastMessage,
   ToastSuccessMessage,
@@ -38,7 +38,7 @@ export const SongSlice = createApi({
             data: payload,
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+        transformResponse: async (response: IApiResponse<any>, _meta, _arg) => {
           ToastSuccessMessage({
             title: response?.message,
           });
@@ -69,7 +69,7 @@ export const SongSlice = createApi({
             },
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+        transformResponse: async (response: IApiResponse<any>, _meta, _arg) => {
           ToastSuccessMessage({
             title: response?.message,
           });
@@ -111,7 +111,7 @@ export const SongSlice = createApi({
             data: payload,
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+        transformResponse: async (response: IApiResponse<any>, _meta, _arg) => {
           ToastSuccessMessage({
             title: response?.message,
           });
@@ -148,7 +148,11 @@ export const SongSlice = createApi({
             params: { song_ids, sync: true },
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+        transformResponse: async (
+          response: IApiResponse<ISong[]>,
+          _meta,
+          _arg,
+        ) => {
           toast.update(SongToastID, {
             type: 'success',
             render: 'Song Generated Done',
@@ -184,7 +188,11 @@ export const SongSlice = createApi({
             params: query,
           };
         },
-        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+        transformResponse: async (
+          response: IApiResponse<ISong[]>,
+          _meta,
+          _arg,
+        ) => {
           return response;
         },
         transformErrorResponse: (
