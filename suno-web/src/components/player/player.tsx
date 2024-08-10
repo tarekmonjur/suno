@@ -24,20 +24,42 @@ import {
 } from '@/store';
 import { Loading } from '@/components/common';
 
+const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
+  const formatTime = (time: number) => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+  };
+
+  return (
+    <>
+      <span className="min-w-[35px] text-white">{formatTime(currentTime)}</span>
+      <input
+        className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
+        type="range"
+        min="0"
+        max={duration}
+        step="0.1"
+        value={currentTime}
+        onChange={handleSeek}
+      />
+      <span className="text-white">{formatTime(duration)}</span>
+    </>
+  );
+};
+
 export const MusicPlayer: React.FC = () => {
   const dispatch = useAppDispatch();
   const trackSlice = useSelector(trackSelector);
   const isPlay = useSelector(isPlaySelector);
 
+  const audioRef = useRef<HTMLAudioElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isReady, setIsReady] = React.useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
-
-  const [volume, setVolume] = useState(0.5); // Initial volume
-  const [isRepeating, setIsRepeating] = useState(false); // Repeat state
-  const audioRef = useRef<HTMLAudioElement>(null); // Reference to the <audio> element
-  const progressBarRef = useRef<HTMLDivElement>(null); // Reference to the progress bar element
+  const [volume, setVolume] = useState(0.5);
+  const [isRepeating, setIsRepeating] = useState(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isShared, setIsShared] = useState<boolean>(false);
@@ -61,8 +83,8 @@ export const MusicPlayer: React.FC = () => {
   const handleCanPlay = () => {
     if (trackSlice?.isPlay) {
       audioRef?.current?.play();
-      setIsReady(true);
     }
+    setIsReady(true);
   };
 
   const togglePlay = () => {
@@ -92,14 +114,6 @@ export const MusicPlayer: React.FC = () => {
     }
   };
 
-  const toggleLike = () => {
-    setIsLiked(!isLiked);
-  };
-
-  const toggleShare = () => {
-    setIsShared(!isShared);
-  };
-
   const handleSeek = (e: ChangeEvent<HTMLInputElement>) => {
     const newTime = parseFloat(e.target.value);
     if (audioRef.current) {
@@ -116,12 +130,6 @@ export const MusicPlayer: React.FC = () => {
     if (audioRef.current) {
       setCurrentTime(audioRef.current.currentTime);
       setDuration(audioRef.current.duration);
-      // Update progress bar
-      if (progressBarRef.current) {
-        const progress =
-          (audioRef.current.currentTime / audioRef.current.duration) * 100;
-        progressBarRef.current.style.width = `${progress}%`;
-      }
     }
   };
 
@@ -133,15 +141,17 @@ export const MusicPlayer: React.FC = () => {
     }
   };
 
-  const formatTime = (time: number) => {
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-  };
-
   const handleVolumeChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newVolume = parseFloat(event.target.value);
     setVolume(newVolume);
+  };
+
+  const toggleLike = () => {
+    setIsLiked(!isLiked);
+  };
+
+  const toggleShare = () => {
+    setIsShared(!isShared);
   };
 
   if (!trackSlice?.currentTrack) {
@@ -160,11 +170,11 @@ export const MusicPlayer: React.FC = () => {
             />
             <div className="ml-4 flex flex-col items-start text-white">
               <span className="sm:text-md md:text-md text-xl xs:text-sm">
-                Magenta Riddim
+                {trackSlice?.currentTrack?.title}
               </span>
               <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
                 <MusicSmallICon />
-                <span> DJ Snake</span>
+                <span>{trackSlice?.currentTrack?.author?.display_name}</span>
               </span>
             </div>
           </div>
@@ -176,7 +186,10 @@ export const MusicPlayer: React.FC = () => {
             <button onClick={togglePlay}>
               {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
             </button>
-            <button onClick={handleNext}>
+            <button
+              onClick={handleNext}
+              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+            >
               <Next />
             </button>
           </div>
@@ -214,20 +227,16 @@ export const MusicPlayer: React.FC = () => {
               onCanPlay={handleCanPlay}
               onDurationChange={handleDurationUpdate}
               onLoadedMetadata={handleDurationUpdate}
+              onTimeUpdate={handleDurationUpdate}
               onPlaying={() => dispatch(playTrack(true))}
               onPause={() => dispatch(playTrack(false))}
+              loop={isRepeating}
             />
-            <span className="text-white">{formatTime(currentTime)}</span>
-            <input
-              className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
-              type="range"
-              min="0"
-              max="1"
-              step="0.01"
-              value={currentTime}
-              onChange={handleSeek}
+            <ProgressBar
+              duration={duration}
+              currentTime={currentTime}
+              handleSeek={handleSeek}
             />
-            <span className="text-white">{formatTime(duration)}</span>
           </div>
           <button onClick={toggleRepeat}>
             <RepeatIcon isRepeating={isRepeating} />

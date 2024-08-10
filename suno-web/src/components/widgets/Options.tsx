@@ -5,7 +5,7 @@ interface IOptionsProps {
   showOptions: boolean;
   setShowOptions: React.Dispatch<React.SetStateAction<boolean>>;
   handleClickOptions: (event: any, option: string) => void;
-  options: string[]; // Add options array as a prop
+  options: string[];
 }
 
 const Options: React.FC<IOptionsProps> = ({
@@ -29,6 +29,11 @@ const Options: React.FC<IOptionsProps> = ({
     };
   }, [showOptions]);
 
+  // Utility function to convert strings like 'Move to Trash' to 'move-to-trash'
+  const formatOption = (option: string) => {
+    return option.toLowerCase().replace(/\s+/g, '-');
+  };
+
   // Handle Click Outside
   const handleClickOutside = (event: MouseEvent) => {
     if (
@@ -49,7 +54,7 @@ const Options: React.FC<IOptionsProps> = ({
           <li
             key={index}
             className="cursor-pointer p-2 hover:bg-gray-100"
-            onClick={(event) => handleClickOptions(event, option)}
+            onClick={(event) => handleClickOptions(event, formatOption(option))}
           >
             {option}
           </li>
