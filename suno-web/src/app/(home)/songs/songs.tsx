@@ -7,33 +7,25 @@ import SearchWithSortby, {
 } from '@/components/common/SearchWithSortby';
 import SongCard from '@/components/song/songs';
 import {
-  addCurrentTrack,
   addTracks,
-  currentTrackSelector,
-  isPlaySelector,
-  playTrack,
   useAppDispatch,
+  useFirebaseAuthUser,
   useGetUserSongsQuery,
 } from '@/store';
 import { ISong } from '@/shared/types';
 import { Loading } from '@/components/common';
-import { useSelector } from 'react-redux';
 
 const SongsPage = (): React.ReactElement => {
+  useFirebaseAuthUser();
   const dispatch = useAppDispatch();
   const [songs, setSongs] = useState<ISong[]>([]);
   const { data, isLoading } = useGetUserSongsQuery({});
 
-  const currentTrack = useSelector(currentTrackSelector);
-  const isPlay = useSelector(isPlaySelector);
-
   const handleFilter = (filter: IFilters) => {
-    console.log(filter);
     const songsData = data?.data ?? [];
     const results = [];
 
     for (const song of songsData) {
-      console.log(song);
       if (filter?.is_like && song?.like_count <= 0) {
         continue;
       }
@@ -54,33 +46,25 @@ const SongsPage = (): React.ReactElement => {
     dispatch(addTracks(results));
   };
 
-  const handleCurrentTrack = (song: ISong, play: boolean) => {
-    if (currentTrack?.id !== song?.id) {
-      dispatch(addCurrentTrack(song));
-    }
-    dispatch(playTrack(play));
-  };
-
+  const [isClient, setIsClient] = useState(false);
   useEffect(() => {
     dispatch(addTracks(data?.data ?? []));
     setSongs(data?.data ?? []);
+    setIsClient(true);
   }, [data]);
-
-  console.log(songs);
 
   return (
     <MainContainerWrapper>
       <SearchWithSortby variant={'public-like'} onFilter={handleFilter} />
       <ScrollWrapper variant="songs">
-        {isLoading && <Loading />}
+        {isClient && isLoading && <Loading />}
         {(songs ?? []).map((song: ISong) => (
           <SongCard
             key={song?.id}
+            isEdit={true}
+            isOption={true}
             variant="songs"
             data={song}
-            isLoading={true}
-            isPlay={currentTrack?.id == song?.id ? isPlay : false}
-            onPlay={handleCurrentTrack}
           />
         ))}
       </ScrollWrapper>

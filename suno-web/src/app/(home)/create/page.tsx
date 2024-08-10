@@ -1,9 +1,9 @@
 import React from 'react';
 import CreateInput from '@/components/common/CreateInput';
-import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import { CreateSideBar } from '@/components/common/sidebar';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongsPage from './songs';
+import { MusicPlayer } from '@/components/player';
 
 const CreatePage = (): React.ReactElement => {
   return (
@@ -22,7 +22,7 @@ const CreatePage = (): React.ReactElement => {
           <SongsPage />
         </MainContainerWrapper>
 
-        <BottomMusicPlayer />
+        <MusicPlayer />
       </MainWrapper>
     </>
   );
