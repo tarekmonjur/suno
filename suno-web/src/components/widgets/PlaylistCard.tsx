@@ -105,35 +105,12 @@ const PlaylistCard = ({
                 <OptionsIcon />
               </button>
               {showOptions && (
-                <div
-                  ref={optionsRef}
-                  className="border-lightgray absolute right-[5px] top-[10px] z-10 w-[200px] rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)]"
-                >
-                  <ul className="p-2">
-                    <li
-                      className="cursor-pointer p-2 hover:bg-gray-100"
-                      onClick={(event) => handleClickOptions(event, 'edit')}
-                    >
-                      Edit Playlist
-                    </li>
-                    <li
-                      className="cursor-pointer p-2 hover:bg-gray-100"
-                      onClick={(event) =>
-                        handleClickOptions(event, 'add-songs')
-                      }
-                    >
-                      Add Songs
-                    </li>
-                    <li
-                      className="cursor-pointer p-2 hover:bg-gray-100"
-                      onClick={(event) =>
-                        handleClickOptions(event, 'move-to-trash')
-                      }
-                    >
-                      Move to Trash
-                    </li>
-                  </ul>
-                </div>
+                <Options
+                  showOptions={showOptions}
+                  setShowOptions={setShowOptions}
+                  handleClickOptions={handleClickOptions}
+                  options={['Edit', 'Add Songs', 'Move to Trash']}
+                />
               )}
             </div>
             <div className="mx-auto max-w-sm">

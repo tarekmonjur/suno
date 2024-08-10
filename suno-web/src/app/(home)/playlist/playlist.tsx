@@ -114,8 +114,13 @@ const Playlist: React.FC = () => {
                 onClick={handleCreatePlaylist}
                 isLoading={playlistResults?.isLoading}
               />
+
+              {playlistResults?.isLoading ? (
+                <SkeletonLoading variant="single-card" />
+              ) : null}
+
               {isClient &&
-                playlist.map((item: any, index: number | string) => (
+                playlist?.map((item: any, index: number | string) => (
                   <PlaylistCard
                     key={index}
                     item={item}

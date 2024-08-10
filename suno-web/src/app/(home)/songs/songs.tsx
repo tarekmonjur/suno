@@ -65,8 +65,6 @@ const SongsPage = (): React.ReactElement => {
             isOption={true}
             variant="songs"
             data={song}
-            isEdit={true}
-            isOption={true}
           />
         ))}
       </ScrollWrapper>
