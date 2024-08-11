@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
 import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
@@ -9,6 +9,7 @@ import { useGetPlaylistDetailsMutation } from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
 import EmptyPlace from '@/components/widgets/EmptyPlace';
 import { IPlaylist } from '@/shared/types';
+import { useUpdatePlaylistMutation } from '@/store';
 
 interface IPlaylistDetailsProps {
   params: {
@@ -21,6 +22,23 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
   const [getPlaylistDetails, playlistDetailsResult] =
     useGetPlaylistDetailsMutation();
   const playlistDetails = playlistDetailsResult?.data as IPlaylist;
+  const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
+  const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
+
+  console.log('RESULT == ', updatePlaylistResult);
+
+  // #region Fetch Data to State..
+  useEffect(() => {
+    if (playlistDetails) {
+      setPlaylistDetailsData({
+        ...playlistDetails,
+        name: playlistDetails?.name,
+        description: playlistDetails?.description as string,
+        image_url: playlistDetails?.image_url as string,
+        is_public: playlistDetails?.is_public,
+      });
+    }
+  }, [playlistDetails]);
 
   // Fetch Playlist Details
   // #region Fetch Playlist
@@ -30,12 +48,32 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     }
   }, [playlistId, getPlaylistDetails]);
 
+  // #region Submit Update FormData..
+  const updateSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData();
+    formData.append('name', playlistDetailsData?.name);
+    formData.append('description', playlistDetailsData?.description);
+    formData.append('file', playlistDetailsData?.image_url);
+    formData.append('is_public', playlistDetailsData?.is_public);
+
+    updatePlaylist({
+      playlistId,
+      data: formData,
+    });
+  };
+
   return (
     <MainWrapper>
       <LibrarySideBar />
       {!playlistDetailsResult?.isLoading ? (
         <MainContainerWrapper withBanner>
-          <DetailsBanner details={playlistDetails} />
+          <DetailsBanner
+            data={playlistDetailsData}
+            setData={setPlaylistDetailsData}
+            handleSubmit={updateSubmit}
+          />
           {playlistDetails?.songs && playlistDetails?.songs.length ? (
             <div
               className="xl:scroll-vertical xs:overflow-y-hidden xl:overflow-y-auto"

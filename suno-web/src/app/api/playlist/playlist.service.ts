@@ -1,9 +1,10 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUnsafeObject, IPlaylist, IPlaylistUpdate } from '@/shared/types';
+import { IUnsafeObject, IPlaylist } from '@/shared/types';
 import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
 const DB = firebaseAdminInit.getFireStore();
 import admin from 'firebase-admin';
+import { v7 as uuidv7 } from 'uuid';
 
 /**
  * CREATE PLAYLIST
@@ -14,7 +15,13 @@ import admin from 'firebase-admin';
 export async function createPlaylist(playlistInfo: IPlaylist) {
   try {
     const collection = DB.collection('playlists');
-    const result = await collection.add(playlistInfo);
+    const uid = uuidv7();
+    const playlistData = {
+      ...playlistInfo,
+      uid: uid,
+    };
+    const result = await collection.doc(uid).set(playlistData);
+
     return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -62,13 +69,36 @@ export async function getPlaylists(userId: string) {
  */
 export async function updatePlaylist(
   playlistId: string,
-  playlistInfo: IPlaylistUpdate,
+  playlistInfo: IUnsafeObject,
 ) {
   try {
     const collection = DB.collection('playlists');
+
+    // Checking for image buffer here or not..
+    if (playlistInfo?.image) {
+      const storage = firebaseAdminInit.getStorage();
+      const bucket = storage.bucket();
+      const fileName = `${playlistId}-${Date.now()}`;
+      const fileUpload = bucket.file(`playlist-images/${fileName}`);
+
+      // Ensure image is a Buffer
+      const imageBuffer = playlistInfo.image as Buffer;
+      // Upload the file
+      await fileUpload.save(imageBuffer, {
+        contentType: 'image/jpeg',
+      });
+
+      await fileUpload.makePublic();
+      const imagePubilicUrl = `https://storage.googleapis.com/${bucket.name}/${fileUpload.name}`;
+
+      playlistInfo.image_url = imagePubilicUrl;
+      delete playlistInfo.image;
+    }
+
     const playlistUpdate = await collection
       .doc(playlistId)
-      .update(playlistInfo as IUnsafeObject);
+      .update(playlistInfo);
+
     return playlistUpdate;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -87,6 +117,13 @@ export async function getPlaylistDetails(playlistId: string) {
     const playlistCollection = DB.collection('playlists');
     const result = await playlistCollection.doc(playlistId).get();
     const playlist = result.data();
+
+    if (playlist?.user_id) {
+      const userCollection = DB.collection('profiles');
+      const userResult = await userCollection.doc(playlist?.user_id).get();
+      const user = userResult.data();
+      playlist.author_name = user?.displayName;
+    }
 
     // ISO Date to Local and formated desired way..
     if (playlist?.createdAt) {
@@ -114,7 +151,7 @@ export async function getPlaylistDetails(playlistId: string) {
 
 /**
  * GET SONG DETAILS BY IDS
- // #region Get Songs By Ids
+ // #region Songs Details to Playlist
  * @param songIds 
  * @returns 
  */
