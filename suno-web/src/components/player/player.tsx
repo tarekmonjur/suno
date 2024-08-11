@@ -38,12 +38,12 @@ const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
         className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
         type="range"
         min="0"
-        max={duration}
+        max={duration ?? 1}
         step="0.1"
         value={currentTime}
         onChange={handleSeek}
       />
-      <span className="text-white">{formatTime(duration)}</span>
+      <span className="text-white">{formatTime(duration ?? 0)}</span>
     </>
   );
 };
@@ -111,6 +111,10 @@ export const MusicPlayer: React.FC = () => {
       const index = currentIndex + 1;
       setCurrentIndex(index);
       dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+    }
+    if (currentIndex >= trackSlice?.tracks.length - 1) {
+      setCurrentIndex(0);
+      dispatch(addCurrentTrack(trackSlice?.tracks[0]));
     }
   };
 
@@ -231,6 +235,7 @@ export const MusicPlayer: React.FC = () => {
               onPlaying={() => dispatch(playTrack(true))}
               onPause={() => dispatch(playTrack(false))}
               loop={isRepeating}
+              onEnded={handleNext}
             />
             <ProgressBar
               duration={duration}

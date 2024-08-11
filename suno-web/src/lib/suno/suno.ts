@@ -22,6 +22,7 @@ export class SunoSDK {
    */
   static async authenticate(
     token: string,
+    sid?: string,
     timestamp?: string,
     proxy?: string | undici.ProxyAgent,
   ) {
@@ -92,10 +93,7 @@ export class SunoSDK {
     const session = suno.session;
     // Ensure that we found an active (not expired) session
     if (!session) {
-      throw new Errors.SessionError(
-        'Auth: No active sessions found',
-        clerkAuthResponse,
-      );
+      throw new Errors.SessionError('Auth: No active sessions found', { sid });
     }
 
     return suno;
@@ -361,6 +359,7 @@ export class SunoSDK {
   }
 
   /**
+   // region Feed Songs 
    * Get generated song library feed
    */
   async getFeed(...ids: string[]) {
@@ -402,6 +401,54 @@ export class SunoSDK {
     const result: Suno.TGenerateResponse =
       (await res.json()) as Suno.TGenerateResponse;
     return result;
+  }
+
+  /**
+   // region Search Songs 
+   * Get songs by search
+   */
+  async getSearch(search: string) {
+    const searchName = 'public_song' + search;
+    const payload = {
+      search_queries: [
+        {
+          from_index: 0,
+          name: searchName,
+          rank_by: 'most_relevant',
+          search_type: 'public_song',
+          term: search ?? '',
+        },
+      ],
+    };
+    const res = await this.fetch(`https://studio-api.suno.ai/api/search/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: JSON.stringify(payload),
+      method: 'POST',
+    });
+
+    // Handle unknown non-ok statuses
+    if (!res.ok) throw new Errors.FeedError('Failed to fetch feed', res);
+
+    // Get result
+    const result: Suno.TSearchResponse =
+      (await res.json()) as Suno.TSearchResponse;
+    return result?.result?.[searchName] as Suno.TSearchResult;
   }
 
   public async getCredits(): Promise<Suno.ICreditResponse> {

@@ -43,12 +43,12 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
             >
               <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
                 {playlistDetails?.songs?.map((song, index) => (
-                  <SongCard 
-                    key={index} 
-                    variant="playlist" 
+                  <SongCard
+                    key={index}
+                    variant="playlist"
                     data={song}
-                    isEdit 
-                    isOption 
+                    isEdit
+                    isOption
                   />
                 ))}
               </div>

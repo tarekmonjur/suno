@@ -44,4 +44,5 @@ export interface ISongsQuery extends IDBQuery {
   isLike?: boolean;
   isRecent?: boolean;
   isTrashed?: boolean;
+  search?: string;
 }
