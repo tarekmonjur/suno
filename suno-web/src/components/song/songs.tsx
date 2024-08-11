@@ -240,13 +240,21 @@ const Song = ({
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
         <Link href="/song" className="relative max-h-40 max-w-40">
           <img
-            src={data?.image_url ?? '/img/song-lyrics.png'}
+            src={
+              data?.image_url && data.image_url !== ''
+                ? data?.image_url
+                : '/img/song-lyrics.png'
+            }
             alt={data?.title}
             className={`h-24 max-h-28 w-36 max-w-40 rounded object-cover xs:max-h-28 xs:max-w-36 sm:max-h-28 sm:max-w-40 ${className.image}`}
           />
           <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
             <ClockIcon />
-            <p>{data?.metadata?.duration ?? '00:00'}</p>
+            <p>
+              {data?.metadata?.duration
+                ? parseFloat(String(data?.metadata?.duration)).toFixed(2)
+                : '00:00'}
+            </p>
           </span>
         </Link>
         <div className="flex flex-col justify-center gap-1">

@@ -73,6 +73,19 @@ export namespace Suno {
     status: 'running' | string;
   };
 
+  export type TSearchResult = {
+    from_index: number;
+    page_size: number;
+    result: TClip[];
+    total_hits: number;
+  };
+
+  export type TSearchResponse = {
+    result: {
+      [key: string]: TSearchResult;
+    };
+  };
+
   export interface ICreditResponse {
     credits_left: number;
     period: any;

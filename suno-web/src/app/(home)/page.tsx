@@ -12,7 +12,7 @@ import { HomeWrapper } from '@/components/wrapper';
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME} | home`,
-  description: `${process.env.APP_DISPLAY_NAME}, home page`,
+  description: `${process.env.APP_DISPLAY_NAME}, ai music, songs, playlist, radio`,
 };
 
 export default function Home() {
