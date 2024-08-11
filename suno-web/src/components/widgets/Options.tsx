@@ -6,6 +6,7 @@ interface IOptionsProps {
   setShowOptions?: React.Dispatch<React.SetStateAction<boolean>>;
   handleClickOptions?: (event: any, option: string) => void;
   options: string[];
+  className?: string;
 }
 
 const Options: React.FC<IOptionsProps> = ({
@@ -13,6 +14,7 @@ const Options: React.FC<IOptionsProps> = ({
   setShowOptions,
   handleClickOptions,
   options,
+  className,
 }) => {
   const optionsRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +49,7 @@ const Options: React.FC<IOptionsProps> = ({
   return (
     <div
       ref={optionsRef}
-      className="border-lightgray absolute right-[5px] top-[10px] z-10 w-[200px] rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)]"
+      className={`border-lightgray absolute right-[5px] top-[10px] z-10 w-[200px] rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)] ${className ?? ''}`}
     >
       <ul className="p-2">
         {options.map((option, index) => (

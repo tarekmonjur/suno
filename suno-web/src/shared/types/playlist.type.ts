@@ -8,6 +8,7 @@ export interface IPlaylist {
   likes?: string[];
   like_count?: number;
   play_count: number;
+  author_name?: string;
   songs?: string[];
   createdAt?: string;
 }
