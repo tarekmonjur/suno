@@ -1,12 +1,19 @@
+'use client';
+
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import TopArtist from '@/components/home/TopArtist';
 import SearchSongs from '@/components/home/SearchSongs';
 
 export default function Hero() {
+  const route = useRouter();
+  const handleSearch = (search?: string) => {
+    route.push('/search?query=' + search ?? '');
+  };
   return (
     <section className="h-full max-h-[635px] w-full xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14">
       <div className="h-full w-full text-white">
-        <SearchSongs />
+        <SearchSongs onSearch={handleSearch} />
         <div
           id="meta-div"
           className="relative h-[520px] max-h-[599px] rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] md:mt-7 xl:h-[550px] 2xl:h-[590px]"

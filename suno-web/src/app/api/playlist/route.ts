@@ -52,20 +52,51 @@ export async function POST(_request: NextRequest) {
 export async function PUT(request: NextRequest) {
   try {
     await IsAuthenticated();
-    // const profile = await getProfile(authData?.uid);
-    const requestBody = await request.json();
+
     const playlistIdParam = request.nextUrl.searchParams.get(
       'playlist_id',
     ) as string;
-    const updatedPlaylist = await playlistService.updatePlaylist(
-      playlistIdParam,
-      requestBody,
-    );
 
-    return PrepareApiResponse.response({
-      data: updatedPlaylist,
-      message: 'Playlist updated',
-    });
+    const contentType = request.headers.get('content-type');
+
+    if (contentType?.includes('multipart/form-data')) {
+      const formData = await request.formData();
+
+      const file = formData.get('file') as File;
+      const name = formData.get('name') as string;
+      const description = formData.get('description') as string;
+      const isPublic = formData.get('is_public') as string;
+
+      // convert file to buffer..
+      const buffer = Buffer.from(await file.arrayBuffer());
+
+      const requestBody = {
+        name,
+        description,
+        is_public: isPublic,
+        image: buffer,
+      };
+
+      const updatedPlaylist = await playlistService.updatePlaylist(
+        playlistIdParam,
+        requestBody,
+      );
+
+      return PrepareApiResponse.response({
+        data: updatedPlaylist,
+        message: 'Playlist updated',
+      });
+    } else {
+      throw new Error('Invalid content-type');
+    }
+
+    // const profile = await getProfile(authData?.uid);
+    // const requestBody = await request.json();
+
+    // const updatedPlaylist = await playlistService.updatePlaylist(
+    //   playlistIdParam,
+    //   requestBody,
+    // );
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }

@@ -7,6 +7,8 @@ export class FirebaseAdmin {
   private FbAdmin = null as unknown as firebaseAdmin.app.App;
   private auth = null as unknown as firebaseAdmin.auth.Auth;
   private db = null as unknown as firebaseAdmin.firestore.Firestore;
+  private storage = null as unknown as firebaseAdmin.storage.Storage;
+
   collections: ICollections = {
     [ECollections.PROFILE]: ECollections.PROFILE,
     [ECollections.SUNO_ACCOUNT]: ECollections.SUNO_ACCOUNT,
@@ -31,6 +33,7 @@ export class FirebaseAdmin {
           credential: firebaseAdmin.credential.cert(
             serviceAccount as firebaseAdmin.ServiceAccount,
           ),
+          storageBucket: 'suno-46ca3.appspot.com',
         });
         this.FbAdmin.firestore().settings({
           ignoreUndefinedProperties: true,
@@ -41,6 +44,7 @@ export class FirebaseAdmin {
     }
     this.auth = this.FbAdmin.auth();
     this.db = this.FbAdmin.firestore();
+    this.storage = this.FbAdmin.storage();
   }
 
   getAuth() {
@@ -55,5 +59,12 @@ export class FirebaseAdmin {
       this.initFirebase();
     }
     return this.db;
+  }
+
+  getStorage(): firebaseAdmin.storage.Storage {
+    if (!this.storage) {
+      this.initFirebase();
+    }
+    return this.storage;
   }
 }

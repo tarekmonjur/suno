@@ -211,6 +211,41 @@ export const SongSlice = createApi({
         },
         providesTags: ['Songs'],
       }),
+      // region Get Songs
+      getSongs: build.query({
+        query: (query) => {
+          return {
+            url: `/songs`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: query,
+          };
+        },
+        transformResponse: async (
+          response: IApiResponse<ISong[]>,
+          _meta,
+          _arg,
+        ) => {
+          return response;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          ToastErrorMessage({
+            title: response?.message,
+            message: response.data?.prompt as string,
+          });
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+      }),
     };
   },
 });
@@ -221,4 +256,5 @@ export const {
   useGenerateSongMutation,
   useGetGenerateSongsMutation,
   useGetUserSongsQuery,
+  useGetSongsQuery,
 } = SongSlice;

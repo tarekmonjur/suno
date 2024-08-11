@@ -8,6 +8,8 @@ import {
 } from '@/shared/types';
 import { Suno } from '@/lib/suno/types/Suno';
 import { getProfile } from '@/app/api/user/user.service';
+import { getSunoAccount } from '@/app/api/suno/suno.service';
+import { getSearchSunoSongs, getSunoSongs } from '@/lib/suno/sunoService';
 
 export function prepareSongData(
   song: Suno.TClip,
@@ -107,6 +109,12 @@ export async function getSongs(condition?: ISongsQuery) {
       docRef = docRef.where('user_id', '==', condition?.userId);
     }
 
+    if (condition?.search) {
+      docRef = docRef
+        .where('title', '>=', condition?.search)
+        .where('title', '<=', condition?.search + '\uf8ff');
+    }
+
     if (condition?.isPublic === true || condition?.isPublic === false) {
       docRef = docRef.where('is_public', '==', condition?.isPublic);
     }
@@ -151,6 +159,34 @@ export async function getSongs(condition?: ISongsQuery) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get songs error:', message);
+    throw error;
+  }
+}
+
+export async function getSongsFromSuno({
+  songIds,
+  search,
+}: {
+  songIds?: string[];
+  search?: string;
+}) {
+  try {
+    const sunoAccount = await getSunoAccount();
+    let sunoSongs;
+
+    if (songIds && songIds?.length) {
+      sunoSongs = await getSunoSongs(sunoAccount, songIds);
+    } else if (search) {
+      sunoSongs = await getSearchSunoSongs(sunoAccount, search);
+    } else {
+      return [] as ISong[];
+    }
+
+    const songsData: ISong[] = prepareSunoSongs(sunoSongs);
+    return songsData;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get suno songs error:', message);
     throw error;
   }
 }

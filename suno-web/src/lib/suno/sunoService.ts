@@ -20,6 +20,7 @@ export async function generateLyrics(
     });
     const suno: SunoSDK = await SunoSDK.authenticate(
       sunoAccount?.session_client,
+      sunoAccount?.account_id,
     );
     await updateSunoAccount(sunoAccount, { job: true });
     const result = await suno.generateSongLyrics(payload);
@@ -70,10 +71,31 @@ export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
   try {
     const suno: SunoSDK = await SunoSDK.authenticate(
       sunoAccount?.session_client,
+      sunoAccount?.account_id,
     );
 
     const result = await suno.getFeed(...Ids);
     return (result?.clips ?? []) as Suno.TClip[];
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno accounts', message);
+    throw error;
+  }
+}
+
+// region Search Songs
+export async function getSearchSunoSongs(
+  sunoAccount: ISunoAccount,
+  search: string,
+) {
+  try {
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+      sunoAccount?.account_id,
+    );
+
+    const result = await suno.getSearch(search);
+    return (result?.result ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.log('failed get suno accounts', message);
@@ -92,6 +114,7 @@ export async function generateSong(
     });
     const suno: SunoSDK = await SunoSDK.authenticate(
       sunoAccount?.session_client,
+      sunoAccount?.account_id,
     );
     await updateSunoAccount(sunoAccount, { job: true });
     const result = await suno.generateSong(
@@ -128,6 +151,7 @@ export async function getGeneratedSongs(
     });
     const suno: SunoSDK = await SunoSDK.authenticate(
       sunoAccount?.session_client,
+      sunoAccount?.account_id,
     );
     return await new Promise((resolve, reject) => {
       const intervalId = setInterval(async () => {
