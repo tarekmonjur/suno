@@ -9,7 +9,7 @@ import { useGetPlaylistDetailsMutation } from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
 import EmptyPlace from '@/components/widgets/EmptyPlace';
 import { IPlaylist } from '@/shared/types';
-import { useUpdatePlaylistMutation } from '@/store';
+import { useUpdatePlaylistFormMutation } from '@/store';
 
 interface IPlaylistDetailsProps {
   params: {
@@ -23,9 +23,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     useGetPlaylistDetailsMutation();
   const playlistDetails = playlistDetailsResult?.data as IPlaylist;
   const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
-  const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
-
-  console.log('RESULT == ', updatePlaylistResult);
+  const [updatePlaylistForm] = useUpdatePlaylistFormMutation();
 
   // #region Fetch Data to State..
   useEffect(() => {
@@ -58,7 +56,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     formData.append('file', playlistDetailsData?.image_url);
     formData.append('is_public', playlistDetailsData?.is_public);
 
-    updatePlaylist({
+    updatePlaylistForm({
       playlistId,
       data: formData,
     });

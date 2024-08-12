@@ -67,7 +67,27 @@ export async function getPlaylists(userId: string) {
  * @param playlistInfo 
  * @returns 
  */
-export async function updatePlaylist(
+export async function updatePlaylist(playlistId: string, playlistInfo: any) {
+  try {
+    const collection = DB.collection('playlists');
+    const playlistUpdate = await collection
+      .doc(playlistId)
+      .update(playlistInfo);
+    return playlistUpdate;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE PLAYLIST WITH FILE
+ * @param playlistId 
+ * @param playlistInfo 
+ * @returns 
+ */
+export async function updatePlaylistWithFile(
   playlistId: string,
   playlistInfo: IUnsafeObject,
 ) {
