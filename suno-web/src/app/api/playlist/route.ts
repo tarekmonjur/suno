@@ -44,7 +44,7 @@ export async function POST(_request: NextRequest) {
 }
 
 /**
- * UPDATE PLAYLIST
+ * UPDATE PLAYLIST WITH FILE
  // #region PUT - api/playlist
  * @param _request 
  * @returns 
@@ -62,22 +62,31 @@ export async function PUT(request: NextRequest) {
     if (contentType?.includes('multipart/form-data')) {
       const formData = await request.formData();
 
-      const file = formData.get('file') as File;
+      const file = formData.get('file') as File | null;
       const name = formData.get('name') as string;
       const description = formData.get('description') as string;
       const isPublic = formData.get('is_public') as string;
 
-      // convert file to buffer..
-      const buffer = Buffer.from(await file.arrayBuffer());
-
-      const requestBody = {
+      const requestBody: {
+        name?: string;
+        description?: string;
+        is_public?: string;
+        image?: Buffer;
+      } = {
         name,
         description,
         is_public: isPublic,
-        image: buffer,
       };
 
-      const updatedPlaylist = await playlistService.updatePlaylist(
+      let buffer: Buffer | undefined;
+
+      if (file && file instanceof File) {
+        // convert file to buffer..
+        buffer = Buffer.from(await file.arrayBuffer());
+        requestBody.image = buffer;
+      }
+
+      const updatedPlaylist = await playlistService.updatePlaylistWithFile(
         playlistIdParam,
         requestBody,
       );
@@ -89,15 +98,35 @@ export async function PUT(request: NextRequest) {
     } else {
       throw new Error('Invalid content-type');
     }
-
-    // const profile = await getProfile(authData?.uid);
-    // const requestBody = await request.json();
-
-    // const updatedPlaylist = await playlistService.updatePlaylist(
-    //   playlistIdParam,
-    //   requestBody,
-    // );
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
+  }
+}
+
+/**
+ * UPDATE PLAYLIST DATA
+ // #region PATCH - api/playlist
+ * @param _request 
+ * @returns 
+ */
+export async function PATCH(request: NextRequest) {
+  try {
+    await IsAuthenticated();
+    const requestBody = await request.json();
+    const playlistIdParam = request.nextUrl.searchParams.get(
+      'playlist_id',
+    ) as string;
+
+    const updatedPlaylist = await playlistService.updatePlaylist(
+      playlistIdParam,
+      requestBody,
+    );
+
+    return PrepareApiResponse.response({
+      data: updatedPlaylist,
+      message: 'Playlist updated',
+    });
+  } catch (error) {
+    console.log('ERROR: ', error);
   }
 }

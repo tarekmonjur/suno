@@ -89,8 +89,8 @@ export const PlaylistSlice = createApi({
           return response?.data;
         },
       }),
-      // #region Update Playlist Mutation
-      updatePlaylist: build.mutation({
+      // #region Update Playlist Form Mutation
+      updatePlaylistForm: build.mutation({
         query: (payload) => {
           return {
             url: `/playlist?playlist_id=${payload?.playlistId}`,
@@ -98,6 +98,33 @@ export const PlaylistSlice = createApi({
             headers: {
               accept: 'application/json',
               'Content-Type': 'multipart/form-data',
+            },
+            data: payload?.data,
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            toast.success(response?.message as string);
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            toast.error(response?.message as string);
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Playlist'],
+      }),
+      // #region Update Playlist Mutation
+      updatePlaylist: build.mutation({
+        query: (payload) => {
+          return {
+            url: `/playlist?playlist_id=${payload?.playlistId}`,
+            method: 'PATCH',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
             },
             data: payload?.data,
           };
@@ -151,5 +178,6 @@ export const {
   useGetPlaylistsQuery,
   useGetPlaylistDetailsMutation,
   useUpdatePlaylistMutation,
+  useUpdatePlaylistFormMutation,
   useAddSongToPlaylistMutation,
 } = PlaylistSlice;

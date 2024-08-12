@@ -12,7 +12,7 @@ const AddPlaylistButton = ({
 }) => {
   return (
     <button
-      className="expert-text-gradient flex w-full flex-col items-center justify-center rounded-lg text-gray-200 shadow-lg xs:pb-5 xs:pt-5 md:h-full"
+      className="expert-text-gradient flex w-full flex-col items-center justify-center rounded-lg p-10 text-gray-200 shadow-lg xs:pb-5 xs:pt-5 md:h-full"
       onClick={onClick}
       disabled={isLoading}
     >
