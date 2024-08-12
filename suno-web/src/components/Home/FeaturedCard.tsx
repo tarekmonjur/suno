@@ -55,10 +55,12 @@ export default function FeaturedCard({
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
-    onPlay && onPlay(data, !isPlay);
 
     if (currentTrack?.id !== data?.id) {
       dispatch(addCurrentTrack(data));
+      onPlay && onPlay(data, true);
+    } else {
+      onPlay && onPlay(data, !isPlay);
     }
   };
 
@@ -82,7 +84,9 @@ export default function FeaturedCard({
           />
           <span className="absolute bottom-3 left-2 flex items-center gap-[3px]">
             <ProfileIcon color="white" />
-            <p className="text-[16px] font-normal text-white">Bruno Mars</p>
+            <p className="text-[16px] font-normal text-white">
+              {data?.author?.display_name}
+            </p>
           </span>
         </div>
 

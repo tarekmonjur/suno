@@ -94,4 +94,25 @@ export namespace Suno {
   }
 
   export type TRankBy = 'most_relevant' | 'most_recent' | 'trending_now';
+
+  export interface IPlaylist {
+    id: string;
+    image_url: string;
+    is_owned: boolean;
+    is_public: boolean;
+    user_display_name: string;
+    user_handle: string;
+    user_avatar_image_url: string;
+    upvote_count: number;
+    dislike_count: number;
+    flag_count: number;
+    skip_count: number;
+    play_count: number;
+    playlist_clips: {
+      clip: TClip[];
+    }[];
+    name: string;
+    description: string;
+    is_discover_playlist: boolean;
+  }
 }

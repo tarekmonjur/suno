@@ -2,7 +2,12 @@ import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { getProfile } from '../user/user.service';
-import { IPlaylist } from '@/shared/types';
+import {
+  ERankBy,
+  IApiResponseMetadata,
+  IPlaylist,
+  ISongsQuery,
+} from '@/shared/types';
 import * as playlistService from '@/app/api/playlist/playlist.service';
 
 /**
@@ -125,6 +130,51 @@ export async function PATCH(request: NextRequest) {
     return PrepareApiResponse.response({
       data: updatedPlaylist,
       message: 'Playlist updated',
+    });
+  } catch (error) {
+    console.log('ERROR: ', error);
+  }
+}
+
+/**
+ * GET PLAYLIST DATA
+ // #region GET - api/playlist
+ * @param _request 
+ * @returns 
+ */
+export async function GET(request: NextRequest) {
+  try {
+    const isPublic = request.nextUrl.searchParams.get('is_public') === 'true';
+    const isSuno = request.nextUrl.searchParams.get('source') === 'true';
+    const search = request.nextUrl.searchParams.get('search') ?? '';
+    const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
+
+    let playlistData: any[] = [];
+    const metadata = {
+      total: 0,
+    } as IApiResponseMetadata;
+
+    if (isSuno !== true) {
+      const query: ISongsQuery = {};
+      if (isPublic) {
+        query.isPublic = isPublic ? true : false;
+      }
+    }
+
+    if (isSuno === true || (metadata?.total ?? 0) < 10 || rankBy) {
+      console.log(isSuno, isPublic, rankBy, search);
+      const sunoPlaylistData = await playlistService.getPlaylistFromSuno({
+        search,
+        rankBy,
+      });
+      playlistData = [...playlistData, ...sunoPlaylistData];
+      metadata.total = playlistData ? playlistData?.length : 0;
+    }
+
+    return PrepareApiResponse.response({
+      metadata,
+      data: playlistData,
+      message: 'Get playlist list',
     });
   } catch (error) {
     console.log('ERROR: ', error);

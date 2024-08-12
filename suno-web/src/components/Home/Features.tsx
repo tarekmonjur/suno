@@ -53,7 +53,7 @@ export default function Features({
       }
     }
 
-    dispatch(addTracks(songs));
+    dispatch(addTracks(songsData));
     setSongs(songsData);
   };
 

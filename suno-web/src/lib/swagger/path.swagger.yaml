@@ -289,7 +289,10 @@ paths:
         - Songs
       parameters:
         - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongSearchParameter"
+        - $ref: "#/components/parameters/SongRankByParameter"
         - $ref: "#/components/parameters/SongsSourceParameter"
+        - $ref: "#/components/parameters/SongsIsPublicParameter"
       responses:
         200:
           description: get songs response
@@ -377,6 +380,11 @@ paths:
       summary: Get Playlists
       tags:
         - Playlist
+      parameters:
+        - $ref: "#/components/parameters/PlaylistSearchParameter"
+        - $ref: "#/components/parameters/PlaylistRankByParameter"
+        - $ref: "#/components/parameters/PlaylistSourceParameter"
+        - $ref: "#/components/parameters/PlaylistIsPublicParameter"
       responses:
         200:
           description: playlist response

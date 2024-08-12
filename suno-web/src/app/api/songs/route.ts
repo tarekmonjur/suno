@@ -60,7 +60,9 @@ export async function GET(request: NextRequest) {
     const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
 
     let songsData: ISong[] = [];
-    const metadata = {} as IApiResponseMetadata;
+    const metadata = {
+      total: 0,
+    } as IApiResponseMetadata;
 
     if (isSuno !== true) {
       const query: ISongsQuery = { search };
@@ -71,7 +73,7 @@ export async function GET(request: NextRequest) {
       metadata.total = songsData ? songsData?.length : 0;
     }
 
-    if (isSuno === true || metadata?.total === 0 || rankBy) {
+    if (isSuno === true || (metadata?.total ?? 0) < 20 || rankBy) {
       const sunoSongsData = await getSongsFromSuno({ songIds, search, rankBy });
       songsData = [...songsData, ...sunoSongsData];
       metadata.total = songsData ? songsData?.length : 0;

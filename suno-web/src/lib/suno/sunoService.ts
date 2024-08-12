@@ -1,3 +1,4 @@
+import { TRankBy } from './types/Suno.d';
 import {
   ISunoAccount,
   IUnsafeObject,
@@ -88,7 +89,7 @@ export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
 export async function getSearchSunoSongs(
   sunoAccount: ISunoAccount,
   search?: string,
-  rankBy?: ERankBy,
+  rankBy?: ERankBy | TRankBy,
 ) {
   try {
     const suno: SunoSDK = await SunoSDK.authenticate(
@@ -96,7 +97,7 @@ export async function getSearchSunoSongs(
       sunoAccount?.account_id,
     );
 
-    const result = await suno.getSearch(search, rankBy);
+    const result = await suno.getSongSearch(search, rankBy);
     return (result?.result ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -189,6 +190,36 @@ export async function getGeneratedSongs(
     } else {
       console.error('failed get generated song', message);
     }
+    throw error;
+  }
+}
+
+// region Search Playlist
+export async function getSearchSunoPlaylist(
+  search?: string,
+  rankBy?: ERankBy | TRankBy,
+  sunoAccount?: ISunoAccount,
+) {
+  try {
+    let playlist = [];
+    if (search || rankBy) {
+      await validateSunoAccountRequest({
+        session_client: sunoAccount?.session_client,
+      });
+      const suno: SunoSDK = await SunoSDK.authenticate(
+        sunoAccount?.session_client as string,
+        sunoAccount?.account_id,
+      );
+      playlist = await suno.getPlaylistSearch(search, rankBy);
+    } else {
+      const suno: SunoSDK = SunoSDK.init();
+      playlist = await suno.getTrendingPlaylist();
+    }
+
+    return (playlist ?? []) as Suno.IPlaylist[];
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno playlist', message);
     throw error;
   }
 }
