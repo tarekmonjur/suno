@@ -3,6 +3,7 @@ import { v7 as uuidv7 } from 'uuid';
 import {
   ISongsQuery,
   ISong,
+  ISearchSong,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
@@ -166,18 +167,16 @@ export async function getSongs(condition?: ISongsQuery) {
 export async function getSongsFromSuno({
   songIds,
   search,
-}: {
-  songIds?: string[];
-  search?: string;
-}) {
+  rankBy,
+}: ISearchSong) {
   try {
     const sunoAccount = await getSunoAccount();
     let sunoSongs;
 
     if (songIds && songIds?.length) {
       sunoSongs = await getSunoSongs(sunoAccount, songIds);
-    } else if (search) {
-      sunoSongs = await getSearchSunoSongs(sunoAccount, search);
+    } else if (search || rankBy) {
+      sunoSongs = await getSearchSunoSongs(sunoAccount, search, rankBy);
     } else {
       return [] as ISong[];
     }

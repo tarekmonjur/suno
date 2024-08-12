@@ -407,16 +407,16 @@ export class SunoSDK {
    // region Search Songs 
    * Get songs by search
    */
-  async getSearch(search: string) {
+  async getSearch(search: string = '', rankBy: Suno.TRankBy = 'most_relevant') {
     const searchName = 'public_song' + search;
     const payload = {
       search_queries: [
         {
           from_index: 0,
           name: searchName,
-          rank_by: 'most_relevant',
+          rank_by: rankBy,
           search_type: 'public_song',
-          term: search ?? '',
+          term: search,
         },
       ],
     };

@@ -423,6 +423,7 @@ export const TriangleIcon = () => {
   );
 };
 
+// region PROFILE ICON
 export const ProfileIcon = ({ color = '#141B34', size = 30 }: IIcon) => {
   return (
     <svg
