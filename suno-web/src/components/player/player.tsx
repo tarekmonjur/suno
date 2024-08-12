@@ -169,7 +169,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
         <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
           <div className="flex items-center">
             <img
-              src="/img/song.png"
+              src={trackSlice?.currentTrack?.image_url || `/img/song.png`}
               alt="cover"
               className="h-14 w-14 rounded lg:h-16 lg:w-16"
             />

@@ -16,7 +16,7 @@ components:
       name: sync
       description: Use this query params for sync the suno account.
       schema:
-        type: string
+        type: enum
         enum: [default, others]
         default: ''
 
@@ -41,7 +41,43 @@ components:
       in: path
       name: playlist_id
       description: Use playlist id to get specific playlist.
-      required: true  
+      required: true
+
+    PlaylistSourceParameter:
+      in: query
+      name: source
+      description: Use this to get playlist from source.
+      required: false
+      schema:
+        type: boolean
+        default: 'false'
+
+    PlaylistIsPublicParameter:
+      in: query
+      name: is_public
+      description: Use this to get public playlist.
+      required: false
+      schema:
+        type: boolean
+        default: 'true'
+
+    PlaylistSearchParameter:
+      in: query
+      name: search
+      description: Use this to search playlist.
+      required: false
+      schema:
+        type: string
+
+    PlaylistRankByParameter:
+      in: query
+      name: rank_by
+      description: Use this to search playlist by rank.
+      required: false
+      schema:
+        type: enum
+        enum: [most_relevant, most_recent, trending]
+        default: 'most_recent'
 
     SongIdsParameter:
       in: query
@@ -57,6 +93,34 @@ components:
       schema:
         type: boolean
         default: 'false'
+
+    SongsIsPublicParameter:
+      in: query
+      name: is_public
+      description: Use this to get public songs.
+      required: false
+      schema:
+        type: boolean
+        default: 'true'
+
+    SongSearchParameter:
+      in: query
+      name: search
+      description: Use this to search songs.
+      required: false
+      schema:
+        type: string
+
+    SongRankByParameter:
+      in: query
+      name: rank_by
+      description: Use this to search songs by rank.
+      required: false
+      schema:
+        type: enum
+        enum: [most_relevant, most_recent, trending]
+        default: 'most_recent'
+
     SongsSyncParameter:
       in: query
       name: sync
