@@ -52,6 +52,10 @@ export const TrackSlice = createSlice({
 
 const trackState = (state: TAppState) => state.trackSlice;
 export const trackSelector = createSelector(trackState, (track) => track);
+export const tracksSelector = createSelector(
+  trackState,
+  (track) => track?.tracks,
+);
 export const currentTrackSelector = createSelector(
   trackState,
   (track) => track?.currentTrack,

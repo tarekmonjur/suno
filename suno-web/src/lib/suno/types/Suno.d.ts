@@ -92,4 +92,6 @@ export namespace Suno {
     monthly_limit: number;
     monthly_usage: number;
   }
+
+  export type TRankBy = 'most_relevant' | 'most_recent' | 'trending_now';
 }

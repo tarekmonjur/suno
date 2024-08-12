@@ -1,100 +1,121 @@
-import { Clock5, Ellipsis, ThumbsUp, Triangle } from 'lucide-react';
+'use client';
+
+import { Clock5, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
+import { ISong } from '@/shared/types';
+import { ProfileIcon, Play, Pause } from '@/components/common';
+import { formatTime, getShortText } from '@/shared/utils/helpers.util';
+import {
+  addCurrentTrack,
+  currentTrackSelector,
+  isPlaySelector,
+  playTrack,
+  useAppDispatch,
+} from '@/store';
+import { useSelector } from 'react-redux';
 interface IColors {
-  color?: 'blue' | 'green' | 'purple' | 'pink' | 'orange' | 'red';
-  className?: string;
-  cardImageNo?: 1 | 2 | 3 | 4 | 5 | 6;
+  colorIndex?: number;
+  data: ISong;
+  onPlay?: (song: ISong, play: boolean) => void;
 }
-export default function FeaturedCard({ color, cardImageNo }: IColors) {
+
+export default function FeaturedCard({
+  colorIndex = 1,
+  data,
+  onPlay,
+}: IColors) {
+  const dispatch = useAppDispatch();
+  const currentTrack = useSelector(currentTrackSelector);
+  const isPlay = useSelector(isPlaySelector);
+  const isPlaying = currentTrack?.id == data?.id && isPlay;
+
   let bgGradient: string = 'from-[#24AFD4] to-[#3E41F1]';
-  const gradientList: Record<string, string> = {
-    blue: 'from-[#24AFD4] to-[#3E41F1]',
-    green: 'from-[#00F235] to-[#007319]',
-    purple: 'from-[#FF25FF] to-[#820082]',
-    pink: 'from-[#FF99B2] to-[#E2335E]',
-    orange: 'from-[#FF9D2C] to-[#C26800]',
-    red: 'from-[#CC0000] to-[#FF3131]',
-  };
-  if (gradientList.hasOwnProperty(color || '')) {
-    bgGradient = gradientList[color as string];
+  const gradientList: string[] = [
+    '',
+    'from-[#24AFD4] to-[#3E41F1]', // blue
+    'from-[#00F235] to-[#007319]', // green
+    'from-[#FF25FF] to-[#820082]', // purple
+    'from-[#FF99B2] to-[#E2335E]', // pink
+    'from-[#FF9D2C] to-[#C26800]', // orange
+    'from-[#CC0000] to-[#FF3131]', // red
+  ];
+  if (gradientList[colorIndex]) {
+    bgGradient = gradientList[colorIndex];
   }
 
   const CardDummyImage: Array<string> = [
     '',
-    'card-1',
-    'card-2',
-    'card-3',
-    'card-4',
-    'card-5',
-    'card-6',
+    'song-card-1',
+    'song-card-2',
+    'song-card-3',
+    'song-card-4',
+    'song-card-5',
+    'song-card-6',
   ];
 
-  {
-    /*card is below*/
-  }
+  const handlePlayPause = () => {
+    dispatch(playTrack(!isPlay));
+    onPlay && onPlay(data, !isPlay);
+
+    if (currentTrack?.id !== data?.id) {
+      dispatch(addCurrentTrack(data));
+    }
+  };
+
   return (
     <div
       className={`max-h-full w-[380px] rounded-xl bg-gradient-to-b p-5 sm:w-[230px] md:w-[250px] lg:w-[32%] xl:w-[32%] 2xl:w-[460px] ${bgGradient} sh box-border max-h-[326px] min-h-[326px]`}
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
-          <button className="absolute right-2">
-            <Ellipsis color="white" size={32} />
+          <button className="absolute right-2 top-2" onClick={handlePlayPause}>
+            {!isPlaying ? <Play /> : <Pause />}
           </button>
           <img
-            src={`${CardDummyImage[cardImageNo || 1]}.png`}
+            src={
+              data?.image_url
+                ? data?.image_url
+                : `img/${CardDummyImage[colorIndex]}.png`
+            }
             className="max-h-[160px] w-full rounded object-cover"
             alt=""
           />
           <span className="absolute bottom-3 left-2 flex items-center gap-[3px]">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M4.38505 10.321C3.44187 10.8826 0.968909 12.0293 2.47511 13.4643C3.21088 14.1653 4.03033 14.6666 5.06058 14.6666H10.9394C11.9697 14.6666 12.7891 14.1653 13.5249 13.4643C15.0311 12.0293 12.5581 10.8826 11.6149 10.321C9.4032 9.004 6.5968 9.004 4.38505 10.321Z"
-                stroke="white"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M11 4.33325C11 5.99011 9.65687 7.33325 8 7.33325C6.34315 7.33325 5 5.99011 5 4.33325C5 2.6764 6.34315 1.33325 8 1.33325C9.65687 1.33325 11 2.6764 11 4.33325Z"
-                stroke="white"
-                stroke-width="1.5"
-              />
-            </svg>
+            <ProfileIcon color="white" />
             <p className="text-[16px] font-normal text-white">Bruno Mars</p>
           </span>
         </div>
 
         <div className="flex flex-col gap-1">
           <h3 className="text-[22px] font-medium text-[#F0F0F0]">
-            Whispers in the Wind
+            {data?.title}
           </h3>
           <p className="text-start text-[14px] font-medium text-[#D3D3D3]">
-            bossa nova, uk drill, electric piano, male singer, lofi song, best
-            song
+            {getShortText(
+              data?.metadata?.prompt ??
+                data?.metadata?.gpt_description_prompt ??
+                '',
+              20,
+            )}
           </p>
         </div>
 
         <div className="flex justify-between">
           <span className="flex items-center gap-1 text-white">
             <Clock5 className="h-[14px] w-[14px]" />
-            <p className="text-[14px]">03:09</p>
+            <p className="text-[14px]">
+              {formatTime(+(data?.metadata?.duration ?? 0)) || '0:00'}
+            </p>
           </span>
 
           <span className="flex items-center gap-1 text-white">
             <Triangle className="h-[14px] w-[14px] rotate-90" />
-            <p className="text-[14px]">919054</p>
+            <p className="text-[14px]">{data?.play_count}</p>
           </span>
 
           <span className="flex items-center gap-1 text-white">
             <ThumbsUp className="h-[14px] w-[14px]" />
-            <p className="text-[14px]">23282</p>
+            <p className="text-[14px]">{data?.like_count}</p>
           </span>
         </div>
       </div>

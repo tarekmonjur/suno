@@ -23,14 +23,9 @@ import {
   useAppDispatch,
 } from '@/store';
 import { Loading } from '@/components/common';
+import { formatTime } from '@/shared/utils/helpers.util';
 
 const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
-  const formatTime = (time: number) => {
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-  };
-
   return (
     <>
       <span className="min-w-[35px] text-white">{formatTime(currentTime)}</span>
@@ -43,12 +38,16 @@ const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
         value={currentTime}
         onChange={handleSeek}
       />
-      <span className="text-white">{formatTime(duration ?? 0)}</span>
+      <span className="text-white">
+        {formatTime(parseFloat(duration) ?? 0)}
+      </span>
     </>
   );
 };
 
-export const MusicPlayer: React.FC = () => {
+export const MusicPlayer: React.FC<{ className?: string }> = ({
+  className,
+}) => {
   const dispatch = useAppDispatch();
   const trackSlice = useSelector(trackSelector);
   const isPlay = useSelector(isPlaySelector);
@@ -163,7 +162,9 @@ export const MusicPlayer: React.FC = () => {
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row">
+    <div
+      className={`${className} fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row`}
+    >
       <div className="flex justify-between p-8 xs:w-full xs:flex-col xs:p-2 sm:w-full sm:flex-col sm:p-2 md:h-[30%] md:w-full md:flex-col md:p-2 lg:h-[90px] lg:w-[92%] lg:flex-row xl:w-[96%] 2xl:w-[1640px]">
         <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
           <div className="flex items-center">

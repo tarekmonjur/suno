@@ -3,6 +3,7 @@ import {
   IUnsafeObject,
   TCreateLyrics,
   TCreateSong,
+  ERankBy,
 } from '@/shared/types';
 import { sunoError, SunoSDK } from '@/lib/suno/suno';
 import { validateSunoAccountRequest } from '@/shared/validations';
@@ -86,7 +87,8 @@ export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
 // region Search Songs
 export async function getSearchSunoSongs(
   sunoAccount: ISunoAccount,
-  search: string,
+  search?: string,
+  rankBy?: ERankBy,
 ) {
   try {
     const suno: SunoSDK = await SunoSDK.authenticate(
@@ -94,7 +96,7 @@ export async function getSearchSunoSongs(
       sunoAccount?.account_id,
     );
 
-    const result = await suno.getSearch(search);
+    const result = await suno.getSearch(search, rankBy);
     return (result?.result ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
