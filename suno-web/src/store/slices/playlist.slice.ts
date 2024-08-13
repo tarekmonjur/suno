@@ -2,7 +2,12 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, IPlaylist } from '@/shared/types';
+import {
+  IApiResponse,
+  IPlaylist,
+  IPlaylistData,
+  IUnsafeObject,
+} from '@/shared/types';
 import { toast } from 'react-toastify';
 
 export const PlaylistSlice = createApi({
@@ -10,7 +15,7 @@ export const PlaylistSlice = createApi({
   baseQuery: axiosBaseQuery({
     baseUrl: '',
   }),
-  tagTypes: ['Playlist'],
+  tagTypes: ['Playlist', 'Playlists'],
   endpoints(build) {
     return {
       // #region Create Playlist Mutation
@@ -40,7 +45,7 @@ export const PlaylistSlice = createApi({
         invalidatesTags: ['Playlist'],
       }),
       // #region Get Playlists Query
-      getPlaylists: build.query<IPlaylist[], object>({
+      getUserPlaylists: build.query<IPlaylist[], object>({
         query: (query: any) => {
           return {
             url: '/playlist/me',
@@ -169,12 +174,39 @@ export const PlaylistSlice = createApi({
           return response?.data;
         },
       }),
+      getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
+        query: (query) => {
+          return {
+            url: '/playlist',
+            method: 'GET',
+            extraConfig: {
+              responseType: 'json',
+            },
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: query,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          return response as IApiResponse<IPlaylistData[]>;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Playlists'],
+      }),
     };
   },
 });
 
 export const {
   useCreatePlaylistMutation,
+  useGetUserPlaylistsQuery,
   useGetPlaylistsQuery,
   useGetPlaylistDetailsMutation,
   useUpdatePlaylistMutation,

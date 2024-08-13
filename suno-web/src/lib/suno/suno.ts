@@ -509,7 +509,6 @@ export class SunoSDK {
       string,
       any
     >;
-    console.log(payload, result);
     return result?.result?.[searchName]?.result as Suno.IPlaylist[];
   }
 

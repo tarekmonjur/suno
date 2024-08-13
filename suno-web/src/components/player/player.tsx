@@ -107,7 +107,10 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
 
   const handleNext = () => {
     if (currentIndex < trackSlice?.tracks.length - 1) {
-      const index = currentIndex + 1;
+      const currentTrackIndex = (trackSlice?.tracks || []).findIndex(
+        (t) => t?.id == trackSlice?.currentTrack?.id,
+      );
+      const index = currentTrackIndex + 1;
       setCurrentIndex(index);
       dispatch(addCurrentTrack(trackSlice?.tracks[index]));
     }
