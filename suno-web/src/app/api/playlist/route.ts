@@ -162,7 +162,6 @@ export async function GET(request: NextRequest) {
     }
 
     if (isSuno === true || (metadata?.total ?? 0) < 10 || rankBy) {
-      console.log(isSuno, isPublic, rankBy, search);
       const sunoPlaylistData = await playlistService.getPlaylistFromSuno({
         search,
         rankBy,

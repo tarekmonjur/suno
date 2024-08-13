@@ -1,5 +1,5 @@
 import Hero from '@/components/home/Hero';
-import BrowsCat from '@/components/home/BrowseCat';
+import BrowseCategory from '@/components/home/BrowseCategory';
 import CreateDiscover from '@/components/home/CreateDiscover';
 import CreateSong from '@/components/home/CreateSong';
 import FeatureRadio from '@/components/home/FeatureRadio';
@@ -32,7 +32,7 @@ export default function Home() {
           colorIndex={3}
           className="mt-14"
         />
-        <BrowsCat />
+        <BrowseCategory />
         <TopPlaylist />
         <FeatureRadio />
         <CreateSong />

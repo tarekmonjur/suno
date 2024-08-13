@@ -15,14 +15,14 @@ import {
 } from '@/components/wrapper';
 import {
   useCreatePlaylistMutation,
-  useGetPlaylistsQuery,
+  useGetUserPlaylistsQuery,
   useUpdatePlaylistMutation,
 } from '@/store';
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import { IPlaylist } from '@/shared/types';
 
 const Playlist: React.FC = () => {
-  const { data, isLoading, refetch } = useGetPlaylistsQuery({
+  const { data, isLoading, refetch } = useGetUserPlaylistsQuery({
     sort_by: 'desc',
   });
   const [playlist, setPlaylist] = useState<IPlaylist[]>([]);

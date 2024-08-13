@@ -107,20 +107,20 @@ export default function Features({
         </div>
 
         <div className="mt-4 flex h-full w-full flex-wrap justify-center gap-2 md:justify-evenly 2xl:justify-between">
-          {isClient && (isFetching || isLoading) && (
-            <SkeletonLoader variant="feature" />
-          )}
-          {songs.map((song, index) => {
-            colorIndex = colorIndex > 5 ? (colorIndex = 1) : colorIndex + 1;
-            return (
-              <FeaturedCard
-                key={index}
-                onPlay={handlePlay}
-                data={song}
-                colorIndex={colorIndex}
-              />
-            );
-          })}
+          {isClient && isLoading && <SkeletonLoader variant="feature" />}
+          {isClient &&
+            !isLoading &&
+            songs.map((song, index) => {
+              colorIndex = colorIndex > 5 ? (colorIndex = 1) : colorIndex + 1;
+              return (
+                <FeaturedCard
+                  key={index}
+                  onPlay={handlePlay}
+                  data={song}
+                  colorIndex={colorIndex}
+                />
+              );
+            })}
         </div>
       </div>
     </section>

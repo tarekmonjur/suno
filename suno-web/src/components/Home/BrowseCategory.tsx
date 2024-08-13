@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react';
 import BrowsCatCard from './BrowsCatCard';
 
-export default function BrowsCat() {
+export default function BrowseCategory() {
   return (
     <section className="mt-14 w-full">
       <div className="h-full w-full">
