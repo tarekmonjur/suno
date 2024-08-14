@@ -6,6 +6,7 @@ import {
   ERankBy,
   IApiResponseMetadata,
   IPlaylist,
+  IPlaylistData,
   ISongsQuery,
 } from '@/shared/types';
 import * as playlistService from '@/app/api/playlist/playlist.service';
@@ -22,23 +23,14 @@ export async function POST(_request: NextRequest) {
     const authData = await IsAuthenticated();
     const profile = await getProfile(authData?.uid);
     const uid = uuidv7();
-    // const requestBody = await request.json();
-    // const playlistInfo: IPlaylist = requestBody;
-
-    const playlistData: IPlaylist = {
-      id: uid,
-      user_id: profile?.uid,
-      image_url: '',
-      name: 'Untitled',
-      description: '',
-      is_trashed: false,
-      is_public: false,
-      likes: [],
-      like_count: 0,
-      play_count: 0,
-      songs: [],
-      createdAt: new Date().toISOString(),
-    };
+    const playlistData: IPlaylistData = playlistService.preparePlaylistData(
+      {} as any,
+      {
+        id: uid,
+        name: 'Untitled',
+      } as IPlaylist,
+      profile,
+    );
 
     const playlist = await playlistService.createPlaylist(playlistData);
 
@@ -48,94 +40,6 @@ export async function POST(_request: NextRequest) {
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
-  }
-}
-
-/**
- * UPDATE PLAYLIST WITH FILE
- // #region PUT - api/playlist
- * @param _request 
- * @returns 
- */
-export async function PUT(request: NextRequest) {
-  try {
-    await IsAuthenticated();
-
-    const playlistIdParam = request.nextUrl.searchParams.get(
-      'playlist_id',
-    ) as string;
-
-    const contentType = request.headers.get('content-type');
-
-    if (contentType?.includes('multipart/form-data')) {
-      const formData = await request.formData();
-
-      const file = formData.get('file') as File | null;
-      const name = formData.get('name') as string;
-      const description = formData.get('description') as string;
-      const isPublic = formData.get('is_public') as string;
-
-      const requestBody: {
-        name?: string;
-        description?: string;
-        is_public?: string;
-        image?: Buffer;
-      } = {
-        name,
-        description,
-        is_public: isPublic,
-      };
-
-      let buffer: Buffer | undefined;
-
-      if (file && file instanceof File) {
-        // convert file to buffer..
-        buffer = Buffer.from(await file.arrayBuffer());
-        requestBody.image = buffer;
-      }
-
-      const updatedPlaylist = await playlistService.updatePlaylistWithFile(
-        playlistIdParam,
-        requestBody,
-      );
-
-      return PrepareApiResponse.response({
-        data: updatedPlaylist,
-        message: 'Playlist updated',
-      });
-    } else {
-      throw new Error('Invalid content-type');
-    }
-  } catch (error) {
-    return PrepareApiResponse.errorsResponse(error);
-  }
-}
-
-/**
- * UPDATE PLAYLIST DATA
- // #region PATCH - api/playlist
- * @param _request 
- * @returns 
- */
-export async function PATCH(request: NextRequest) {
-  try {
-    await IsAuthenticated();
-    const requestBody = await request.json();
-    const playlistIdParam = request.nextUrl.searchParams.get(
-      'playlist_id',
-    ) as string;
-
-    const updatedPlaylist = await playlistService.updatePlaylist(
-      playlistIdParam,
-      requestBody,
-    );
-
-    return PrepareApiResponse.response({
-      data: updatedPlaylist,
-      message: 'Playlist updated',
-    });
-  } catch (error) {
-    console.log('ERROR: ', error);
   }
 }
 

@@ -10,7 +10,7 @@ interface ISidebarItemProp {
 }
 
 export function SidebarItem({ name, path }: ISidebarItemProp) {
-  const currentPath = usePathname();
+  const currentPath = '/' + usePathname().split('/')[1];
   let activeClass = 'text-black';
   if (currentPath === path || (currentPath === '/song' && path === '/songs')) {
     activeClass =

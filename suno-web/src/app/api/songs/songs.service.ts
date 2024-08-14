@@ -120,8 +120,8 @@ export async function getSongs(condition?: ISongsQuery) {
       docRef = docRef.where('is_public', '==', condition?.isPublic);
     }
 
-    if (condition?.isTrashed) {
-      docRef = docRef.where('is_public', '==', true);
+    if (condition?.isTrashed === true || condition?.isTrashed === false) {
+      docRef = docRef.where('is_trashed', '==', condition?.isTrashed);
     }
 
     if (condition?.isLike) {

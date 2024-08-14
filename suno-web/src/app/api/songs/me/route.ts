@@ -34,6 +34,7 @@ export async function GET(request: NextRequest) {
       songsData = await getSongs({
         userId: userSession?.uid,
         isRecent: isRecent,
+        isTrashed: false,
       });
     }
 

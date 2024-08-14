@@ -30,7 +30,9 @@ const PlaylistCard = ({
 
     switch (option?.toUpperCase()) {
       case 'EDIT':
-        alert(option);
+        if (item?.id) {
+          router.push(`/playlist/${item.id}?edit=true`);
+        }
         break;
 
       case 'ADD-SONGS':
@@ -85,13 +87,9 @@ const PlaylistCard = ({
         <div className="relative text-center">
           {/* Background Image */}
           <img
-            src={
-              item?.image_url?.trim() === ''
-                ? '/assets/img/card-bg-img-headphone.jpeg'
-                : item?.image_url
-            }
+            src={item?.image_url ? item?.image_url : '/img/playlist-card.jpeg'}
             alt="Background Image"
-            className="h-auto w-full"
+            className="h-[280px] w-full object-cover lg:h-[300px] xl:h-[320px]"
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">

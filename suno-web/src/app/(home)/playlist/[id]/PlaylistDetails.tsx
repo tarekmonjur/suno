@@ -1,15 +1,15 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import Footer from '@/components/common/BottomMusicPlayer';
 import DetailsBanner from '@/components/widgets/DetailsBanner';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
-import { useGetPlaylistDetailsMutation } from '@/store';
+import { useGetPlaylistDetailsQuery, useUpdatePlaylistMutation } from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
 import EmptyPlace from '@/components/widgets/EmptyPlace';
-import { IPlaylist } from '@/shared/types';
 import { useUpdatePlaylistFormMutation } from '@/store';
+import { MusicPlayer } from '@/components/player';
+import { useSearchParams } from 'next/navigation';
 
 interface IPlaylistDetailsProps {
   params: {
@@ -19,32 +19,29 @@ interface IPlaylistDetailsProps {
 
 const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
   const { id: playlistId } = params;
-  const [getPlaylistDetails, playlistDetailsResult] =
-    useGetPlaylistDetailsMutation();
-  const playlistDetails = playlistDetailsResult?.data as IPlaylist;
+  const searchParams = useSearchParams();
+  const isEdit = searchParams.get('edit') ?? false;
+
+  const { data: playlistDetails, isLoading } =
+    useGetPlaylistDetailsQuery(playlistId);
+  const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
   const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
-  const [updatePlaylistForm] = useUpdatePlaylistFormMutation();
+  const [updatePlaylistForm, updatePlaylistFormResult] =
+    useUpdatePlaylistFormMutation();
+
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // #region Fetch Data to State..
   useEffect(() => {
     if (playlistDetails) {
       setPlaylistDetailsData({
         ...playlistDetails,
-        name: playlistDetails?.name,
-        description: playlistDetails?.description as string,
-        image_url: playlistDetails?.image_url as string,
-        is_public: playlistDetails?.is_public,
       });
     }
   }, [playlistDetails]);
-
-  // Fetch Playlist Details
-  // #region Fetch Playlist
-  useEffect(() => {
-    if (playlistId) {
-      getPlaylistDetails(playlistId);
-    }
-  }, [playlistId, getPlaylistDetails]);
 
   // #region Submit Update FormData..
   const updateSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -62,15 +59,28 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     });
   };
 
+  const handleOption = (id: string, data: any) => {
+    updatePlaylist({
+      playlistId: id,
+      data,
+    });
+  };
+
   return (
     <MainWrapper>
       <LibrarySideBar />
-      {!playlistDetailsResult?.isLoading ? (
+      {isClient && !isLoading ? (
         <MainContainerWrapper withBanner>
           <DetailsBanner
             data={playlistDetailsData}
             setData={setPlaylistDetailsData}
             handleSubmit={updateSubmit}
+            handleOption={handleOption}
+            isEdit={isEdit}
+            isLoading={
+              updatePlaylistResult?.isLoading ||
+              updatePlaylistFormResult?.isLoading
+            }
           />
           {playlistDetails?.songs && playlistDetails?.songs.length ? (
             <div
@@ -98,7 +108,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
           <SkeletonLoading />
         </MainContainerWrapper>
       )}
-      <Footer />
+      <MusicPlayer />
     </MainWrapper>
   );
 };
