@@ -66,7 +66,7 @@ const SongsPage = (): React.ReactElement => {
         title: 'Add from Playlist',
         message: 'Please select from playlist option to add song.',
       });
-      router.push(`/playlist`);
+      router.push(`/playlists`);
     }
 
     if (selectedPlaylistId && songId) {
@@ -77,7 +77,7 @@ const SongsPage = (): React.ReactElement => {
   // Redirect after song added to playlist..
   useEffect(() => {
     if (playlistUpdated?.isSuccess && selectedPlaylistId) {
-      router.push(`/playlist/${selectedPlaylistId}`);
+      router.push(`/playlists/${selectedPlaylistId}`);
     }
 
     if (playlistUpdated?.isLoading) {

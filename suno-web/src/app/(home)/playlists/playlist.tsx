@@ -1,17 +1,12 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { LibrarySideBar } from '@/components/common/sidebar';
 import SearchWithSortby, {
   IFilters,
 } from '@/components/common/SearchWithSortby';
-import PlaylistCard from '@/components/widgets/PlaylistCard';
-import AddPlaylistButton from '@/components/widgets/AddPlaylistButton';
+import PlaylistCard from '@/components/playlists/PlaylistCard';
+import AddPlaylistButton from '@/components/playlists/AddPlaylistButton';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
-import {
-  MainWrapper,
-  MainContainerWrapper,
-  ScrollWrapper,
-} from '@/components/wrapper';
+import { ScrollWrapper } from '@/components/wrapper';
 import {
   useCreatePlaylistMutation,
   useGetUserPlaylistsQuery,
@@ -19,7 +14,6 @@ import {
 } from '@/store';
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import { IPlaylist } from '@/shared/types';
-import { MusicPlayer } from '@/components/player';
 
 const Playlist: React.FC = () => {
   const { data, isLoading, refetch } = useGetUserPlaylistsQuery({
@@ -35,7 +29,6 @@ const Playlist: React.FC = () => {
 
   // Filtered playlist data based on the search term
   // #region Search Filter
-
   // Handle Search and filter
   const handleSearchFilter = (filter: IFilters) => {
     const result = data?.filter((item: IPlaylist) =>
@@ -66,6 +59,7 @@ const Playlist: React.FC = () => {
           },
         });
         setOpenDeleteModal(false);
+        setSelectedPlaylistId(null);
         refetch();
       } catch (error) {
         setOpenDeleteModal(false);
@@ -78,7 +72,7 @@ const Playlist: React.FC = () => {
   };
 
   // Select Playlist to Trash
-  const setPlaylistIdToTrash = async (playlistId: string): Promise<void> => {
+  const setPlaylistIdToTrash = (playlistId: string): void => {
     setSelectedPlaylistId(playlistId);
     setOpenDeleteModal(true);
   };
@@ -91,47 +85,39 @@ const Playlist: React.FC = () => {
 
   return (
     <>
-      <MainWrapper>
-        <LibrarySideBar />
+      <SearchWithSortby variant={'sort'} onFilter={handleSearchFilter} />
 
-        <MainContainerWrapper>
-          <SearchWithSortby variant={'sort'} onFilter={handleSearchFilter} />
+      <DeleteConfirmationModal
+        isOpen={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
+        onConfirm={handleMoveTooTrash}
+        itemName="Playlist"
+        isLoading={updatePlaylistResult?.isLoading}
+      />
 
-          <DeleteConfirmationModal
-            isOpen={openDeleteModal}
-            onClose={() => setOpenDeleteModal(false)}
-            onConfirm={handleMoveTooTrash}
-            itemName="Playlist"
-            isLoading={updatePlaylistResult?.isLoading}
+      {isClient && isLoading ? (
+        <SkeletonLoading variant="multiple" />
+      ) : (
+        <ScrollWrapper variant={'playlist'}>
+          <AddPlaylistButton
+            onClick={handleCreatePlaylist}
+            isLoading={playlistResults?.isLoading}
           />
 
-          {isClient && isLoading ? (
-            <SkeletonLoading variant="multiple" />
-          ) : (
-            <ScrollWrapper variant={'playlist'}>
-              <AddPlaylistButton
-                onClick={handleCreatePlaylist}
-                isLoading={playlistResults?.isLoading}
+          {playlistResults?.isLoading ? (
+            <SkeletonLoading variant="single-card" />
+          ) : null}
+
+          {isClient &&
+            playlist?.map((item: any, index: number | string) => (
+              <PlaylistCard
+                key={index}
+                item={item}
+                setPlaylistIdToTrash={setPlaylistIdToTrash}
               />
-
-              {playlistResults?.isLoading ? (
-                <SkeletonLoading variant="single-card" />
-              ) : null}
-
-              {isClient &&
-                playlist?.map((item: any, index: number | string) => (
-                  <PlaylistCard
-                    key={index}
-                    item={item}
-                    setPlaylistIdToTrash={setPlaylistIdToTrash}
-                  />
-                ))}
-            </ScrollWrapper>
-          )}
-        </MainContainerWrapper>
-
-        <MusicPlayer />
-      </MainWrapper>
+            ))}
+        </ScrollWrapper>
+      )}
     </>
   );
 };

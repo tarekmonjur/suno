@@ -1,7 +1,7 @@
 'use client';
 import { LibrarySideBar } from '@/components/common/sidebar';
 import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
-import DetailsBanner from '@/components/widgets/DetailsBanner';
+import DetailsBanner from '@/components/playlists/DetailsBanner';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song';
 

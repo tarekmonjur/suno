@@ -31,7 +31,7 @@ const PlaylistCard = ({
     switch (option?.toUpperCase()) {
       case 'EDIT':
         if (item?.id) {
-          router.push(`/playlist/${item.id}?edit=true`);
+          router.push(`/playlists/${item.id}?edit=true`);
         }
         break;
 
@@ -42,6 +42,7 @@ const PlaylistCard = ({
         break;
 
       case 'MOVE-TO-TRASH':
+        console.log('ITEM HERE -- ', item?.id);
         setPlaylistIdToTrash && setPlaylistIdToTrash(item?.id);
         break;
 
@@ -114,13 +115,13 @@ const PlaylistCard = ({
             <div className="mx-auto max-w-sm">
               <div className="font-poppins mt-[55%] flex flex-col items-center p-4 text-center text-white xl:mt-[50%]">
                 <Link
-                  href={`/playlist/${item?.id}`}
+                  href={`/playlists/${item?.id}`}
                   className="text-xl font-normal md:text-xs lg:text-xs xl:text-sm 2xl:text-lg"
                 >
                   {item?.description}
                 </Link>
                 <Link
-                  href={`/playlist/${item?.id}`}
+                  href={`/playlists/${item?.id}`}
                   className="text-2xl font-medium md:text-sm lg:text-xs xl:text-xl 2xl:text-2xl"
                 >
                   {item?.name}
