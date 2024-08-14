@@ -189,3 +189,24 @@ export async function getSongsFromSuno({
     throw error;
   }
 }
+
+/**
+ * GET SONG DETAILS
+ * @description get song details from firestore
+ * @param songId
+ * @returns
+ */
+// #region Song Details
+export async function getSongDetails(songId: string) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+    const docRef = firestore.collection(firebase.collections.songs).doc(songId);
+    const songDoc = (await docRef.get()).data() as ISong;
+    return songDoc;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get song details error:', message);
+    throw error;
+  }
+}
