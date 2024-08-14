@@ -9,39 +9,59 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
   switch (variant?.toUpperCase()) {
     case 'MULTIPLE':
       return (
-        <div className="h-[auto] gap-1 overflow-hidden sm:grid md:flex">
-          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
-            <div className="skeleton-container">
-              <Skeleton height={30} width="100%" />
-              <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
-              <Skeleton height={200} width="100%" style={{ marginTop: 20 }} />
-            </div>
-          </SkeletonTheme>
+        <>
+          {Array.from([1, 2, 3]).map(() => (
+            <div className="h-[auto] gap-1 overflow-hidden sm:grid md:flex">
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <div className="skeleton-container">
+                  <Skeleton height={30} width="100%" />
+                  <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
+                  <Skeleton
+                    height={200}
+                    width="100%"
+                    style={{ marginTop: 10 }}
+                  />
+                </div>
+              </SkeletonTheme>
 
-          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
-            <div className="skeleton-container">
-              <Skeleton height={30} width="100%" />
-              <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
-              <Skeleton height={200} width="100%" style={{ marginTop: 20 }} />
-            </div>
-          </SkeletonTheme>
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <div className="skeleton-container">
+                  <Skeleton height={30} width="100%" />
+                  <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
+                  <Skeleton
+                    height={200}
+                    width="100%"
+                    style={{ marginTop: 10 }}
+                  />
+                </div>
+              </SkeletonTheme>
 
-          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
-            <div className="skeleton-container">
-              <Skeleton height={30} width="100%" />
-              <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
-              <Skeleton height={200} width="100%" style={{ marginTop: 20 }} />
-            </div>
-          </SkeletonTheme>
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <div className="skeleton-container">
+                  <Skeleton height={30} width="100%" />
+                  <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
+                  <Skeleton
+                    height={200}
+                    width="100%"
+                    style={{ marginTop: 10 }}
+                  />
+                </div>
+              </SkeletonTheme>
 
-          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
-            <div className="skeleton-container">
-              <Skeleton height={30} width="100%" />
-              <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
-              <Skeleton height={200} width="100%" style={{ marginTop: 20 }} />
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <div className="skeleton-container">
+                  <Skeleton height={30} width="100%" />
+                  <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
+                  <Skeleton
+                    height={200}
+                    width="100%"
+                    style={{ marginTop: 10 }}
+                  />
+                </div>
+              </SkeletonTheme>
             </div>
-          </SkeletonTheme>
-        </div>
+          ))}
+        </>
       );
     case 'SINGLE-CARD':
       return (
@@ -84,6 +104,132 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
               <Skeleton height={100} width="100%" style={{ marginTop: 20 }} />
             </SkeletonTheme>
           </div>
+        </div>
+      );
+    case 'PLAYLIST':
+      return (
+        <div className="w-full">
+          <div className="flex w-full flex-row gap-4 pb-3 xs:gap-2">
+            <div className="w-[20%]">
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <Skeleton
+                  height="92vh"
+                  width="100%"
+                  style={{ marginTop: 10 }}
+                />
+              </SkeletonTheme>
+            </div>
+            <div className="w-[80%]">
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <Skeleton height={60} width="100%" style={{ marginTop: 60 }} />
+              </SkeletonTheme>
+              {Array.from([1, 2, 3]).map(() => (
+                <div className="h-[auto] gap-1 overflow-hidden sm:grid md:flex">
+                  <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                    <div className="skeleton-container">
+                      <Skeleton height={30} width="100%" />
+                      <Skeleton
+                        height={20}
+                        width="80%"
+                        style={{ marginTop: 10 }}
+                      />
+                      <Skeleton
+                        height={200}
+                        width="100%"
+                        style={{ marginTop: 10 }}
+                      />
+                    </div>
+                  </SkeletonTheme>
+
+                  <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                    <div className="skeleton-container">
+                      <Skeleton height={30} width="100%" />
+                      <Skeleton
+                        height={20}
+                        width="80%"
+                        style={{ marginTop: 10 }}
+                      />
+                      <Skeleton
+                        height={200}
+                        width="100%"
+                        style={{ marginTop: 10 }}
+                      />
+                    </div>
+                  </SkeletonTheme>
+
+                  <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                    <div className="skeleton-container">
+                      <Skeleton height={30} width="100%" />
+                      <Skeleton
+                        height={20}
+                        width="80%"
+                        style={{ marginTop: 10 }}
+                      />
+                      <Skeleton
+                        height={200}
+                        width="100%"
+                        style={{ marginTop: 10 }}
+                      />
+                    </div>
+                  </SkeletonTheme>
+
+                  <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                    <div className="skeleton-container">
+                      <Skeleton height={30} width="100%" />
+                      <Skeleton
+                        height={20}
+                        width="80%"
+                        style={{ marginTop: 10 }}
+                      />
+                      <Skeleton
+                        height={200}
+                        width="100%"
+                        style={{ marginTop: 10 }}
+                      />
+                    </div>
+                  </SkeletonTheme>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    case 'SONGS':
+      return (
+        <div className="w-full">
+          <div className="flex w-full flex-row gap-4 pb-3 xs:gap-2">
+            <div className="w-[20%]">
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <Skeleton
+                  height="92vh"
+                  width="100%"
+                  style={{ marginTop: 10 }}
+                />
+              </SkeletonTheme>
+            </div>
+            <div className="w-[80%]">
+              <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+                <Skeleton height={60} width="100%" style={{ marginTop: 60 }} />
+                <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+                <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+                <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+                <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+                <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+              </SkeletonTheme>
+            </div>
+          </div>
+        </div>
+      );
+    case 'SONG':
+      return (
+        <div className="w-full">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+          </SkeletonTheme>
         </div>
       );
     case 'TOP-PLAYLIST':

@@ -21,6 +21,7 @@ import {
 import { ISong } from '@/shared/types';
 import { Loading } from '@/components/common';
 import { useSearchParams, useRouter } from 'next/navigation';
+import SkeletonLoader from '@/components/common/SkeletonLoading';
 
 const SongsPage = (): React.ReactElement => {
   useFirebaseAuthUser();
@@ -59,17 +60,18 @@ const SongsPage = (): React.ReactElement => {
   };
 
   // #region Add Song to Playlist
-  const handleAddToPlaylist = async (songId: string | undefined) => {
+  const handleAddToPlaylist = (songId: string | undefined) => {
     if (!selectedPlaylistId) {
       ToastWarningMessage({
         type: 'warning',
         title: 'Add from Playlist',
         message: 'Please select from playlist option to add song.',
       });
+      router.push(`/playlist`);
     }
 
     if (selectedPlaylistId && songId) {
-      await addSongToPlaylist({ playlistId: selectedPlaylistId, songId });
+      addSongToPlaylist({ playlistId: selectedPlaylistId, songId });
     }
   };
 
@@ -98,17 +100,19 @@ const SongsPage = (): React.ReactElement => {
     <MainContainerWrapper>
       <SearchWithSortby variant={'public-like'} onFilter={handleFilter} />
       <ScrollWrapper variant="songs">
-        {isClient && isLoading && <Loading />}
-        {(songs ?? []).map((song: ISong) => (
-          <SongCard
-            key={song?.id}
-            isEdit={true}
-            isOption={true}
-            variant="songs"
-            data={song}
-            handleAddToPlaylist={handleAddToPlaylist}
-          />
-        ))}
+        {isClient && isLoading && <SkeletonLoader variant="song" />}
+        {isClient &&
+          !isLoading &&
+          (songs ?? []).map((song: ISong) => (
+            <SongCard
+              key={song?.id}
+              isEdit={true}
+              isOption={true}
+              variant="songs"
+              data={song}
+              handleAddToPlaylist={handleAddToPlaylist}
+            />
+          ))}
       </ScrollWrapper>
     </MainContainerWrapper>
   );

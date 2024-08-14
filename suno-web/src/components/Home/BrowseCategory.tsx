@@ -10,13 +10,13 @@ export default function BrowseCategory() {
             <h3 className="absolute top-0 text-start text-2xl font-medium sm:left-2 sm:text-3xl">
               Browse Categories
             </h3>
-            <button className="absolute bottom-0 right-0 top-3 box-border flex sm:right-4">
+            {/* <button className="absolute bottom-0 right-0 top-3 box-border flex sm:right-4">
               <p className="text-xm text-end">Show more</p>
               <Plus
                 color="black"
                 className="mt-1 h-4 w-4 rounded bg-[#D7D4D4]"
               />
-            </button>
+            </button> */}
           </div>
         </div>
 

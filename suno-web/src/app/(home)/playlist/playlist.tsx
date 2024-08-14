@@ -1,7 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import SearchWithSortby, {
   IFilters,
 } from '@/components/common/SearchWithSortby';
@@ -20,6 +19,7 @@ import {
 } from '@/store';
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import { IPlaylist } from '@/shared/types';
+import { MusicPlayer } from '@/components/player';
 
 const Playlist: React.FC = () => {
   const { data, isLoading, refetch } = useGetUserPlaylistsQuery({
@@ -106,10 +106,7 @@ const Playlist: React.FC = () => {
           />
 
           {isClient && isLoading ? (
-            <>
-              <SkeletonLoading variant="multiple" />
-              <SkeletonLoading variant="multiple" />
-            </>
+            <SkeletonLoading variant="multiple" />
           ) : (
             <ScrollWrapper variant={'playlist'}>
               <AddPlaylistButton
@@ -133,7 +130,7 @@ const Playlist: React.FC = () => {
           )}
         </MainContainerWrapper>
 
-        <BottomMusicPlayer />
+        <MusicPlayer />
       </MainWrapper>
     </>
   );

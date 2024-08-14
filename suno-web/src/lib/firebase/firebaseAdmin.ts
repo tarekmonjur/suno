@@ -1,6 +1,6 @@
 import firebaseAdmin from 'firebase-admin';
 import serviceAccount from './suno-firebase-adminsdk.json';
-import { ECollections, ICollections } from '@/shared/types';
+import { ECollections, ICollections, IUnsafeObject } from '@/shared/types';
 
 export class FirebaseAdmin {
   static instance = null as unknown as FirebaseAdmin;
@@ -66,5 +66,34 @@ export class FirebaseAdmin {
       this.initFirebase();
     }
     return this.storage;
+  }
+
+  async storeFile({
+    folderName,
+    fileName,
+    file,
+    type,
+  }: {
+    folderName: string;
+    fileName: string;
+    file: Buffer;
+    type: string;
+  }) {
+    try {
+      const bucket = this.storage.bucket();
+      const fileUpload = bucket.file(`${folderName}/${fileName}`);
+
+      await fileUpload.save(file, {
+        contentType: type,
+      });
+
+      await fileUpload.makePublic();
+      const uploadUrl = `https://storage.googleapis.com/${bucket.name}/${fileUpload.name}`;
+      return uploadUrl;
+    } catch (error) {
+      const { message } = error as unknown as IUnsafeObject;
+      console.error('File storage error:', message);
+      throw error;
+    }
   }
 }

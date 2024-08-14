@@ -17,9 +17,11 @@ import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import { useSelector } from 'react-redux';
 import {
   addCurrentTrack,
+  currentTrackSelector,
   isPlaySelector,
   playTrack,
   trackSelector,
+  tracksSelector,
   useAppDispatch,
 } from '@/store';
 import { Loading } from '@/components/common';
@@ -49,7 +51,8 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   className,
 }) => {
   const dispatch = useAppDispatch();
-  const trackSlice = useSelector(trackSelector);
+  const tracks = useSelector(tracksSelector);
+  const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
 
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -80,7 +83,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   }, [volume]);
 
   const handleCanPlay = () => {
-    if (trackSlice?.isPlay) {
+    if (isPlay) {
       audioRef?.current?.play();
     }
     setIsReady(true);
@@ -101,22 +104,22 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
     if (currentIndex > 0) {
       const index = currentIndex - 1;
       setCurrentIndex(index);
-      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+      dispatch(addCurrentTrack(tracks[index]));
     }
   };
 
   const handleNext = () => {
-    if (currentIndex < trackSlice?.tracks.length - 1) {
-      const currentTrackIndex = (trackSlice?.tracks || []).findIndex(
-        (t) => t?.id == trackSlice?.currentTrack?.id,
+    if (currentIndex < tracks.length - 1) {
+      const currentTrackIndex = (tracks || []).findIndex(
+        (t) => t?.id == currentTrack?.id,
       );
       const index = currentTrackIndex + 1;
       setCurrentIndex(index);
-      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+      dispatch(addCurrentTrack(tracks[index]));
     }
-    if (currentIndex >= trackSlice?.tracks.length - 1) {
+    if (currentIndex >= tracks.length - 1) {
       setCurrentIndex(0);
-      dispatch(addCurrentTrack(trackSlice?.tracks[0]));
+      dispatch(addCurrentTrack(tracks[0]));
     }
   };
 
@@ -160,7 +163,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
     setIsShared(!isShared);
   };
 
-  if (!trackSlice?.currentTrack) {
+  if (!currentTrack) {
     return <></>;
   }
 
@@ -172,17 +175,17 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
         <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
           <div className="flex items-center">
             <img
-              src={trackSlice?.currentTrack?.image_url || `/img/song.png`}
+              src={currentTrack?.image_url || `/img/song.png`}
               alt="cover"
               className="h-14 w-14 rounded lg:h-16 lg:w-16"
             />
             <div className="ml-4 flex flex-col items-start text-white">
               <span className="sm:text-md md:text-md text-xl xs:text-sm">
-                {trackSlice?.currentTrack?.title}
+                {currentTrack?.title}
               </span>
               <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
                 <MusicSmallICon />
-                <span>{trackSlice?.currentTrack?.author?.display_name}</span>
+                <span>{currentTrack?.author?.display_name}</span>
               </span>
             </div>
           </div>
@@ -192,11 +195,11 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
               <Previous />
             </button>
             <button onClick={togglePlay}>
-              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+              {isReady ? isPlay ? <Pause /> : <Play /> : <Loading />}
             </button>
             <button
               onClick={handleNext}
-              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+              disabled={currentIndex === tracks?.length - 1}
             >
               <Next />
             </button>
@@ -209,11 +212,11 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
               <Previous />
             </button>
             <button onClick={togglePlay}>
-              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+              {isReady ? isPlay ? <Pause /> : <Play /> : <Loading />}
             </button>
             <button
               onClick={handleNext}
-              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+              disabled={currentIndex === tracks?.length - 1}
             >
               <Next />
             </button>
@@ -231,8 +234,9 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
             <audio
               ref={audioRef}
               preload="metadata"
-              src={trackSlice.currentTrack?.audio_url}
+              src={currentTrack?.audio_url}
               onCanPlay={handleCanPlay}
+              onCanPlayThroughCapture={handleCanPlay}
               onDurationChange={handleDurationUpdate}
               onLoadedMetadata={handleDurationUpdate}
               onTimeUpdate={handleDurationUpdate}

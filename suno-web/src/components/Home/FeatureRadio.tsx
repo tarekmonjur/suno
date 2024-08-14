@@ -20,7 +20,7 @@ export default function FeatureRadio() {
   const isPlay = useSelector(isPlaySelector);
   const { data, isLoading } = useGetPlaylistsQuery({
     search: 'radio',
-    tags: 'radio, live radio',
+    rank_by: 'most_relevant',
   });
   const [playlists, setPlaylists] = useState<IPlaylistData[]>([]);
 

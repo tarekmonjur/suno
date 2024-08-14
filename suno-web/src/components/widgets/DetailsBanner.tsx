@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   AvatarIcon,
   OptionsIcon,
@@ -9,21 +9,48 @@ import {
   LikeIcon,
   SimplePlayIcon,
   Camera,
+  ShareIcon,
+  Pause,
 } from '@/components/common/Icons';
 import { IPlaylist } from '@/shared/types';
 import Options from '@/components/widgets/Options';
+import { useRouter } from 'next/navigation';
+import { Loading } from '@/components/common';
+import { PauseCircleIcon } from 'lucide-react';
+import {
+  addCurrentPlaylist,
+  addCurrentTrack,
+  addTracks,
+  currentPlaylistSelector,
+  isPlaySelector,
+  playTrack,
+  useAppDispatch,
+} from '@/store';
+import { useSelector } from 'react-redux';
 
 const DetailsBanner: React.FC<any> = ({
   data,
   setData,
   handleSubmit,
+  handleOption,
+  isEdit,
+  isLoading,
 }: {
   data: IPlaylist;
   setData: React.SetStateAction<any>;
   handleSubmit: (e: React.FormEvent<HTMLFormElement | Element>) => void;
+  handleOption: (id: string, data: any) => void;
+  isEdit?: boolean;
+  isLoading?: boolean;
 }) => {
+  const dispatch = useAppDispatch();
+  const currentPlaylist = useSelector(currentPlaylistSelector);
+  const isPlay = useSelector(isPlaySelector);
+  const isPlaying = isPlay && currentPlaylist?.id == data?.id;
+
+  const route = useRouter();
   const [showOptions, setShowOptions] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
+  const [isEditing, setIsEditing] = useState(isEdit ?? false);
   const fileInputRef = useRef<any>(null);
   const [imagePreveiw, setImagePreview] = useState<string | null>(null);
 
@@ -49,14 +76,23 @@ const DetailsBanner: React.FC<any> = ({
         break;
 
       case 'ADD-SONG':
-        // if (data?.id) {
-        //   router.push(`/songs?playlist_id=${item.id}`);
-        // }
-        alert('hello');
+        if (data?.id) {
+          route.push(`/songs?playlist_id=${data.id}`);
+        }
         break;
 
       case 'MAKE-PUBLIC':
-        alert(option);
+        handleOption &&
+          handleOption(data?.id, {
+            is_public: true,
+          });
+        break;
+
+      case 'MAKE-PRIVATE':
+        handleOption &&
+          handleOption(data?.id, {
+            is_public: false,
+          });
         break;
 
       default:
@@ -97,10 +133,20 @@ const DetailsBanner: React.FC<any> = ({
     if (imagePreveiw !== null) {
       return imagePreveiw;
     }
-    if (data?.image_url !== '') {
+    if (data?.image_url) {
       return data.image_url;
     }
     return '/assets/img/musicLyrics.jpeg';
+  };
+
+  const handlePlayPause = () => {
+    dispatch(playTrack(!isPlay));
+
+    if (currentPlaylist?.id !== data?.id) {
+      dispatch(addCurrentTrack(data?.songs?.[0] || {}));
+      dispatch(addTracks(data?.songs));
+      dispatch(addCurrentPlaylist(data));
+    }
   };
 
   return (
@@ -116,8 +162,8 @@ const DetailsBanner: React.FC<any> = ({
 
             {!isEditing ? (
               <div className="relative bottom-8 flex items-center justify-center gap-2 rounded bg-[#00000026] pb-2 pt-1 text-sm">
-                <ClockIcon />
-                <span>{'03:09'}</span>
+                {/* <ClockIcon />
+                <span></span> */}
               </div>
             ) : (
               <>
@@ -160,32 +206,11 @@ const DetailsBanner: React.FC<any> = ({
               />
             )}
             <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M10.7828 2.91431C7.23747 2.92069 5.38093 3.00773 4.19446 4.1942C2.91406 5.4746 2.91406 7.53537 2.91406 11.6569C2.91406 15.7785 2.91406 17.8392 4.19446 19.1196C5.47486 20.4 7.53564 20.4 11.6572 20.4C15.7787 20.4 17.8395 20.4 19.1199 19.1196C20.3063 17.9332 20.3934 16.0766 20.3998 12.5313"
-                  stroke="white"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M20.3993 5.85292L19.4284 5.85046C15.7986 5.84128 13.9836 5.83668 12.7078 6.75378C12.2837 7.05855 11.9117 7.42969 11.6059 7.85292C10.6855 9.12649 10.6855 10.9414 10.6855 14.5712M20.3993 5.85292C20.4059 5.69493 20.3494 5.536 20.2299 5.39444C19.4866 4.51387 17.5546 2.91406 17.5546 2.91406M20.3993 5.85292C20.3934 5.99457 20.3369 6.13547 20.2297 6.26239C19.4863 7.14279 17.5546 8.74263 17.5546 8.74263"
-                  stroke="white"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <ShareIcon />
 
               {!isEditing ? (
                 <button onClick={() => setShowOptions(!showOptions)}>
-                  <OptionsIcon />
+                  {isLoading ? <Loading /> : <OptionsIcon />}
                 </button>
               ) : (
                 <>
@@ -212,7 +237,11 @@ const DetailsBanner: React.FC<any> = ({
                 <Options
                   showOptions={showOptions}
                   setShowOptions={setShowOptions}
-                  options={['Edit', 'Add Song', 'Make Public']}
+                  options={[
+                    'Edit',
+                    'Add Song',
+                    `Make ${data?.is_public ? 'Private' : 'Public'}`,
+                  ]}
                   className="translate-x-1/5 left-1/2 top-[11rem]"
                   handleClickOptions={handleClickOptions}
                 />
@@ -237,17 +266,31 @@ const DetailsBanner: React.FC<any> = ({
 
           <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
             <AvatarIcon size={22} />
-            <span>{data?.author_name}</span>
+            <span>{data?.author?.display_name}</span>
           </div>
         </div>
       </div>
 
       <div className="gap-y-15 mt-5 grid justify-items-end xs:mt-2 xs:flex xs:flex-col-reverse xs:items-center xs:gap-2 xs:pb-4 sm:mt-2 sm:flex sm:flex-col-reverse sm:items-center sm:gap-0 sm:gap-y-0 sm:pb-4 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
-        <button className="relative top-9 mr-20 flex items-center justify-center xs:invisible sm:invisible md:invisible md:mr-0 lg:visible lg:top-16">
-          <PlaySongIcon size={80} />
+        <button
+          className="relative top-9 mr-20 flex items-center justify-center xs:invisible sm:invisible md:invisible md:mr-0 lg:visible lg:top-16"
+          onClick={handlePlayPause}
+        >
+          {!isPlaying ? (
+            <PlaySongIcon size={80} />
+          ) : (
+            <Pause color="#ee6180" size={80} />
+          )}
         </button>
-        <button className="relative top-9 mr-20 flex items-center justify-center xs:visible xs:top-0 xs:mr-0 sm:visible sm:top-0 sm:mr-0 sm:mt-3 md:visible md:top-16 md:mr-0 lg:invisible">
-          <PlaySongIcon size={60} />
+        <button
+          className="relative top-9 mr-20 flex items-center justify-center xs:visible xs:top-0 xs:mr-0 sm:visible sm:top-0 sm:mr-0 sm:mt-3 md:visible md:top-16 md:mr-0 lg:invisible"
+          onClick={handlePlayPause}
+        >
+          {!isPlaying ? (
+            <PlaySongIcon size={60} />
+          ) : (
+            <Pause color="#ee6180" size={60} />
+          )}
         </button>
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mb-14 md:mr-0 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
