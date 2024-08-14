@@ -44,4 +44,17 @@ export interface ISongsQuery extends IDBQuery {
   isLike?: boolean;
   isRecent?: boolean;
   isTrashed?: boolean;
+  search?: string;
+}
+
+export enum ERankBy {
+  MOST_RELEVANT = 'most_relevant',
+  MOST_RECENT = 'most_recent',
+  TRENDING_NOW = 'trending',
+}
+
+export interface ISearchSong {
+  songIds?: string[];
+  search?: string;
+  rankBy?: ERankBy;
 }

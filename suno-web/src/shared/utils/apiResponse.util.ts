@@ -108,7 +108,7 @@ export class PrepareApiResponse implements IApiResponse {
         statusCode: error?.code,
       };
     } else if (error instanceof sunoError.SunoError) {
-      const { message, title, description, reason, code } =
+      const { message, title, description, reason, code, data } =
         error as unknown as IUnsafeObject;
       const statusCode = Number(code ?? 0) as number;
       response = {
@@ -116,6 +116,7 @@ export class PrepareApiResponse implements IApiResponse {
         error: {
           name: reason as string,
           message: title as string,
+          error: data as any,
         },
         statusCode:
           statusCode > HttpStatus.BAD_REQUEST

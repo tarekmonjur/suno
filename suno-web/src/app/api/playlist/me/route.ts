@@ -1,7 +1,6 @@
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { getProfile } from '@/app/api/user/user.service';
 import * as playlistService from '@/app/api/playlist/playlist.service';
 
 /**
@@ -13,11 +12,10 @@ import * as playlistService from '@/app/api/playlist/playlist.service';
 export async function GET(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();
-    const profile = await getProfile(authData?.uid);
-    const playlists = await playlistService.getPlaylists(profile?.uid);
+    const playlists = await playlistService.getPlaylists(authData?.uid);
     return PrepareApiResponse.response({
       data: playlists,
-      message: 'User data',
+      message: 'Playlist data',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

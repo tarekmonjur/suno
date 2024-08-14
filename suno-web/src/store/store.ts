@@ -21,7 +21,12 @@ import {
 const rootPersistConfig = {
   key: 'root',
   storage,
-  blacklist: [AuthSlice.name, ContextSlice.name, TrackSlice.name],
+  blacklist: [
+    AuthSlice.name,
+    ContextSlice.name,
+    TrackSlice.name,
+    SongSlice.reducerPath,
+  ],
   whiteList: [],
 };
 

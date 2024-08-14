@@ -1,9 +1,20 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUnsafeObject, IPlaylist, IPlaylistUpdate } from '@/shared/types';
+import { getSearchSunoPlaylist } from '@/lib/suno/sunoService';
+import { Suno } from '@/lib/suno/types/Suno';
+import {
+  IUnsafeObject,
+  IPlaylist,
+  ERankBy,
+  IPlaylistData,
+  IUserProfile,
+  ISong,
+} from '@/shared/types';
 import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
 const DB = firebaseAdminInit.getFireStore();
 import admin from 'firebase-admin';
+import { prepareSongData } from '../songs/songs.service';
+import { getSunoAccount } from '@/app/api/suno/suno.service';
 
 /**
  * CREATE PLAYLIST
@@ -11,11 +22,11 @@ import admin from 'firebase-admin';
  * @param playlistInfo
  * @returns
  */
-export async function createPlaylist(playlistInfo: IPlaylist) {
+export async function createPlaylist(playlistInfo: IPlaylistData) {
   try {
-    const collection = DB.collection('playlists');
-    const result = await collection.add(playlistInfo);
-    return result;
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
+    await collection.doc(playlistInfo?.id).set(playlistInfo);
+    return playlistInfo;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Create Playlist ERROR: ', message);
@@ -31,21 +42,16 @@ export async function createPlaylist(playlistInfo: IPlaylist) {
  */
 export async function getPlaylists(userId: string) {
   try {
-    const collection = DB.collection('playlists');
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
     const result = await collection
       .where('user_id', '==', userId)
       .where('is_trashed', '==', false)
       .orderBy('createdAt', 'desc')
       .get();
-    const playlists: any[] = [];
 
-    result.forEach((doc) => {
-      playlists.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
+    const playlists: IPlaylistData[] = result.docs.map(
+      (doc) => doc.data() as IPlaylistData,
+    );
     return playlists;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -60,15 +66,49 @@ export async function getPlaylists(userId: string) {
  * @param playlistInfo 
  * @returns 
  */
-export async function updatePlaylist(
-  playlistId: string,
-  playlistInfo: IPlaylistUpdate,
-) {
+export async function updatePlaylist(playlistId: string, playlistInfo: any) {
   try {
     const collection = DB.collection('playlists');
     const playlistUpdate = await collection
       .doc(playlistId)
-      .update(playlistInfo as IUnsafeObject);
+      .update(playlistInfo);
+    return playlistUpdate;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE PLAYLIST WITH FILE
+ * @param playlistId 
+ * @param playlistInfo 
+ * @returns 
+ */
+export async function updatePlaylistWithFile(
+  playlistId: string,
+  playlistInfo: IUnsafeObject,
+) {
+  try {
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
+
+    if (playlistInfo?.image) {
+      const fileName = `${playlistId}-${Date.now()}`;
+      const imageBuffer = playlistInfo.image as Buffer;
+      playlistInfo.image_url = await firebaseAdminInit.storeFile({
+        folderName: 'playlist-images',
+        fileName,
+        file: imageBuffer,
+        type: 'image/jpeg',
+      });
+      delete playlistInfo.image;
+    }
+
+    const playlistUpdate = await collection
+      .doc(playlistId)
+      .update(playlistInfo);
+
     return playlistUpdate;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -84,7 +124,9 @@ export async function updatePlaylist(
  */
 export async function getPlaylistDetails(playlistId: string) {
   try {
-    const playlistCollection = DB.collection('playlists');
+    const playlistCollection = DB.collection(
+      firebaseAdminInit.collections.playlists,
+    );
     const result = await playlistCollection.doc(playlistId).get();
     const playlist = result.data();
 
@@ -93,22 +135,11 @@ export async function getPlaylistDetails(playlistId: string) {
       playlist.createdAt = formatDate(playlist.createdAt);
     }
 
-    if (playlist?.songs && playlist?.songs?.length) {
-      // Fetch song IDs from the playlist's sub-collection..
-      const songsCollection = await playlistCollection
-        .doc(playlistId)
-        .collection('songs')
-        .get();
-
-      // Fetch song details for each song ID..
-      // Also it will remove the duplicates..
-      const songIds = Array.from(
-        new Set(songsCollection.docs.map((doc) => doc.data().song_id)),
-      );
-
+    if (playlist && playlist?.songs?.length > 0) {
+      // it will remove the duplicates..
+      const songIds = Array.from(new Set(playlist?.songs)) as string[];
       // Fetch song details from the songs collection..
       const songs = await getPlaylistSongsByIds(songIds);
-
       // Update the playlist object with the fetched songs details..
       playlist.songs = songs;
     }
@@ -123,20 +154,19 @@ export async function getPlaylistDetails(playlistId: string) {
 
 /**
  * GET SONG DETAILS BY IDS
- // #region Get Songs By Ids
+ // #region Songs Details to Playlist
  * @param songIds 
  * @returns 
  */
 const getPlaylistSongsByIds = async (songIds: string[]) => {
-  // Fetch song details using the song IDs..
-  const songCollection = DB.collection('songs');
-  const songPromises = songIds.map((songId) =>
-    songCollection.doc(songId).get(),
-  );
-  const songDetails = await Promise.all(songPromises);
-
-  // Map the fetched songs details to the playlist object..
-  const songs = songDetails.map((songDoc) => songDoc.data());
+  const songCollection = DB.collection(firebaseAdminInit.collections.songs);
+  const docs = (
+    await songCollection
+      .where('id', 'in', songIds)
+      .where('is_trashed', '==', false)
+      .get()
+  ).docs;
+  const songs = docs.map((songDoc) => songDoc.data());
   return songs;
 };
 
@@ -156,6 +186,83 @@ export async function addSongToPlaylist(playlistId: string, songId: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Add Songs to Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+// region PREPARE PLAYLIST
+export function preparePlaylistData(
+  sunoPlaylist: Suno.IPlaylist,
+  playlist: IPlaylist,
+  user?: IUserProfile,
+) {
+  return {
+    id: sunoPlaylist?.id ?? playlist?.id,
+    user_id: user?.uid ?? playlist?.user_id,
+    image_url: sunoPlaylist?.image_url ?? playlist?.image_url,
+    name: sunoPlaylist?.name ?? playlist?.name,
+    description: sunoPlaylist?.description ?? playlist?.description,
+    author: {
+      display_name:
+        user?.displayName ??
+        sunoPlaylist?.user_display_name ??
+        playlist?.author?.display_name,
+      avatar_image_url:
+        user?.photoUrl ?? sunoPlaylist?.user_avatar_image_url ?? '',
+      user_name: user?.userName ?? playlist?.author?.display_name ?? '',
+    },
+    likes: [],
+    songs: [],
+    is_trashed: playlist?.is_trashed ?? false,
+    is_public: sunoPlaylist?.is_public ?? playlist?.is_public ?? false,
+    like_count: sunoPlaylist?.upvote_count ?? playlist?.like_count ?? 0,
+    play_count: sunoPlaylist?.play_count ?? playlist?.play_count ?? 0,
+    createdAt: playlist?.createdAt ?? new Date().toISOString(),
+  } as IPlaylistData;
+}
+
+// region PREPARE PLAYLIST
+export function prepareSunoPlaylist(playlists: Suno.IPlaylist[]) {
+  let data: IPlaylistData[] = [];
+  if (playlists?.length) {
+    data = playlists.map((playlist: Suno.IPlaylist) => {
+      const playlistData = preparePlaylistData(playlist, {} as IPlaylist);
+      if (
+        Array.isArray(playlist?.playlist_clips) &&
+        playlist?.playlist_clips?.length
+      ) {
+        playlistData.songs = playlist.playlist_clips.map(
+          (clip: IUnsafeObject) => {
+            return prepareSongData(clip.clip as Suno.TClip, {} as ISong);
+          },
+        );
+      }
+      return playlistData;
+    });
+  }
+  return data;
+}
+
+// region GET SUNO PLAYLIST
+export async function getPlaylistFromSuno({
+  search,
+  rankBy,
+}: {
+  search: string;
+  rankBy: ERankBy;
+}) {
+  try {
+    const sunoAccount = await getSunoAccount();
+    const sunoPlaylist = await getSearchSunoPlaylist(
+      search,
+      rankBy,
+      sunoAccount,
+    );
+    const playlistData: IPlaylistData[] = prepareSunoPlaylist(sunoPlaylist);
+    return playlistData;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get suno songs error:', message);
     throw error;
   }
 }

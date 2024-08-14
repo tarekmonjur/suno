@@ -3,11 +3,14 @@ import { v7 as uuidv7 } from 'uuid';
 import {
   ISongsQuery,
   ISong,
+  ISearchSong,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
 import { Suno } from '@/lib/suno/types/Suno';
 import { getProfile } from '@/app/api/user/user.service';
+import { getSunoAccount } from '@/app/api/suno/suno.service';
+import { getSearchSunoSongs, getSunoSongs } from '@/lib/suno/sunoService';
 
 export function prepareSongData(
   song: Suno.TClip,
@@ -107,12 +110,18 @@ export async function getSongs(condition?: ISongsQuery) {
       docRef = docRef.where('user_id', '==', condition?.userId);
     }
 
+    if (condition?.search) {
+      docRef = docRef
+        .where('title', '>=', condition?.search)
+        .where('title', '<=', condition?.search + '\uf8ff');
+    }
+
     if (condition?.isPublic === true || condition?.isPublic === false) {
       docRef = docRef.where('is_public', '==', condition?.isPublic);
     }
 
-    if (condition?.isTrashed) {
-      docRef = docRef.where('is_public', '==', true);
+    if (condition?.isTrashed === true || condition?.isTrashed === false) {
+      docRef = docRef.where('is_trashed', '==', condition?.isTrashed);
     }
 
     if (condition?.isLike) {
@@ -151,6 +160,53 @@ export async function getSongs(condition?: ISongsQuery) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get songs error:', message);
+    throw error;
+  }
+}
+
+export async function getSongsFromSuno({
+  songIds,
+  search,
+  rankBy,
+}: ISearchSong) {
+  try {
+    const sunoAccount = await getSunoAccount();
+    let sunoSongs;
+
+    if (songIds && songIds?.length) {
+      sunoSongs = await getSunoSongs(sunoAccount, songIds);
+    } else if (search || rankBy) {
+      sunoSongs = await getSearchSunoSongs(sunoAccount, search, rankBy);
+    } else {
+      return [] as ISong[];
+    }
+
+    const songsData: ISong[] = prepareSunoSongs(sunoSongs);
+    return songsData;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get suno songs error:', message);
+    throw error;
+  }
+}
+
+/**
+ * GET SONG DETAILS
+ * @description get song details from firestore
+ * @param songId
+ * @returns
+ */
+// #region Song Details
+export async function getSongDetails(songId: string) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+    const docRef = firestore.collection(firebase.collections.songs).doc(songId);
+    const songDoc = (await docRef.get()).data() as ISong;
+    return songDoc;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get song details error:', message);
     throw error;
   }
 }

@@ -1,7 +1,6 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import BottomMusicPlayer from '@/components/common/BottomMusicPlayer';
 import SearchWithSortby, {
   IFilters,
 } from '@/components/common/SearchWithSortby';
@@ -15,14 +14,17 @@ import {
 } from '@/components/wrapper';
 import {
   useCreatePlaylistMutation,
-  useGetPlaylistsQuery,
+  useGetUserPlaylistsQuery,
   useUpdatePlaylistMutation,
 } from '@/store';
 import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import { IPlaylist } from '@/shared/types';
+import { MusicPlayer } from '@/components/player';
 
 const Playlist: React.FC = () => {
-  const { data, isLoading, refetch } = useGetPlaylistsQuery();
+  const { data, isLoading, refetch } = useGetUserPlaylistsQuery({
+    sort_by: 'desc',
+  });
   const [playlist, setPlaylist] = useState<IPlaylist[]>([]);
   const [createPlaylist, playlistResults] = useCreatePlaylistMutation();
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
@@ -104,18 +106,20 @@ const Playlist: React.FC = () => {
           />
 
           {isClient && isLoading ? (
-            <>
-              <SkeletonLoading variant="multiple" />
-              <SkeletonLoading variant="multiple" />
-            </>
+            <SkeletonLoading variant="multiple" />
           ) : (
             <ScrollWrapper variant={'playlist'}>
               <AddPlaylistButton
                 onClick={handleCreatePlaylist}
                 isLoading={playlistResults?.isLoading}
               />
+
+              {playlistResults?.isLoading ? (
+                <SkeletonLoading variant="single-card" />
+              ) : null}
+
               {isClient &&
-                playlist.map((item: any, index: number | string) => (
+                playlist?.map((item: any, index: number | string) => (
                   <PlaylistCard
                     key={index}
                     item={item}
@@ -126,7 +130,7 @@ const Playlist: React.FC = () => {
           )}
         </MainContainerWrapper>
 
-        <BottomMusicPlayer />
+        <MusicPlayer />
       </MainWrapper>
     </>
   );

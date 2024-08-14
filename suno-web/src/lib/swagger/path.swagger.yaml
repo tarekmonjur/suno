@@ -289,7 +289,10 @@ paths:
         - Songs
       parameters:
         - $ref: "#/components/parameters/SongIdsParameter"
+        - $ref: "#/components/parameters/SongSearchParameter"
+        - $ref: "#/components/parameters/SongRankByParameter"
         - $ref: "#/components/parameters/SongsSourceParameter"
+        - $ref: "#/components/parameters/SongsIsPublicParameter"
       responses:
         200:
           description: get songs response
@@ -377,6 +380,11 @@ paths:
       summary: Get Playlists
       tags:
         - Playlist
+      parameters:
+        - $ref: "#/components/parameters/PlaylistSearchParameter"
+        - $ref: "#/components/parameters/PlaylistRankByParameter"
+        - $ref: "#/components/parameters/PlaylistSourceParameter"
+        - $ref: "#/components/parameters/PlaylistIsPublicParameter"
       responses:
         200:
           description: playlist response
@@ -405,8 +413,52 @@ paths:
           $ref: "#/components/schemas/DefaultResponse"
 
     put:
-      description: Update the user playlist.
-      summary: Updat Playlist
+      description: Update playlist with image file and form data. Multipart/form-data and image uploading feature.
+      summary: Update Playlist with File (Form Data with Image Upload)
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: playlist_id
+          in: path
+          required: true
+          description: The ID of the playlist to update
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                  description: The title of the playlist
+                description:
+                  type: string
+                  description: The description of the playlist
+                file:
+                  type: string
+                  format: binary
+                  description: The image file to upload
+                is_public:
+                  type: boolean
+                  description: Make Playist Public or Private
+      responses:
+        200:
+          description: Playlist updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+    patch:
+      description: Update the user playlist. Like Move to Trash, Restore and add to favorite.
+      summary: Update Playlist (Move to Trash, Restore Etc.)
       tags:
         - Playlist
       security:
@@ -463,7 +515,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/playlist/add-song/{playlist_id}:
+  /api/playlist/{playlist_id}/add-song:
     post:
       description: Adds a song to the specified playlist by its ID.
       summary: Add a song to a playlist

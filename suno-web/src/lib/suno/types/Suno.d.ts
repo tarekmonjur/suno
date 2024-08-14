@@ -73,10 +73,46 @@ export namespace Suno {
     status: 'running' | string;
   };
 
+  export type TSearchResult = {
+    from_index: number;
+    page_size: number;
+    result: TClip[];
+    total_hits: number;
+  };
+
+  export type TSearchResponse = {
+    result: {
+      [key: string]: TSearchResult;
+    };
+  };
+
   export interface ICreditResponse {
     credits_left: number;
     period: any;
     monthly_limit: number;
     monthly_usage: number;
+  }
+
+  export type TRankBy = 'most_relevant' | 'most_recent' | 'trending_now';
+
+  export interface IPlaylist {
+    id: string;
+    image_url: string;
+    is_owned: boolean;
+    is_public: boolean;
+    user_display_name: string;
+    user_handle: string;
+    user_avatar_image_url: string;
+    upvote_count: number;
+    dislike_count: number;
+    flag_count: number;
+    skip_count: number;
+    play_count: number;
+    playlist_clips: {
+      clip: TClip[];
+    }[];
+    name: string;
+    description: string;
+    is_discover_playlist: boolean;
   }
 }

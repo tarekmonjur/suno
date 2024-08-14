@@ -1,6 +1,6 @@
 import { createSelector, createSlice } from '@reduxjs/toolkit';
 import { TAppState } from '@/store';
-import { ISong } from '@/shared/types';
+import { IPlaylistData, ISong } from '@/shared/types';
 import { REHYDRATE } from 'redux-persist';
 
 const TrackSliceName = 'trackSlice';
@@ -9,6 +9,7 @@ interface ITrackSlice {
   isLoading: boolean;
   errors: any;
   isPlay: boolean;
+  currentPlaylist: null | IPlaylistData;
   currentTrack: null | ISong;
   tracks: ISong[];
 }
@@ -17,6 +18,7 @@ const initialState: ITrackSlice = {
   isLoading: false,
   errors: null,
   isPlay: false,
+  currentPlaylist: null,
   currentTrack: null,
   tracks: [],
 };
@@ -44,6 +46,9 @@ export const TrackSlice = createSlice({
     loadingTrack(state, action) {
       state.isLoading = action?.payload;
     },
+    addCurrentPlaylist(state, action) {
+      state.currentPlaylist = action?.payload;
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(REHYDRATE, (_state, _action) => {});
@@ -52,6 +57,10 @@ export const TrackSlice = createSlice({
 
 const trackState = (state: TAppState) => state.trackSlice;
 export const trackSelector = createSelector(trackState, (track) => track);
+export const tracksSelector = createSelector(
+  trackState,
+  (track) => track?.tracks,
+);
 export const currentTrackSelector = createSelector(
   trackState,
   (track) => track?.currentTrack,
@@ -59,6 +68,10 @@ export const currentTrackSelector = createSelector(
 export const isPlaySelector = createSelector(
   trackState,
   (track) => track?.isPlay,
+);
+export const currentPlaylistSelector = createSelector(
+  trackState,
+  (track) => track?.currentPlaylist,
 );
 
 export const trackReducer = TrackSlice.reducer;
@@ -68,4 +81,5 @@ export const {
   addTracks,
   loadingTrack,
   playTrack,
+  addCurrentPlaylist,
 } = TrackSlice.actions;

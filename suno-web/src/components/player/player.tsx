@@ -17,20 +17,17 @@ import { useState, useRef, useEffect, ChangeEvent } from 'react';
 import { useSelector } from 'react-redux';
 import {
   addCurrentTrack,
+  currentTrackSelector,
   isPlaySelector,
   playTrack,
   trackSelector,
+  tracksSelector,
   useAppDispatch,
 } from '@/store';
 import { Loading } from '@/components/common';
+import { formatTime } from '@/shared/utils/helpers.util';
 
 const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
-  const formatTime = (time: number) => {
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60);
-    return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-  };
-
   return (
     <>
       <span className="min-w-[35px] text-white">{formatTime(currentTime)}</span>
@@ -38,19 +35,24 @@ const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
         className="slider h-[5px] w-[250px] xs:w-[auto] lg:w-[200px]"
         type="range"
         min="0"
-        max={duration}
+        max={duration ?? 1}
         step="0.1"
         value={currentTime}
         onChange={handleSeek}
       />
-      <span className="text-white">{formatTime(duration)}</span>
+      <span className="text-white">
+        {formatTime(parseFloat(duration) ?? 0)}
+      </span>
     </>
   );
 };
 
-export const MusicPlayer: React.FC = () => {
+export const MusicPlayer: React.FC<{ className?: string }> = ({
+  className,
+}) => {
   const dispatch = useAppDispatch();
-  const trackSlice = useSelector(trackSelector);
+  const tracks = useSelector(tracksSelector);
+  const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
 
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -81,7 +83,7 @@ export const MusicPlayer: React.FC = () => {
   }, [volume]);
 
   const handleCanPlay = () => {
-    if (trackSlice?.isPlay) {
+    if (isPlay) {
       audioRef?.current?.play();
     }
     setIsReady(true);
@@ -102,15 +104,22 @@ export const MusicPlayer: React.FC = () => {
     if (currentIndex > 0) {
       const index = currentIndex - 1;
       setCurrentIndex(index);
-      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+      dispatch(addCurrentTrack(tracks[index]));
     }
   };
 
   const handleNext = () => {
-    if (currentIndex < trackSlice?.tracks.length - 1) {
-      const index = currentIndex + 1;
+    if (currentIndex < tracks.length - 1) {
+      const currentTrackIndex = (tracks || []).findIndex(
+        (t) => t?.id == currentTrack?.id,
+      );
+      const index = currentTrackIndex + 1;
       setCurrentIndex(index);
-      dispatch(addCurrentTrack(trackSlice?.tracks[index]));
+      dispatch(addCurrentTrack(tracks[index]));
+    }
+    if (currentIndex >= tracks.length - 1) {
+      setCurrentIndex(0);
+      dispatch(addCurrentTrack(tracks[0]));
     }
   };
 
@@ -154,27 +163,29 @@ export const MusicPlayer: React.FC = () => {
     setIsShared(!isShared);
   };
 
-  if (!trackSlice?.currentTrack) {
+  if (!currentTrack) {
     return <></>;
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row">
+    <div
+      className={`${className} fixed bottom-0 left-0 right-0 flex w-full justify-center bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] sm:flex-col md:flex-col lg:flex-row xl:flex-row 2xl:flex-row`}
+    >
       <div className="flex justify-between p-8 xs:w-full xs:flex-col xs:p-2 sm:w-full sm:flex-col sm:p-2 md:h-[30%] md:w-full md:flex-col md:p-2 lg:h-[90px] lg:w-[92%] lg:flex-row xl:w-[96%] 2xl:w-[1640px]">
         <div className="flex xs:justify-between sm:justify-between md:justify-between lg:items-center lg:justify-normal">
           <div className="flex items-center">
             <img
-              src="/img/song.png"
+              src={currentTrack?.image_url || `/img/song.png`}
               alt="cover"
               className="h-14 w-14 rounded lg:h-16 lg:w-16"
             />
             <div className="ml-4 flex flex-col items-start text-white">
               <span className="sm:text-md md:text-md text-xl xs:text-sm">
-                {trackSlice?.currentTrack?.title}
+                {currentTrack?.title}
               </span>
               <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
                 <MusicSmallICon />
-                <span>{trackSlice?.currentTrack?.author?.display_name}</span>
+                <span>{currentTrack?.author?.display_name}</span>
               </span>
             </div>
           </div>
@@ -184,11 +195,11 @@ export const MusicPlayer: React.FC = () => {
               <Previous />
             </button>
             <button onClick={togglePlay}>
-              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+              {isReady ? isPlay ? <Pause /> : <Play /> : <Loading />}
             </button>
             <button
               onClick={handleNext}
-              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+              disabled={currentIndex === tracks?.length - 1}
             >
               <Next />
             </button>
@@ -201,11 +212,11 @@ export const MusicPlayer: React.FC = () => {
               <Previous />
             </button>
             <button onClick={togglePlay}>
-              {isReady ? trackSlice.isPlay ? <Pause /> : <Play /> : <Loading />}
+              {isReady ? isPlay ? <Pause /> : <Play /> : <Loading />}
             </button>
             <button
               onClick={handleNext}
-              disabled={currentIndex === trackSlice?.tracks?.length - 1}
+              disabled={currentIndex === tracks?.length - 1}
             >
               <Next />
             </button>
@@ -223,14 +234,16 @@ export const MusicPlayer: React.FC = () => {
             <audio
               ref={audioRef}
               preload="metadata"
-              src={trackSlice.currentTrack?.audio_url}
+              src={currentTrack?.audio_url}
               onCanPlay={handleCanPlay}
+              onCanPlayThroughCapture={handleCanPlay}
               onDurationChange={handleDurationUpdate}
               onLoadedMetadata={handleDurationUpdate}
               onTimeUpdate={handleDurationUpdate}
               onPlaying={() => dispatch(playTrack(true))}
               onPause={() => dispatch(playTrack(false))}
               loop={isRepeating}
+              onEnded={handleNext}
             />
             <ProgressBar
               duration={duration}
