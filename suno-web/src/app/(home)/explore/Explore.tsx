@@ -34,8 +34,6 @@ const Explore: React.FC = () => {
     rank_by: randomRank,
   });
 
-  console.log();
-
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
     if (!isPlay && !currentTrack) {
@@ -116,8 +114,8 @@ const Explore: React.FC = () => {
       </div>
 
       {/* button part */}
-      <div className="absolute left-[50%] top-[28rem] z-[5] flex w-full translate-x-[-50%] translate-y-0 justify-center bg-gray-100 px-2 md:top-[37rem] lg:top-[42rem]">
-        <div className="grid grid-cols-8 items-center justify-center gap-3 pb-28 xs:grid-cols-4 xs:gap-1">
+      <div className="absolute left-[50%] top-[28rem] z-[5] flex w-full translate-x-[-50%] translate-y-0 justify-center bg-gray-100 px-16 md:top-[37rem] lg:top-[42rem]">
+        <div className="grid items-center justify-center gap-3 pb-28 xs:grid-cols-2 xs:gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-7 2xl:grid-cols-8">
           {isLoading &&
             Array.from('Pick Your Style or Hit Random').map((index) => (
               <SkeletonLoader key={index} variant="explore-category" />
