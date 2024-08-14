@@ -10,8 +10,11 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
     case 'MULTIPLE':
       return (
         <>
-          {Array.from([1, 2, 3]).map(() => (
-            <div className="h-[auto] gap-1 overflow-hidden sm:grid md:flex">
+          {Array.from([1, 2, 3]).map((index) => (
+            <div
+              key={index}
+              className="h-[auto] gap-1 overflow-hidden sm:grid md:flex"
+            >
               <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
                 <div className="skeleton-container">
                   <Skeleton height={30} width="100%" />
@@ -123,8 +126,11 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
               <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
                 <Skeleton height={60} width="100%" style={{ marginTop: 60 }} />
               </SkeletonTheme>
-              {Array.from([1, 2, 3]).map(() => (
-                <div className="h-[auto] gap-1 overflow-hidden sm:grid md:flex">
+              {Array.from([1, 2, 3]).map((index) => (
+                <div
+                  key={index}
+                  className="h-[auto] gap-1 overflow-hidden sm:grid md:flex"
+                >
                   <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
                     <div className="skeleton-container">
                       <Skeleton height={30} width="100%" />
@@ -301,6 +307,34 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
             </SkeletonTheme>
           </div>
         </>
+      );
+    case 'ARTIST':
+      return (
+        <div className="h-[150px] w-[150px] p-2 xs:h-[99%] xs:w-[98%] sm:h-[95%] sm:w-[95%] md:h-[180px] md:w-[180px] lg:h-[97%] lg:w-[95%]">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton
+              height={200}
+              width="100%"
+              style={{ borderRadius: '50%' }}
+            />
+          </SkeletonTheme>
+        </div>
+      );
+    case 'CATEGORY':
+      return (
+        <div className="h-ful w-full">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton height={100} width="100%" />
+          </SkeletonTheme>
+        </div>
+      );
+    case 'EXPLORE-CATEGORY':
+      return (
+        <div className="w-52 px-3.5 py-1.5">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton height={50} width="100%" />
+          </SkeletonTheme>
+        </div>
       );
     default:
       return (

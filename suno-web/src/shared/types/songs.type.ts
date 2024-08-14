@@ -36,6 +36,7 @@ export interface ISong {
   major_model_version?: string;
   is_trashed: boolean;
   created_at?: string | number;
+  is_source?: boolean;
 }
 
 export interface ISongsQuery extends IDBQuery {
@@ -45,6 +46,7 @@ export interface ISongsQuery extends IDBQuery {
   isRecent?: boolean;
   isTrashed?: boolean;
   search?: string;
+  isPopular?: boolean;
 }
 
 export enum ERankBy {
@@ -57,4 +59,17 @@ export interface ISearchSong {
   songIds?: string[];
   search?: string;
   rankBy?: ERankBy;
+}
+
+export interface ISongsFilter {
+  search?: string;
+  source?: boolean;
+  is_public?: boolean;
+  is_popular?: boolean;
+  rank_by?: ERankBy;
+  song_ids?: string[];
+  sync?: boolean;
+  recent?: boolean;
+  per_page?: number;
+  version?: string | number;
 }

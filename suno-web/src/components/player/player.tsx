@@ -20,7 +20,6 @@ import {
   currentTrackSelector,
   isPlaySelector,
   playTrack,
-  trackSelector,
   tracksSelector,
   useAppDispatch,
 } from '@/store';

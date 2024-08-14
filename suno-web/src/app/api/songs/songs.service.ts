@@ -12,6 +12,7 @@ import { getProfile } from '@/app/api/user/user.service';
 import { getSunoAccount } from '@/app/api/suno/suno.service';
 import { getSearchSunoSongs, getSunoSongs } from '@/lib/suno/sunoService';
 
+// region Prepare Song Data
 export function prepareSongData(
   song: Suno.TClip,
   songData: ISong,
@@ -53,6 +54,7 @@ export function prepareSongData(
   return songDoc;
 }
 
+// region Upsert Song Data
 export async function upsertSunoSongs(uid: string, songs: Suno.TClip[]) {
   try {
     const firebase = FirebaseAdmin.init();
@@ -89,16 +91,18 @@ export async function upsertSunoSongs(uid: string, songs: Suno.TClip[]) {
   }
 }
 
+// region Prepare Song for Suno
 export function prepareSunoSongs(songs: Suno.TClip[]) {
   let data: ISong[] = [];
   if (songs?.length) {
     data = songs.map((song: Suno.TClip) => {
-      return prepareSongData(song, {} as ISong);
+      return { ...prepareSongData(song, {} as ISong), is_source: true };
     });
   }
   return data;
 }
 
+// region Get Songs
 export async function getSongs(condition?: ISongsQuery) {
   try {
     const firebase = FirebaseAdmin.init();
@@ -143,7 +147,15 @@ export async function getSongs(condition?: ISongsQuery) {
     if (condition?.isRecent) {
       docRef = docRef.orderBy('created_at', 'desc');
       if (!condition?.limit) {
-        docRef = docRef.limit(10);
+        docRef = docRef.limit(20);
+      }
+    }
+
+    if (condition?.isPopular) {
+      docRef = docRef.orderBy('like_count', 'desc');
+      docRef = docRef.orderBy('play_count', 'desc');
+      if (!condition?.limit) {
+        docRef = docRef.limit(20);
       }
     }
 
@@ -164,6 +176,7 @@ export async function getSongs(condition?: ISongsQuery) {
   }
 }
 
+// region Suno Songs
 export async function getSongsFromSuno({
   songIds,
   search,
