@@ -19,7 +19,7 @@ import {
   useGetSongsQuery,
 } from '@/store';
 import { useSelector } from 'react-redux';
-import { ISong } from '@/shared/types';
+import { ERankBy, ISong } from '@/shared/types';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 import { getShortText } from '@/shared/utils/helpers.util';
 
@@ -27,10 +27,14 @@ const Explore: React.FC = () => {
   const dispatch = useAppDispatch();
   const isPlay = useSelector(isPlaySelector);
   const currentTrack = useSelector(currentTrackSelector);
+  const randomRank = Object.values(ERankBy)[Math.floor(Math.random() * 3)];
   const { data, isLoading } = useGetSongsQuery({
     search: '',
     per_page: 100,
+    rank_by: randomRank,
   });
+
+  console.log();
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
@@ -87,9 +91,18 @@ const Explore: React.FC = () => {
             )}
           </button>
 
-          <p className="sm:text-md font-medium text-white xs:text-[18px] md:text-3xl">
-            Pick Your Style or Hit Random
-          </p>
+          <div className="sm:text-md text-center font-medium text-white xs:text-[18px] md:text-3xl">
+            {currentTrack ? (
+              <>
+                <p>{currentTrack?.title}</p>
+                <p className="text-sm">
+                  {getShortText(currentTrack?.metadata?.prompt, 35)}
+                </p>
+              </>
+            ) : (
+              <p>Pick Your Style or Hit Random</p>
+            )}
+          </div>
 
           <button
             onClick={PlayRandomTrack}
@@ -104,27 +117,29 @@ const Explore: React.FC = () => {
 
       {/* button part */}
       <div className="absolute left-[50%] top-[28rem] z-[5] flex w-full translate-x-[-50%] translate-y-0 justify-center bg-gray-100 px-2 md:top-[37rem] lg:top-[42rem]">
-        <div className="grid grid-cols-8 items-center justify-center gap-3 pb-20 xs:grid-cols-4 xs:gap-1">
-          {isLoading
-            ? Array.from('Pick Your Style or Hit Random').map((index) => (
-                <SkeletonLoader key={index} variant="explore-category" />
-              ))
-            : (data?.data ?? []).map((song: ISong, index) => (
-                <button
-                  key={index}
-                  onClick={() => dispatch(addCurrentTrack(song))}
-                >
-                  <ExploreButton
-                    active={currentTrack?.id == song?.id}
-                    name={getShortText(
-                      (song?.title
-                        ? song?.title
-                        : song?.metadata?.tags) as string,
-                      5,
-                    )}
-                  />
-                </button>
-              ))}
+        <div className="grid grid-cols-8 items-center justify-center gap-3 pb-28 xs:grid-cols-4 xs:gap-1">
+          {isLoading &&
+            Array.from('Pick Your Style or Hit Random').map((index) => (
+              <SkeletonLoader key={index} variant="explore-category" />
+            ))}
+
+          {!isLoading &&
+            (data?.data ?? []).map((song: ISong, index) => (
+              <button
+                key={index}
+                onClick={() => dispatch(addCurrentTrack(song))}
+              >
+                <ExploreButton
+                  active={currentTrack?.id == song?.id}
+                  name={getShortText(
+                    (song?.title
+                      ? song?.title
+                      : song?.metadata?.tags) as string,
+                    5,
+                  )}
+                />
+              </button>
+            ))}
         </div>
       </div>
     </div>
