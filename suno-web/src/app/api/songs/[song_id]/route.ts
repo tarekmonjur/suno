@@ -1,14 +1,77 @@
 import { PrepareApiResponse } from '@/shared/utils';
-import { NextResponse } from 'next/server';
-import { getSongDetails } from '@/app/api/songs/songs.service';
+import {
+  getSongDetails,
+  updateSongWithFile,
+} from '@/app/api/songs/songs.service';
 import { IsAuthenticated } from '@/app/api/helpers';
+import { NextRequest } from 'next/server';
 
-export async function GET({ params }: { params: { song_id: string } }) {
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: { song_id: string } },
+) {
+  try {
+    const authUser = await IsAuthenticated();
+    const songId = params?.song_id;
+    if (!songId) {
+      throw new Error('Song id is required');
+    }
+    const song = await getSongDetails(songId, authUser.uid);
+    return PrepareApiResponse.response({
+      data: song,
+      message: 'Song details',
+    });
+  } catch (error) {
+    return PrepareApiResponse.errorsResponse(error);
+  }
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { song_id: string } },
+) {
   try {
     await IsAuthenticated();
-    const songId = params?.song_id;
-    const song = await getSongDetails(songId);
-    return NextResponse.json({ song });
+    const songId = params.song_id;
+    const contentType = request.headers.get('content-type');
+
+    if (contentType?.includes('multipart/form-data')) {
+      const formData = await request.formData();
+      const file = formData.get('file') as File | null;
+      const title = formData.get('title') as string;
+      const isPublic = formData.get('is_public') as string | boolean;
+
+      const payload: {
+        title?: string;
+        image?: Buffer;
+        is_public?: boolean | string;
+      } = {
+        title,
+      };
+
+      let buffer: Buffer | undefined;
+      if (file && file instanceof File) {
+        // convert file to buffer..
+        buffer = Buffer.from(await file.arrayBuffer());
+        payload.image = buffer;
+      }
+
+      if (['true', true].includes(isPublic)) {
+        payload.is_public = true;
+      }
+      if (['false', false].includes(isPublic)) {
+        payload.is_public = false;
+      }
+
+      const songResult = await updateSongWithFile(songId, payload);
+
+      return PrepareApiResponse.response({
+        data: songResult,
+        message: 'Songs successfully updated',
+      });
+    } else {
+      throw new Error('Invalid content-type');
+    }
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }
