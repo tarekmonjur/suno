@@ -57,7 +57,11 @@ export async function GET(request: NextRequest) {
     const isSuno = request.nextUrl.searchParams.get('source') === 'true';
     const search = request.nextUrl.searchParams.get('search') ?? '';
     const isPublic = request.nextUrl.searchParams.get('is_public');
+    const isPopular = request.nextUrl.searchParams.get('is_popular');
     const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
+    const perPage = +(
+      request.nextUrl.searchParams.get('per_page') ?? 50
+    ) as number;
 
     let songsData: ISong[] = [];
     const metadata = {
@@ -65,9 +69,15 @@ export async function GET(request: NextRequest) {
     } as IApiResponseMetadata;
 
     if (isSuno !== true) {
-      const query: ISongsQuery = { search };
+      const query: ISongsQuery = { search, where: [] };
       if (isPublic) {
         query.isPublic = isPublic == 'true' ?? false;
+      }
+      if (isPopular) {
+        query.isPopular = isPopular == 'true' ?? false;
+      }
+      if (perPage) {
+        query.limit = perPage;
       }
       songsData = await getSongs(query);
       metadata.total = songsData ? songsData?.length : 0;

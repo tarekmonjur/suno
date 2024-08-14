@@ -38,8 +38,8 @@ const Search = () => {
         isLoading={isFetching || isLoading}
       />
       <ScrollWrapper variant="search" className="pb-10">
-        {(songs ?? data?.data).map((song) => (
-          <SongCard variant="search" data={song} />
+        {(songs ?? data?.data).map((song, index) => (
+          <SongCard key={index} variant="search" data={song} />
         ))}
       </ScrollWrapper>
     </>

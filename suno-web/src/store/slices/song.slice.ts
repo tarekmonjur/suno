@@ -2,7 +2,12 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, ISong, IUnsafeObject } from '@/shared/types';
+import {
+  IApiResponse,
+  ISong,
+  ISongsFilter,
+  IUnsafeObject,
+} from '@/shared/types';
 import {
   ToastMessage,
   ToastSuccessMessage,
@@ -176,7 +181,7 @@ export const SongSlice = createApi({
         invalidatesTags: ['Songs'],
       }),
       // region Get User Songs
-      getUserSongs: build.query({
+      getUserSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
         query: (query) => {
           return {
             url: `/songs/me`,
@@ -212,7 +217,7 @@ export const SongSlice = createApi({
         providesTags: ['Songs'],
       }),
       // region Get Songs
-      getSongs: build.query({
+      getSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
         query: (query) => {
           return {
             url: `/songs`,
