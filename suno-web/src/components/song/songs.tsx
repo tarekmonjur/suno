@@ -25,7 +25,6 @@ import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
 import { usePathname } from 'next/navigation';
 
-
 interface ISongsCardProps {
   data?: ISong;
   variant?: string;
@@ -216,9 +215,8 @@ const Song = ({
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = currentTrack?.id == data?.id && isPlay;
   const [showOptions, setShowOptions] = React.useState(false);
-  const pathName = usePathname(); 
+  const pathName = usePathname();
   const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
-
 
   // #region Handle Select Option
   const handleClickOptions = (event: any, option: string) => {
@@ -343,9 +341,9 @@ const Song = ({
             setShowOptions={setShowOptions}
             handleClickOptions={handleClickOptions}
             options={[
-              `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`, 
-              'Download', 
-              'Move to Trash'
+              `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
+              'Download',
+              'Move to Trash',
             ]}
           />
         ) : null}

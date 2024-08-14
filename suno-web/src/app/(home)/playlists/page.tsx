@@ -18,6 +18,6 @@ const PlaylistPage: React.FC = () => {
       </MainWrapper>
     </>
   );
-};  
+};
 
 export default PlaylistPage;
