@@ -238,6 +238,14 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
           </SkeletonTheme>
         </div>
       );
+    case 'SINGLE-SONG':
+      return (
+        <div className="w-full">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton height={130} width="100%" style={{ marginTop: 15 }} />
+          </SkeletonTheme>
+        </div>
+      );
     case 'TOP-PLAYLIST':
       cssClassName =
         'xs:w-[99.7%] sm:w-[49.7%] md:w-[48.8%] lg:w-[32.3%] xl:w-[23.8%] 2xl:w-[23.96%]';

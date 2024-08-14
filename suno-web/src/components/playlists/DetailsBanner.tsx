@@ -4,7 +4,6 @@ import React, { useState, useRef } from 'react';
 import {
   AvatarIcon,
   OptionsIcon,
-  ClockIcon,
   PlaySongIcon,
   LikeIcon,
   SimplePlayIcon,
@@ -16,7 +15,7 @@ import { IPlaylist } from '@/shared/types';
 import Options from '@/components/widgets/Options';
 import { useRouter } from 'next/navigation';
 import { Loading } from '@/components/common';
-import { PauseCircleIcon } from 'lucide-react';
+
 import {
   addCurrentPlaylist,
   addCurrentTrack,
@@ -136,7 +135,7 @@ const DetailsBanner: React.FC<any> = ({
     if (data?.image_url) {
       return data.image_url;
     }
-    return '/assets/img/musicLyrics.jpeg';
+    return '/img/musicLyrics.jpeg';
   };
 
   const handlePlayPause = () => {

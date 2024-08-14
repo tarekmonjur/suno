@@ -1,14 +1,19 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { LibrarySideBar } from '@/components/common/sidebar';
-import DetailsBanner from '@/components/widgets/DetailsBanner';
-import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
+import DetailsBanner from '@/components/playlists/DetailsBanner';
+import {
+  MainContainerWrapper,
+  ToastWarningMessage,
+} from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
-import { useGetPlaylistDetailsQuery, useUpdatePlaylistMutation } from '@/store';
+import {
+  useGetPlaylistDetailsQuery,
+  useUpdatePlaylistMutation,
+  useRemoveSongFromPlaylistMutation,
+} from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
-import EmptyPlace from '@/components/widgets/EmptyPlace';
+import EmptyPlace from '@/components/playlists/EmptyPlace';
 import { useUpdatePlaylistFormMutation } from '@/store';
-import { MusicPlayer } from '@/components/player';
 import { useSearchParams } from 'next/navigation';
 
 interface IPlaylistDetailsProps {
@@ -22,12 +27,17 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
   const searchParams = useSearchParams();
   const isEdit = searchParams.get('edit') ?? false;
 
-  const { data: playlistDetails, isLoading } =
-    useGetPlaylistDetailsQuery(playlistId);
+  const {
+    data: playlistDetails,
+    isLoading,
+    refetch,
+  } = useGetPlaylistDetailsQuery(playlistId);
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
   const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
   const [updatePlaylistForm, updatePlaylistFormResult] =
     useUpdatePlaylistFormMutation();
+  const [removeSongFromPlaylist, removeSongFromPlaylistResult] =
+    useRemoveSongFromPlaylistMutation();
 
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
@@ -66,9 +76,25 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     });
   };
 
+  // #region Add Song to Playlist
+  const handleRemoveFromPlaylist = (songId: string | undefined) => {
+    if (!playlistId) {
+      ToastWarningMessage({
+        type: 'warning',
+        title: 'Remove Song From Playlist',
+        message: 'Please select from playlist option to add song.',
+      });
+      return;
+    }
+
+    if (playlistId && songId) {
+      removeSongFromPlaylist({ playlistId: playlistId, songId });
+      refetch();
+    }
+  };
+
   return (
-    <MainWrapper>
-      <LibrarySideBar />
+    <>
       {isClient && !isLoading ? (
         <MainContainerWrapper withBanner>
           <DetailsBanner
@@ -88,19 +114,23 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
               style={{ maxHeight: 'calc(100vh - 90px - 260px - 90px)' }}
             >
               <div className="xs:ml-0 xs:w-[100%] xs:px-1 sm:ml-0 sm:w-[100%] sm:px-1 md:ml-[1rem] xl:ml-[2rem] xl:w-[95%]">
-                {playlistDetails?.songs?.map((song, index) => (
-                  <SongCard
-                    key={index}
-                    variant="playlist"
-                    data={song}
-                    isEdit
-                    isOption
-                  />
-                ))}
+                {!removeSongFromPlaylistResult?.isLoading ? (
+                  playlistDetails?.songs?.map((song, index) => (
+                    <SongCard
+                      key={index}
+                      variant="playlist"
+                      data={song}
+                      handleRemoveFromPlaylist={handleRemoveFromPlaylist}
+                      isOption
+                    />
+                  ))
+                ) : (
+                  <SkeletonLoading variant="song" />
+                )}
               </div>
             </div>
           ) : (
-            <EmptyPlace />
+            <EmptyPlace playlistId={playlistId} />
           )}
         </MainContainerWrapper>
       ) : (
@@ -108,8 +138,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
           <SkeletonLoading />
         </MainContainerWrapper>
       )}
-      <MusicPlayer />
-    </MainWrapper>
+    </>
   );
 };
 

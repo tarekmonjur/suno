@@ -23,6 +23,8 @@ import {
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
+import { usePathname } from 'next/navigation';
+
 
 interface ISongsCardProps {
   data?: ISong;
@@ -44,6 +46,7 @@ interface ISongProps extends ISongsCardProps {
     icon?: number | undefined;
   };
   handleAddToPlaylist?: (song: any) => void;
+  handleRemoveFromPlaylist?: (song: any) => void;
 }
 
 const SongCard: React.FC<ISongsCardProps | any> = ({
@@ -54,6 +57,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
   isLoading = false,
   onPlay,
   handleAddToPlaylist,
+  handleRemoveFromPlaylist,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -163,6 +167,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             isOption={isOption}
             data={data}
             onPlay={onPlay}
+            handleRemoveFromPlaylist={handleRemoveFromPlaylist}
           />
         </div>
       );
@@ -194,12 +199,16 @@ const Song = ({
   isLoading = false,
   onPlay,
   handleAddToPlaylist,
+  handleRemoveFromPlaylist
 }: ISongProps) => {
   const dispatch = useAppDispatch();
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = currentTrack?.id == data?.id && isPlay;
   const [showOptions, setShowOptions] = React.useState(false);
+  const pathName = usePathname(); 
+  const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
+
 
   // #region Handle Select Option
   const handleClickOptions = (event: any, option: string) => {
@@ -208,6 +217,10 @@ const Song = ({
     switch (option?.toUpperCase()) {
       case 'ADD-TO-PLAYLIST':
         handleAddToPlaylist && handleAddToPlaylist(data?.id);
+        break;
+
+      case 'REMOVE-FROM-PLAYLIST':
+        handleRemoveFromPlaylist && handleRemoveFromPlaylist(data?.id);
         break;
 
       case 'DOWNLOAD':
@@ -316,7 +329,11 @@ const Song = ({
             showOptions={showOptions}
             setShowOptions={setShowOptions}
             handleClickOptions={handleClickOptions}
-            options={['Add to Playlist', 'Download', 'Move to Trash']}
+            options={[
+              `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`, 
+              'Download', 
+              'Move to Trash'
+            ]}
           />
         ) : null}
       </section>

@@ -1,6 +1,6 @@
 import { type NextRequest } from 'next/server';
 import { PrepareApiResponse } from '@/shared/utils';
-import * as playlistService from '@/app/api/playlist/playlist.service';
+import * as playlistsService from '@/app/api/playlists/playlists.service';
 import { IsAuthenticated } from '@/app/api/helpers';
 
 /**
@@ -16,7 +16,7 @@ export async function GET(
   try {
     const playlistId = params.playlist_id;
     const playlistDetails =
-      await playlistService.getPlaylistDetails(playlistId);
+      await playlistsService.getPlaylistDetails(playlistId);
 
     return PrepareApiResponse.response({
       data: playlistDetails,
@@ -64,7 +64,7 @@ export async function PUT(
         requestBody.image = buffer;
       }
 
-      const updatedPlaylist = await playlistService.updatePlaylistWithFile(
+      const updatedPlaylist = await playlistsService.updatePlaylistWithFile(
         playlistId,
         requestBody,
       );
@@ -96,7 +96,7 @@ export async function PATCH(
     const requestBody = await request.json();
     const playlistId = params.playlist_id;
 
-    const updatedPlaylist = await playlistService.updatePlaylist(
+    const updatedPlaylist = await playlistsService.updatePlaylist(
       playlistId,
       requestBody,
     );

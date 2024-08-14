@@ -9,12 +9,12 @@ import {
   IPlaylistData,
   ISongsQuery,
 } from '@/shared/types';
-import * as playlistService from '@/app/api/playlist/playlist.service';
+import * as playlistsService from '@/app/api/playlists/playlists.service';
 import { v7 as uuidv7 } from 'uuid';
 
 /**
  * PLAYLIST CREATE
- // #region POST - api/playlist
+ // #region POST - api/playlists
  * @param request 
  * @returns 
  */
@@ -23,7 +23,7 @@ export async function POST(_request: NextRequest) {
     const authData = await IsAuthenticated();
     const profile = await getProfile(authData?.uid);
     const uid = uuidv7();
-    const playlistData: IPlaylistData = playlistService.preparePlaylistData(
+    const playlistData: IPlaylistData = playlistsService.preparePlaylistData(
       {} as any,
       {
         id: uid,
@@ -32,7 +32,7 @@ export async function POST(_request: NextRequest) {
       profile,
     );
 
-    const playlist = await playlistService.createPlaylist(playlistData);
+    const playlist = await playlistsService.createPlaylist(playlistData);
 
     return PrepareApiResponse.response({
       data: playlist,
@@ -45,7 +45,7 @@ export async function POST(_request: NextRequest) {
 
 /**
  * GET PLAYLIST DATA
- // #region GET - api/playlist
+ // #region GET - api/playlists
  * @param _request 
  * @returns 
  */
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (isSuno === true || (metadata?.total ?? 0) < 10 || rankBy) {
-      const sunoPlaylistData = await playlistService.getPlaylistFromSuno({
+      const sunoPlaylistData = await playlistsService.getPlaylistFromSuno({
         search,
         rankBy,
       });

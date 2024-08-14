@@ -171,7 +171,7 @@ const getPlaylistSongsByIds = async (songIds: string[]) => {
 };
 
 /**
- // #region ADD SONGS TO PLAYLIST
+ // #region ADD SONG TO PLAYLIST
  * Adding Songs to Playlist
  */
 export async function addSongToPlaylist(playlistId: string, songId: string) {
@@ -186,6 +186,31 @@ export async function addSongToPlaylist(playlistId: string, songId: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Add Songs to Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region REMOVE SONGS FROM PLAYLIST
+ * Removing Songs from Playlist
+ * @param playlistId 
+ * @param songId 
+ */
+export async function removeSongFromPlaylist(
+  playlistId: string,
+  songId: string,
+) {
+  try {
+    const playlistRef = DB.collection('playlists').doc(playlistId);
+
+    // Use arrayRemove to remove the songId from the songs array
+    // Remove the songId from the songs array, using arrayRemove to remove only the specified songId
+    await playlistRef.update({
+      songs: admin.firestore.FieldValue.arrayRemove(songId),
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Remove Songs from Playlist ERROR: ', message);
     throw error;
   }
 }
