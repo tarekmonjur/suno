@@ -283,6 +283,7 @@ export const SongSlice = createApi({
           ToastErrorMessage({
             title: response?.message,
             message: error?.message || error,
+            redirect: response?.statusCode == 404 ? '/songs' : null,
           });
           return response;
         },

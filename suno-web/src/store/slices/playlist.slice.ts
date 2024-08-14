@@ -98,6 +98,7 @@ export const PlaylistSlice = createApi({
             ToastErrorMessage({
               title: 'Playlist Error',
               message: response?.message as string,
+              redirect: response?.statusCode == 404 ? '/playlists' : null,
             });
           }
           return response?.data;
