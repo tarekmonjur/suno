@@ -29,7 +29,7 @@ export async function createPlaylist(playlistInfo: IPlaylist) {
     const uid = uuidv7();
     const playlistData = {
       ...playlistInfo,
-      uid: uid,
+      id: uid,
     };
     const result = await collection.doc(uid).set(playlistData);
 
