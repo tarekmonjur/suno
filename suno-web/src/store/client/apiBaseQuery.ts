@@ -4,7 +4,7 @@ import { ThunkDispatch } from '@reduxjs/toolkit';
 import { BaseQueryFn } from '@reduxjs/toolkit/query/react';
 import { AxiosRequestConfig } from 'axios';
 import { authAction } from '@/store';
-import { IApiResponse, IAuthSliceState } from '@/shared/types';
+import { IApiError, IApiResponse, IAuthSliceState } from '@/shared/types';
 import apiClient from './apiClient';
 import { getAuthTokenFromCookie } from '@/store/actions';
 
@@ -56,8 +56,13 @@ export const axiosBaseQuery =
       const error = errors as IApiResponse;
       // console.log('axiosBaseQuery', error);
       if (error?.statusCode === 401) {
-        console.log('auth.......');
         error.message = 'Something was wrong.Try again.';
+        if (typeof error?.error === 'object') {
+          error.error = {
+            ...error?.error,
+            message: 'Suggested to refresh the page.',
+          } as IApiError;
+        }
         api.dispatch(authAction.refreshAuth(true));
       }
       return {

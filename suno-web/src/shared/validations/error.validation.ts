@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { HttpStatus, IApiResError } from '../types';
+import { HttpStatus, IApiError, IApiResError } from '../types';
 
 export class ValidationError extends Error {
   code: number = HttpStatus.BAD_REQUEST;
@@ -28,5 +28,16 @@ export class ValidationError extends Error {
         cause: error?.cause,
       } as IApiResError;
     }
+  }
+}
+
+export class CustomError extends Error {
+  code: number = HttpStatus.BAD_REQUEST;
+  error: IApiError = {} as IApiError;
+
+  constructor(message: string, error: IApiError) {
+    super(message ?? error?.message);
+    this.error = error;
+    return this;
   }
 }

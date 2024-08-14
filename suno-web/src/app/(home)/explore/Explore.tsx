@@ -56,6 +56,8 @@ const Explore: React.FC = () => {
     }
   }, [data]);
 
+  const promptLength = window.innerWidth <= 800 ? 20 : 35;
+
   return (
     <div className="grid h-[100vh] w-full justify-center bg-[#f5f5f5] pt-24">
       <div className="h-full w-full md:pt-16 lg:pt-28">
@@ -94,7 +96,7 @@ const Explore: React.FC = () => {
               <>
                 <p>{currentTrack?.title}</p>
                 <p className="text-sm">
-                  {getShortText(currentTrack?.metadata?.prompt, 35)}
+                  {getShortText(currentTrack?.metadata?.prompt, promptLength)}
                 </p>
               </>
             ) : (
