@@ -86,7 +86,7 @@ export default function NavItems({
               <NavIcons name={EIconName.TRIANGLE} />
             </span>
             <NavSubItems name="Songs" path="/songs" />
-            <NavSubItems name="Playlist" path="/playlist" />
+            <NavSubItems name="Playlists" path="/playlists" />
             <NavSubItems name="Following" path="/following" />
             <NavSubItems name="followers" path="/followers" />
           </span>

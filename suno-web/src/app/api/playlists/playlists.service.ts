@@ -22,12 +22,11 @@ import { getSunoAccount } from '@/app/api/suno/suno.service';
  * @param playlistInfo
  * @returns
  */
-export async function createPlaylist(playlistInfo: IPlaylist) {
+export async function createPlaylist(playlistInfo: IPlaylistData) {
   try {
-    const collection = DB.collection('playlists');
-    const result = await collection.doc(playlistInfo?.id).set(playlistInfo);
-
-    return result;
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
+    await collection.doc(playlistInfo?.id).set(playlistInfo);
+    return playlistInfo;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Create Playlist ERROR: ', message);
@@ -43,21 +42,16 @@ export async function createPlaylist(playlistInfo: IPlaylist) {
  */
 export async function getPlaylists(userId: string) {
   try {
-    const collection = DB.collection('playlists');
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
     const result = await collection
       .where('user_id', '==', userId)
       .where('is_trashed', '==', false)
       .orderBy('createdAt', 'desc')
       .get();
-    const playlists: any[] = [];
 
-    result.forEach((doc) => {
-      playlists.push({
-        id: doc.id,
-        ...doc.data(),
-      });
-    });
-
+    const playlists: IPlaylistData[] = result.docs.map(
+      (doc) => doc.data() as IPlaylistData,
+    );
     return playlists;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -97,26 +91,17 @@ export async function updatePlaylistWithFile(
   playlistInfo: IUnsafeObject,
 ) {
   try {
-    const collection = DB.collection('playlists');
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
 
-    // Checking for image buffer here or not..
     if (playlistInfo?.image) {
-      const storage = firebaseAdminInit.getStorage();
-      const bucket = storage.bucket();
       const fileName = `${playlistId}-${Date.now()}`;
-      const fileUpload = bucket.file(`playlist-images/${fileName}`);
-
-      // Ensure image is a Buffer
       const imageBuffer = playlistInfo.image as Buffer;
-      // Upload the file
-      await fileUpload.save(imageBuffer, {
-        contentType: 'image/jpeg',
+      playlistInfo.image_url = await firebaseAdminInit.storeFile({
+        folderName: 'playlist-images',
+        fileName,
+        file: imageBuffer,
+        type: 'image/jpeg',
       });
-
-      await fileUpload.makePublic();
-      const imagePubilicUrl = `https://storage.googleapis.com/${bucket.name}/${fileUpload.name}`;
-
-      playlistInfo.image_url = imagePubilicUrl;
       delete playlistInfo.image;
     }
 
@@ -139,16 +124,11 @@ export async function updatePlaylistWithFile(
  */
 export async function getPlaylistDetails(playlistId: string) {
   try {
-    const playlistCollection = DB.collection('playlists');
+    const playlistCollection = DB.collection(
+      firebaseAdminInit.collections.playlists,
+    );
     const result = await playlistCollection.doc(playlistId).get();
     const playlist = result.data();
-
-    if (playlist?.user_id) {
-      const userCollection = DB.collection('profiles');
-      const userResult = await userCollection.doc(playlist?.user_id).get();
-      const user = userResult.data();
-      playlist.author_name = user?.displayName;
-    }
 
     // ISO Date to Local and formated desired way..
     if (playlist?.createdAt) {
@@ -158,10 +138,8 @@ export async function getPlaylistDetails(playlistId: string) {
     if (playlist && playlist?.songs?.length > 0) {
       // it will remove the duplicates..
       const songIds = Array.from(new Set(playlist?.songs)) as string[];
-
       // Fetch song details from the songs collection..
       const songs = await getPlaylistSongsByIds(songIds);
-
       // Update the playlist object with the fetched songs details..
       playlist.songs = songs;
     }
@@ -181,20 +159,19 @@ export async function getPlaylistDetails(playlistId: string) {
  * @returns 
  */
 const getPlaylistSongsByIds = async (songIds: string[]) => {
-  // Fetch song details using the song IDs..
-  const songCollection = DB.collection('songs');
-  const songPromises = songIds.map((songId) =>
-    songCollection.doc(songId).get(),
-  );
-  const songDetails = await Promise.all(songPromises);
-
-  // Map the fetched songs details to the playlist object..
-  const songs = songDetails.map((songDoc) => songDoc.data());
+  const songCollection = DB.collection(firebaseAdminInit.collections.songs);
+  const docs = (
+    await songCollection
+      .where('id', 'in', songIds)
+      .where('is_trashed', '==', false)
+      .get()
+  ).docs;
+  const songs = docs.map((songDoc) => songDoc.data());
   return songs;
 };
 
 /**
- // #region ADD SONGS TO PLAYLIST
+ // #region ADD SONG TO PLAYLIST
  * Adding Songs to Playlist
  */
 export async function addSongToPlaylist(playlistId: string, songId: string) {
@@ -209,6 +186,31 @@ export async function addSongToPlaylist(playlistId: string, songId: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Add Songs to Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region REMOVE SONGS FROM PLAYLIST
+ * Removing Songs from Playlist
+ * @param playlistId 
+ * @param songId 
+ */
+export async function removeSongFromPlaylist(
+  playlistId: string,
+  songId: string,
+) {
+  try {
+    const playlistRef = DB.collection('playlists').doc(playlistId);
+
+    // Use arrayRemove to remove the songId from the songs array
+    // Remove the songId from the songs array, using arrayRemove to remove only the specified songId
+    await playlistRef.update({
+      songs: admin.firestore.FieldValue.arrayRemove(songId),
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Remove Songs from Playlist ERROR: ', message);
     throw error;
   }
 }
@@ -234,6 +236,8 @@ export function preparePlaylistData(
         user?.photoUrl ?? sunoPlaylist?.user_avatar_image_url ?? '',
       user_name: user?.userName ?? playlist?.author?.display_name ?? '',
     },
+    likes: [],
+    songs: [],
     is_trashed: playlist?.is_trashed ?? false,
     is_public: sunoPlaylist?.is_public ?? playlist?.is_public ?? false,
     like_count: sunoPlaylist?.upvote_count ?? playlist?.like_count ?? 0,

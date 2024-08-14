@@ -25,7 +25,7 @@ import SkeletonLoader from '@/components/common/SkeletonLoading';
 import { useSelector } from 'react-redux';
 
 export default function TopPlaylist() {
-  const { data, isLoading, isFetching } = useGetPlaylistsQuery({});
+  const { data, isLoading } = useGetPlaylistsQuery({});
   const [playlist, setPlaylist] = useState<IPlaylistData[]>([]);
 
   const dispatch = useAppDispatch();

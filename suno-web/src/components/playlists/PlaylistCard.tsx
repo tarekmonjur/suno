@@ -30,7 +30,9 @@ const PlaylistCard = ({
 
     switch (option?.toUpperCase()) {
       case 'EDIT':
-        alert(option);
+        if (item?.id) {
+          router.push(`/playlists/${item.id}?edit=true`);
+        }
         break;
 
       case 'ADD-SONGS':
@@ -40,6 +42,7 @@ const PlaylistCard = ({
         break;
 
       case 'MOVE-TO-TRASH':
+        console.log('ITEM HERE -- ', item?.id);
         setPlaylistIdToTrash && setPlaylistIdToTrash(item?.id);
         break;
 
@@ -85,13 +88,9 @@ const PlaylistCard = ({
         <div className="relative text-center">
           {/* Background Image */}
           <img
-            src={
-              item?.image_url?.trim() === ''
-                ? '/assets/img/card-bg-img-headphone.jpeg'
-                : item?.image_url
-            }
+            src={item?.image_url ? item?.image_url : '/img/playlist-card.jpeg'}
             alt="Background Image"
-            className="h-auto w-full"
+            className="h-[280px] w-full object-cover lg:h-[300px] xl:h-[320px]"
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">
@@ -116,13 +115,13 @@ const PlaylistCard = ({
             <div className="mx-auto max-w-sm">
               <div className="font-poppins mt-[55%] flex flex-col items-center p-4 text-center text-white xl:mt-[50%]">
                 <Link
-                  href={`/playlist/${item?.id}`}
+                  href={`/playlists/${item?.id}`}
                   className="text-xl font-normal md:text-xs lg:text-xs xl:text-sm 2xl:text-lg"
                 >
                   {item?.description}
                 </Link>
                 <Link
-                  href={`/playlist/${item?.id}`}
+                  href={`/playlists/${item?.id}`}
                   className="text-2xl font-medium md:text-sm lg:text-xs xl:text-xl 2xl:text-2xl"
                 >
                   {item?.name}

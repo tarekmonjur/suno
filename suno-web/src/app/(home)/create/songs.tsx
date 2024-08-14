@@ -5,7 +5,7 @@ import { ScrollWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 import { useGetGenerateSongsMutation, useGetUserSongsQuery } from '@/store';
 import { IApiResponse, ISong } from '@/shared/types';
-import { Loading } from '@/components/common';
+import SkeletonLoader from '@/components/common/SkeletonLoading';
 
 const SongsPage = (): React.ReactElement => {
   const [getGenerateSong, getGenerateSongResult] =
@@ -64,7 +64,7 @@ const SongsPage = (): React.ReactElement => {
           ))}
 
         <h3 className="text-lg">Recent Created Songs</h3>
-        {isClient && isLoading && <Loading />}
+        {isClient && isLoading && <SkeletonLoader variant="song" />}
         {isClient &&
           getSongsData(data, true).map((song: ISong) => (
             <SongCard key={song?.id} variant="create" data={song} />

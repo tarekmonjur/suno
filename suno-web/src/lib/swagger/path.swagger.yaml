@@ -395,6 +395,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
+  /api/playlists:
     post:
       description: create the user playlist.
       summary: Create Playlist
@@ -479,7 +480,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/playlist/me:
+  /api/playlists/me:
     get:
       description: It will retrieve the user playlists.
       summary: Own Playlists
@@ -497,7 +498,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/playlist/{playlist_id}:
+  /api/playlists/{playlist_id}:
     get:
       description: It will retrieve a public playlist.
       summary: Playlist Details
@@ -515,7 +516,7 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  /api/playlist/{playlist_id}/add-song:
+  /api/playlists/{playlist_id}/add-song:
     post:
       description: Adds a song to the specified playlist by its ID.
       summary: Add a song to a playlist
@@ -596,6 +597,88 @@ paths:
                   message:
                     type: string
                     example: "An error occurred while adding the song to the playlist."
+
+  /api/playlists/{playlist_id}/remove-song:
+    delete:
+      description: Removes a song from the specified playlist by its ID.
+      summary: Remove a song from a playlist
+      tags:
+        - Playlist
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - name: playlist_id
+          in: path
+          required: true
+          description: The ID of the playlist from which the song will be removed.
+          schema:
+            type: string
+            example: "abc123playlistid"
+      requestBody:
+        description: The song ID to be removed from the playlist.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                songId:
+                  type: string
+                  description: The ID of the song to be removed.
+                  example: "safefedsafefe"
+      responses:
+        "200":
+          description: Song removed from the playlist successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Song removed from the playlist successfully."
+        "400":
+          description: Bad request, possibly due to missing or invalid parameters.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: "Invalid song ID or playlist ID."
+        "404":
+          description: Playlist or song not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: "Playlist or song not found."
+        "500":
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: false
+                  message:
+                    type: string
+                    example: "An error occurred while removing the song from the playlist."
 
   # region - Subscription endpoint
   /api/subscription:
