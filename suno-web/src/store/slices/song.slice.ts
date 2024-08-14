@@ -171,9 +171,10 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           toast.dismiss(SongToastID);
           return response;
@@ -205,9 +206,10 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           return response;
         },
@@ -241,15 +243,89 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           return response;
         },
         forceRefetch({ currentArg, previousArg }) {
           return currentArg !== previousArg;
         },
+        providesTags: ['Songs'],
+      }),
+      // region Get Songs
+      getSong: build.query<ISong, string>({
+        query: (songId) => {
+          return {
+            url: `/songs/${songId}`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+          };
+        },
+        transformResponse: async (
+          response: IApiResponse<ISong>,
+          _meta,
+          _arg,
+        ) => {
+          return response.data;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          const error = response?.error as any;
+          ToastErrorMessage({
+            title: response?.message,
+            message: error?.message || error,
+          });
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Song'],
+      }),
+      updateSong: build.mutation({
+        query: (payload) => {
+          const formData = new FormData();
+          formData.append('title', payload.data.title);
+          formData.append('file', payload.data.image);
+          formData.append('is_public', payload.data.is_public);
+          return {
+            url: `/songs/${payload?.songId}`,
+            method: 'PATCH',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'multipart/form-data',
+            },
+            data: formData,
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Update Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Update Failed',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Song'],
       }),
     };
   },
@@ -262,4 +338,6 @@ export const {
   useGetGenerateSongsMutation,
   useGetUserSongsQuery,
   useGetSongsQuery,
+  useGetSongQuery,
+  useUpdateSongMutation,
 } = SongSlice;

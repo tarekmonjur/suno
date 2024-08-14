@@ -64,9 +64,9 @@ export class PrepareApiResponse implements IApiResponse {
       this.success = false;
     }
 
-    if (this.data?.metadata) {
-      delete this.data.metadata;
-    }
+    // if (this.data?.metadata) {
+    //   delete this.data.metadata;
+    // }
   }
 
   static response<T = unknown>(
@@ -101,6 +101,7 @@ export class PrepareApiResponse implements IApiResponse {
       };
       errorStack = fbError?.errorStack;
     } else if (error instanceof ValidationError) {
+      console.log(error);
       response = {
         message: error?.message,
         error: error?.error,

@@ -11,6 +11,7 @@ import { Suno } from '@/lib/suno/types/Suno';
 import { getProfile } from '@/app/api/user/user.service';
 import { getSunoAccount } from '@/app/api/suno/suno.service';
 import { getSearchSunoSongs, getSunoSongs } from '@/lib/suno/sunoService';
+import { CustomError } from '@/shared/validations';
 
 // region Prepare Song Data
 export function prepareSongData(
@@ -210,16 +211,74 @@ export async function getSongsFromSuno({
  * @returns
  */
 // #region Song Details
-export async function getSongDetails(songId: string) {
+export async function getSongDetails(songId: string, userId: string) {
   try {
     const firebase = FirebaseAdmin.init();
     const firestore = firebase.getFireStore();
-    const docRef = firestore.collection(firebase.collections.songs).doc(songId);
-    const songDoc = (await docRef.get()).data() as ISong;
-    return songDoc;
+    try {
+      const docRef = firestore
+        .collection(firebase.collections.songs)
+        .doc(songId);
+      const songDoc = (await docRef.get()).data() as ISong;
+      if (userId && songDoc?.user_id !== userId) {
+        return {};
+      }
+      if (!userId && songDoc?.is_public === false) {
+        return {};
+      }
+      if (songDoc?.is_trashed === true) {
+        return {};
+      }
+      return songDoc;
+    } catch (error) {
+      const { message } = error as unknown as IUnsafeObject;
+      console.error(message);
+      throw new CustomError('Invalid Song ID', {
+        message: 'Song id does not found in record',
+      });
+    }
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get song details error:', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE SONG WITH FILE
+ * @param songId 
+ * @param Payload 
+ * @returns 
+ */
+export async function updateSongWithFile(
+  songId: string,
+  payload: IUnsafeObject,
+) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+
+    if (payload?.image) {
+      const fileName = `${songId}-${Date.now()}`;
+      const imageBuffer = payload.image as Buffer;
+      payload.image_url = await firebase.storeFile({
+        folderName: 'songs-images',
+        fileName,
+        file: imageBuffer,
+        type: 'image/jpeg',
+      });
+      delete payload.image;
+    }
+
+    const result = await firestore
+      .collection(firebase.collections.songs)
+      .doc(songId)
+      .set(payload, { merge: true });
+
+    return result;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update song error: ', message);
     throw error;
   }
 }

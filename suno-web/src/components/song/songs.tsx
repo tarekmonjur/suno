@@ -35,6 +35,7 @@ interface ISongsCardProps {
   isPlay?: boolean;
   onPlay?: (song: ISong, play: boolean) => void;
   handleAddToPlaylist?: (song: any) => void;
+  link: '/song' | '/songs';
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -58,6 +59,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
   onPlay,
   handleAddToPlaylist,
   handleRemoveFromPlaylist,
+  link,
 }) => {
   switch (variant?.toUpperCase()) {
     case 'CREATE':
@@ -75,6 +77,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             data={data}
             isLoading={isLoading}
             onPlay={onPlay}
+            link={link}
           />
         </div>
       );
@@ -93,6 +96,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             isOption={isOption}
             data={data}
             onPlay={onPlay}
+            link={link}
           />
         </div>
       );
@@ -112,6 +116,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             data={data}
             onPlay={onPlay}
             handleAddToPlaylist={handleAddToPlaylist}
+            link={link}
           />
         </div>
       );
@@ -130,6 +135,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             isEdit={isEdit}
             isOption={isOption}
             data={data}
+            link={link}
           />
         </div>
       );
@@ -149,6 +155,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             isOption={isOption}
             data={data}
             onPlay={onPlay}
+            link={link}
           />
         </div>
       );
@@ -168,6 +175,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             data={data}
             onPlay={onPlay}
             handleRemoveFromPlaylist={handleRemoveFromPlaylist}
+            link={link}
           />
         </div>
       );
@@ -186,6 +194,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
           isOption={isOption}
           data={data}
           onPlay={onPlay}
+          link={link}
         />
       );
   }
@@ -199,7 +208,8 @@ const Song = ({
   isLoading = false,
   onPlay,
   handleAddToPlaylist,
-  handleRemoveFromPlaylist
+  handleRemoveFromPlaylist,
+  link,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
   const currentTrack = useSelector(currentTrackSelector);
@@ -251,7 +261,10 @@ const Song = ({
       className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
     >
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
-        <Link href="/song" className="relative max-h-40 max-w-40">
+        <Link
+          href={`${link}/${data?.id}`}
+          className="relative max-h-40 max-w-40"
+        >
           <img
             src={
               data?.image_url && data.image_url !== ''
@@ -269,7 +282,7 @@ const Song = ({
         <div className="flex flex-col justify-center gap-1">
           <span className="flex gap-4 md:flex-col lg:flex-row">
             <Link
-              href="/song"
+              href={`${link}/${data?.id}`}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
               {data?.title ?? 'Whispers in the Wind'}
@@ -292,7 +305,7 @@ const Song = ({
           </p>
           <span className="flex">
             <Link
-              href=""
+              href={`/profile/${data?.author?.user_name}`}
               className={`text-md flex font-normal text-gray-100 ${className.author}`}
             >
               <span className="m-auto">

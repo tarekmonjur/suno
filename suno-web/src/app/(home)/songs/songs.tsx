@@ -110,6 +110,7 @@ const SongsPage = (): React.ReactElement => {
               variant="songs"
               data={song}
               handleAddToPlaylist={handleAddToPlaylist}
+              link="/songs"
             />
           ))}
       </ScrollWrapper>
