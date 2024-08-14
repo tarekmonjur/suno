@@ -13,7 +13,7 @@ import {
 } from '@/components/common';
 import Link from 'next/link';
 import { ISong } from '@/shared/types';
-import { getShortText } from '@/shared/utils/helpers.util';
+import { formatTime, getShortText } from '@/shared/utils/helpers.util';
 import {
   addCurrentTrack,
   currentTrackSelector,
@@ -250,11 +250,7 @@ const Song = ({
           />
           <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
             <ClockIcon />
-            <p>
-              {data?.metadata?.duration
-                ? parseFloat(String(data?.metadata?.duration)).toFixed(2)
-                : '00:00'}
-            </p>
+            <p>{formatTime(+(data?.metadata?.duration ?? 0)) || '0:00'}</p>
           </span>
         </Link>
         <div className="flex flex-col justify-center gap-1">

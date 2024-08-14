@@ -1,10 +1,20 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { IUnsafeObject, IPlaylist } from '@/shared/types';
+import { getSearchSunoPlaylist } from '@/lib/suno/sunoService';
+import { Suno } from '@/lib/suno/types/Suno';
+import {
+  IUnsafeObject,
+  IPlaylist,
+  ERankBy,
+  IPlaylistData,
+  IUserProfile,
+  ISong,
+} from '@/shared/types';
 import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
 const DB = firebaseAdminInit.getFireStore();
 import admin from 'firebase-admin';
-import { v7 as uuidv7 } from 'uuid';
+import { prepareSongData } from '../songs/songs.service';
+import { getSunoAccount } from '@/app/api/suno/suno.service';
 
 /**
  * CREATE PLAYLIST
@@ -15,12 +25,7 @@ import { v7 as uuidv7 } from 'uuid';
 export async function createPlaylist(playlistInfo: IPlaylist) {
   try {
     const collection = DB.collection('playlists');
-    const uid = uuidv7();
-    const playlistData = {
-      ...playlistInfo,
-      uid: uid,
-    };
-    const result = await collection.doc(uid).set(playlistData);
+    const result = await collection.doc(playlistInfo?.id).set(playlistInfo);
 
     return result;
   } catch (error) {
@@ -204,6 +209,81 @@ export async function addSongToPlaylist(playlistId: string, songId: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Add Songs to Playlist ERROR: ', message);
+    throw error;
+  }
+}
+
+// region PREPARE PLAYLIST
+export function preparePlaylistData(
+  sunoPlaylist: Suno.IPlaylist,
+  playlist: IPlaylist,
+  user?: IUserProfile,
+) {
+  return {
+    id: sunoPlaylist?.id ?? playlist?.id,
+    user_id: user?.uid ?? playlist?.user_id,
+    image_url: sunoPlaylist?.image_url ?? playlist?.image_url,
+    name: sunoPlaylist?.name ?? playlist?.name,
+    description: sunoPlaylist?.description ?? playlist?.description,
+    author: {
+      display_name:
+        user?.displayName ??
+        sunoPlaylist?.user_display_name ??
+        playlist?.author?.display_name,
+      avatar_image_url:
+        user?.photoUrl ?? sunoPlaylist?.user_avatar_image_url ?? '',
+      user_name: user?.userName ?? playlist?.author?.display_name ?? '',
+    },
+    is_trashed: playlist?.is_trashed ?? false,
+    is_public: sunoPlaylist?.is_public ?? playlist?.is_public ?? false,
+    like_count: sunoPlaylist?.upvote_count ?? playlist?.like_count ?? 0,
+    play_count: sunoPlaylist?.play_count ?? playlist?.play_count ?? 0,
+    createdAt: playlist?.createdAt ?? new Date().toISOString(),
+  } as IPlaylistData;
+}
+
+// region PREPARE PLAYLIST
+export function prepareSunoPlaylist(playlists: Suno.IPlaylist[]) {
+  let data: IPlaylistData[] = [];
+  if (playlists?.length) {
+    data = playlists.map((playlist: Suno.IPlaylist) => {
+      const playlistData = preparePlaylistData(playlist, {} as IPlaylist);
+      if (
+        Array.isArray(playlist?.playlist_clips) &&
+        playlist?.playlist_clips?.length
+      ) {
+        playlistData.songs = playlist.playlist_clips.map(
+          (clip: IUnsafeObject) => {
+            return prepareSongData(clip.clip as Suno.TClip, {} as ISong);
+          },
+        );
+      }
+      return playlistData;
+    });
+  }
+  return data;
+}
+
+// region GET SUNO PLAYLIST
+export async function getPlaylistFromSuno({
+  search,
+  rankBy,
+}: {
+  search: string;
+  rankBy: ERankBy;
+}) {
+  try {
+    const sunoAccount = await getSunoAccount();
+    const sunoPlaylist = await getSearchSunoPlaylist(
+      search,
+      rankBy,
+      sunoAccount,
+    );
+    const playlistData: IPlaylistData[] = prepareSunoPlaylist(sunoPlaylist);
+    return playlistData;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get suno songs error:', message);
     throw error;
   }
 }

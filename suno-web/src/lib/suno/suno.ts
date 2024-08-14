@@ -14,6 +14,10 @@ export class SunoSDK {
   };
   BASE_URL = 'https://studio-api.suno.ai/api';
 
+  static init(token: string = '') {
+    return new SunoSDK(token, {} as Suno.TClerkAuthResponse);
+  }
+
   /**
    * Create and authenticate a Suno session
    * @param token
@@ -290,6 +294,7 @@ export class SunoSDK {
   //#endregion
 
   /**
+   // region Generate Songs 
    * Start generating a song
    * @param prompt
    * @param model
@@ -404,19 +409,22 @@ export class SunoSDK {
   }
 
   /**
-   // region Search Songs 
+   // region Songs Search
    * Get songs by search
    */
-  async getSearch(search: string) {
+  async getSongSearch(
+    search: string = '',
+    rankBy: Suno.TRankBy = 'most_relevant',
+  ) {
     const searchName = 'public_song' + search;
     const payload = {
       search_queries: [
         {
           from_index: 0,
           name: searchName,
-          rank_by: 'most_relevant',
+          rank_by: rankBy,
           search_type: 'public_song',
-          term: search ?? '',
+          term: search,
         },
       ],
     };
@@ -451,6 +459,102 @@ export class SunoSDK {
     return result?.result?.[searchName] as Suno.TSearchResult;
   }
 
+  /**
+   // region Playlist Search
+   * Get playlist by search
+   */
+  async getPlaylistSearch(
+    search: string = '',
+    rankBy: Suno.TRankBy = 'most_relevant',
+  ) {
+    const searchName = 'playlist' + search;
+    const payload = {
+      search_queries: [
+        {
+          from_index: 0,
+          name: searchName,
+          rank_by: rankBy,
+          search_type: 'playlist',
+          term: search,
+        },
+      ],
+    };
+    const res = await this.fetch(`https://studio-api.suno.ai/api/search/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: JSON.stringify(payload),
+      method: 'POST',
+    });
+
+    // Handle unknown non-ok statuses
+    if (!res.ok) throw new Errors.FeedError('Failed to get playlist', res);
+
+    // Get result
+    const result: Record<string, any> = (await res.json()) as Record<
+      string,
+      any
+    >;
+    return result?.result?.[searchName]?.result as Suno.IPlaylist[];
+  }
+
+  /**
+   // region Playlist Search
+   * Get playlist by search
+   */
+  async getTrendingPlaylist() {
+    const res = await this.fetch(
+      `https://studio-api.suno.ai/api/trending/metaplaylist/`,
+      {
+        headers: {
+          accept: '*/*',
+          'accept-language': 'en-US,en;q=0.5',
+          //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+          'cache-control': 'no-cache',
+          pragma: 'no-cache',
+          priority: 'u=1, i',
+          'sec-ch-ua':
+            '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+          'sec-ch-ua-mobile': '?0',
+          'sec-ch-ua-platform': '"Windows"',
+          'sec-fetch-dest': 'empty',
+          'sec-fetch-mode': 'cors',
+          'sec-fetch-site': 'cross-site',
+          Referer: 'https://suno.com/',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        },
+        body: null,
+        method: 'GET',
+      },
+      { isRefreshingToken: true },
+    );
+
+    // Handle unknown non-ok statuses
+    if (!res.ok) throw new Errors.FeedError('Failed to get playlist', res);
+
+    // Get result
+    const result: Record<string, any> = (await res.json()) as Record<
+      string,
+      any
+    >;
+    return result?.playlists as Suno.IPlaylist[];
+  }
+
+  // region Get Credit
   public async getCredits(): Promise<Suno.ICreditResponse> {
     const res = await this.fetch(`${this.BASE_URL}/billing/info/`, {
       headers: {
@@ -486,6 +590,7 @@ export class SunoSDK {
     };
   }
 
+  // region Generate Song Lyrics
   public async generateSongLyrics(payload: {
     prompt?: string;
   }): Promise<IUnsafeObject> {
@@ -530,6 +635,7 @@ export class SunoSDK {
     return result;
   }
 
+  // region Get Song Lyrics
   public async getSongLyrics(id: string): Promise<IUnsafeObject> {
     const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/${id}`, {
       headers: {
