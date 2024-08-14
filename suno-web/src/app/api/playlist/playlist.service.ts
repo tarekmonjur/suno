@@ -13,7 +13,6 @@ import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
 const DB = firebaseAdminInit.getFireStore();
 import admin from 'firebase-admin';
-import { v7 as uuidv7 } from 'uuid';
 import { prepareSongData } from '../songs/songs.service';
 import { getSunoAccount } from '@/app/api/suno/suno.service';
 
@@ -26,12 +25,7 @@ import { getSunoAccount } from '@/app/api/suno/suno.service';
 export async function createPlaylist(playlistInfo: IPlaylist) {
   try {
     const collection = DB.collection('playlists');
-    const uid = uuidv7();
-    const playlistData = {
-      ...playlistInfo,
-      uid: uid,
-    };
-    const result = await collection.doc(uid).set(playlistData);
+    const result = await collection.doc(playlistInfo?.id).set(playlistInfo);
 
     return result;
   } catch (error) {

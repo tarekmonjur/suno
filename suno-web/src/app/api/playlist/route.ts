@@ -9,6 +9,7 @@ import {
   ISongsQuery,
 } from '@/shared/types';
 import * as playlistService from '@/app/api/playlist/playlist.service';
+import { v7 as uuidv7 } from 'uuid';
 
 /**
  * PLAYLIST CREATE
@@ -20,10 +21,12 @@ export async function POST(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();
     const profile = await getProfile(authData?.uid);
+    const uid = uuidv7();
     // const requestBody = await request.json();
     // const playlistInfo: IPlaylist = requestBody;
 
     const playlistData: IPlaylist = {
+      id: uid,
       user_id: profile?.uid,
       image_url: '',
       name: 'Untitled',
