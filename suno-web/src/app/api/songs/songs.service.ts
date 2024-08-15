@@ -221,13 +221,13 @@ export async function getSongDetails(songId: string, userId: string) {
         .doc(songId);
       const songDoc = (await docRef.get()).data() as ISong;
       if (userId && songDoc?.user_id !== userId) {
-        return {};
+        return null;
       }
       if (!userId && songDoc?.is_public === false) {
-        return {};
+        return null;
       }
       if (songDoc?.is_trashed === true) {
-        return {};
+        return null;
       }
       return songDoc;
     } catch (error) {

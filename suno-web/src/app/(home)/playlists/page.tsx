@@ -1,6 +1,5 @@
 import React from 'react';
 import Playlist from './playlist';
-import { MusicPlayer } from '@/components/player';
 import { MainContainerWrapper, MainWrapper } from '@/components/wrapper';
 import { LibrarySideBar } from '@/components/common/sidebar';
 
@@ -13,8 +12,6 @@ const PlaylistPage: React.FC = () => {
         <MainContainerWrapper>
           <Playlist />
         </MainContainerWrapper>
-
-        <MusicPlayer />
       </MainWrapper>
     </>
   );

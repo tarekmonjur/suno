@@ -1,5 +1,4 @@
 import { SettingsSideBar } from '@/components/common/sidebar';
-import Footer from '@/components/common/BottomMusicPlayer';
 import Banner from '@/components/widgets/Banner';
 import Card from '@/components/widgets/Card';
 import { SortByIcon } from '@/components/common/Icons';
@@ -77,7 +76,6 @@ const Profile = () => {
             </div>
           </div>
         </MainContainerWrapper>
-        <Footer />
       </MainWrapper>
     </>
   );

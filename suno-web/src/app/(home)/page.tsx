@@ -8,7 +8,6 @@ import Features from '@/components/home/Features';
 import TopPlaylist from '@/components/home/TopPlaylist';
 import { Metadata } from 'next/types';
 import { HomeWrapper } from '@/components/wrapper';
-import { MusicPlayer } from '@/components/player';
 import { ERankBy } from '@/shared/types';
 
 export const metadata: Metadata = {
@@ -39,7 +38,6 @@ export default function Home() {
         <CreateDiscover />
       </HomeWrapper>
       <Footer />
-      <MusicPlayer className="z-50" />
     </>
   );
 }

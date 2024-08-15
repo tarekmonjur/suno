@@ -5,6 +5,7 @@ import {
 } from '@/app/api/songs/songs.service';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { NextRequest } from 'next/server';
+import { HttpStatus } from '@/shared/types';
 
 export async function GET(
   _request: NextRequest,
@@ -19,7 +20,8 @@ export async function GET(
     const song = await getSongDetails(songId, authUser.uid);
     return PrepareApiResponse.response({
       data: song,
-      message: 'Song details',
+      message: song ? 'Song details success' : 'Song not found.',
+      statusCode: song ? HttpStatus.OK : HttpStatus?.NOT_FOUND,
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

@@ -4,7 +4,16 @@ import { SongDetailsBanner } from '@/components/song';
 import { MainContainerWrapper } from '@/components/wrapper';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
 import SongCard from '@/components/song';
-import { useGetSongQuery } from '@/store';
+import {
+  addTracks,
+  currentTrackSelector,
+  useAppDispatch,
+  useGetSongQuery,
+  useGetSongsQuery,
+} from '@/store';
+import { useEffect } from 'react';
+import { ISong } from '@/shared/types';
+import { useSelector } from 'react-redux';
 
 interface ISongDetailsProps {
   params: {
@@ -13,8 +22,29 @@ interface ISongDetailsProps {
 }
 
 const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
+  const dispatch = useAppDispatch();
+  const currentTrack = useSelector(currentTrackSelector);
   const songId = params.song_id;
   const { data, isLoading } = useGetSongQuery(songId);
+  const { data: songs, isLoading: songLoading } = useGetSongsQuery({
+    search: data?.title ?? '',
+    source: true,
+  });
+
+  useEffect(() => {
+    let tracks: ISong[] = [];
+    if (Array.isArray(songs?.data) && songs?.data?.length) {
+      tracks = songs.data;
+    }
+
+    if (data) {
+      tracks = [data, ...tracks];
+    }
+
+    if (tracks.length) {
+      dispatch(addTracks(tracks));
+    }
+  }, [data, songs]);
 
   return (
     <MainContainerWrapper withBanner>
@@ -32,7 +62,9 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
 
               <div
                 className="scroll-vertical overflow-y-auto"
-                style={{ maxHeight: `calc(100vh - 90px - 250px - 50px)` }}
+                style={{
+                  maxHeight: `calc(100vh - 90px - 250px - ${currentTrack ? '170px' : '90px'})`,
+                }}
               >
                 <p
                   className="text-lg xs:text-sm md:text-sm xl:text-lg"
@@ -53,15 +85,22 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
 
               <div
                 className="scroll-vertical gap-2 overflow-y-auto xs:min-h-[100vh] sm:min-h-[100vh] md:min-h-[100vh] lg:min-h-[auto]"
-                style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
+                style={{
+                  maxHeight: `calc(100vh - 90px - 260px - ${currentTrack ? '160px' : '90px'})`,
+                }}
               >
-                <SongCard variant="song" />
-                <SongCard variant="song" />
-                <SongCard variant="song" />
-                <SongCard variant="song" />
-                <SongCard variant="song" />
-                <SongCard variant="song" />
-                <SongCard variant="song" />
+                {songLoading ? (
+                  <SkeletonLoading variant="song" />
+                ) : (
+                  (songs?.data || []).map((song, index) => (
+                    <SongCard
+                      variant="song"
+                      key={index}
+                      data={song}
+                      link="/song"
+                    />
+                  ))
+                )}
               </div>
             </section>
           </div>

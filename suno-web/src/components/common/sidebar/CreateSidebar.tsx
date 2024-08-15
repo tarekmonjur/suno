@@ -17,11 +17,13 @@ import {
   contextData,
   useAppDispatch,
   CREATE_SONG_TYPE,
+  useGetUserSubscriptionQuery,
 } from '@/store';
 
 interface ISideBarProps {}
 
 export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
+  const { data } = useGetUserSubscriptionQuery();
   const creteSong = useSelector(contextSelector).creteSong;
   const dispatch = useAppDispatch();
   const [maxHeight, seMaxHight] = useState(0);
@@ -137,7 +139,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
             </div>
             <div className="flex items-center text-gray-700">
               <GradientCoinIcon size={35} />
-              <span className="text-xl font-medium">10</span>
+              <span className="text-xl font-medium">
+                {data?.subscription?.songsRemain}
+              </span>
             </div>
           </div>
           {/* Upload Section */}
@@ -256,7 +260,8 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
             className={`flex w-full flex-col items-center justify-center ${maxHeight > 800 ? 'gap-4' : 'gap-0'}`}
           >
             <span className="rounded-md bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-4 py-2 text-xl font-normal text-white">
-              Credits Left: 233/500
+              Credits Left: {data?.subscription?.creditsRemain}/
+              {data?.subscription?.creditsLimit}
             </span>
             <div className="mt-4 flex justify-center space-x-4">
               <span>

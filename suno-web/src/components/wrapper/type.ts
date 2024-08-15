@@ -28,6 +28,7 @@ export interface IWrapperProps {
     | 'following'
     | 'with-banner'
     | 'search'
-    | 'create';
+    | 'create'
+    | 'subscription';
   withBanner?: boolean;
 }
