@@ -1,5 +1,4 @@
 import { LibrarySideBar } from '@/components/common/sidebar';
-import Footer from '@/components/common/BottomMusicPlayer';
 import SearchWithSortby from '@/components/common/SearchWithSortby';
 import Card from '@/components/widgets/Card';
 import {
@@ -39,8 +38,6 @@ const Followers = () => {
             <Card variant="follower" />
           </ScrollWrapper>
         </MainContainerWrapper>
-
-        <Footer />
       </MainWrapper>
     </>
   );

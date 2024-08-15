@@ -1,7 +1,6 @@
 import { MainWrapper } from '@/components/wrapper';
 import SongDetails from './SongDetails';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import { MusicPlayer } from '@/components/player';
 
 const SongDetailsPage = ({ params }: { params: { song_id: string } }) => {
   return (
@@ -9,7 +8,6 @@ const SongDetailsPage = ({ params }: { params: { song_id: string } }) => {
       <MainWrapper>
         <LibrarySideBar />
         <SongDetails params={params} />
-        <MusicPlayer />
       </MainWrapper>
     </>
   );

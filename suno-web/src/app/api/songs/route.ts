@@ -69,7 +69,16 @@ export async function GET(request: NextRequest) {
     } as IApiResponseMetadata;
 
     if (isSuno !== true) {
-      const query: ISongsQuery = { search, where: [] };
+      const query: ISongsQuery = {
+        search,
+        where: [
+          {
+            field: 'status',
+            operator: 'in',
+            value: ['complete', 'completed'],
+          },
+        ],
+      };
       if (isPublic) {
         query.isPublic = isPublic == 'true' ?? false;
       }

@@ -353,6 +353,7 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
             <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
             <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
             <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
+            <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
           </div>
         </SkeletonTheme>
       );

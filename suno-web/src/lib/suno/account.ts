@@ -26,21 +26,28 @@ export async function syncSunoDefaultAccounts() {
   try {
     const firestore = FirebaseAdmin.init().getFireStore();
     const batch = firestore.batch();
-    await new Promise((resolve) => {
+    await new Promise((resolve, reject) => {
       let accountLength = sunoDefaultAccounts.length;
       sunoDefaultAccounts.forEach(async (doc: ISunoAccount) => {
-        const suno: SunoSDK = await SunoSDK.authenticate(doc.session_client);
-        const sunoPackage = await suno.getCredits();
-        doc.credit_remain = +sunoPackage.credits_left;
-        doc.credit_limit = +sunoPackage.monthly_limit;
-        doc.credit_usage = +sunoPackage.monthly_usage;
-        doc.account_identifier = suno.session?.public_user_data
-          ?.identifier as string;
-        const docRef = firestore.collection('sunoAccounts').doc(doc.account_id);
-        batch.set(docRef, doc, { merge: true });
-        accountLength = accountLength - 1;
-        if (accountLength === 0) {
-          resolve(true);
+        try {
+          const suno: SunoSDK = await SunoSDK.authenticate(doc.session_client);
+          const sunoPackage = await suno.getCredits();
+
+          doc.credit_remain = +sunoPackage.credits_left;
+          doc.credit_limit = +sunoPackage.monthly_limit;
+          doc.credit_usage = +sunoPackage.monthly_usage;
+          doc.account_identifier = suno.session?.public_user_data
+            ?.identifier as string;
+          const docRef = firestore
+            .collection('sunoAccounts')
+            .doc(doc.account_id);
+          batch.set(docRef, doc, { merge: true });
+          accountLength = accountLength - 1;
+          if (accountLength === 0) {
+            resolve(true);
+          }
+        } catch (error) {
+          reject(error);
         }
       });
     });
@@ -60,32 +67,38 @@ export async function syncSunoAccounts() {
     const sunoAccounts = await firestore.collection('sunoAccounts').get();
     // sunoAccounts.docs.map((doc) => console.log(doc.ref, doc.id));
     const batch = firestore.batch();
-    await new Promise((resolve) => {
+    await new Promise((resolve, reject) => {
       let accountLength = sunoAccounts.docs.length;
       sunoAccounts.docs.forEach(async (sunoDoc: any) => {
-        const doc = sunoDoc.data();
-        const suno: SunoSDK = await SunoSDK.authenticate(doc.session_client);
-        const sunoPackage = await suno.getCredits();
-        if (!doc?.account_id) {
-          batch.delete(sunoDoc.ref);
-        }
-        doc.credit_remain = +sunoPackage.credits_left;
-        doc.credit_limit = +sunoPackage.monthly_limit;
-        doc.credit_usage = +sunoPackage.monthly_usage;
-        doc.account_id = doc.account_id ?? suno.session?.user?.id;
-        doc.account_name = `${suno.session?.user?.first_name} ${suno.session?.user?.last_name}`;
-        doc.account_identifier = suno.session?.public_user_data?.identifier;
-        doc.job_limit = +doc?.job_limit || 10;
-        doc.job_usage = +doc?.job_limit || 0;
-        doc.job_remain = +doc?.job_remain || 10;
-        doc.user_limit = +doc?.user_limit || 10;
-        doc.user_usage = +doc?.user_usage || 0;
-        doc.user_remain = +doc?.user_remain || 10;
-        const docRef = firestore.collection('sunoAccounts').doc(doc.account_id);
-        batch.set(docRef, doc, { merge: true });
-        accountLength = accountLength - 1;
-        if (accountLength === 0) {
-          resolve(true);
+        try {
+          const doc = sunoDoc.data();
+          const suno: SunoSDK = await SunoSDK.authenticate(doc.session_client);
+          const sunoPackage = await suno.getCredits();
+          if (!doc?.account_id) {
+            batch.delete(sunoDoc.ref);
+          }
+          doc.credit_remain = +sunoPackage.credits_left;
+          doc.credit_limit = +sunoPackage.monthly_limit;
+          doc.credit_usage = +sunoPackage.monthly_usage;
+          doc.account_id = doc.account_id ?? suno.session?.user?.id;
+          doc.account_name = `${suno.session?.user?.first_name} ${suno.session?.user?.last_name}`;
+          doc.account_identifier = suno.session?.public_user_data?.identifier;
+          doc.job_limit = +doc?.job_limit || 10;
+          doc.job_usage = +doc?.job_limit || 0;
+          doc.job_remain = +doc?.job_remain || 10;
+          doc.user_limit = +doc?.user_limit || 10;
+          doc.user_usage = +doc?.user_usage || 0;
+          doc.user_remain = +doc?.user_remain || 10;
+          const docRef = firestore
+            .collection('sunoAccounts')
+            .doc(doc.account_id);
+          batch.set(docRef, doc, { merge: true });
+          accountLength = accountLength - 1;
+          if (accountLength === 0) {
+            resolve(true);
+          }
+        } catch (error) {
+          reject(error);
         }
       });
     });

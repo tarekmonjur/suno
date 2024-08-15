@@ -175,7 +175,9 @@ export const getSunoOperationAccount = async (
 
     if (
       actionType &&
-      user?.subscription?.status !== ESubscriptionStatus.ACTIVE
+      ![ESubscriptionStatus.ACTIVE, ESubscriptionStatus.FREE].includes(
+        (user?.subscription?.status ?? '') as ESubscriptionStatus,
+      )
     ) {
       throw Error(SUBSCRIPTION_INACTIVE_MESSAGE);
     }

@@ -1,7 +1,6 @@
 import { MainWrapper } from '@/components/wrapper';
 import PlaylistDetails from './PlaylistDetails';
 import { LibrarySideBar } from '@/components/common/sidebar';
-import { MusicPlayer } from '@/components/player';
 
 export default function Page({ params }: { params: { id: string } }) {
   return (
@@ -9,7 +8,6 @@ export default function Page({ params }: { params: { id: string } }) {
       <MainWrapper>
         <LibrarySideBar />
         <PlaylistDetails params={params} />
-        <MusicPlayer />
       </MainWrapper>
     </>
   );

@@ -111,6 +111,7 @@ const SongsPage = (): React.ReactElement => {
               data={song}
               handleAddToPlaylist={handleAddToPlaylist}
               link="/songs"
+              isLoading={!['complete', 'completed'].includes(song.status)}
             />
           ))}
       </ScrollWrapper>

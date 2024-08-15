@@ -116,6 +116,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             onPlay={onPlay}
             handleAddToPlaylist={handleAddToPlaylist}
             link={link}
+            isLoading={isLoading}
           />
         </div>
       );
