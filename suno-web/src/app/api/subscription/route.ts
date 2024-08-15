@@ -9,7 +9,7 @@ export async function GET(_request: NextRequest) {
     const subscription = await getSubscription(userSession?.uid);
     return PrepareApiResponse.response({
       data: subscription,
-      message: 'Your subscription details',
+      message: 'User subscription details',
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
