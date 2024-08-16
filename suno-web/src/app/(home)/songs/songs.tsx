@@ -17,21 +17,27 @@ import {
   useFirebaseAuthUser,
   useGetUserSongsQuery,
   useAddSongToPlaylistMutation,
+  useUpdateSongFieldsMutation,
 } from '@/store';
 import { ISong } from '@/shared/types';
 import { useSearchParams, useRouter } from 'next/navigation';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
+import ConfirmationModal from '@/components/widgets/ConfirmationModal';
 
 const SongsPage = (): React.ReactElement => {
   useFirebaseAuthUser();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [songs, setSongs] = useState<ISong[]>([]);
-  const { data, isLoading } = useGetUserSongsQuery({});
+  const { data, isLoading, refetch } = useGetUserSongsQuery({});
   const [addSongToPlaylist, playlistUpdated] = useAddSongToPlaylistMutation();
+  const [updateSongField, updateSongFieldsResult] =
+    useUpdateSongFieldsMutation();
   const searchParams = useSearchParams();
   const selectedPlaylistId =
     (searchParams.get('playlist_id') as string) ?? undefined;
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
+  const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
 
   const handleFilter = (filter: IFilters) => {
     const songsData = data?.data ?? [];
@@ -74,6 +80,29 @@ const SongsPage = (): React.ReactElement => {
     }
   };
 
+  // #region Move to Trash
+  const setupMoveToTrashModal = (trackId: string) => {
+    if (trackId) {
+      setSelectedSongId(trackId);
+      setOpenDeleteModal(true);
+    }
+  };
+
+  // HANDLE MOVE TO TRASH
+  const handleMoveToTrash = async () => {
+    if (selectedSongId) {
+      await updateSongField({
+        songId: selectedSongId,
+        data: {
+          is_trashed: true,
+        },
+      });
+      setOpenDeleteModal(false);
+      setSelectedSongId(null);
+      refetch();
+    }
+  };
+
   // Redirect after song added to playlist..
   useEffect(() => {
     if (playlistUpdated?.isSuccess && selectedPlaylistId) {
@@ -98,6 +127,18 @@ const SongsPage = (): React.ReactElement => {
   return (
     <MainContainerWrapper>
       <SearchWithSortby variant={'public-like'} onFilter={handleFilter} />
+
+      <ConfirmationModal
+        title="Trash Confirmation"
+        description="Are you sure you want to delete this"
+        confirmBtnText="Move to Trash"
+        isOpen={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
+        onConfirm={handleMoveToTrash}
+        itemName="Song"
+        isLoading={updateSongFieldsResult?.isLoading}
+      />
+
       <ScrollWrapper variant="songs">
         {isClient && isLoading && <SkeletonLoader variant="song" />}
         {isClient &&
@@ -110,6 +151,7 @@ const SongsPage = (): React.ReactElement => {
               variant="songs"
               data={song}
               handleAddToPlaylist={handleAddToPlaylist}
+              setupMoveToTrashModal={setupMoveToTrashModal}
               link="/songs"
               isLoading={!['complete', 'completed'].includes(song.status)}
             />

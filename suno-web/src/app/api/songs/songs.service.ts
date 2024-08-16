@@ -4,6 +4,7 @@ import {
   ISongsQuery,
   ISong,
   ISearchSong,
+  ISongUpdate,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
@@ -279,6 +280,28 @@ export async function updateSongWithFile(
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Update song error: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE SONG
+ * @param songId
+ * @param songInfo 
+ * @returns 
+ */
+export async function updateSong(songId: string, songInfo: ISongUpdate) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+    const collection = firestore.collection(firebase.collections.songs);
+    const songUpdate = await collection
+      .doc(songId)
+      .set(songInfo, { merge: true });
+    return songUpdate;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update Song ERROR: ', message);
     throw error;
   }
 }

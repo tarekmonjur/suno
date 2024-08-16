@@ -12,13 +12,12 @@ import {
   useGetUserPlaylistsQuery,
   useUpdatePlaylistMutation,
 } from '@/store';
-import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
+import ConfirmationModal from '@/components/widgets/ConfirmationModal';
 import { IPlaylist } from '@/shared/types';
 
 const Playlist: React.FC = () => {
-  const { data, isLoading, refetch } = useGetUserPlaylistsQuery({
-    sort_by: 'desc',
-  });
+  const [queryParams, setQueryParams] = useState({ sort_by: 'latest' });
+  const { data, isLoading, refetch } = useGetUserPlaylistsQuery(queryParams);
   const [playlist, setPlaylist] = useState<IPlaylist[]>([]);
   const [createPlaylist, playlistResults] = useCreatePlaylistMutation();
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
@@ -26,6 +25,16 @@ const Playlist: React.FC = () => {
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | null>(
     null,
   );
+
+  console.log('DATA HERE -- ', data);
+
+  // #region Select Filter
+  const handleSelectFilter = (selected: string) => {
+    setQueryParams((prev) => ({
+      ...prev,
+      sort_by: selected,
+    }));
+  };
 
   // Filtered playlist data based on the search term
   // #region Search Filter
@@ -85,9 +94,16 @@ const Playlist: React.FC = () => {
 
   return (
     <>
-      <SearchWithSortby variant={'sort'} onFilter={handleSearchFilter} />
+      <SearchWithSortby
+        variant={'sort'}
+        onFilter={handleSearchFilter}
+        onSelect={handleSelectFilter}
+      />
 
-      <DeleteConfirmationModal
+      <ConfirmationModal
+        title="Trash Confirmation"
+        description="Are you sure you want to delete this"
+        confirmBtnText="Move to Trash"
         isOpen={openDeleteModal}
         onClose={() => setOpenDeleteModal(false)}
         onConfirm={handleMoveTooTrash}
