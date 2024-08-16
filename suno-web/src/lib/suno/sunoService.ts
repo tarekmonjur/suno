@@ -1,4 +1,3 @@
-import { TRankBy } from './types/Suno.d';
 import {
   ISunoAccount,
   IUnsafeObject,
@@ -89,7 +88,7 @@ export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
 export async function getSearchSunoSongs(
   sunoAccount: ISunoAccount,
   search?: string,
-  rankBy?: ERankBy | TRankBy,
+  rankBy?: ERankBy | Suno.TRankBy,
 ) {
   try {
     const suno: SunoSDK = await SunoSDK.authenticate(
@@ -97,7 +96,7 @@ export async function getSearchSunoSongs(
       sunoAccount?.account_id,
     );
 
-    const result = await suno.getSongSearch(search, rankBy);
+    const result = await suno.getSongSearch(search, rankBy as Suno.TRankBy);
     return (result?.result ?? []) as Suno.TClip[];
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -197,7 +196,7 @@ export async function getGeneratedSongs(
 // region Search Playlist
 export async function getSearchSunoPlaylist(
   search?: string,
-  rankBy?: ERankBy | TRankBy,
+  rankBy?: ERankBy | Suno.TRankBy,
   sunoAccount?: ISunoAccount,
 ) {
   try {
@@ -210,7 +209,7 @@ export async function getSearchSunoPlaylist(
         sunoAccount?.session_client as string,
         sunoAccount?.account_id,
       );
-      playlist = await suno.getPlaylistSearch(search, rankBy);
+      playlist = await suno.getPlaylistSearch(search, rankBy as Suno.TRankBy);
     } else {
       const suno: SunoSDK = SunoSDK.init();
       playlist = await suno.getTrendingPlaylist();

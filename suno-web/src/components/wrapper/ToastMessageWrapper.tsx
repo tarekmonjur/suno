@@ -1,3 +1,6 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 
 interface IToastMessage {
@@ -6,6 +9,7 @@ interface IToastMessage {
   message?: string;
   options?: any;
   className?: any;
+  redirect?: any;
 }
 
 export const ToastMessageWrapper = ({
@@ -13,7 +17,9 @@ export const ToastMessageWrapper = ({
   title,
   message,
   className,
+  redirect,
 }: IToastMessage) => {
+  const route = useRouter();
   const titleClass = 'text-gray-700 text-md';
   let messageTextClass = 'text-sm';
 
@@ -31,6 +37,10 @@ export const ToastMessageWrapper = ({
       messageTextClass = messageTextClass + ' text-gray-800';
   }
 
+  if (redirect) {
+    route.push(redirect);
+  }
+
   return (
     <div className={className}>
       {title && <h5 className={` ${titleClass}`}>{title}</h5>}
@@ -43,9 +53,15 @@ export const ToastSuccessMessage = ({
   title,
   message,
   options,
+  redirect,
 }: IToastMessage) => {
   toast.success(
-    <ToastMessageWrapper type="success" title={title} message={message} />,
+    <ToastMessageWrapper
+      type="success"
+      title={title}
+      message={message}
+      redirect={redirect}
+    />,
     options,
   );
 };
@@ -54,9 +70,15 @@ export const ToastErrorMessage = ({
   title,
   message,
   options,
+  redirect,
 }: IToastMessage) => {
   toast.error(
-    <ToastMessageWrapper type="error" title={title} message={message} />,
+    <ToastMessageWrapper
+      type="error"
+      title={title}
+      message={message}
+      redirect={redirect}
+    />,
     options,
   );
 };
@@ -65,9 +87,15 @@ export const ToastWarningMessage = ({
   title,
   message,
   options,
+  redirect,
 }: IToastMessage) => {
   toast.warning(
-    <ToastMessageWrapper type="warning" title={title} message={message} />,
+    <ToastMessageWrapper
+      type="warning"
+      title={title}
+      message={message}
+      redirect={redirect}
+    />,
     options,
   );
 };
@@ -77,22 +105,30 @@ export const ToastMessage = ({
   title,
   message,
   options,
+  redirect,
 }: IToastMessage) => {
   switch (type) {
     case 'success':
-      ToastSuccessMessage({ title, message, options });
+      ToastSuccessMessage({ title, message, options, redirect });
       break;
     case 'error':
-      ToastErrorMessage({ title, message, options });
+      ToastErrorMessage({ title, message, options, redirect });
       break;
     case 'warning':
-      ToastWarningMessage({ title, message, options });
+      ToastWarningMessage({ title, message, options, redirect });
       break;
     default:
-      toast(<ToastMessageWrapper title={title} message={message} />, {
-        type,
-        position: 'top-center',
-        ...options,
-      });
+      toast(
+        <ToastMessageWrapper
+          title={title}
+          message={message}
+          redirect={redirect}
+        />,
+        {
+          type,
+          position: 'top-center',
+          ...options,
+        },
+      );
   }
 };

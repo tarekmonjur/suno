@@ -40,14 +40,23 @@ export async function createPlaylist(playlistInfo: IPlaylistData) {
  * @param userId 
  * @returns 
  */
-export async function getPlaylists(userId: string) {
+export async function getPlaylists(userId: string, sortBy: string) {
   try {
     const collection = DB.collection(firebaseAdminInit.collections.playlists);
-    const result = await collection
+
+    let query = collection
       .where('user_id', '==', userId)
-      .where('is_trashed', '==', false)
-      .orderBy('createdAt', 'desc')
-      .get();
+      .where('is_trashed', '==', false);
+
+    if (sortBy === 'latest') {
+      query = query.orderBy('createdAt', 'desc');
+    }
+
+    if (sortBy === 'popular') {
+      query = query.orderBy('play_count', 'desc').orderBy('createdAt', 'desc');
+    }
+
+    const result = await query.get();
 
     const playlists: IPlaylistData[] = result.docs.map(
       (doc) => doc.data() as IPlaylistData,
@@ -68,7 +77,7 @@ export async function getPlaylists(userId: string) {
  */
 export async function updatePlaylist(playlistId: string, playlistInfo: any) {
   try {
-    const collection = DB.collection('playlists');
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
     const playlistUpdate = await collection
       .doc(playlistId)
       .update(playlistInfo);
@@ -122,24 +131,38 @@ export async function updatePlaylistWithFile(
  * @param playlistId 
  * @returns 
  */
-export async function getPlaylistDetails(playlistId: string) {
+export async function getPlaylistDetails(playlistId: string, userId?: string) {
   try {
     const playlistCollection = DB.collection(
       firebaseAdminInit.collections.playlists,
     );
     const result = await playlistCollection.doc(playlistId).get();
-    const playlist = result.data();
+    const playlist = result.data() as IPlaylist;
+
+    if (userId && userId !== playlist?.user_id) {
+      return null;
+    }
+
+    if (!userId && playlist?.is_public === false) {
+      return null;
+    }
+
+    if (playlist?.is_trashed === true) {
+      return null;
+    }
 
     // ISO Date to Local and formated desired way..
     if (playlist?.createdAt) {
       playlist.createdAt = formatDate(playlist.createdAt);
     }
 
-    if (playlist && playlist?.songs?.length > 0) {
+    if (playlist?.songs && playlist?.songs?.length > 0) {
       // it will remove the duplicates..
-      const songIds = Array.from(new Set(playlist?.songs)) as string[];
+      const songIds = Array.from(
+        new Set(playlist?.songs as string[]),
+      ) as string[];
       // Fetch song details from the songs collection..
-      const songs = await getPlaylistSongsByIds(songIds);
+      const songs = (await getPlaylistSongsByIds(songIds)) as ISong[];
       // Update the playlist object with the fetched songs details..
       playlist.songs = songs;
     }

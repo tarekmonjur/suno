@@ -19,6 +19,17 @@ import { PrepareApiResponse } from '@/shared/utils';
  *        $ref: '#/components/schemas/DefaultResponse'
  */
 export async function GET(_request: Request) {
+  try {
+    await fetch('http://localhost:3000/api/suno?sync=other', {
+      cache: 'no-cache',
+      headers: {
+        'x-secret-token': process.env.SECRET_TOKEN,
+        'Content-Type': 'application/json',
+      },
+    }).then((res) => res.json());
+  } catch (error) {
+    console.error(error);
+  }
   return PrepareApiResponse.response({
     data: { live: true },
   });

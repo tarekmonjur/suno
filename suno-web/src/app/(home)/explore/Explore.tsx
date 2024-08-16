@@ -1,5 +1,5 @@
 'use client';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import CDPic from '@/public/img/cd.png';
 import CDPinPic from '@/public/img/cd-pin.png';
@@ -50,13 +50,13 @@ const Explore: React.FC = () => {
     dispatch(playTrack(true));
   };
 
+  const [promptLength, setPromptLength] = useState(0);
   useEffect(() => {
     if (data?.data) {
       dispatch(addTracks(data?.data));
     }
+    setPromptLength(window?.innerWidth <= 800 ? 20 : 35);
   }, [data]);
-
-  const promptLength = window.innerWidth <= 800 ? 20 : 35;
 
   return (
     <div className="grid h-[100vh] w-full justify-center bg-[#f5f5f5] pt-24">

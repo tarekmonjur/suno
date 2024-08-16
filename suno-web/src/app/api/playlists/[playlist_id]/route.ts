@@ -2,6 +2,7 @@ import { type NextRequest } from 'next/server';
 import { PrepareApiResponse } from '@/shared/utils';
 import * as playlistsService from '@/app/api/playlists/playlists.service';
 import { IsAuthenticated } from '@/app/api/helpers';
+import { HttpStatus } from '@/shared/types';
 
 /**
  * GET PLAYLIST DETAILS
@@ -14,13 +15,19 @@ export async function GET(
   { params }: { params: { playlist_id: string } },
 ) {
   try {
+    const authUser = await IsAuthenticated();
     const playlistId = params.playlist_id;
-    const playlistDetails =
-      await playlistsService.getPlaylistDetails(playlistId);
+    const playlistDetails = await playlistsService.getPlaylistDetails(
+      playlistId,
+      authUser?.uid,
+    );
 
     return PrepareApiResponse.response({
       data: playlistDetails,
-      message: 'Playlist details fetched successfully',
+      message: playlistDetails
+        ? 'Playlist details success'
+        : 'Playlist not found.',
+      statusCode: playlistDetails ? HttpStatus.OK : HttpStatus?.NOT_FOUND,
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);

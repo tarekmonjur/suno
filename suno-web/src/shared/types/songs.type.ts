@@ -73,3 +73,16 @@ export interface ISongsFilter {
   per_page?: number;
   version?: string | number;
 }
+
+export interface ISongUpdate {
+  title?: string;
+  image_url?: string;
+  image_large_url?: string;
+  audio_url?: string;
+  video_url?: string;
+  metadata?: ISongMeta;
+  is_public?: boolean;
+  is_video_pending?: boolean;
+  is_trashed?: boolean;
+  is_source?: boolean;
+}

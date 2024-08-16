@@ -344,6 +344,16 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
           </SkeletonTheme>
         </div>
       );
+    case 'SUBSCRIPTION':
+      return (
+        <div className="flex h-[auto] flex-col rounded-lg md:w-[93%] lg:w-[93%] xl:w-[93%]">
+          <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
+            <Skeleton height={80} width="100%" />
+            <Skeleton height={300} width="100%" style={{ marginTop: 10 }} />
+            <Skeleton height={50} width="100%" style={{ marginTop: 10 }} />
+          </SkeletonTheme>
+        </div>
+      );
     default:
       return (
         <SkeletonTheme baseColor="#E1E1E1" highlightColor="#F2F2F2">
@@ -351,6 +361,7 @@ const SkeletonLoader = ({ variant }: { variant?: string }) => {
             <Skeleton height={200} width="100%" style={{ marginTop: 20 }} />
             <Skeleton height={30} width="100%" />
             <Skeleton height={20} width="80%" style={{ marginTop: 10 }} />
+            <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
             <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
             <Skeleton height={100} width="100%" style={{ marginTop: 30 }} />
           </div>

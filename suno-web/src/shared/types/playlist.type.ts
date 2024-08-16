@@ -13,7 +13,7 @@ export interface IPlaylist {
   play_count: number;
   author_name?: string;
   author?: IPlaylistAuthor;
-  songs?: string[];
+  songs?: string[] | ISong[];
   createdAt?: string;
 }
 

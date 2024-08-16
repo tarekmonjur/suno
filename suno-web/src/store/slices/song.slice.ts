@@ -283,6 +283,7 @@ export const SongSlice = createApi({
           ToastErrorMessage({
             title: response?.message,
             message: error?.message || error,
+            redirect: response?.statusCode == 404 ? '/songs' : null,
           });
           return response;
         },
@@ -291,6 +292,7 @@ export const SongSlice = createApi({
         },
         providesTags: ['Song'],
       }),
+      // region Update Song Form
       updateSong: build.mutation({
         query: (payload) => {
           const formData = new FormData();
@@ -327,6 +329,39 @@ export const SongSlice = createApi({
         },
         invalidatesTags: ['Song'],
       }),
+      // region Update Song
+      updateSongFields: build.mutation({
+        query: (payload) => {
+          return {
+            url: `/songs/${payload?.songId}`,
+            method: 'PUT',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload?.data,
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Update Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Update Failed',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Song'],
+      }),
     };
   },
 });
@@ -340,4 +375,5 @@ export const {
   useGetSongsQuery,
   useGetSongQuery,
   useUpdateSongMutation,
+  useUpdateSongFieldsMutation,
 } = SongSlice;

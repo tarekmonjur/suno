@@ -1,27 +1,27 @@
 'use client';
 import React from 'react';
 import { Tick } from '../common';
+import { IUnsafeObject } from '@/shared/types';
 
 interface IPricingCardProps {
-  title: string;
-  price: number;
-  priceBenifits: string[];
-  isFree?: boolean;
-  onClick?: () => void;
+  product: IUnsafeObject<any>;
 }
 
-const PricingCard: React.FC<IPricingCardProps> = (props) => {
+const PricingCard: React.FC<IPricingCardProps> = ({ product }) => {
   /**
    * RENDER PRICE BEFINITE LIST
    * @param list
    * @returns
    */
-  const renderPriceBenifits = (list: string[]) => {
-    return list.map((item, index) => {
+  const renderPriceBenefits = () => {
+    const productFeature = (
+      product?.marketing_features ? product?.marketing_features : []
+    ) as IUnsafeObject[];
+    return productFeature.map((item, index) => {
       return (
         <li key={index} className="flex items-center space-x-3">
           <Tick />
-          <p className="text-lg font-normal">{item}</p>
+          <p className="text-lg font-normal">{item?.name as string}</p>
         </li>
       );
     });
@@ -31,28 +31,28 @@ const PricingCard: React.FC<IPricingCardProps> = (props) => {
     <div>
       <div className="flex h-[auto] flex-col rounded-lg border bg-white pb-5 shadow md:w-[93%] lg:w-[93%] xl:w-[93%]">
         <button className="h-20 w-full rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-2xl font-semibold text-white">
-          {props.title}
+          {product.name}
         </button>
 
         <div className="flex items-baseline gap-2 p-6">
           <h1 className="text-6xl font-medium">
-            $<span>{props.price}</span>
+            $<span>{product?.price}</span>
           </h1>
           <p className="text-lg font-normal">
-            {props.isFree ? 'Free' : '/Monthly'}
+            {product?.isFree ? 'Free' : '/Monthly'}
           </p>
         </div>
 
         <ul className="mb-8 space-y-4 px-6 text-left">
-          {renderPriceBenifits(props.priceBenifits)}
+          {renderPriceBenefits()}
         </ul>
 
         <div className="flex items-center justify-center">
           <button
             className="h-[50px] w-[87%] rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-xl font-medium text-white"
-            onClick={props.onClick}
+            onClick={() => {}}
           >
-            {props.isFree ? 'Active' : 'Subscribe'}
+            {product?.isFree ? 'Active' : 'Subscribe'}
           </button>
         </div>
       </div>

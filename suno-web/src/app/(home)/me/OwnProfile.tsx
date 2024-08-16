@@ -1,7 +1,6 @@
 'use client';
 import React, { useState } from 'react';
 import { SettingsSideBar } from '@/components/common/sidebar';
-import Footer from '@/components/common/BottomMusicPlayer';
 import { SortByIcon } from '@/components/common/Icons';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
@@ -58,7 +57,6 @@ const OwnProfile: React.FC = () => {
             </div>
           </div>
         </MainContainerWrapper>
-        <Footer />
       </MainWrapper>
     </>
   );

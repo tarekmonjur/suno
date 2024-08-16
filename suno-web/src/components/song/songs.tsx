@@ -24,6 +24,9 @@ import {
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
 import { usePathname } from 'next/navigation';
+import { ToastMessage, ToastMessageWrapper } from '../wrapper';
+import { downloadAudio } from '@/shared/utils/helpers.util';
+import { toast } from 'react-toastify';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -47,6 +50,7 @@ interface ISongProps extends ISongsCardProps {
   };
   handleAddToPlaylist?: (song: any) => void;
   handleRemoveFromPlaylist?: (song: any) => void;
+  setupMoveToTrashModal?: (song: any) => void;
 }
 
 const SongCard: React.FC<ISongsCardProps | any> = ({
@@ -58,6 +62,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
   onPlay,
   handleAddToPlaylist,
   handleRemoveFromPlaylist,
+  setupMoveToTrashModal,
   link,
 }) => {
   switch (variant?.toUpperCase()) {
@@ -115,7 +120,9 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             data={data}
             onPlay={onPlay}
             handleAddToPlaylist={handleAddToPlaylist}
+            setupMoveToTrashModal={setupMoveToTrashModal}
             link={link}
+            isLoading={isLoading}
           />
         </div>
       );
@@ -208,6 +215,7 @@ const Song = ({
   onPlay,
   handleAddToPlaylist,
   handleRemoveFromPlaylist,
+  setupMoveToTrashModal,
   link,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
@@ -232,11 +240,11 @@ const Song = ({
         break;
 
       case 'DOWNLOAD':
-        alert(option);
+        handleDownload(data?.audio_url);
         break;
 
       case 'MOVE-TO-TRASH':
-        alert(option);
+        setupMoveToTrashModal && setupMoveToTrashModal(data?.id);
         break;
 
       default:
@@ -244,6 +252,26 @@ const Song = ({
     }
     setShowOptions(false);
   };
+
+  // region Handle Download Song
+  function handleDownload(audioUrl: string) {
+    const toastId = Date.now() + 'downloadSong';
+    ToastMessage({
+      title: 'Star Downloading Song....',
+      options: { isLoading: true, toastId: toastId },
+    });
+    downloadAudio(audioUrl, (progress) => {
+      if (progress < 100) {
+        toast.update(toastId, {
+          render: `Downloading Progress ${progress.toFixed(0)}%`,
+          autoClose: 5000,
+          isLoading: true,
+        });
+      } else {
+        toast.dismiss(toastId);
+      }
+    });
+  }
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
