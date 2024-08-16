@@ -1,11 +1,17 @@
 'use client';
 
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { HttpStatus, IAuthSliceState, IUnsafeObject } from '@/shared/types';
+import {
+  HttpStatus,
+  IAuthSliceState,
+  IAuthUser,
+  IUnsafeObject,
+} from '@/shared/types';
 import apiClient from '@/store/client/apiClient';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import Cookies from 'js-cookie';
 import { X_NEXT_TOKEN } from '@/shared/const';
+import { prepareAuthResponse } from '../slices/auth.slice';
 
 const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
@@ -186,6 +192,35 @@ const authSendForgotPasswordEmail = createAsyncThunk(
   },
 );
 
+const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
+  try {
+    const state = thunkAPI.getState() as { authSlice: IAuthSliceState };
+    const tokenExpiredTime = state?.authSlice?.user?.tokenExpireAt ?? 0;
+    const expiredTime = new Date(
+      new Date().setMinutes(new Date().getMinutes() - 2),
+    ).getTime();
+    if (tokenExpiredTime > expiredTime) {
+      const result = await new Promise((resolve, reject) => {
+        FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+          if (authUser?.uid) {
+            const user = prepareAuthResponse(authUser);
+            setAuthTokenToCookie(user?.accessToken);
+            resolve(user);
+          } else {
+            reject(null);
+          }
+        });
+      });
+      return result as IAuthUser;
+    }
+
+    return state?.authSlice?.user;
+  } catch (error) {
+    console.log('failed auth forgot password', error);
+    return thunkAPI.rejectWithValue(error);
+  }
+});
+
 export {
   setAuthTokenToCookie,
   removeAuthTokenFromCookie,
@@ -196,4 +231,5 @@ export {
   authProviderSignup,
   authSignout,
   authSendForgotPasswordEmail,
+  authToken,
 };

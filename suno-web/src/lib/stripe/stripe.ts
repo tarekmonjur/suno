@@ -91,7 +91,20 @@ export default class StripeService {
 
   async getProducts() {
     try {
-      return await this.stripe.products.list();
+      const products = (await this.stripe.products.list()).data;
+      const prices = (await this.stripe.prices.list()).data;
+
+      const results = products.map((product) => {
+        const price = prices.find((p) => p.product === product?.id);
+        const isFree = price?.type == 'one_time' && price?.unit_amount === 0;
+        return {
+          ...product,
+          price: price,
+          free: isFree,
+        };
+      });
+
+      return results.reverse();
     } catch (error) {
       console.error('Stripe product list error:', error);
       throw new StripeError(error);

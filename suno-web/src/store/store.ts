@@ -39,9 +39,18 @@ const authPersistConfig = {
   whitelist: ['user'],
 };
 
+const contextPersistConfig = {
+  key: 'context',
+  storage,
+  whitelist: ['songs'],
+};
+
 const rootReducer = combineReducers({
   [AuthSlice.name]: persistReducer(authPersistConfig, AuthReducer),
-  [ContextSlice.name]: ContextSlice.reducer,
+  [ContextSlice.name]: persistReducer(
+    contextPersistConfig,
+    ContextSlice.reducer,
+  ),
   [SongSlice.reducerPath]: SongSlice.reducer,
   [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
   [TrackSlice.name]: TrackSlice.reducer,

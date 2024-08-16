@@ -3,7 +3,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
 import { IApiResponse, IUnsafeObject, IUserProfile } from '@/shared/types';
-import { ToastSuccessMessage, ToastErrorMessage } from '@/components/wrapper';
+import { ToastErrorMessage } from '@/components/wrapper';
 
 export const SubscriptionSlice = createApi({
   reducerPath: 'subscriptionSlice',

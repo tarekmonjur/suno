@@ -13,6 +13,7 @@ import {
   setAuthTokenToCookie,
   removeAuthTokenFromCookie,
   getAuthTokenFromCookie,
+  authToken,
 } from '@/store/actions';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
@@ -50,15 +51,17 @@ export const AuthSlice = createSlice({
     refreshAuth(state, action) {
       FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
         if (authUser?.uid) {
-          const newToken = await authUser.getIdTokenResult();
+          const newToken = await authUser.getIdTokenResult(true);
           setAuthTokenToCookie(newToken.token);
           state.user = {
             ...(state.user ?? {}),
             accessToken: newToken.token,
+            tokenExpireAt: new Date(newToken?.expirationTime).getTime(),
           } as IAuthUser;
           state.isLoading = action.payload ?? true;
         }
       });
+      return 'tarek' as any;
     },
     reset(state, action) {
       if (action?.payload?.result) {
@@ -157,7 +160,7 @@ export const AuthSlice = createSlice({
       // }
     });
 
-    // send forgot password email action
+    // region send forgot password email action
     builder.addCase(authSendForgotPasswordEmail.pending, (state) => {
       state.isLoading = true;
     });
@@ -168,6 +171,18 @@ export const AuthSlice = createSlice({
     builder.addCase(authSendForgotPasswordEmail.rejected, (state, action) => {
       state.isLoading = false;
       state.result = action.payload as IUnsafeObject;
+    });
+
+    // region get auth token
+    builder.addCase(authToken.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authToken.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.user = action.payload;
+    });
+    builder.addCase(authToken.rejected, (state, _action) => {
+      state.isLoading = false;
     });
   },
 });
@@ -183,6 +198,7 @@ export const authResultSelector = createSelector(
   (auth) => auth.result,
 );
 
+// dont use it
 export const authUserSelector = createSelector(authState, (auth) => {
   const currentUser = (auth.user ||
     FirebaseClient.auth.currentUser) as IUnsafeObject;
@@ -200,7 +216,7 @@ export const authUserSelector = createSelector(authState, (auth) => {
   return prepareAuthResponse(currentUser);
 });
 
-export function useFirebaseAuthUser() {
+export function useFirebaseAuthUser(redirectTo?: string) {
   const [authState, setAuthState] = useState<IUnsafeObject<any>>({
     data: null,
     isLoggedIn: false,
@@ -226,9 +242,13 @@ export function useFirebaseAuthUser() {
             removeAuthTokenFromCookie();
             setAuthState({ data: null, isLoggedIn: false, loading: false });
             dispatch(AuthSlice.actions.updateUser(null));
-            return router.push('/signin');
+            return router.push(redirectTo ?? '/signin');
           }
         });
+      } else {
+        if (redirectTo) {
+          return router.push(redirectTo);
+        }
       }
     },
     [router],

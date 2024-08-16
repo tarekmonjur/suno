@@ -221,15 +221,17 @@ export async function getSongDetails(songId: string, userId: string) {
         .collection(firebase.collections.songs)
         .doc(songId);
       const songDoc = (await docRef.get()).data() as ISong;
-      if (userId && songDoc?.user_id !== userId) {
+
+      if (
+        (!userId && songDoc?.is_public === false) ||
+        (userId &&
+          songDoc?.user_id !== userId &&
+          songDoc?.is_public === false) ||
+        songDoc?.is_trashed === true
+      ) {
         return null;
       }
-      if (!userId && songDoc?.is_public === false) {
-        return null;
-      }
-      if (songDoc?.is_trashed === true) {
-        return null;
-      }
+
       return songDoc;
     } catch (error) {
       const { message } = error as unknown as IUnsafeObject;

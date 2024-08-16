@@ -13,12 +13,13 @@ export async function GET(
   { params }: { params: { song_id: string } },
 ) {
   try {
-    const authUser = await IsAuthenticated();
+    const authUser = await IsAuthenticated(undefined, true);
     const songId = params?.song_id;
     if (!songId) {
       throw new Error('Song id is required');
     }
-    const song = await getSongDetails(songId, authUser.uid);
+
+    const song = await getSongDetails(songId, authUser?.uid as string);
     return PrepareApiResponse.response({
       data: song,
       message: song ? 'Song details success' : 'Song not found.',

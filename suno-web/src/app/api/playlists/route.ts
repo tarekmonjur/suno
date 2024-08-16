@@ -51,21 +51,36 @@ export async function POST(_request: NextRequest) {
  */
 export async function GET(request: NextRequest) {
   try {
-    const isPublic = request.nextUrl.searchParams.get('is_public') === 'true';
     const isSuno = request.nextUrl.searchParams.get('source') === 'true';
     const search = request.nextUrl.searchParams.get('search') ?? '';
+    const isPublic = request.nextUrl.searchParams.get('is_public');
+    const isPopular = request.nextUrl.searchParams.get('is_popular');
     const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
+    const perPage = +(
+      request.nextUrl.searchParams.get('per_page') ?? 20
+    ) as number;
 
     let playlistData: any[] = [];
     const metadata = {
       total: 0,
+      perPage,
     } as IApiResponseMetadata;
 
     if (isSuno !== true) {
-      const query: ISongsQuery = {};
+      const query: ISongsQuery = {
+        search,
+      };
       if (isPublic) {
-        query.isPublic = isPublic ? true : false;
+        query.isPublic = isPublic == 'true' ? true : false;
       }
+      if (isPopular) {
+        query.isPopular = isPopular == 'true' ? true : false;
+      }
+      if (perPage) {
+        query.limit = perPage;
+      }
+      playlistData = await playlistsService.getPlaylistsWithSongs(query);
+      metadata.total = playlistData ? playlistData?.length : 0;
     }
 
     if (isSuno === true || (metadata?.total ?? 0) < 10 || rankBy) {

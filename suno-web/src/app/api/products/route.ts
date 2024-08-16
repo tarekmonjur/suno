@@ -7,7 +7,7 @@ export async function GET(_request: NextRequest) {
     const stripe = StripeService.init();
     const products = await stripe.getProducts();
     return PrepareApiResponse.response({
-      data: products?.data,
+      data: products,
       message: 'Products plan data',
     });
   } catch (error) {

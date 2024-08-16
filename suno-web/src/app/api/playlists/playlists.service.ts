@@ -8,6 +8,7 @@ import {
   IPlaylistData,
   IUserProfile,
   ISong,
+  ISongsQuery,
 } from '@/shared/types';
 import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
@@ -61,6 +62,82 @@ export async function getPlaylists(userId: string, sortBy: string) {
     const playlists: IPlaylistData[] = result.docs.map(
       (doc) => doc.data() as IPlaylistData,
     );
+    return playlists;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Get Playlists ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
+ * GET PLAYLISTS
+ // #region Get Playlists
+ * @param userId 
+ * @returns 
+ */
+export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
+  try {
+    let collection: any = DB.collection(
+      firebaseAdminInit.collections.playlists,
+    );
+    if (condition?.userId) {
+      collection = collection.where('user_id', '==', condition?.userId);
+    }
+    collection = collection.where('songs', '!=', []);
+    if (condition?.search) {
+      collection = collection
+        .where('name', '>=', condition?.search)
+        .where('name', '<=', condition?.search + '\uf8ff');
+    }
+    if (condition?.isPublic === true || condition?.isPublic === false) {
+      collection = collection.where('is_public', '==', condition?.isPublic);
+    }
+
+    if (condition?.isTrashed === true || condition?.isTrashed === false) {
+      collection = collection.where('is_trashed', '==', condition?.isTrashed);
+    }
+
+    if (condition?.isLike) {
+      collection = collection.where('like_count', '>', 0);
+    }
+
+    if (condition?.isRecent) {
+      collection = collection.orderBy('createdAt', 'desc');
+      if (!condition?.limit) {
+        collection = collection.limit(20);
+      }
+    }
+
+    if (condition?.isPopular) {
+      collection = collection.orderBy('like_count', 'desc');
+      collection = collection.orderBy('play_count', 'desc');
+      if (!condition?.limit) {
+        collection = collection.limit(20);
+      }
+    }
+
+    if (condition?.limit) {
+      collection = collection.limit(condition?.limit);
+    }
+
+    const results = (await collection.get()).docs;
+    const playlists: IPlaylistData[] = [];
+    for (const doc of results) {
+      const playlist = doc.data() as IPlaylist;
+      if (playlist?.songs && playlist?.songs?.length > 0) {
+        console.log(playlist?.songs);
+        const songIds = Array.from(
+          new Set(playlist?.songs as string[]),
+        ) as string[];
+        const songs = (await getPlaylistSongsByIds(songIds)) as ISong[];
+        if (songs?.length > 0) {
+          playlist.songs = songs;
+          playlists.push(playlist as IPlaylistData);
+        }
+      }
+    }
+
     return playlists;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -139,15 +216,13 @@ export async function getPlaylistDetails(playlistId: string, userId?: string) {
     const result = await playlistCollection.doc(playlistId).get();
     const playlist = result.data() as IPlaylist;
 
-    if (userId && userId !== playlist?.user_id) {
-      return null;
-    }
-
-    if (!userId && playlist?.is_public === false) {
-      return null;
-    }
-
-    if (playlist?.is_trashed === true) {
+    if (
+      (!userId && playlist?.is_public === false) ||
+      (userId &&
+        playlist?.user_id !== userId &&
+        playlist?.is_public === false) ||
+      playlist?.is_trashed === true
+    ) {
       return null;
     }
 

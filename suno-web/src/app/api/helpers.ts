@@ -1,4 +1,4 @@
-import { HttpStatus } from '@/shared/types';
+import { HttpStatus, IUnsafeObject } from '@/shared/types';
 import { headers } from 'next/headers';
 import { verifyAuthToken } from '@api/auth/auth.service';
 
@@ -17,13 +17,13 @@ export class AuthenticationError extends Error {
   }
 }
 
-export const IsAuthenticated = async (token?: string) => {
+export const IsAuthenticated = async (token?: string, soft = false) => {
   if (!token) {
     token = (headers().get('authorization') ??
       headers().get('Authorization')) as string;
     token = token?.split('bearer ')[1] || token?.split('Bearer ')[1];
   }
-  if (!token) {
+  if (!soft && !token) {
     throw new AuthenticationError(
       'Access Denied. Authorization token is required.',
     );
@@ -32,10 +32,13 @@ export const IsAuthenticated = async (token?: string) => {
   try {
     return await verifyAuthToken(token);
   } catch (error) {
-    throw new AuthenticationError(
-      'Access Denied. Authorization token is mismatch.',
-      HttpStatus.UNAUTHORIZED,
-      error,
-    );
+    if (!soft) {
+      throw new AuthenticationError(
+        'Access Denied. Authorization token is mismatch.',
+        HttpStatus.UNAUTHORIZED,
+        error,
+      );
+    }
+    return {} as IUnsafeObject<any>;
   }
 };

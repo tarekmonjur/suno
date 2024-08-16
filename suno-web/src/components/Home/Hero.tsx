@@ -13,7 +13,7 @@ export default function Hero() {
   });
   const route = useRouter();
   const handleSearch = (search?: string) => {
-    route.push('/search?query=' + search ?? '');
+    route.push('/song/?query=' + search ?? '');
   };
 
   const [isClient, setIsClient] = useState(false);

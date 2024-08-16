@@ -288,7 +288,7 @@ const Song = ({
     >
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
         <Link
-          href={`${link}/${data?.id}`}
+          href={`${link}/${data?.id}${data?.is_source ? '?source=true' : ''}`}
           className="relative max-h-40 max-w-40"
         >
           <img
@@ -308,7 +308,7 @@ const Song = ({
         <div className="flex flex-col justify-center gap-1">
           <span className="flex gap-4 md:flex-col lg:flex-row">
             <Link
-              href={`${link}/${data?.id}`}
+              href={`${link}/${data?.id}${data?.is_source ? '?source=true' : ''}`}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
               {data?.title ?? 'Whispers in the Wind'}
@@ -331,7 +331,11 @@ const Song = ({
           </p>
           <span className="flex">
             <Link
-              href={`/profile/${data?.author?.user_name}`}
+              href={
+                data?.author?.user_name
+                  ? `/profile/${data?.author?.user_name}`
+                  : '#'
+              }
               className={`text-md flex font-normal text-gray-100 ${className.author}`}
             >
               <span className="m-auto">

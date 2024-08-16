@@ -33,8 +33,6 @@ export const SongDetailsBanner: React.FC<any> = ({
   isEdit,
 }: {
   data: ISong;
-  handleSubmit: (e: React.FormEvent<HTMLFormElement | Element>) => void;
-  handleOption: (id: string, data: any) => void;
   isEdit?: boolean;
 }) => {
   const [updateSong, updateSongResult] = useUpdateSongMutation();
