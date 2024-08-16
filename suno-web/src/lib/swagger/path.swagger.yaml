@@ -288,11 +288,12 @@ paths:
       tags:
         - Songs
       parameters:
-        - $ref: "#/components/parameters/SongIdsParameter"
         - $ref: "#/components/parameters/SongSearchParameter"
+        - $ref: "#/components/parameters/SongPerPageParameter"
+        - $ref: "#/components/parameters/SongsIsPopularParameter"
         - $ref: "#/components/parameters/SongRankByParameter"
-        - $ref: "#/components/parameters/SongsSourceParameter"
         - $ref: "#/components/parameters/SongsIsPublicParameter"
+        - $ref: "#/components/parameters/SongsSourceParameter"
       responses:
         200:
           description: get songs response
@@ -373,18 +374,20 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
-  # region - Playlist endpoint
-  /api/playlist:
+  # region - Playlists endpoint
+  /api/playlists:
     get:
       description: It will retrieve public playlist.
       summary: Get Playlists
       tags:
-        - Playlist
+        - Playlists
       parameters:
         - $ref: "#/components/parameters/PlaylistSearchParameter"
+        - $ref: "#/components/parameters/PlaylistPerPageParameter"
+        - $ref: "#/components/parameters/PlaylistIsPopularParameter"
         - $ref: "#/components/parameters/PlaylistRankByParameter"
-        - $ref: "#/components/parameters/PlaylistSourceParameter"
         - $ref: "#/components/parameters/PlaylistIsPublicParameter"
+        - $ref: "#/components/parameters/PlaylistSourceParameter"
       responses:
         200:
           description: playlist response
@@ -394,13 +397,11 @@ paths:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
           $ref: "#/components/schemas/DefaultResponse"
-
-  /api/playlists:
     post:
       description: create the user playlist.
       summary: Create Playlist
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: [bearer]
       responses:
@@ -417,7 +418,7 @@ paths:
       description: Update playlist with image file and form data. Multipart/form-data and image uploading feature.
       summary: Update Playlist with File (Form Data with Image Upload)
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: []
       parameters:
@@ -461,7 +462,7 @@ paths:
       description: Update the user playlist. Like Move to Trash, Restore and add to favorite.
       summary: Update Playlist (Move to Trash, Restore Etc.)
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: [bearer]
       requestBody:
@@ -485,7 +486,7 @@ paths:
       description: It will retrieve the user playlists.
       summary: Own Playlists
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: [bearer]
       responses:
@@ -503,7 +504,7 @@ paths:
       description: It will retrieve a public playlist.
       summary: Playlist Details
       tags:
-        - Playlist
+        - Playlists
       parameters:
         - $ref: "#/components/parameters/PlaylistParameter"
       responses:
@@ -521,7 +522,7 @@ paths:
       description: Adds a song to the specified playlist by its ID.
       summary: Add a song to a playlist
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: [bearer]
       parameters:
@@ -603,7 +604,7 @@ paths:
       description: Removes a song from the specified playlist by its ID.
       summary: Remove a song from a playlist
       tags:
-        - Playlist
+        - Playlists
       security:
         - BearerAuth: [bearer]
       parameters:

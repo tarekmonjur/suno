@@ -6,7 +6,7 @@ import { AxiosRequestConfig } from 'axios';
 import { authAction } from '@/store';
 import { IApiError, IApiResponse, IAuthSliceState } from '@/shared/types';
 import apiClient from './apiClient';
-import { getAuthTokenFromCookie } from '@/store/actions';
+import { authToken, getAuthTokenFromCookie } from '@/store/actions';
 
 export interface IBaseQueryApi {
   signal: AbortSignal;
@@ -24,20 +24,36 @@ export const axiosBaseQuery =
       data?: AxiosRequestConfig['data'];
       params?: AxiosRequestConfig['params'];
       headers?: AxiosRequestConfig['headers'];
-      extraConfig?: AxiosRequestConfig;
+      extraConfig?: AxiosRequestConfig<any>;
+      clientRequest?:
+        | ((api: IBaseQueryApi) => { data: { data: any }; error: any })
+        | null;
     },
     unknown,
     IApiResponse
   > =>
   async (
-    { url, method, data, params, headers, extraConfig },
+    { url, method, data, params, headers, extraConfig, clientRequest },
     api: IBaseQueryApi,
   ) => {
+    if (clientRequest) {
+      return clientRequest(api);
+    }
+
     try {
       const state = api.getState() as { authSlice: IAuthSliceState };
-      const accessToken =
+      const tokenExpiredTime = state?.authSlice?.user?.tokenExpireAt ?? 0;
+      const expiredTime = new Date(
+        new Date().setMinutes(new Date().getMinutes() - 1),
+      ).getTime();
+      let accessToken =
         state?.authSlice?.user?.accessToken || getAuthTokenFromCookie();
-      console.log({ accessToken, baseUrl: baseUrl + url });
+      if (tokenExpiredTime > expiredTime) {
+        const user = await api.dispatch(authToken({})).unwrap();
+        accessToken = user?.accessToken;
+      }
+
+      // console.log({ accessToken, baseUrl: baseUrl + url });
       headers = {
         ...headers,
         Authorization: `bearer ${accessToken}`,

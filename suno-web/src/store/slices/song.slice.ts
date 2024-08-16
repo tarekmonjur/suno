@@ -1,7 +1,7 @@
 'use client';
 
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
+import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
 import {
   IApiResponse,
   ISong,
@@ -256,8 +256,8 @@ export const SongSlice = createApi({
         providesTags: ['Songs'],
       }),
       // region Get Songs
-      getSong: build.query<ISong, string>({
-        query: (songId) => {
+      getSong: build.query<ISong, IUnsafeObject>({
+        query: ({ songId, source, redirectTo }) => {
           return {
             url: `/songs/${songId}`,
             method: 'get',
@@ -265,6 +265,20 @@ export const SongSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            clientRequest: source
+              ? (api: IBaseQueryApi) => {
+                  const state = api.getState() as any;
+                  const song = state?.contextSlice.songs.find(
+                    (s: any) => s?.id == songId,
+                  );
+                  if (song) {
+                    return { data: { data: song } };
+                  }
+                  return {
+                    error: { message: 'Song not found', statusCode: 404 },
+                  };
+                }
+              : null,
           };
         },
         transformResponse: async (
@@ -277,13 +291,16 @@ export const SongSlice = createApi({
         transformErrorResponse: (
           response: IApiResponse<IUnsafeObject>,
           _meta,
-          _arg,
+          arg,
         ) => {
           const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
             message: error?.message || error,
-            redirect: response?.statusCode == 404 ? '/songs' : null,
+            redirect:
+              response?.statusCode == 404
+                ? (arg?.redirectTo ?? '/songs')
+                : null,
           });
           return response;
         },

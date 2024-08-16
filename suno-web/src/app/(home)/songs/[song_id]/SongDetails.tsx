@@ -25,7 +25,7 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
   const dispatch = useAppDispatch();
   const currentTrack = useSelector(currentTrackSelector);
   const songId = params.song_id;
-  const { data, isLoading } = useGetSongQuery(songId);
+  const { data, isLoading } = useGetSongQuery({ songId });
   const { data: songs, isLoading: songLoading } = useGetSongsQuery({
     search: data?.title ?? '',
     source: true,

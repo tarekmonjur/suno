@@ -46,7 +46,7 @@ export default function SearchSongs({
       <div
         className={`m:max-w-[100%] mb-3 flex h-[60px] max-h-[60px] w-full items-center justify-center rounded-xl border border-[#C4C4C4] bg-[#F5F5F5] xs:max-w-[90%] md:max-w-[80%] lg:max-w-[50%] xl:max-w-[55%] 2xl:max-w-[60%] ${className}`}
       >
-        <div className="z-40 mx-4 flex h-full max-h-6 w-full items-center gap-2">
+        <div className="z-40 mx-4 flex h-full max-h-6 w-full items-center gap-2 py-6">
           {isClient && isLoading ? (
             <Loading />
           ) : (
