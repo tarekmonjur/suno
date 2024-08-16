@@ -42,7 +42,6 @@ const PlaylistCard = ({
         break;
 
       case 'MOVE-TO-TRASH':
-        console.log('ITEM HERE -- ', item?.id);
         setPlaylistIdToTrash && setPlaylistIdToTrash(item?.id);
         break;
 
@@ -90,7 +89,7 @@ const PlaylistCard = ({
           <img
             src={item?.image_url ? item?.image_url : '/img/playlist-card.jpeg'}
             alt="Background Image"
-            className="h-[280px] w-full object-cover lg:h-[300px] xl:h-[320px]"
+            className="h-[280px] w-full object-cover lg:h-[300px] 2xl:[320px]"
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">

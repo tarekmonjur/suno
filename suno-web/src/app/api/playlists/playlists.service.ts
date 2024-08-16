@@ -41,14 +41,23 @@ export async function createPlaylist(playlistInfo: IPlaylistData) {
  * @param userId 
  * @returns 
  */
-export async function getPlaylists(userId: string) {
+export async function getPlaylists(userId: string, sortBy: string) {
   try {
     const collection = DB.collection(firebaseAdminInit.collections.playlists);
-    const result = await collection
+
+    let query = collection
       .where('user_id', '==', userId)
-      .where('is_trashed', '==', false)
-      .orderBy('createdAt', 'desc')
-      .get();
+      .where('is_trashed', '==', false);
+
+    if (sortBy === 'latest') {
+      query = query.orderBy('createdAt', 'desc');
+    }
+
+    if (sortBy === 'popular') {
+      query = query.orderBy('play_count', 'desc').orderBy('createdAt', 'desc');
+    }
+
+    const result = await query.get();
 
     const playlists: IPlaylistData[] = result.docs.map(
       (doc) => doc.data() as IPlaylistData,
@@ -145,7 +154,7 @@ export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
  */
 export async function updatePlaylist(playlistId: string, playlistInfo: any) {
   try {
-    const collection = DB.collection('playlists');
+    const collection = DB.collection(firebaseAdminInit.collections.playlists);
     const playlistUpdate = await collection
       .doc(playlistId)
       .update(playlistInfo);

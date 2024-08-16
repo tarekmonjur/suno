@@ -2,6 +2,7 @@ import { PrepareApiResponse } from '@/shared/utils';
 import {
   getSongDetails,
   updateSongWithFile,
+  updateSong,
 } from '@/app/api/songs/songs.service';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { NextRequest } from 'next/server';
@@ -75,6 +76,31 @@ export async function PATCH(
     } else {
       throw new Error('Invalid content-type');
     }
+  } catch (error) {
+    return PrepareApiResponse.errorsResponse(error);
+  }
+}
+
+/**
+ * PUT - UPDATE SONG DATA, (Move to Trash, Restore)
+ // #region PUT - /songs/{song_id}
+ * @param request
+ * @param param1
+ * @returns
+ */
+export async function PUT(
+  request: Request,
+  { params }: { params: { song_id: string } },
+) {
+  try {
+    await IsAuthenticated();
+    const songId = params.song_id;
+    const payload = await request.json();
+    const songResult = await updateSong(songId, payload);
+    return PrepareApiResponse.response({
+      data: songResult,
+      message: 'Songs successfully updated',
+    });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }
