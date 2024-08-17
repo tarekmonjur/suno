@@ -21,6 +21,7 @@ export default function SearchSongs({
   const handleClearSearch = () => {
     if (search) {
       setSearch('');
+      onSearch && onSearch(search.trim());
     }
   };
 
@@ -31,7 +32,7 @@ export default function SearchSongs({
   const handleInputSearch = async (
     event: React.KeyboardEvent<HTMLInputElement>,
   ) => {
-    if (event.key === 'Enter' && search?.trim() && search?.length > 3) {
+    if (event.key === 'Enter' && search?.trim() && search?.length >= 3) {
       onSearch && onSearch(search.trim());
     }
   };

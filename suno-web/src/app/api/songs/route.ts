@@ -91,7 +91,7 @@ export async function GET(request: NextRequest) {
       metadata.total = songsData ? songsData?.length : 0;
     }
 
-    if (isSuno === true || (metadata?.total ?? 0) < 20 || rankBy) {
+    if (isSuno === true || (metadata?.total ?? 0) < perPage || rankBy) {
       const sunoSongsData = await getSongsFromSuno({
         search: search ?? '',
         rankBy,

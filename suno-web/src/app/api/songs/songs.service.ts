@@ -1,3 +1,4 @@
+import fbAdmin from 'firebase-admin';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { v7 as uuidv7 } from 'uuid';
 import {
@@ -46,6 +47,7 @@ export function prepareSongData(
     },
     play_count: songData?.play_count ?? song?.play_count ?? 0,
     like_count: songData?.play_count ?? like_count ?? 0,
+    likes: songData?.likes || [],
     is_public: songData?.is_public ?? song?.is_public ?? false,
     is_video_pending: song?.is_video_pending ?? false,
     major_model_version:
@@ -292,11 +294,41 @@ export async function updateSongWithFile(
  * @param songInfo 
  * @returns 
  */
-export async function updateSong(songId: string, songInfo: ISongUpdate) {
+export async function updateSong(
+  songId: string,
+  songInfo: ISongUpdate,
+  userId: string,
+) {
   try {
     const firebase = FirebaseAdmin.init();
     const firestore = firebase.getFireStore();
     const collection = firestore.collection(firebase.collections.songs);
+    const song = (await collection.doc(songId).get()).data() as ISong;
+
+    if (songInfo.play_count) {
+      songInfo.play_count = fbAdmin.firestore.FieldValue.increment(1);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
+    if (song?.user_id === userId && songInfo?.is_trashed) {
+      songInfo.timestamp = fbAdmin.firestore.Timestamp.now()
+        .toDate()
+        .setHours(24 * 7);
+      songInfo.deleted_at = new Date().toISOString();
+    }
+
+    if (userId && songInfo.like_count === true) {
+      songInfo.like_count = fbAdmin.firestore.FieldValue.increment(1);
+      songInfo.likes = fbAdmin.firestore.FieldValue.arrayUnion(userId);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
+    if (userId && songInfo.like_count === false) {
+      songInfo.like_count = fbAdmin.firestore.FieldValue.increment(-1);
+      songInfo.likes = fbAdmin.firestore.FieldValue.arrayRemove(userId);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
     const songUpdate = await collection
       .doc(songId)
       .set(songInfo, { merge: true });

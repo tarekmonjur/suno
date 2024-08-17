@@ -12,6 +12,7 @@ const initialState: IUnsafeObject<any> = {
   errors: null,
   creteSong: {},
   songs: [],
+  playlists: [],
 };
 
 export const ContextSlice = createSlice({
@@ -33,6 +34,15 @@ export const ContextSlice = createSlice({
           []),
       ];
     },
+    contextPlaylists(state, action) {
+      const payload = action?.payload?.filter((s: any) => s?.is_source) ?? [];
+      const playlists = [...state.playlists, ...payload];
+      state.playlists = [
+        ...(new Map(
+          playlists.map((item: any) => [item['id'], item]),
+        ).values() ?? []),
+      ];
+    },
   },
   extraReducers: (builder) => {
     builder.addCase(REHYDRATE, (_state, _action) => {});
@@ -46,5 +56,9 @@ export const contextSelector = createSelector(
 );
 
 export const contextReducer = ContextSlice.reducer;
-export const { resetContextState, contextData, contextSongs } =
-  ContextSlice.actions;
+export const {
+  resetContextState,
+  contextData,
+  contextSongs,
+  contextPlaylists,
+} = ContextSlice.actions;

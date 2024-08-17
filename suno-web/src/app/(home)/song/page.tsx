@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const SongPage = () => {
   return (
     <>
-      <HomeWrapper className="xs:h-[calc(100vh-90px)] sm:h-[calc(100vh-90px)] md:h-[calc(100vh-90px)]">
+      <HomeWrapper className="mt-[100px] pb-[30px] xs:h-[calc(100vh-100px)] sm:h-[calc(100vh-100px)] md:h-[calc(100vh-100px)]">
         <SearchSong />
       </HomeWrapper>
     </>

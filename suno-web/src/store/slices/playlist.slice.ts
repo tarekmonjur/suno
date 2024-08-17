@@ -50,7 +50,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['UserPlaylist'],
       }),
-      // #region Get Playlists Query
+      // #region Get User Playlists Query
       getUserPlaylists: build.query<IPlaylist[], IUnsafeObject>({
         query: (query: any) => {
           return {
@@ -240,6 +240,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['Playlists'],
       }),
+      // region Get Playlists Query
       getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
         query: (query) => {
           return {
@@ -259,6 +260,12 @@ export const PlaylistSlice = createApi({
           return response as IApiResponse<IPlaylistData[]>;
         },
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Playlist Error',
+              message: response?.message as string,
+            });
+          }
           return response;
         },
         forceRefetch({ currentArg, previousArg }) {

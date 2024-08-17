@@ -53,3 +53,14 @@ export function validateCreateSongRequest(payload: IUnsafeObject) {
     throw new ValidationError(error as z.ZodError, 'Generate song!');
   }
 }
+
+export function validateUpdateSongRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      title: createStringSchema('Title', 5, 100),
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Update song!');
+  }
+}

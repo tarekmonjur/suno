@@ -1,3 +1,4 @@
+import { HomeWrapper } from '@/components/wrapper';
 import SongDetails from './SongDetails';
 
 const SongDetailsPage = ({
@@ -8,7 +9,13 @@ const SongDetailsPage = ({
   searchParams: any;
 }) => {
   const source = searchParams?.source ?? '';
-  return <SongDetails params={{ ...params, source }} />;
+  return (
+    <>
+      <HomeWrapper className="w-full pb-[30px] xs:h-[calc(100vh-90px)] sm:h-[calc(100vh-90px)] md:h-[calc(100vh-90px)]">
+        <SongDetails params={{ ...params, source }} />
+      </HomeWrapper>
+    </>
+  );
 };
 
 export default SongDetailsPage;

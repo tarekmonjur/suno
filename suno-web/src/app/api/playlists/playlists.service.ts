@@ -126,7 +126,6 @@ export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
     for (const doc of results) {
       const playlist = doc.data() as IPlaylist;
       if (playlist?.songs && playlist?.songs?.length > 0) {
-        console.log(playlist?.songs);
         const songIds = Array.from(
           new Set(playlist?.songs as string[]),
         ) as string[];
@@ -349,14 +348,20 @@ export function prepareSunoPlaylist(playlists: Suno.IPlaylist[]) {
   let data: IPlaylistData[] = [];
   if (playlists?.length) {
     data = playlists.map((playlist: Suno.IPlaylist) => {
-      const playlistData = preparePlaylistData(playlist, {} as IPlaylist);
+      const playlistData = {
+        ...preparePlaylistData(playlist, {} as IPlaylist),
+        is_source: true,
+      };
       if (
         Array.isArray(playlist?.playlist_clips) &&
         playlist?.playlist_clips?.length
       ) {
         playlistData.songs = playlist.playlist_clips.map(
           (clip: IUnsafeObject) => {
-            return prepareSongData(clip.clip as Suno.TClip, {} as ISong);
+            return {
+              ...prepareSongData(clip.clip as Suno.TClip, {} as ISong),
+              is_source: true,
+            };
           },
         );
       }

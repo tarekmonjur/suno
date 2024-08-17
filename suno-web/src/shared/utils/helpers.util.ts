@@ -75,7 +75,8 @@ export async function downloadAudio(
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = Date.now()+'-'+audioUrl.split('/').pop() || 'download.mp3';
+    link.download =
+      Date.now() + '-' + audioUrl.split('/').pop() || 'download.mp3';
     link.title = link.download;
     document.body.appendChild(link);
     link.click();
