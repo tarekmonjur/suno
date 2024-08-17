@@ -7,7 +7,7 @@ import {
 } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 import {
-  useGetPlaylistDetailsQuery,
+  useGetPlaylistQuery,
   useUpdatePlaylistMutation,
   useRemoveSongFromPlaylistMutation,
 } from '@/store';
@@ -31,7 +31,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
     data: playlistDetails,
     isLoading,
     refetch,
-  } = useGetPlaylistDetailsQuery(playlistId);
+  } = useGetPlaylistQuery({ playlistId });
   const [updatePlaylist, updatePlaylistResult] = useUpdatePlaylistMutation();
   const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
   const [updatePlaylistForm, updatePlaylistFormResult] =

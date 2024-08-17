@@ -1,7 +1,7 @@
 'use client';
 
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
+import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
 import {
   IApiResponse,
   IPlaylist,
@@ -79,8 +79,8 @@ export const PlaylistSlice = createApi({
         providesTags: ['UserPlaylist'],
       }),
       // #region Details Playlist Mutation
-      getPlaylistDetails: build.query<IPlaylistData, string>({
-        query: (playlistId) => {
+      getPlaylist: build.query<IPlaylistData, IUnsafeObject>({
+        query: ({ playlistId, source, redirectTo }) => {
           return {
             url: `/playlists/${playlistId}`,
             method: 'GET',
@@ -88,18 +88,32 @@ export const PlaylistSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            clientRequest: source
+              ? (api: IBaseQueryApi) => {
+                  const state = api.getState() as any;
+                  const playlist = state?.contextSlice.playlists.find(
+                    (s: any) => s?.id == playlistId,
+                  );
+                  if (playlist) {
+                    return { data: { data: playlist } };
+                  }
+                  return {
+                    error: { message: 'Playlist not found', statusCode: 404 },
+                  };
+                }
+              : null,
           };
         },
         transformResponse: async (response: IApiResponse<IPlaylistData>) => {
           return response?.data;
         },
-        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+        transformErrorResponse: (response: IApiResponse, _meta, arg) => {
           if (!response?.success) {
-            ToastErrorMessage({
-              title: 'Playlist Error',
-              message: response?.message as string,
-              redirect: response?.statusCode == 404 ? '/playlists' : null,
-            });
+            // ToastErrorMessage({
+            //   title: 'Playlist Error',
+            //   message: response?.message as string,
+            //   redirect: response?.statusCode == 404 ? arg?.redirectTo ?? '/playlists' : null,
+            // });
           }
           return response?.data;
         },
@@ -281,7 +295,7 @@ export const {
   useCreatePlaylistMutation,
   useGetUserPlaylistsQuery,
   useGetPlaylistsQuery,
-  useGetPlaylistDetailsQuery,
+  useGetPlaylistQuery,
   useUpdatePlaylistMutation,
   useUpdatePlaylistFormMutation,
   useAddSongToPlaylistMutation,

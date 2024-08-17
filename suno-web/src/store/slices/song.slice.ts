@@ -361,7 +361,10 @@ export const SongSlice = createApi({
         },
         transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
-            if (!arg?.data?.like_count && !arg?.data?.play_count) {
+            if (
+              !Object.hasOwn(arg?.data, 'like_count') ||
+              Object.hasOwn(arg?.data, 'play_count')
+            ) {
               ToastSuccessMessage({
                 title: 'Update Success',
                 message: response?.message as string,

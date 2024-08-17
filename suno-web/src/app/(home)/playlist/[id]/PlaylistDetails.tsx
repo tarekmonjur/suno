@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import PlaylistDetailsBanner from '@/components/playlists/PlaylistDetailsBanner';
 import { MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
-import { useGetPlaylistDetailsQuery } from '@/store';
+import { useGetPlaylistQuery } from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
 import EmptyPlace from '@/components/playlists/EmptyPlace';
 
@@ -17,29 +17,22 @@ interface IPlaylistDetailsProps {
 
 const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
   const { id: playlistId, source } = params;
-  const { data: playlistDetails, isLoading } =
-    useGetPlaylistDetailsQuery(playlistId);
-  const [playlistDetailsData, setPlaylistDetailsData] = useState<any>({});
+  const { data: playlistDetails, isLoading } = useGetPlaylistQuery({
+    playlistId,
+    source,
+    redirectTo: '/playlist',
+  });
 
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-  // #region Fetch Data to State..
-  useEffect(() => {
-    if (playlistDetails) {
-      setPlaylistDetailsData({
-        ...playlistDetails,
-      });
-    }
-  }, [playlistDetails]);
-
   return (
     <>
       {isClient && !isLoading ? (
         <MainContainerWrapper className="md:min-w-[100%]" withBanner>
-          <PlaylistDetailsBanner data={playlistDetailsData} />
+          <PlaylistDetailsBanner data={playlistDetails} />
           {playlistDetails?.songs && playlistDetails?.songs.length ? (
             <div
               className="xl:scroll-vertical xs:overflow-y-hidden xl:overflow-y-auto"

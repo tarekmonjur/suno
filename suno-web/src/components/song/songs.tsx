@@ -25,7 +25,7 @@ import {
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
 import { usePathname } from 'next/navigation';
-import { ToastMessage } from '../wrapper';
+import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
 
@@ -258,6 +258,13 @@ const Song = ({
   };
 
   const handleLike = () => {
+    if (!authUser?.uid) {
+      ToastWarningMessage({
+        title: 'Login First',
+        message: 'You have to login in the system.',
+      });
+      return;
+    }
     const likes = [...(song?.likes ?? [])];
     const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
     if (idIndex > -1) {

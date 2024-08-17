@@ -36,7 +36,7 @@ export async function PUT(
   { params }: { params: { song_id: string } },
 ) {
   try {
-    await IsAuthenticated();
+    const authUser = await IsAuthenticated();
     const songId = params.song_id;
     const contentType = request.headers.get('content-type');
 
@@ -74,7 +74,11 @@ export async function PUT(
         payload.image = buffer;
       }
 
-      const songResult = await updateSongWithFile(songId, payload);
+      const songResult = await updateSongWithFile(
+        songId,
+        payload,
+        authUser?.uid,
+      );
 
       return PrepareApiResponse.response({
         data: songResult,

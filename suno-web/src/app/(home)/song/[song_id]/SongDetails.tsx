@@ -1,8 +1,7 @@
 'use client';
 
-import { LibrarySideBar } from '@/components/common/sidebar';
 import { DetailsBanner } from '@/components/song';
-import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
+import { MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song';
 import {
   addTracks,

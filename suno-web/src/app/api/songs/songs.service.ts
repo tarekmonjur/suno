@@ -258,6 +258,7 @@ export async function getSongDetails(songId: string, userId: string) {
 export async function updateSongWithFile(
   songId: string,
   payload: IUnsafeObject,
+  userId: string,
 ) {
   try {
     const firebase = FirebaseAdmin.init();
@@ -275,10 +276,15 @@ export async function updateSongWithFile(
       delete payload.image;
     }
 
-    const result = await firestore
-      .collection(firebase.collections.songs)
-      .doc(songId)
-      .set(payload, { merge: true });
+    const docRef: any = firestore.collection(firebase.collections.songs);
+    let result = (await docRef.doc(songId).get()).data();
+
+    if (result?.user_id !== userId) {
+      throw new CustomError('Invalid Request', {
+        message: 'Song id is invalid',
+      });
+    }
+    result = await docRef.doc(songId).set(payload, { merge: true });
 
     return result;
   } catch (error) {

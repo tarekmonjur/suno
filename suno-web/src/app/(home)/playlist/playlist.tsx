@@ -43,7 +43,7 @@ const Playlist: React.FC = () => {
   useEffect(() => {
     setIsClient(true);
     setPlaylist(data?.data ?? []);
-    dispatch(contextPlaylists(data?.data));
+    dispatch(contextPlaylists(data?.data ?? []));
   }, [data]);
 
   return (
