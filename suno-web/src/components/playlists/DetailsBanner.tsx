@@ -149,22 +149,16 @@ const DetailsBanner: React.FC<any> = ({
   };
 
   return (
-    <div className="flex h-64 w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:h-fit xs:justify-normal sm:h-fit sm:justify-normal md:flex-row md:px-3 lg:px-8">
-      <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row">
-        <div className="mt-5 xs:mt-2 sm:mt-2">
+    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:h-fit xs:justify-normal sm:h-fit sm:justify-normal md:h-60 md:flex-row md:px-3 lg:h-64 lg:px-8">
+      <div className="hero-content flex flex-col items-center gap-5 xs:w-full xs:gap-0 xs:pt-4 sm:w-full sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
+        <div className={`xs:mt-2 sm:mt-2`}>
           <div className="relative">
             <img
               src={imageSrcRender()}
-              className="h-[150px] w-[140px] rounded bg-white bg-cover object-cover xs:h-24 xs:w-24 sm:h-24 sm:w-24 md:h-24 md:w-24 lg:h-[150px] lg:w-[140px]"
+              className="h-[150px] w-[140px] rounded bg-white bg-cover object-cover xs:h-28 xs:w-28 sm:h-28 sm:w-28 lg:h-[150px] lg:w-[140px]"
               alt="no nothing"
             />
-
-            {!isEditing ? (
-              <div className="relative bottom-8 flex items-center justify-center gap-2 rounded bg-[#00000026] pb-2 pt-1 text-sm">
-                {/* <ClockIcon />
-                <span></span> */}
-              </div>
-            ) : (
+            {isEditing && (
               <>
                 <div
                   className="absolute bottom-0 flex h-1/2 w-full items-center justify-center bg-gray-800 bg-opacity-60"
@@ -187,15 +181,15 @@ const DetailsBanner: React.FC<any> = ({
           </div>
         </div>
 
-        <div className="text-side py-6 text-center xs:mt-[-20px] xs:flex xs:flex-col xs:items-center xs:py-0 sm:mt-[-20px] sm:flex sm:flex-col sm:items-center sm:py-0 md:py-12 md:text-left">
-          <div className="ml-4 flex flex-row gap-4 xs:flex-col xs:items-center xs:gap-2 sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
+        <div className="text-side text-center xs:mt-[-20px] xs:flex xs:w-full xs:flex-col xs:items-center xs:pb-6 xs:pt-0 sm:mt-[-20px] sm:flex sm:w-full sm:flex-col sm:items-center sm:pb-6 sm:pt-0 md:mt-8 md:text-left lg:mt-0">
+          <div className="ml-4 flex flex-row gap-4 xs:w-full xs:flex-col xs:items-center xs:gap-2 sm:w-full sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
             {!isEditing ? (
-              <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
+              <h2 className="text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
                 {data?.name}
               </h2>
             ) : (
               <input
-                className="md:leading-13 border-white-100 rounded border border-inherit bg-transparent pl-1 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl"
+                className="border-white-100 w-auto rounded border border-inherit bg-transparent pl-1 font-normal leading-tight xs:mt-8 xs:w-full xs:text-lg sm:mt-8 sm:w-full sm:text-lg md:w-[16rem] md:text-lg lg:w-[30rem] lg:text-xl"
                 placeholder="Type your name"
                 type="text"
                 name="name"
@@ -205,29 +199,11 @@ const DetailsBanner: React.FC<any> = ({
               />
             )}
             <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
-              <ShareIcon />
-
-              {!isEditing ? (
-                <button onClick={() => setShowOptions(!showOptions)}>
-                  {isLoading ? <Loading /> : <OptionsIcon />}
-                </button>
-              ) : (
+              {!isEditing && (
                 <>
-                  <button
-                    className="btn rounded border border-custom-purple bg-blue-600 px-2"
-                    onClick={(event) => {
-                      setIsEditing(false);
-                      handleSubmit(event);
-                    }}
-                  >
-                    Save
-                  </button>
-
-                  <button
-                    className="btn rounded border border-custom-pink bg-red-600 px-2"
-                    onClick={handleCancelEdit}
-                  >
-                    Cancel
+                  <ShareIcon />
+                  <button onClick={() => setShowOptions(!showOptions)}>
+                    {isLoading ? <Loading /> : <OptionsIcon />}
                   </button>
                 </>
               )}
@@ -253,26 +229,48 @@ const DetailsBanner: React.FC<any> = ({
               {data?.description}
             </p>
           ) : (
-            <textarea
-              className="border-white-100 mr-2.5 mt-1 w-[350px] rounded border border-inherit bg-transparent pl-1 font-light xs:w-[240px] xs:text-xs sm:text-sm md:w-[250px] md:text-justify md:text-sm lg:w-[330px] lg:text-start lg:text-lg xl:w-[350px]"
-              value={data?.description}
-              name="description"
-              placeholder="Type your description"
-              onChange={handleTextChange}
-              onKeyDown={handleKeyPress}
-            />
+            <>
+              <textarea
+                className="border-white-100 xs:text-md sm:text-md ml-4 w-auto rounded border border-inherit bg-transparent pl-1 font-normal leading-tight xs:w-full sm:w-full md:ml-0 md:mt-2 md:w-[16rem] md:text-lg lg:w-[30rem]"
+                value={data?.description}
+                name="description"
+                placeholder="Type your description"
+                onChange={handleTextChange}
+                onKeyDown={handleKeyPress}
+              />
+              <div className="flex gap-4 py-2">
+                <button
+                  className="btn rounded border border-custom-purple bg-blue-600 px-2"
+                  onClick={(event) => {
+                    setIsEditing(false);
+                    handleSubmit(event);
+                  }}
+                >
+                  Save
+                </button>
+
+                <button
+                  className="btn rounded border border-custom-pink bg-red-600 px-2"
+                  onClick={handleCancelEdit}
+                >
+                  Cancel
+                </button>
+              </div>
+            </>
           )}
 
-          <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
-            <AvatarIcon size={22} />
-            <span>{data?.author?.display_name}</span>
-          </div>
+          {!isEditing && (
+            <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
+              <AvatarIcon size={22} />
+              <span>{data?.author?.display_name}</span>
+            </div>
+          )}
         </div>
       </div>
 
       <div className="gap-y-15 mt-5 grid justify-items-end xs:mt-2 xs:flex xs:flex-col-reverse xs:items-center xs:gap-2 xs:pb-4 sm:mt-2 sm:flex sm:flex-col-reverse sm:items-center sm:gap-0 sm:gap-y-0 sm:pb-4 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
         <button
-          className="relative top-9 mr-20 flex items-center justify-center xs:invisible sm:invisible md:invisible md:mr-0 lg:visible lg:top-16"
+          className="relative mr-20 flex items-center justify-center xs:invisible xs:absolute sm:invisible sm:absolute md:visible md:mr-0 lg:visible"
           onClick={handlePlayPause}
         >
           {!isPlaying ? (
@@ -282,7 +280,7 @@ const DetailsBanner: React.FC<any> = ({
           )}
         </button>
         <button
-          className="relative top-9 mr-20 flex items-center justify-center xs:visible xs:top-0 xs:mr-0 sm:visible sm:top-0 sm:mr-0 sm:mt-3 md:visible md:top-16 md:mr-0 lg:invisible"
+          className="relative mr-20 flex items-center justify-center xs:visible xs:top-0 xs:mr-0 sm:visible sm:top-0 sm:mr-0 sm:mt-3 md:invisible md:absolute md:top-16 md:mr-0 lg:invisible lg:absolute"
           onClick={handlePlayPause}
         >
           {!isPlaying ? (
@@ -292,11 +290,8 @@ const DetailsBanner: React.FC<any> = ({
           )}
         </button>
 
-        <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mb-14 md:mr-0 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
-          <p className="xs:text-xs md:text-xs xl:text-sm">
-            {/* February 24, 2024 at 10:59 AM */}
-            {data?.createdAt}
-          </p>
+        <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mr-0 md:mt-4 md:flex-col md:items-start md:gap-2 lg:mt-16 lg:items-center xl:flex-row xl:gap-5">
+          <p className="xs:text-xs md:text-xs xl:text-sm">{data?.createdAt}</p>
 
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">
             <div className="flex items-center justify-center gap-1">

@@ -4,6 +4,7 @@ import { Minus, Plus } from 'lucide-react';
 import FeaturedCard from './FeaturedCard';
 import {
   addTracks,
+  contextSongs,
   tracksSelector,
   useAppDispatch,
   useGetSongsQuery,
@@ -77,6 +78,7 @@ export default function Features({
         : [];
     setSongs(results);
     dispatch(addTracks(results));
+    dispatch(contextSongs(results));
   }, [data]);
 
   return (

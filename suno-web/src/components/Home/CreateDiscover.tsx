@@ -299,7 +299,7 @@ export default function CreateDiscover() {
       </div>
       <div className="z-50 flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#6E5EA9] to-[#8275BD]">
         <div className="flex w-full items-center justify-center gap-10 px-4 py-7 text-white xs:flex-col sm:flex-col md:flex-row">
-          <span className="flex max-w-[425px] items-center gap-5">
+          <span className="flex max-w-[428px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Download on The App Store</h2>
             <svg
               width="74"
@@ -345,7 +345,7 @@ export default function CreateDiscover() {
             </svg>
           </span>
 
-          <span className="flex h-full max-w-[425px] items-center gap-5">
+          <span className="flex h-full max-w-[428px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Get it On Google Play Store</h2>
             <svg
               width="74"

@@ -23,6 +23,7 @@ export interface IWrapperProps {
   isCreateSong?: boolean;
   variant?:
     | 'playlist'
+    | 'playlists'
     | 'songs'
     | 'song'
     | 'following'

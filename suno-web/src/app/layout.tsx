@@ -23,7 +23,7 @@ export default function RootLayout({
   return (
     <Providers>
       <html lang="en">
-        <body className={`${poppin.className} `}>
+        <body id="body" className={`${poppin.className} `}>
           <Toastify />
           {children}
         </body>

@@ -55,6 +55,7 @@ export async function GET(request: NextRequest) {
     const search = request.nextUrl.searchParams.get('search') ?? '';
     const isPublic = request.nextUrl.searchParams.get('is_public');
     const isPopular = request.nextUrl.searchParams.get('is_popular');
+    const isRecent = request.nextUrl.searchParams.get('is_recent');
     const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
     const perPage = +(
       request.nextUrl.searchParams.get('per_page') ?? 20
@@ -69,12 +70,16 @@ export async function GET(request: NextRequest) {
     if (isSuno !== true) {
       const query: ISongsQuery = {
         search,
+        isTrashed: false,
       };
       if (isPublic) {
         query.isPublic = isPublic == 'true' ? true : false;
       }
       if (isPopular) {
         query.isPopular = isPopular == 'true' ? true : false;
+      }
+      if (isRecent) {
+        query.isRecent = isRecent == 'true' ? true : false;
       }
       if (perPage) {
         query.limit = perPage;
@@ -83,7 +88,7 @@ export async function GET(request: NextRequest) {
       metadata.total = playlistData ? playlistData?.length : 0;
     }
 
-    if (isSuno === true || (metadata?.total ?? 0) < 10 || rankBy) {
+    if (isSuno === true || (metadata?.total ?? 0) < perPage || rankBy) {
       const sunoPlaylistData = await playlistsService.getPlaylistFromSuno({
         search,
         rankBy,

@@ -44,24 +44,8 @@ export const AuthSlice = createSlice({
   name: AuthSliceName,
   initialState,
   reducers: {
-    logout(state, action) {
-      console.log(action);
+    logout(state, _action) {
       state.user = null;
-    },
-    refreshAuth(state, action) {
-      FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
-        if (authUser?.uid) {
-          const newToken = await authUser.getIdTokenResult(true);
-          setAuthTokenToCookie(newToken.token);
-          state.user = {
-            ...(state.user ?? {}),
-            accessToken: newToken.token,
-            tokenExpireAt: new Date(newToken?.expirationTime).getTime(),
-          } as IAuthUser;
-          state.isLoading = action.payload ?? true;
-        }
-      });
-      return 'tarek' as any;
     },
     reset(state, action) {
       if (action?.payload?.result) {

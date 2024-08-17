@@ -314,11 +314,11 @@ export const SongSlice = createApi({
         query: (payload) => {
           const formData = new FormData();
           formData.append('title', payload.data.title);
+          formData.append('description', payload.data.description);
           formData.append('file', payload.data.image);
-          formData.append('is_public', payload.data.is_public);
           return {
             url: `/songs/${payload?.songId}`,
-            method: 'PATCH',
+            method: 'PUT',
             headers: {
               accept: 'application/json',
               'Content-Type': 'multipart/form-data',
@@ -351,7 +351,7 @@ export const SongSlice = createApi({
         query: (payload) => {
           return {
             url: `/songs/${payload?.songId}`,
-            method: 'PUT',
+            method: 'PATCH',
             headers: {
               accept: 'application/json',
               'Content-Type': 'application/json',
@@ -359,12 +359,17 @@ export const SongSlice = createApi({
             data: payload?.data,
           };
         },
-        transformResponse: async (response: IApiResponse) => {
+        transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
-            ToastSuccessMessage({
-              title: 'Update Success',
-              message: response?.message as string,
-            });
+            if (
+              !Object.hasOwn(arg?.data, 'like_count') ||
+              Object.hasOwn(arg?.data, 'play_count')
+            ) {
+              ToastSuccessMessage({
+                title: 'Update Success',
+                message: response?.message as string,
+              });
+            }
           }
           return response?.data;
         },

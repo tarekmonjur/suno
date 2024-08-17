@@ -15,7 +15,6 @@ export async function GET(request: NextRequest) {
     const authData = await IsAuthenticated();
     const sortBy = request.nextUrl.searchParams.get('sort_by') as string;
 
-    console.log('THE SORT BY THINGS HERE -- ', sortBy);
     let playlists: IPlaylistData[] = [];
 
     if (sortBy) {

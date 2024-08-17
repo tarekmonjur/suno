@@ -31,8 +31,7 @@ export interface ISong {
   like_count: number;
   is_public: boolean;
   is_video_pending?: boolean;
-  likes?: string[];
-  playlist?: string[];
+  likes: string[];
   major_model_version?: string;
   is_trashed: boolean;
   created_at?: string | number;
@@ -77,12 +76,14 @@ export interface ISongsFilter {
 export interface ISongUpdate {
   title?: string;
   image_url?: string;
-  image_large_url?: string;
-  audio_url?: string;
-  video_url?: string;
   metadata?: ISongMeta;
   is_public?: boolean;
-  is_video_pending?: boolean;
   is_trashed?: boolean;
-  is_source?: boolean;
+  play_count?: number | any;
+  like_count?: number | unknown;
+  created_at?: string;
+  updated_at?: string;
+  deleted_at?: string;
+  timestamp?: number;
+  likes?: string[] | any;
 }

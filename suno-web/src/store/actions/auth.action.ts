@@ -203,7 +203,12 @@ const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
       const result = await new Promise((resolve, reject) => {
         FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
           if (authUser?.uid) {
-            const user = prepareAuthResponse(authUser);
+            const newToken = await authUser.getIdTokenResult(true);
+            const user = prepareAuthResponse({
+              ...authUser,
+              accessToken: newToken.token,
+              tokenExpireAt: new Date(newToken?.expirationTime).getTime(),
+            });
             setAuthTokenToCookie(user?.accessToken);
             resolve(user);
           } else {

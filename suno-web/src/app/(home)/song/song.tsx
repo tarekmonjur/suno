@@ -12,6 +12,7 @@ import {
 } from '@/store';
 import { useEffect, useState } from 'react';
 import { ISong } from '@/shared/types';
+import SkeletonLoading from '@/components/common/SkeletonLoading';
 
 const SearchSong = () => {
   const dispatch = useAppDispatch();
@@ -44,10 +45,14 @@ const SearchSong = () => {
         onSearch={handleSearch}
         isLoading={isFetching || isLoading}
       />
-      <ScrollWrapper variant="search">
-        {(songs ?? data?.data).map((song, index) => (
-          <SongCard key={index} variant="search" data={song} link="/song" />
-        ))}
+      <ScrollWrapper variant="search" className="mt-2 gap-4">
+        {isLoading || isFetching ? (
+          <SkeletonLoading variant="song" />
+        ) : (
+          (songs ?? data?.data).map((song, index) => (
+            <SongCard key={index} variant="search" data={song} link="/song" />
+          ))
+        )}
       </ScrollWrapper>
     </>
   );

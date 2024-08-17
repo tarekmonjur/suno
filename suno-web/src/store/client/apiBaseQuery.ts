@@ -26,7 +26,7 @@ export const axiosBaseQuery =
       headers?: AxiosRequestConfig['headers'];
       extraConfig?: AxiosRequestConfig<any>;
       clientRequest?:
-        | ((api: IBaseQueryApi) => { data: { data: any }; error: any })
+        | ((api: IBaseQueryApi) => { data?: { data: any }; error?: any })
         | null;
     },
     unknown,
@@ -44,7 +44,7 @@ export const axiosBaseQuery =
       const state = api.getState() as { authSlice: IAuthSliceState };
       const tokenExpiredTime = state?.authSlice?.user?.tokenExpireAt ?? 0;
       const expiredTime = new Date(
-        new Date().setMinutes(new Date().getMinutes() - 1),
+        new Date().setMinutes(new Date().getMinutes() - 2),
       ).getTime();
       let accessToken =
         state?.authSlice?.user?.accessToken || getAuthTokenFromCookie();
@@ -79,7 +79,7 @@ export const axiosBaseQuery =
             message: 'Suggested to refresh the page.',
           } as IApiError;
         }
-        api.dispatch(authAction.refreshAuth(true));
+        await api.dispatch(authToken({}));
       }
       return {
         error,
