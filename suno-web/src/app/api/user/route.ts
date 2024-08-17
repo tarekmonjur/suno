@@ -2,8 +2,15 @@ export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { getProfile } from './user.service';
+import { getProfile, updateProfileWithFile } from './user.service';
+import { IUpdateUserProfile } from '@/shared/types';
 
+/**
+ * GET USER PROFILE
+ // region GET - /user
+ * @param _request 
+ * @returns 
+ */
 export async function GET(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();
@@ -12,6 +19,54 @@ export async function GET(_request: NextRequest) {
       data: profile,
       message: 'User data',
     });
+  } catch (error) {
+    return PrepareApiResponse.errorsResponse(error);
+  }
+}
+
+/**
+ * UPDATE USER PROFILE
+ // region PUT - /user
+ * @param request 
+ * @returns 
+ */
+export async function PUT(request: NextRequest) {
+  try {
+    const authUser = await IsAuthenticated();
+    const authUserID = authUser?.uid;
+    const contentType = request.headers.get('content-type');
+
+    if (contentType?.includes('multipart/form-data')) {
+      const formData = await request.formData();
+      const file = formData.get('file') as File | null;
+      const title = formData.get('title') as string | null;
+      const description = formData.get('description') as string | null;
+
+      const requestBody: IUpdateUserProfile = {
+        title,
+        description,
+      };
+
+      let buffer: Buffer | undefined;
+
+      if (file && file instanceof File) {
+        // Convert the file to Buffer..
+        buffer = Buffer.from(await file.arrayBuffer());
+        requestBody.image = buffer;
+      }
+
+      const updatedProfile = await updateProfileWithFile(
+        authUserID,
+        requestBody,
+      );
+
+      return PrepareApiResponse.response({
+        data: updatedProfile,
+        message: 'Profile Updated',
+      });
+    } else {
+      throw new Error('Invalid content-type');
+    }
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }

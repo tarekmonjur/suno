@@ -17,3 +17,10 @@ export interface IUserProfile {
   sunoAccountID?: string;
   lastSunoAccountID?: string;
 }
+
+export interface IUpdateUserProfile {
+  title?: string | null;
+  description?: string | null;
+  photoUrl?: string | null;
+  image?: Buffer | null;
+}

@@ -4,3 +4,4 @@ export * from './context.slice';
 export * from './playlist.slice';
 export * from './track.slice';
 export * from './subscription.slice';
+export * from './profile.slice';
