@@ -23,11 +23,12 @@ import { ERankBy, ISong } from '@/shared/types';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 import { getShortText } from '@/shared/utils/helpers.util';
 
+const randomRank = Object.values(ERankBy)[Math.floor(Math.random() * 3)];
+
 const Explore: React.FC = () => {
   const dispatch = useAppDispatch();
   const isPlay = useSelector(isPlaySelector);
   const currentTrack = useSelector(currentTrackSelector);
-  const randomRank = Object.values(ERankBy)[Math.floor(Math.random() * 3)];
   const { data, isLoading } = useGetSongsQuery({
     search: '',
     per_page: 100,
@@ -54,9 +55,9 @@ const Explore: React.FC = () => {
   useEffect(() => {
     if (data?.data) {
       dispatch(addTracks(data?.data));
+      setPromptLength(window?.innerWidth <= 800 ? 20 : 35);
     }
-    setPromptLength(window?.innerWidth <= 800 ? 20 : 35);
-  }, [data]);
+  }, []);
 
   return (
     <div className="grid h-[100vh] w-full justify-center bg-[#f5f5f5] pt-24">
