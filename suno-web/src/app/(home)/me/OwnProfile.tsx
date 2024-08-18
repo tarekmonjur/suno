@@ -1,19 +1,32 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { SettingsSideBar } from '@/components/common/sidebar';
 import { SortByIcon } from '@/components/common/Icons';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 import OwnProfileBanner from '@/components/profile/OwnProfileBanner';
+import { useGetProfileQuery, useUpdateProfileFormMutation } from '@/store';
 
 const OwnProfile: React.FC = () => {
+  const { data, refetch, isLoading } = useGetProfileQuery();
   // Profile Data..
   const [profileData, setProfileData] = useState({
-    name: 'Daniel Gregor Laure',
-    description:
-      'A music enthusiast and songwriter blending rock and electronic genres',
+    displayName: '',
+    description: '',
     profileImage: '/assets/img/person.png',
   });
+
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // #region Fetch Data to State..
+  useEffect(() => {
+    if (data) {
+      setProfileData(data as any);
+    }
+  }, [data]);
 
   return (
     <>

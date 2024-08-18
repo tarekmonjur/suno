@@ -15,7 +15,7 @@ export const ProfileSlice = createApi({
     return {
       // #region Get Profile Query
       getProfile: build.query<IUserProfile, void>({
-        query: () => {
+        query: (payload: any) => {
           return {
             url: '/user',
             method: 'GET',
@@ -23,6 +23,7 @@ export const ProfileSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            params: payload,
           };
         },
         transformResponse: async (response: IApiResponse, _meta, _arg) => {

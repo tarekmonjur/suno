@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   AvatarIcon,
   SimplePlayIcon,
@@ -22,16 +22,20 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
   const handleProfileFileChange = (event: any) => {
     const selectedFile = event.target.files[0];
     if (selectedFile) {
-      setData({ ...data, profileImage: URL.createObjectURL(selectedFile) });
+      setData({
+        ...data,
+        profileImage: URL.createObjectURL(selectedFile),
+      });
     }
   };
+  
   const handleClickCameraToChangeImage = () => {
     fileInputRef.current.click();
   };
 
   // Change Handle Function to State..
   const handleChangeName = (event: any) => {
-    setData({ ...data, name: event.target.value });
+    setData({ ...data, displayName: event.target.value });
   };
   const handleChangeDescription = (event: any) => {
     setData({ ...data, description: event.target.value });
@@ -57,7 +61,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
             <div className="relative flex items-center justify-center rounded-full">
               <div className="relative">
                 <img
-                  src={data?.profileImage}
+                  src={data?.photoUrl}
                   className="rounded-full bg-white bg-cover object-cover xs:h-16 xs:w-16 sm:h-16 sm:w-16 md:h-24 md:w-24 lg:h-24 lg:w-24 xl:h-32 xl:w-32"
                   alt="Selected or default"
                 />
@@ -93,14 +97,14 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                 className="md:leading-13 border-white-100 rounded border border-inherit bg-transparent pl-1 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl"
                 placeholder="Type your name"
                 type="text"
-                value={data?.name}
+                value={data?.displayName}
                 onChange={handleChangeName}
                 onKeyDown={handleKeyPressName}
                 onBlur={() => setEditName(false)}
               />
             ) : (
               <h2 className="md:leading-13 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl">
-                {data?.name}
+                {data?.displayName}
               </h2>
             )}
             <div className="ml-2 mt-1 md:mt-0 lg:mt-0">
@@ -125,9 +129,11 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
               </p>
             )}
             <div className="ml-[-27px] mt-[-25px] xs:ml-[-8px] xs:mt-0 sm:ml-1 sm:mt-1 md:ml-2 md:mt-[-38px] lg:ml-[-7px] lg:mt-[-23px]">
-              <button onClick={() => setEditDescription(!isEditDescription)}>
-                <EditIconTwo />
-              </button>
+              {data?.description ? (
+                <button onClick={() => setEditDescription(!isEditDescription)}>
+                  <EditIconTwo />
+                </button>
+              ) : null}
             </div>
           </div>
         </div>
