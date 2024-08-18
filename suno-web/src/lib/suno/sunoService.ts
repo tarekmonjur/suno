@@ -222,3 +222,17 @@ export async function getSearchSunoPlaylist(
     throw error;
   }
 }
+
+// region Get Playlist
+export async function getSunoPlaylist(playlistId: string) {
+  try {
+    const suno: SunoSDK = SunoSDK.init();
+    const playlist = await suno.getPlaylist(playlistId);
+
+    return (playlist ?? {}) as Suno.IPlaylist;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno playlist', message);
+    throw error;
+  }
+}

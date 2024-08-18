@@ -220,7 +220,7 @@ const Song = ({
   link,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
-  const [updateSong, updateSongResult] = useUpdateSongFieldsMutation();
+  const [updateSong, _updateSongResult] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
@@ -261,7 +261,7 @@ const Song = ({
     if (!authUser?.uid) {
       ToastWarningMessage({
         title: 'Login First',
-        message: 'You have to login in the system.',
+        message: 'You have to login in your account.',
       });
       return;
     }

@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import {
   AvatarIcon,
   ClockIcon,
@@ -9,6 +9,7 @@ import {
   SimplePlayIcon,
   ShareIcon,
   Pause,
+  LikedIconToggle,
 } from '@/components/common/Icons';
 import { ISong } from '@/shared/types';
 import {
@@ -17,21 +18,27 @@ import {
   isPlaySelector,
   playTrack,
   useAppDispatch,
+  userSelector,
+  useUpdateSongFieldsMutation,
 } from '@/store';
 import { useSelector } from 'react-redux';
 import { formatTime } from '@/shared/utils/helpers.util';
 import { formatDate } from '@/shared/utils/date.util';
+import { ToastWarningMessage } from '../wrapper';
 
 export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const dispatch = useAppDispatch();
+  const [updateSong, _updateSongResult] = useUpdateSongFieldsMutation();
+  const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
+  const [song, setSong] = useState(() => data);
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = isPlay && currentTrack?.id == data?.id;
 
   // Image Source Render..
   const imageSrcRender = () => {
-    if (data?.image_url) {
-      return data.image_url;
+    if (song?.image_url) {
+      return song.image_url;
     } else {
       return '/img/musicLyrics.jpeg';
     }
@@ -39,13 +46,34 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
-    if (currentTrack?.id !== data?.id) {
-      dispatch(addCurrentTrack(data || {}));
+    if (currentTrack?.id !== song?.id) {
+      dispatch(addCurrentTrack(song || {}));
+    }
+  };
+
+  const handleLike = () => {
+    if (!authUser?.uid) {
+      ToastWarningMessage({
+        title: 'Login First',
+        message: 'You have to login in your account.',
+      });
+      return;
+    }
+    const likes = [...(song?.likes ?? [])];
+    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    if (idIndex > -1) {
+      likes.splice(idIndex, 1);
+      updateSong({ songId: song?.id, data: { like_count: false } });
+      setSong({ ...song, likes, like_count: (song?.like_count || 0) - 1 });
+    } else {
+      likes.push(authUser?.uid ?? '');
+      updateSong({ songId: song?.id, data: { like_count: true } });
+      setSong({ ...song, likes, like_count: (song?.like_count || 0) + 1 });
     }
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:px-3 lg:px-8">
+    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%]">
       <div className="hero-content flex flex-col items-center gap-5 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
         <div className="xs:mt-2 sm:mt-2">
           <div className="relative">
@@ -64,19 +92,26 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
         <div className="text-side py-6 text-center xs:mt-[-20px] xs:flex xs:flex-col xs:items-center xs:pb-6 xs:pt-0 sm:mt-[-20px] sm:flex sm:flex-col sm:items-center sm:pb-6 sm:pt-0 md:min-h-52 md:py-8 md:text-left">
           <div className="ml-4 flex flex-row gap-4 xs:flex-col xs:items-center xs:gap-2 sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
             <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
-              {data?.title}
+              {song?.title}
             </h2>
             <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
+              {!song?.is_source && (
+                <button onClick={handleLike}>
+                  <LikedIconToggle
+                    isLiked={song?.likes?.includes(authUser?.uid ?? '')}
+                  />
+                </button>
+              )}
               <ShareIcon />
             </div>
           </div>
           <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:text-sm lg:w-[450px] xl:w-[550px] xl:text-lg">
-            {data?.metadata?.gpt_description_prompt}
+            {song?.metadata?.gpt_description_prompt}
           </p>
 
           <div className="mt-2 flex items-center gap-1 text-base xl:text-lg">
             <AvatarIcon size={30} />
-            <span>{data?.author?.display_name}</span>
+            <span>{song?.author?.display_name}</span>
           </div>
         </div>
       </div>
@@ -105,18 +140,18 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mr-0 md:mt-16 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <p className="xs:text-xs md:text-xs xl:text-sm">
-            {formatDate(data?.created_at as string)}
+            {formatDate(song?.created_at as string)}
           </p>
 
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">
             <div className="flex items-center justify-center gap-1">
               <SimplePlayIcon />
-              <span className="text-sm">{data?.play_count}</span>
+              <span className="text-sm">{song?.play_count}</span>
             </div>
 
             <div className="flex items-center justify-center gap-1">
               <LikeIcon size={20} color="white" />
-              <span className="text-sm">{data?.like_count}</span>
+              <span className="text-sm">{song?.like_count}</span>
             </div>
           </div>
         </div>
