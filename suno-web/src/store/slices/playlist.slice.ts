@@ -80,7 +80,7 @@ export const PlaylistSlice = createApi({
       }),
       // #region Details Playlist Mutation
       getPlaylist: build.query<IPlaylistData, IUnsafeObject>({
-        query: ({ playlistId, source, redirectTo }) => {
+        query: ({ playlistId, source }) => {
           return {
             url: `/playlists/${playlistId}`,
             method: 'GET',
@@ -88,7 +88,7 @@ export const PlaylistSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
-            params: { source, redirectTo },
+            params: { source },
             clientRequest: source
               ? (api: IBaseQueryApi) => {
                   const state = api.getState() as any;

@@ -2,7 +2,6 @@
 
 import React, { useEffect } from 'react';
 import { Tick } from '@/components/common';
-import DeleteConfirmationModal from '@/components/widgets/DeleteModal';
 import {
   ESubscriptionStatus,
   IUnsafeObject,
@@ -77,8 +76,8 @@ export default function PricingCard({
         const nextDays = Math.floor(compareTime / 1000 / (3600 * 24));
         warningMessage = () => (
           <>
-            Your subscription has been expired. It's will be inactive{' '}
-            <b>after next {nextDays} days.</b>
+            {`Your subscription has been expired. It's will be inactive
+            <b>after next ${nextDays} days.</b>`}
           </>
         );
       }
@@ -168,15 +167,10 @@ export default function PricingCard({
     }
   }, [currentPrice]);
 
+  console.log(buttonAction, actionMessage);
+
   return (
     <div>
-      {/* <DeleteConfirmationModal
-        isOpen={true}
-        onClose={() => false}
-        onConfirm={() => false}
-        itemName="Playlist"
-        isLoading={true}
-      /> */}
       <div className="relative flex min-h-[35rem] flex-col rounded-lg border bg-white pb-5 shadow md:w-[93%] lg:w-[93%] xl:w-[93%]">
         <button className="h-20 w-full rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-2xl font-semibold text-white">
           {product.name}

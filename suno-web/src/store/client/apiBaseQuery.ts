@@ -3,7 +3,6 @@
 import { ThunkDispatch } from '@reduxjs/toolkit';
 import { BaseQueryFn } from '@reduxjs/toolkit/query/react';
 import { AxiosRequestConfig } from 'axios';
-import { authAction } from '@/store';
 import { IApiError, IApiResponse, IAuthSliceState } from '@/shared/types';
 import apiClient from './apiClient';
 import { authToken, getAuthTokenFromCookie } from '@/store/actions';

@@ -220,7 +220,7 @@ const Song = ({
   link,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
-  const [updateSong, _updateSongResult] = useUpdateSongFieldsMutation();
+  const [updateSong] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);

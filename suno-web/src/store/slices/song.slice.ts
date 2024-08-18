@@ -257,7 +257,7 @@ export const SongSlice = createApi({
       }),
       // region Get Songs
       getSong: build.query<ISong, IUnsafeObject>({
-        query: ({ songId, source, redirectTo }) => {
+        query: ({ songId, source }) => {
           return {
             url: `/songs/${songId}`,
             method: 'get',

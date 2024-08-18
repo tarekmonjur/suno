@@ -28,7 +28,7 @@ import { ToastWarningMessage } from '../wrapper';
 
 export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const dispatch = useAppDispatch();
-  const [updateSong, _updateSongResult] = useUpdateSongFieldsMutation();
+  const [updateSong] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const [song, setSong] = useState(() => data);

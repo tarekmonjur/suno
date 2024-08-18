@@ -1658,7 +1658,7 @@ export const PublicIcon = () => {
  // #region LIKED ICON
  * @returns
  */
-export const LikedIcons = ({ size = 24, color = '#fff' }: IIcon) => {
+export const LikedIcons = () => {
   return (
     <svg
       width="86"

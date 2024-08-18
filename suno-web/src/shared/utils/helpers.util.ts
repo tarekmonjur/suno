@@ -60,7 +60,7 @@ export async function downloadAudio(
     let receivedLength = 0;
 
     while (true) {
-      const { done, value } = await reader?.read()!;
+      const { done, value } = (await reader?.read()) as any;
       if (done) break;
       chunks.push(value);
       receivedLength += value.length;

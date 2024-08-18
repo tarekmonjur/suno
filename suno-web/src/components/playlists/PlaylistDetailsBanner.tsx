@@ -32,7 +32,7 @@ const PlaylistDetailsBanner: React.FC<any> = ({
   data: IPlaylistData;
 }) => {
   const dispatch = useAppDispatch();
-  const [updatePlaylist, _updatePlaylistResult] = useUpdatePlaylistMutation();
+  const [updatePlaylist] = useUpdatePlaylistMutation();
   const authUser = useSelector(userSelector);
   const currentPlaylist = useSelector(currentPlaylistSelector);
   const isPlay = useSelector(isPlaySelector);
