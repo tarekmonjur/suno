@@ -1,15 +1,26 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import TopArtist from '@/components/home/TopArtist';
 import SearchSongs from '@/components/home/SearchSongs';
+import Link from 'next/link';
+import { useGetSongsQuery } from '@/store';
 
 export default function Hero() {
+  const { data, isLoading } = useGetSongsQuery({
+    is_popular: true,
+  });
   const route = useRouter();
   const handleSearch = (search?: string) => {
-    route.push('/search?query=' + search ?? '');
+    route.push('/song/?query=' + search ?? '');
   };
+
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <section className="h-full max-h-[635px] w-full xs:mt-5 sm:mt-8 md:mt-10 lg:mt-14">
       <div className="h-full w-full text-white">
@@ -27,25 +38,29 @@ export default function Hero() {
               Community.
             </p>
             <div className="ml-12 flex h-[55px] max-h-[55px] max-w-[352px] items-center justify-center gap-2 rounded bg-[#FFFFFF] shadow-xl drop-shadow-2xl xs:ml-5 sm:ml-14">
-              <img src="magic-icon.png" alt="" />
-              <p className="max-w-[270px] bg-gradient-to-tr from-[#0400BB] to-[#0066FF] bg-clip-text font-medium text-transparent sm:w-[270px]">
+              <img src="img/magic-icon.png" alt="magic" />
+              <Link
+                href="/create"
+                className="max-w-[270px] bg-gradient-to-tr from-[#0400BB] to-[#0066FF] bg-clip-text font-medium text-transparent sm:w-[270px]"
+              >
                 Create Your Own Songs Easily
-              </p>
+              </Link>
             </div>
           </div>
 
           <div className="absolute z-0 hidden max-h-[700px] md:right-2 lg:-mt-[640px] lg:block xl:right-4 xl:-mt-[670px] xl:block 2xl:right-6 2xl:-mt-[710px]">
             <div className="h-[640px] overflow-hidden xl:h-[670px] 2xl:h-[710px]">
               <img
-                src="hero-section-image.png"
+                src="img/hero-section-image.png"
+                alt="music"
                 className="h-[700px] max-h-[800px] object-cover xl:h-[750px] 2xl:h-[800px]"
               />
             </div>
           </div>
           <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
-            <TopArtist
-              arr={['', '', '', '', '', '', '', '', '', '', '', '', '', '']}
-            />
+            {isClient && (
+              <TopArtist isLoading={isLoading} data={data?.data || []} />
+            )}
           </div>
         </div>
       </div>

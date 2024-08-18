@@ -16,6 +16,7 @@ import {
   ContextSlice,
   PlaylistSlice,
   TrackSlice,
+  SubscriptionSlice,
 } from './slices';
 
 const rootPersistConfig = {
@@ -26,6 +27,8 @@ const rootPersistConfig = {
     ContextSlice.name,
     TrackSlice.name,
     SongSlice.reducerPath,
+    PlaylistSlice.reducerPath,
+    SubscriptionSlice.reducerPath,
   ],
   whiteList: [],
 };
@@ -36,12 +39,22 @@ const authPersistConfig = {
   whitelist: ['user'],
 };
 
+const contextPersistConfig = {
+  key: 'context',
+  storage,
+  whitelist: ['songs'],
+};
+
 const rootReducer = combineReducers({
   [AuthSlice.name]: persistReducer(authPersistConfig, AuthReducer),
-  [ContextSlice.name]: ContextSlice.reducer,
+  [ContextSlice.name]: persistReducer(
+    contextPersistConfig,
+    ContextSlice.reducer,
+  ),
+  [TrackSlice.name]: TrackSlice.reducer,
   [SongSlice.reducerPath]: SongSlice.reducer,
   [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
-  [TrackSlice.name]: TrackSlice.reducer,
+  [SubscriptionSlice.reducerPath]: SubscriptionSlice.reducer,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
@@ -52,6 +65,7 @@ export const store = configureStore({
     getDefaultMiddleware({ serializableCheck: false }).concat([
       SongSlice.middleware,
       PlaylistSlice.middleware,
+      SubscriptionSlice.middleware,
     ]),
   devTools: process.env.NODE_ENV === 'development' ? true : false,
 });

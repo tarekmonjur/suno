@@ -8,11 +8,10 @@ import Features from '@/components/home/Features';
 import TopPlaylist from '@/components/home/TopPlaylist';
 import { Metadata } from 'next/types';
 import { HomeWrapper } from '@/components/wrapper';
-import { MusicPlayer } from '@/components/player';
 import { ERankBy } from '@/shared/types';
 
 export const metadata: Metadata = {
-  title: `${process.env.APP_DISPLAY_NAME} | home`,
+  title: `${process.env.APP_DISPLAY_NAME} | Home`,
   description: `${process.env.APP_DISPLAY_NAME}, ai music, songs, playlist, radio`,
 };
 
@@ -39,7 +38,6 @@ export default function Home() {
         <CreateDiscover />
       </HomeWrapper>
       <Footer />
-      <MusicPlayer className="z-50" />
     </>
   );
 }

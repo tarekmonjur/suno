@@ -4,7 +4,7 @@ import { ECollections, ICollections, IUnsafeObject } from '@/shared/types';
 
 export class FirebaseAdmin {
   static instance = null as unknown as FirebaseAdmin;
-  private FbAdmin = null as unknown as firebaseAdmin.app.App;
+  public FbAdmin = null as unknown as firebaseAdmin.app.App;
   private auth = null as unknown as firebaseAdmin.auth.Auth;
   private db = null as unknown as firebaseAdmin.firestore.Firestore;
   private storage = null as unknown as firebaseAdmin.storage.Storage;

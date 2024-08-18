@@ -18,18 +18,29 @@ export interface IFilters {
 type ISearchWithFiltersProps = {
   variant: 'sort' | 'public-like' | 'default';
   onFilter?: (filters: IFilters) => void;
+  onSelect?: (selected: any) => void;
 };
 
 const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({
   variant,
   onFilter,
+  onSelect,
 }) => {
   const [filter, setFilter] = useState<IFilters>({});
 
+  // Handle Filter
+  // #region Filter Handle
   const handleFilter = (filters: IFilters) => {
     const filterData = { ...filter, ...filters };
     setFilter(filterData);
     onFilter && onFilter(filterData);
+  };
+
+  // Handle Select Options
+  // #region Select Options
+  const handleSelect = (event: ChangeEvent<HTMLSelectElement>) => {
+    const selected = event.target.value;
+    onSelect && onSelect(selected);
   };
 
   return (
@@ -63,9 +74,12 @@ const SearchWithSortBy: React.FC<ISearchWithFiltersProps> = ({
             <SortByIcon />
           </span>
           <span>Sort By</span>
-          <select className="rounded-lg border border-gray-300 p-2">
-            <option>Latest</option>
-            <option>Popular</option>
+          <select
+            className="rounded-lg border border-gray-300 p-2"
+            onChange={handleSelect}
+          >
+            <option value="latest">Latest</option>
+            <option value="popular">Popular</option>
           </select>
         </div>
       )}

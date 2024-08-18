@@ -3,7 +3,7 @@
 import { Clock5, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
 import { ISong } from '@/shared/types';
-import { ProfileIcon, Play, Pause } from '@/components/common';
+import { ProfileIcon, Play, Pause, ShareIcon } from '@/components/common';
 import { formatTime, getShortText } from '@/shared/utils/helpers.util';
 import {
   addCurrentTrack,
@@ -13,6 +13,7 @@ import {
   useAppDispatch,
 } from '@/store';
 import { useSelector } from 'react-redux';
+import Link from 'next/link';
 interface IColors {
   colorIndex?: number;
   data: ISong;
@@ -70,6 +71,9 @@ export default function FeaturedCard({
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
+          <div className="absolute left-0 top-0 p-4">
+            {!data?.is_source && <ShareIcon />}
+          </div>
           <button className="absolute right-2 top-2" onClick={handlePlayPause}>
             {!isPlaying ? <Play /> : <Pause />}
           </button>
@@ -82,24 +86,34 @@ export default function FeaturedCard({
             className="max-h-[160px] w-full rounded object-cover"
             alt=""
           />
-          <span className="absolute bottom-3 left-2 flex items-center gap-[3px]">
+          <Link
+            href={
+              data?.author?.user_name
+                ? '/profile/' + data?.author?.user_name
+                : '#'
+            }
+            className="absolute bottom-3 left-2 flex items-center gap-[3px]"
+          >
             <ProfileIcon color="white" />
             <p className="text-[16px] font-normal text-white">
               {data?.author?.display_name}
             </p>
-          </span>
+          </Link>
         </div>
 
         <div className="flex flex-col gap-1">
-          <h3 className="text-[22px] font-medium text-[#F0F0F0]">
+          <Link
+            href={`/song/${data?.id}${data?.is_source ? '?source=true' : ''}`}
+            className="text-[22px] font-medium text-[#F0F0F0]"
+          >
             {data?.title}
-          </h3>
+          </Link>
           <p className="text-start text-[14px] font-medium text-[#D3D3D3]">
             {getShortText(
-              data?.metadata?.prompt ??
-                data?.metadata?.gpt_description_prompt ??
-                '',
-              20,
+              data?.metadata?.gpt_description_prompt
+                ? data?.metadata?.gpt_description_prompt
+                : (data?.metadata?.prompt ?? ''),
+              15,
             )}
           </p>
         </div>

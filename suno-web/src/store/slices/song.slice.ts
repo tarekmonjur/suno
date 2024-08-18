@@ -1,8 +1,13 @@
 'use client';
 
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, ISong, IUnsafeObject } from '@/shared/types';
+import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
+import {
+  IApiResponse,
+  ISong,
+  ISongsFilter,
+  IUnsafeObject,
+} from '@/shared/types';
 import {
   ToastMessage,
   ToastSuccessMessage,
@@ -166,9 +171,10 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           toast.dismiss(SongToastID);
           return response;
@@ -176,7 +182,7 @@ export const SongSlice = createApi({
         invalidatesTags: ['Songs'],
       }),
       // region Get User Songs
-      getUserSongs: build.query({
+      getUserSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
         query: (query) => {
           return {
             url: `/songs/me`,
@@ -200,9 +206,10 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           return response;
         },
@@ -212,7 +219,7 @@ export const SongSlice = createApi({
         providesTags: ['Songs'],
       }),
       // region Get Songs
-      getSongs: build.query({
+      getSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
         query: (query) => {
           return {
             url: `/songs`,
@@ -236,15 +243,146 @@ export const SongSlice = createApi({
           _meta,
           _arg,
         ) => {
+          const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
-            message: response.data?.prompt as string,
+            message: error?.message || error,
           });
           return response;
         },
         forceRefetch({ currentArg, previousArg }) {
           return currentArg !== previousArg;
         },
+        providesTags: ['Songs'],
+      }),
+      // region Get Songs
+      getSong: build.query<ISong, IUnsafeObject>({
+        query: ({ songId, source }) => {
+          return {
+            url: `/songs/${songId}`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            clientRequest: source
+              ? (api: IBaseQueryApi) => {
+                  const state = api.getState() as any;
+                  const song = state?.contextSlice.songs.find(
+                    (s: any) => s?.id == songId,
+                  );
+                  if (song) {
+                    return { data: { data: song } };
+                  }
+                  return {
+                    error: { message: 'Song not found', statusCode: 404 },
+                  };
+                }
+              : null,
+          };
+        },
+        transformResponse: async (
+          response: IApiResponse<ISong>,
+          _meta,
+          _arg,
+        ) => {
+          return response.data;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          arg,
+        ) => {
+          const error = response?.error as any;
+          ToastErrorMessage({
+            title: response?.message,
+            message: error?.message || error,
+            redirect:
+              response?.statusCode == 404
+                ? (arg?.redirectTo ?? '/songs')
+                : null,
+          });
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Song'],
+      }),
+      // region Update Song Form
+      updateSong: build.mutation({
+        query: (payload) => {
+          const formData = new FormData();
+          formData.append('title', payload.data.title);
+          formData.append('description', payload.data.description);
+          formData.append('file', payload.data.image);
+          return {
+            url: `/songs/${payload?.songId}`,
+            method: 'PUT',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'multipart/form-data',
+            },
+            data: formData,
+          };
+        },
+        transformResponse: async (response: IApiResponse) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Update Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Update Failed',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Song'],
+      }),
+      // region Update Song
+      updateSongFields: build.mutation({
+        query: (payload) => {
+          return {
+            url: `/songs/${payload?.songId}`,
+            method: 'PATCH',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload?.data,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, arg) => {
+          if (response?.success) {
+            if (
+              !Object.hasOwn(arg?.data, 'like_count') ||
+              Object.hasOwn(arg?.data, 'play_count')
+            ) {
+              ToastSuccessMessage({
+                title: 'Update Success',
+                message: response?.message as string,
+              });
+            }
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Update Failed',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        invalidatesTags: ['Song'],
       }),
     };
   },
@@ -257,4 +395,7 @@ export const {
   useGetGenerateSongsMutation,
   useGetUserSongsQuery,
   useGetSongsQuery,
+  useGetSongQuery,
+  useUpdateSongMutation,
+  useUpdateSongFieldsMutation,
 } = SongSlice;

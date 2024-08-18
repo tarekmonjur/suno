@@ -17,26 +17,28 @@ export const createStringSchema = (
   maxLength: number = 0,
   isOptional: boolean = false,
 ) => {
-  let schema;
   if (!isOptional) {
-    schema = z
+    return z
       .string({ required_error: requiredMessage(fieldName) })
       .trim()
       .min(minLength, { message: minLengthMessage(fieldName, minLength) })
       .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
   } else {
-    schema = z
+    return z
       .string({ required_error: requiredMessage(fieldName) })
       .trim()
       .min(minLength, { message: minLengthMessage(fieldName, minLength) })
       .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) })
       .optional();
   }
-  return schema;
 };
 
 export const createEmailSchema = (fieldName: string, maxLength: number = 0) => {
-  return createStringSchema(fieldName, 0, maxLength).email(
-    emailMessage(fieldName),
-  );
+  const schema = createStringSchema(
+    fieldName,
+    0,
+    maxLength,
+    false,
+  ) as z.ZodString;
+  return schema.email(emailMessage(fieldName));
 };

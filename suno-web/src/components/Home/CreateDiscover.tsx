@@ -20,9 +20,9 @@ export default function CreateDiscover() {
             fresh music.`}
           </p>
           <img
-            src="create-discover.png"
+            src="img/create-discover.png"
             className="absolute -top-7 left-[410px] hidden max-h-[565px] max-w-[395px] object-cover sm:h-[536px] lg:h-[550px] lg:h-[570px] xl:-top-8 xl:left-[70%] xl:block 2xl:left-[530px]"
-            alt=""
+            alt="discover"
           />
         </div>
 
@@ -31,9 +31,9 @@ export default function CreateDiscover() {
           className="relative mt-4 flex max-h-[496px] w-full items-center justify-end overflow-hidden sm:mt-10 xl:mt-0 xl:max-w-[40%]"
         >
           <img
-            src="create-discover.png"
+            src="img/create-discover.png"
             className="absolute -bottom-5 -left-28 hidden h-[100%] w-[80%] object-cover md:block lg:overflow-visible lg:object-contain xl:hidden"
-            alt=""
+            alt="discover"
           />
           <div className="flex h-[370px] max-h-[370px] w-full flex-col items-end justify-between md:max-w-[65%] lg:max-w-[60%] xl:max-w-[90%]">
             <span className="relative flex h-full max-h-[70px] w-full items-center justify-center rounded-[10px] bg-white sm:max-w-[85%]">
@@ -299,7 +299,7 @@ export default function CreateDiscover() {
       </div>
       <div className="z-50 flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#6E5EA9] to-[#8275BD]">
         <div className="flex w-full items-center justify-center gap-10 px-4 py-7 text-white xs:flex-col sm:flex-col md:flex-row">
-          <span className="flex max-w-[425px] items-center gap-5">
+          <span className="flex max-w-[428px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Download on The App Store</h2>
             <svg
               width="74"
@@ -345,7 +345,7 @@ export default function CreateDiscover() {
             </svg>
           </span>
 
-          <span className="flex h-full max-w-[425px] items-center gap-5">
+          <span className="flex h-full max-w-[428px] items-center gap-5">
             <h2 className="text-lg md:text-2xl">Get it On Google Play Store</h2>
             <svg
               width="74"

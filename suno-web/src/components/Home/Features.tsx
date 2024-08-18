@@ -4,6 +4,7 @@ import { Minus, Plus } from 'lucide-react';
 import FeaturedCard from './FeaturedCard';
 import {
   addTracks,
+  contextSongs,
   tracksSelector,
   useAppDispatch,
   useGetSongsQuery,
@@ -28,11 +29,11 @@ export default function Features({
   const tracks = useSelector(tracksSelector);
   const [songs, setSongs] = useState<ISong[]>([]);
   const songsLimit = 3;
-  const { data, isLoading, isFetching } = useGetSongsQuery({
+  const { data, isLoading } = useGetSongsQuery({
     is_public: true,
     search: '',
     rank_by: variant,
-    page: 'home' + colorIndex,
+    version: 'home' + colorIndex,
   });
 
   const handlePlay = (song: ISong, play: boolean) => {
@@ -77,6 +78,7 @@ export default function Features({
         : [];
     setSongs(results);
     dispatch(addTracks(results));
+    dispatch(contextSongs(results));
   }, [data]);
 
   return (

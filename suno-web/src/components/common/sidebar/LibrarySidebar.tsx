@@ -15,7 +15,7 @@ export const LibrarySideBar: React.FC<ISideBarProps> = ({}) => {
         <div className="">
           <ul className="items-center space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none">
             <SidebarItem name="Songs" path="/songs" />
-            <SidebarItem name="Playlist" path="/playlist" />
+            <SidebarItem name="Playlists" path="/playlists" />
             <SidebarItem name="Following" path="/following" />
             <SidebarItem name="Followers" path="/followers" />
           </ul>

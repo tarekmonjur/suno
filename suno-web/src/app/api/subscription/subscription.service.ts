@@ -23,24 +23,27 @@ export async function getSubscription(uid: string) {
     const isExpired =
       new Date(String(subscription?.endDate)).getTime() < Date.now();
 
-    if (
-      [ESubscriptionStatus.ACTIVE, ESubscriptionStatus.COMPLETED].includes(
-        status,
-      )
-    ) {
-      subscription.status = ESubscriptionStatus.ACTIVE;
-    }
-
-    if (isExpired) {
+    if (status !== ESubscriptionStatus.FREE && isExpired) {
       const inactiveDate = new Date();
-      inactiveDate.setDate(inactiveDate.getDate() + 7);
+      inactiveDate.setDate(inactiveDate.getDate() + 10);
       const isInactive = inactiveDate.getTime() < Date.now();
 
       if (isInactive) {
-        subscription.status = ESubscriptionStatus.EXPIRED;
+        subscription.status = ESubscriptionStatus.INACTIVE;
       } else {
         subscription.status = ESubscriptionStatus.EXPIRED;
       }
+    }
+
+    if (
+      !isExpired &&
+      [
+        ESubscriptionStatus.FREE,
+        ESubscriptionStatus.ACTIVE,
+        ESubscriptionStatus.COMPLETED,
+      ].includes(status)
+    ) {
+      subscription.status = ESubscriptionStatus.ACTIVE;
     }
 
     return { ...profile, subscription };

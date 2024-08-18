@@ -5,11 +5,14 @@ import { REHYDRATE } from 'redux-persist';
 
 const ContextSliceName = 'contextSlice';
 export const CREATE_SONG_TYPE = 'creteSong';
+export const SONG_TYPE = 'songs';
 
 const initialState: IUnsafeObject<any> = {
   isLoading: {},
   errors: null,
   creteSong: {},
+  songs: [],
+  playlists: [],
 };
 
 export const ContextSlice = createSlice({
@@ -22,6 +25,23 @@ export const ContextSlice = createSlice({
     },
     contextData(state, action) {
       state[action.payload.type] = action?.payload?.payload;
+    },
+    contextSongs(state, action) {
+      const payload = action?.payload?.filter((s: any) => s?.is_source) ?? [];
+      const songs = [...state.songs, ...payload];
+      state.songs = [
+        ...(new Map(songs.map((item: any) => [item['id'], item])).values() ??
+          []),
+      ];
+    },
+    contextPlaylists(state, action) {
+      const payload = action?.payload?.filter((s: any) => s?.is_source) ?? [];
+      const playlists = [...state.playlists, ...payload];
+      state.playlists = [
+        ...(new Map(
+          playlists.map((item: any) => [item['id'], item]),
+        ).values() ?? []),
+      ];
     },
   },
   extraReducers: (builder) => {
@@ -36,4 +56,9 @@ export const contextSelector = createSelector(
 );
 
 export const contextReducer = ContextSlice.reducer;
-export const { resetContextState, contextData } = ContextSlice.actions;
+export const {
+  resetContextState,
+  contextData,
+  contextSongs,
+  contextPlaylists,
+} = ContextSlice.actions;

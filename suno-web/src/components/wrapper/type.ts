@@ -23,11 +23,13 @@ export interface IWrapperProps {
   isCreateSong?: boolean;
   variant?:
     | 'playlist'
+    | 'playlists'
     | 'songs'
     | 'song'
     | 'following'
     | 'with-banner'
     | 'search'
-    | 'create';
+    | 'create'
+    | 'subscription';
   withBanner?: boolean;
 }

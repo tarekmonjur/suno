@@ -7,7 +7,7 @@ import { authProviderSignin, authProviderSignup } from '@/store/actions';
 import { useState } from 'react';
 import Image from 'next/image';
 import { toast } from 'react-toastify';
-import googlePic from '@/../public/google-logo.png';
+import googlePic from '@/public/img/google-logo.png';
 import { Loading } from '@/components/common';
 
 export function GoogleAuth({ authAction }: { authAction: EAuthAction }) {

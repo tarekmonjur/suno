@@ -1,9 +1,11 @@
+import fbAdmin from 'firebase-admin';
 import { FirebaseAdmin } from '@/lib/firebase';
 import { v7 as uuidv7 } from 'uuid';
 import {
   ISongsQuery,
   ISong,
   ISearchSong,
+  ISongUpdate,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
@@ -11,7 +13,9 @@ import { Suno } from '@/lib/suno/types/Suno';
 import { getProfile } from '@/app/api/user/user.service';
 import { getSunoAccount } from '@/app/api/suno/suno.service';
 import { getSearchSunoSongs, getSunoSongs } from '@/lib/suno/sunoService';
+import { CustomError } from '@/shared/validations';
 
+// region Prepare Song Data
 export function prepareSongData(
   song: Suno.TClip,
   songData: ISong,
@@ -43,6 +47,7 @@ export function prepareSongData(
     },
     play_count: songData?.play_count ?? song?.play_count ?? 0,
     like_count: songData?.play_count ?? like_count ?? 0,
+    likes: songData?.likes || [],
     is_public: songData?.is_public ?? song?.is_public ?? false,
     is_video_pending: song?.is_video_pending ?? false,
     major_model_version:
@@ -53,6 +58,7 @@ export function prepareSongData(
   return songDoc;
 }
 
+// region Upsert Song Data
 export async function upsertSunoSongs(uid: string, songs: Suno.TClip[]) {
   try {
     const firebase = FirebaseAdmin.init();
@@ -89,16 +95,18 @@ export async function upsertSunoSongs(uid: string, songs: Suno.TClip[]) {
   }
 }
 
+// region Prepare Song for Suno
 export function prepareSunoSongs(songs: Suno.TClip[]) {
   let data: ISong[] = [];
   if (songs?.length) {
     data = songs.map((song: Suno.TClip) => {
-      return prepareSongData(song, {} as ISong);
+      return { ...prepareSongData(song, {} as ISong), is_source: true };
     });
   }
   return data;
 }
 
+// region Get Songs
 export async function getSongs(condition?: ISongsQuery) {
   try {
     const firebase = FirebaseAdmin.init();
@@ -143,7 +151,15 @@ export async function getSongs(condition?: ISongsQuery) {
     if (condition?.isRecent) {
       docRef = docRef.orderBy('created_at', 'desc');
       if (!condition?.limit) {
-        docRef = docRef.limit(10);
+        docRef = docRef.limit(20);
+      }
+    }
+
+    if (condition?.isPopular) {
+      docRef = docRef.orderBy('like_count', 'desc');
+      docRef = docRef.orderBy('play_count', 'desc');
+      if (!condition?.limit) {
+        docRef = docRef.limit(20);
       }
     }
 
@@ -164,6 +180,7 @@ export async function getSongs(condition?: ISongsQuery) {
   }
 }
 
+// region Suno Songs
 export async function getSongsFromSuno({
   songIds,
   search,
@@ -197,16 +214,134 @@ export async function getSongsFromSuno({
  * @returns
  */
 // #region Song Details
-export async function getSongDetails(songId: string) {
+export async function getSongDetails(songId: string, userId: string) {
   try {
     const firebase = FirebaseAdmin.init();
     const firestore = firebase.getFireStore();
-    const docRef = firestore.collection(firebase.collections.songs).doc(songId);
-    const songDoc = (await docRef.get()).data() as ISong;
-    return songDoc;
+    try {
+      const docRef = firestore
+        .collection(firebase.collections.songs)
+        .doc(songId);
+      const songDoc = (await docRef.get()).data() as ISong;
+
+      if (
+        (!userId && songDoc?.is_public === false) ||
+        (userId &&
+          songDoc?.user_id !== userId &&
+          songDoc?.is_public === false) ||
+        songDoc?.is_trashed === true
+      ) {
+        return null;
+      }
+
+      return songDoc;
+    } catch (error) {
+      const { message } = error as unknown as IUnsafeObject;
+      console.error(message);
+      throw new CustomError('Invalid Song ID', {
+        message: 'Song id does not found in record',
+      });
+    }
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get song details error:', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE SONG WITH FILE
+ * @param songId 
+ * @param Payload 
+ * @returns 
+ */
+export async function updateSongWithFile(
+  songId: string,
+  payload: IUnsafeObject,
+  userId: string,
+) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+
+    if (payload?.image) {
+      const fileName = `${songId}-${Date.now()}`;
+      const imageBuffer = payload.image as Buffer;
+      payload.image_url = await firebase.storeFile({
+        folderName: 'songs-images',
+        fileName,
+        file: imageBuffer,
+        type: 'image/jpeg',
+      });
+      delete payload.image;
+    }
+
+    const docRef: any = firestore.collection(firebase.collections.songs);
+    let result = (await docRef.doc(songId).get()).data();
+
+    if (result?.user_id !== userId) {
+      throw new CustomError('Invalid Request', {
+        message: 'Song id is invalid',
+      });
+    }
+    result = await docRef.doc(songId).set(payload, { merge: true });
+
+    return result;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update song error: ', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPDATE SONG
+ * @param songId
+ * @param songInfo 
+ * @returns 
+ */
+export async function updateSong(
+  songId: string,
+  songInfo: ISongUpdate,
+  userId: string,
+) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+    const collection = firestore.collection(firebase.collections.songs);
+    const song = (await collection.doc(songId).get()).data() as ISong;
+
+    if (songInfo.play_count) {
+      songInfo.play_count = fbAdmin.firestore.FieldValue.increment(1);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
+    if (song?.user_id === userId && songInfo?.is_trashed) {
+      songInfo.timestamp = fbAdmin.firestore.Timestamp.now()
+        .toDate()
+        .setHours(24 * 7);
+      songInfo.deleted_at = new Date().toISOString();
+    }
+
+    if (userId && songInfo.like_count === true) {
+      songInfo.like_count = fbAdmin.firestore.FieldValue.increment(1);
+      songInfo.likes = fbAdmin.firestore.FieldValue.arrayUnion(userId);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
+    if (userId && songInfo.like_count === false) {
+      songInfo.like_count = fbAdmin.firestore.FieldValue.increment(-1);
+      songInfo.likes = fbAdmin.firestore.FieldValue.arrayRemove(userId);
+      songInfo.updated_at = new Date().toISOString();
+    }
+
+    const songUpdate = await collection
+      .doc(songId)
+      .set(songInfo, { merge: true });
+    return songUpdate;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update Song ERROR: ', message);
     throw error;
   }
 }

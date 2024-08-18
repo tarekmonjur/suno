@@ -5,7 +5,7 @@ import { REHYDRATE } from 'redux-persist';
 
 const TrackSliceName = 'trackSlice';
 
-interface ITrackSlice {
+export interface ITrackState {
   isLoading: boolean;
   errors: any;
   isPlay: boolean;
@@ -14,7 +14,7 @@ interface ITrackSlice {
   tracks: ISong[];
 }
 
-const initialState: ITrackSlice = {
+const initialState: ITrackState = {
   isLoading: false,
   errors: null,
   isPlay: false,

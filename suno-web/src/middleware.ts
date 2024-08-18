@@ -4,9 +4,11 @@ import { HttpStatus } from '@/shared/types';
 import { X_NEXT_TOKEN } from './shared/const';
 
 export async function middleware(request: NextRequest) {
-  const requestPath = request.url.split(
-    process.env.NEXT_PUBLIC_API_URL as string,
-  )[1];
+  const requestPath = request.nextUrl.pathname;
+  console.log({
+    nextUrl: request.nextUrl,
+    requestPath,
+  });
   const requestHeaders = new Headers(request.headers);
   if (requestPath.match(/^\/api\/(?!health$|auth\/signin$|auth\/signup$).*$/)) {
     const authHeader = request.headers.get('authorization');
@@ -37,7 +39,6 @@ export async function middleware(request: NextRequest) {
     requestHeaders.set('authorization', `bearer ${authTokenFromHeader}`);
   } else {
     const authTokenFromCookie = request.cookies.get(X_NEXT_TOKEN)?.value;
-
     if (requestPath.match(/^\/(signin$|signup$|forgot-password$).*$/)) {
       if (authTokenFromCookie) {
         return NextResponse.redirect(new URL('/', request.url));
@@ -57,6 +58,8 @@ export async function middleware(request: NextRequest) {
 // See "Matching Paths" below to learn more
 export const config = {
   matcher: [
+    '/songs',
+    '/playlists',
     /*
      * Match all request paths except for the ones starting with:
      * - api (API routes)
@@ -64,6 +67,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    '/((?!api-docs|api/health|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlist.*|api/products.*|api/users/*|explore|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api-docs|api/health.*|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlists.*|api/products.*|api/users/*|explore|song(?:\\?.*)?|song/.*|playlist(?:\\?.*)?|playlist/.*|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };
