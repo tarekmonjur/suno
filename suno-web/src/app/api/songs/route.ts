@@ -70,6 +70,7 @@ export async function GET(request: NextRequest) {
     if (isSuno !== true) {
       const query: ISongsQuery = {
         search,
+        isTrashed: false,
         where: [
           {
             field: 'status',

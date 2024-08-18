@@ -26,7 +26,9 @@ import { useSelector } from 'react-redux';
 import Link from 'next/link';
 
 export default function TopPlaylist() {
-  const { data, isLoading } = useGetPlaylistsQuery({});
+  const { data, isLoading } = useGetPlaylistsQuery({
+    is_public: true,
+  });
   const [playlist, setPlaylist] = useState<IPlaylistData[]>([]);
 
   const dispatch = useAppDispatch();
