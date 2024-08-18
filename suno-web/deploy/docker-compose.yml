@@ -21,7 +21,7 @@ services:
           memory: '1G'
         reservations:
           cpus: '1'
-          memory: '512M'
+          memory: '556M'
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://0.0.0.0:3000/health?source=true"]
       interval: 60s

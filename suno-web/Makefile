@@ -22,10 +22,10 @@ deploy-build:
 	docker build . -t deploy-suno-app -f ./deploy/Dockerfile
 
 deploy:
-	docker compose -f deploy/docker-compose.yml up -d
+	docker compose -f deploy/docker-compose-test.yml up -d
 
 deploy-down:
-	docker compose -f deploy/docker-compose.yml down
+	docker compose -f deploy/docker-compose-test.yml down
 
 deploy-stack:
 	docker stack deploy -c deploy/docker-compose.yml suno-app-stack
