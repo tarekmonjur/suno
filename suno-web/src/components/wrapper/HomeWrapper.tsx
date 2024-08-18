@@ -6,7 +6,8 @@ import { IWrapperProps } from './type';
 export function HomeWrapper({ children, className }: IWrapperProps) {
   useEffect(() => {
     if (window.innerWidth < 770 && document.getElementById('body')) {
-      document.getElementById('body').style.backgroundColor = '#f5f5f5';
+      const doc = document.getElementById('body') as unknown as any;
+      doc.style.backgroundColor = '#f5f5f5';
     }
   }, []);
 

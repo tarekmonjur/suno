@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { getSubscription } from '@/app/api/subscription/subscription.service';

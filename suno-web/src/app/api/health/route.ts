@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { NextRequest } from 'next/server';
 
@@ -26,7 +27,7 @@ export async function GET(request: NextRequest) {
       await fetch('http://0.0.0.0:3000/api/suno?sync=other', {
         cache: 'no-cache',
         headers: {
-          'x-secret-token': process.env.SECRET_TOKEN,
+          'x-secret-token': process.env.SECRET_TOKEN ?? '',
           'Content-Type': 'application/json',
         },
       }).then((res) => res.json());

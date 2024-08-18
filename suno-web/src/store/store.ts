@@ -51,9 +51,9 @@ const rootReducer = combineReducers({
     contextPersistConfig,
     ContextSlice.reducer,
   ),
+  [TrackSlice.name]: TrackSlice.reducer,
   [SongSlice.reducerPath]: SongSlice.reducer,
   [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
-  [TrackSlice.name]: TrackSlice.reducer,
   [SubscriptionSlice.reducerPath]: SubscriptionSlice.reducer,
 });
 

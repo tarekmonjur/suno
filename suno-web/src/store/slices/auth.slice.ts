@@ -183,22 +183,22 @@ export const authResultSelector = createSelector(
 );
 
 // dont use it
-export const authUserSelector = createSelector(authState, (auth) => {
-  const currentUser = (auth.user ||
-    FirebaseClient.auth.currentUser) as IUnsafeObject;
+// export const authUserSelector = createSelector(authState, (auth) => {
+//   const currentUser = (auth.user ||
+//     FirebaseClient.auth.currentUser) as IUnsafeObject;
 
-  FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
-    if (authUser?.uid) {
-      const result = prepareAuthResponse(authUser);
-      setAuthTokenToCookie(result?.accessToken);
-    } else {
-      removeAuthTokenFromCookie();
-      return useRouter().push('/signin');
-    }
-  });
+//   FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
+//     if (authUser?.uid) {
+//       const result = prepareAuthResponse(authUser);
+//       setAuthTokenToCookie(result?.accessToken);
+//     } else {
+//       removeAuthTokenFromCookie();
+//       return useRouter().push('/signin');
+//     }
+//   });
 
-  return prepareAuthResponse(currentUser);
-});
+//   return prepareAuthResponse(currentUser);
+// });
 
 export function useFirebaseAuthUser(redirectTo?: string) {
   const [authState, setAuthState] = useState<IUnsafeObject<any>>({
@@ -246,23 +246,23 @@ export function useFirebaseAuthUser(redirectTo?: string) {
   return authState;
 }
 
-export const accessTokenSelector = createSelector(
-  userSelector,
-  (user) => !!user?.accessToken,
-);
+// export const accessTokenSelector = createSelector(
+//   userSelector,
+//   (user) => !!user?.accessToken,
+// );
 
-export const accessTokeExpiredSelector = createSelector(
-  userSelector,
-  (user) => {
-    let isExpired = true;
-    if (user?.access_token_expires_in) {
-      let expireIn = user?.access_token_expires_in as string;
-      expireIn += 'Z';
-      isExpired = new Date(expireIn) < new Date();
-    }
-    return isExpired;
-  },
-);
+// export const accessTokeExpiredSelector = createSelector(
+//   userSelector,
+//   (user) => {
+//     let isExpired = true;
+//     if (user?.tokenExpireAt) {
+//       let expireIn = user?.tokenExpireAt as string | number;
+//       expireIn += 'Z';
+//       isExpired = new Date(expireIn) < new Date();
+//     }
+//     return isExpired;
+//   },
+// );
 
 export const authAction = AuthSlice.actions;
 export const AuthReducer = AuthSlice.reducer;
