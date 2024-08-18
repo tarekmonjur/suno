@@ -14,6 +14,7 @@ export async function updateProfile(profileInfo: IUserProfile) {
       .collection(firebase.collections.profiles)
       .doc(profileInfo?.uid)
       .set(profileInfo, { merge: true });
+
     return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;

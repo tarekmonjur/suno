@@ -3,7 +3,8 @@ import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { getProfile, updateProfileWithFile } from './user.service';
-import { IUpdateUserProfile } from '@/shared/types';
+import { IUpdateUserProfile, IUnsafeObject } from '@/shared/types';
+import { validateProfileUpdateRequest } from '@/shared/validations';
 
 /**
  * GET USER PROFILE
@@ -39,13 +40,16 @@ export async function PUT(request: NextRequest) {
     if (contentType?.includes('multipart/form-data')) {
       const formData = await request.formData();
       const file = formData.get('file') as File | null;
-      const title = formData.get('title') as string | null;
+      const displayName = formData.get('displayName') as string | null;
       const description = formData.get('description') as string | null;
 
       const requestBody: IUpdateUserProfile = {
-        title,
+        displayName,
         description,
       };
+
+      // Validate the request body..
+      validateProfileUpdateRequest(requestBody as unknown as IUnsafeObject);
 
       let buffer: Buffer | undefined;
 

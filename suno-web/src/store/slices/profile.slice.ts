@@ -41,7 +41,7 @@ export const ProfileSlice = createApi({
       updateProfileForm: build.mutation({
         query: (payload) => {
           return {
-            url: '/user/profile',
+            url: '/user',
             method: 'PUT',
             headers: {
               accept: 'application/json',

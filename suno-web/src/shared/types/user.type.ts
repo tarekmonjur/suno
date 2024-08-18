@@ -8,6 +8,7 @@ export interface IUserProfile {
   stripeCustomerId?: string;
   type?: TUserType;
   displayName?: string;
+  description?: string;
   email?: string;
   userName?: string;
   photoUrl?: string;
@@ -19,7 +20,7 @@ export interface IUserProfile {
 }
 
 export interface IUpdateUserProfile {
-  title?: string | null;
+  displayName?: string | null;
   description?: string | null;
   photoUrl?: string | null;
   image?: Buffer | null;

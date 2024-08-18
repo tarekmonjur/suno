@@ -4,7 +4,7 @@ import { SettingsSideBar } from '@/components/common/sidebar';
 import { SortByIcon } from '@/components/common/Icons';
 import { MainWrapper, MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
-import OwnProfileBanner from '@/components/widgets/OwnProfileBanner';
+import OwnProfileBanner from '@/components/profile/OwnProfileBanner';
 
 const OwnProfile: React.FC = () => {
   // Profile Data..
