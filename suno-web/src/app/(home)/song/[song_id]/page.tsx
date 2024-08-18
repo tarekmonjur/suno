@@ -1,4 +1,3 @@
-import { HomeWrapper } from '@/components/wrapper';
 import SongDetails from './SongDetails';
 
 const SongDetailsPage = ({
@@ -11,9 +10,9 @@ const SongDetailsPage = ({
   const source = searchParams?.source ?? '';
   return (
     <>
-      <HomeWrapper className="w-full pb-[30px] xs:h-[calc(100vh-90px)] sm:h-[calc(100vh-90px)] md:h-[calc(100vh-90px)]">
+      <div className="mt-[90px] w-full bg-[#F5F5F5] pb-[30px]">
         <SongDetails params={{ ...params, source }} />
-      </HomeWrapper>
+      </div>
     </>
   );
 };

@@ -2,7 +2,7 @@ import { type NextRequest } from 'next/server';
 import { PrepareApiResponse } from '@/shared/utils';
 import * as playlistsService from '@/app/api/playlists/playlists.service';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { HttpStatus } from '@/shared/types';
+import { HttpStatus, IPlaylistData, IUnsafeObject } from '@/shared/types';
 
 /**
  * GET PLAYLIST DETAILS
@@ -11,23 +11,34 @@ import { HttpStatus } from '@/shared/types';
  * @returns 
  */
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: { playlist_id: string } },
 ) {
   try {
-    const authUser = await IsAuthenticated();
+    const authUser = await IsAuthenticated(undefined, true);
     const playlistId = params.playlist_id;
-    const playlistDetails = await playlistsService.getPlaylistDetails(
-      playlistId,
-      authUser?.uid,
-    );
+    if (!playlistId) {
+      throw new Error('Playlist id is required');
+    }
+    const isSuno = request.nextUrl.searchParams.get('source') === 'true';
+
+    let playlist: IPlaylistData | null;
+    if (isSuno !== true) {
+      const result = await playlistsService.getPlaylistDetails(
+        playlistId,
+        authUser?.uid,
+      );
+      playlist = result ?? null;
+    } else {
+      const sunoPlaylistData =
+        await playlistsService.getPlaylistFromSuno(playlistId);
+      playlist = sunoPlaylistData;
+    }
 
     return PrepareApiResponse.response({
-      data: playlistDetails,
-      message: playlistDetails
-        ? 'Playlist details success'
-        : 'Playlist not found.',
-      statusCode: playlistDetails ? HttpStatus.OK : HttpStatus?.NOT_FOUND,
+      data: playlist,
+      message: playlist ? 'Playlist details success' : 'Playlist not found.',
+      statusCode: playlist ? HttpStatus.OK : HttpStatus?.NOT_FOUND,
     });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
@@ -45,7 +56,7 @@ export async function PUT(
   { params }: { params: { playlist_id: string } },
 ) {
   try {
-    await IsAuthenticated();
+    const authuser = await IsAuthenticated();
     const playlistId = params.playlist_id;
     const contentType = request.headers.get('content-type');
 
@@ -74,6 +85,7 @@ export async function PUT(
       const updatedPlaylist = await playlistsService.updatePlaylistWithFile(
         playlistId,
         requestBody,
+        authuser?.uid,
       );
 
       return PrepareApiResponse.response({
@@ -103,9 +115,42 @@ export async function PATCH(
     const requestBody = await request.json();
     const playlistId = params.playlist_id;
 
+    const payload = {} as IUnsafeObject;
+    if (['true', true].includes(requestBody.like_count)) {
+      payload.like_count = true;
+    }
+    if (['false', false].includes(requestBody.like_count)) {
+      payload.like_count = false;
+    }
+    if (['true', true].includes(requestBody.play_count)) {
+      payload.play_count = true;
+    }
+
+    if (['true', true].includes(requestBody.is_public)) {
+      payload.is_public = true;
+    }
+    if (['false', false].includes(requestBody.is_public)) {
+      payload.is_public = false;
+    }
+
+    if (['true', true].includes(requestBody.is_trashed)) {
+      payload.is_trashed = true;
+    }
+    if (['false', false].includes(requestBody.is_trashed)) {
+      payload.is_trashed = false;
+    }
+
+    let authUser: IUnsafeObject<any> = {};
+    if (payload?.play_count) {
+      authUser = await IsAuthenticated('', true);
+    } else {
+      authUser = await IsAuthenticated();
+    }
+
     const updatedPlaylist = await playlistsService.updatePlaylist(
       playlistId,
-      requestBody,
+      payload,
+      authUser?.uid,
     );
 
     return PrepareApiResponse.response({

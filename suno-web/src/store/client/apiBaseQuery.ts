@@ -37,7 +37,10 @@ export const axiosBaseQuery =
     api: IBaseQueryApi,
   ) => {
     if (clientRequest) {
-      return clientRequest(api);
+      const result = clientRequest(api);
+      if (result?.error?.server !== true) {
+        return result;
+      }
     }
 
     try {

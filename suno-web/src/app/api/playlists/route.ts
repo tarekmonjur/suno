@@ -89,7 +89,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (isSuno === true || (metadata?.total ?? 0) < perPage || rankBy) {
-      const sunoPlaylistData = await playlistsService.getPlaylistFromSuno({
+      const sunoPlaylistData = await playlistsService.getPlaylistsFromSuno({
         search,
         rankBy,
       });
