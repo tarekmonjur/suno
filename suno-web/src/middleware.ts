@@ -5,10 +5,6 @@ import { X_NEXT_TOKEN } from './shared/const';
 
 export async function middleware(request: NextRequest) {
   const requestPath = request.nextUrl.pathname;
-  console.log({
-    nextUrl: request.nextUrl,
-    requestPath,
-  });
   const requestHeaders = new Headers(request.headers);
   if (requestPath.match(/^\/api\/(?!health$|auth\/signin$|auth\/signup$).*$/)) {
     const authHeader = request.headers.get('authorization');
