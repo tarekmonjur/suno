@@ -17,6 +17,7 @@ import {
   PlaylistSlice,
   TrackSlice,
   SubscriptionSlice,
+  ProfileSlice,
 } from './slices';
 
 const rootPersistConfig = {
@@ -29,6 +30,7 @@ const rootPersistConfig = {
     SongSlice.reducerPath,
     PlaylistSlice.reducerPath,
     SubscriptionSlice.reducerPath,
+    ProfileSlice.reducerPath,
   ],
   whiteList: [],
 };
@@ -55,6 +57,7 @@ const rootReducer = combineReducers({
   [SongSlice.reducerPath]: SongSlice.reducer,
   [PlaylistSlice.reducerPath]: PlaylistSlice.reducer,
   [SubscriptionSlice.reducerPath]: SubscriptionSlice.reducer,
+  [ProfileSlice.reducerPath]: ProfileSlice.reducer,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
@@ -66,6 +69,7 @@ export const store = configureStore({
       SongSlice.middleware,
       PlaylistSlice.middleware,
       SubscriptionSlice.middleware,
+      ProfileSlice.middleware,
     ]),
   devTools: process.env.NODE_ENV === 'development' ? true : false,
 });

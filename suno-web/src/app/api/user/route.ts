@@ -4,6 +4,12 @@ import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { getProfile } from './user.service';
 
+/**
+ * GET USER PROFILE
+ // region GET - /user
+ * @param _request 
+ * @returns 
+ */
 export async function GET(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();

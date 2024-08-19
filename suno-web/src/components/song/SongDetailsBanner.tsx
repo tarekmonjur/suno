@@ -88,10 +88,20 @@ export const SongDetailsBanner: React.FC<any> = ({
         }
         break;
       case 'MAKE-PUBLIC':
-        updateSongField({ is_public: true });
+        updateSongField({
+          songId: data?.id,
+          data: {
+            is_public: true,
+          },
+        });
         break;
       case 'MAKE-PRIVATE':
-        updateSongField({ is_public: false });
+        updateSongField({
+          songId: data?.id,
+          data: {
+            is_public: false,
+          },
+        });
         break;
       default:
         break;

@@ -1,3 +1,4 @@
+'use client';
 import React, { useState, useRef } from 'react';
 import {
   AvatarIcon,
@@ -12,7 +13,10 @@ interface IOwnProfileBanner {
   setData: any;
 }
 
-const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
+const PublicProfileBanner: React.FC<IOwnProfileBanner> = ({
+  data,
+  setData,
+}) => {
   const [isEditName, setEditName] = useState(false);
   const [isEditDescription, setEditDescription] = useState(false);
   const fileInputRef = useRef<any>(null);
@@ -154,4 +158,4 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
   );
 };
 
-export default OwnProfileBanner;
+export default PublicProfileBanner;
