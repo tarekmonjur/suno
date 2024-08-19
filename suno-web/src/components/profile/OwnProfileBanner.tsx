@@ -7,49 +7,86 @@ import {
   EditIconTwo,
   Camera,
 } from '@/components/common/Icons';
+import { Loading } from '@/components/common';
 
 interface IOwnProfileBanner {
   data: any;
   setData: any;
+  onSubmit: (e: React.FormEvent<HTMLFormElement | Element>) => void;
+  isLoading?: boolean;
 }
 
-const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
+const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
+  data,
+  setData,
+  onSubmit,
+  isLoading,
+}) => {
   const [isEditName, setEditName] = useState(false);
   const [isEditDescription, setEditDescription] = useState(false);
   const fileInputRef = useRef<any>(null);
+  const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (avatarPreview && avatarPreview !== null && data?.photoUrl) {
+      console.log('IMAGE HERE -- ', data);
+      onSubmit(
+        new Event('submit') as unknown as React.FormEvent<HTMLFormElement>,
+      );
+    }
+  }, [avatarPreview]);
 
   // File / Image Change Handle Funcitons..
   const handleProfileFileChange = (event: any) => {
     const selectedFile = event.target.files[0];
     if (selectedFile) {
+      console.log('IMAGE PICKED HERE -- ');
       setData({
         ...data,
-        profileImage: URL.createObjectURL(selectedFile),
+        photoUrl: selectedFile,
       });
+      setAvatarPreview(URL.createObjectURL(selectedFile));
     }
   };
-  
+
   const handleClickCameraToChangeImage = () => {
     fileInputRef.current.click();
   };
 
+  // Image Source Render..
+  const imageSrcRender = () => {
+    if (avatarPreview !== null) {
+      return avatarPreview;
+    }
+    if (data?.photoUrl) {
+      return data.photoUrl;
+    }
+    return '/assets/img/person.png';
+  };
+
   // Change Handle Function to State..
-  const handleChangeName = (event: any) => {
+  const handleChangeName = (event: React.ChangeEvent<HTMLInputElement>) => {
     setData({ ...data, displayName: event.target.value });
   };
-  const handleChangeDescription = (event: any) => {
+  const handleChangeDescription = (
+    event: React.ChangeEvent<HTMLTextAreaElement>,
+  ) => {
     setData({ ...data, description: event.target.value });
   };
 
   // Press Enter to Save State..
-  const handleKeyPressName = (event: any) => {
+  const handleKeyPressName = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'Enter') {
       setEditName(false);
+      onSubmit(event);
     }
   };
-  const handleKeyPressDescription = (event: any) => {
+  const handleKeyPressDescription = (
+    event: React.KeyboardEvent<HTMLTextAreaElement>,
+  ) => {
     if (event.key === 'Enter') {
       setEditDescription(false);
+      onSubmit(event);
     }
   };
 
@@ -61,7 +98,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
             <div className="relative flex items-center justify-center rounded-full">
               <div className="relative">
                 <img
-                  src={data?.photoUrl}
+                  src={imageSrcRender()}
                   className="rounded-full bg-white bg-cover object-cover xs:h-16 xs:w-16 sm:h-16 sm:w-16 md:h-24 md:w-24 lg:h-24 lg:w-24 xl:h-32 xl:w-32"
                   alt="Selected or default"
                 />
@@ -71,7 +108,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                   style={{ borderRadius: '50% / 0 0 100% 100%' }}
                 >
                   <button onClick={handleClickCameraToChangeImage}>
-                    <Camera size={24} />
+                    {isLoading ? <Loading /> : <Camera size={24} />}
                   </button>
                 </div>
 
@@ -85,9 +122,9 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
               </div>
             </div>
 
-            <button className="rounded bg-white text-center text-base font-medium text-black xs:text-xs sm:text-sm md:ml-2 md:h-6 md:w-20 md:text-sm xl:ml-5 xl:text-base">
+            {/* <button className="rounded bg-white text-center text-base font-medium text-black xs:text-xs sm:text-sm md:ml-2 md:h-6 md:w-20 md:text-sm xl:ml-5 xl:text-base">
               Beginner
-            </button>
+            </button> */}
           </div>
         </div>
         <div className="text-side py-6 text-center xs:py-0 sm:py-0 sm:pt-1 md:py-12 md:text-left">
@@ -100,7 +137,10 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                 value={data?.displayName}
                 onChange={handleChangeName}
                 onKeyDown={handleKeyPressName}
-                onBlur={() => setEditName(false)}
+                onBlur={(event) => {
+                  setEditName(false)
+                  onSubmit(event);
+                }}
               />
             ) : (
               <h2 className="md:leading-13 font-semibold leading-tight xs:text-lg sm:text-lg md:text-lg lg:text-4xl">
@@ -109,7 +149,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
             )}
             <div className="ml-2 mt-1 md:mt-0 lg:mt-0">
               <button onClick={() => setEditName(!isEditName)}>
-                <EditIconTwo />
+                {isLoading ? <Loading /> : <EditIconTwo />}
               </button>
             </div>
           </div>
@@ -120,20 +160,21 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({ data, setData }) => {
                 value={data?.description}
                 placeholder="Type your description"
                 onChange={handleChangeDescription}
-                onBlur={() => setEditDescription(false)}
+                onBlur={(event) => {
+                  setEditDescription(false);
+                  onSubmit(event);
+                }}
                 onKeyDown={handleKeyPressDescription}
               />
             ) : (
               <p className="mt-1 w-[350px] font-light xs:w-[240px] xs:text-xs sm:text-sm md:w-[250px] md:text-justify md:text-sm lg:w-[330px] lg:text-start lg:text-lg xl:w-[350px]">
-                {data?.description}
+                {data?.description || 'No description'}
               </p>
             )}
             <div className="ml-[-27px] mt-[-25px] xs:ml-[-8px] xs:mt-0 sm:ml-1 sm:mt-1 md:ml-2 md:mt-[-38px] lg:ml-[-7px] lg:mt-[-23px]">
-              {data?.description ? (
-                <button onClick={() => setEditDescription(!isEditDescription)}>
-                  <EditIconTwo />
-                </button>
-              ) : null}
+              <button onClick={() => setEditDescription(!isEditDescription)}>
+                {isLoading ? <Loading /> : <EditIconTwo />}
+              </button>
             </div>
           </div>
         </div>

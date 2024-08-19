@@ -24,15 +24,68 @@ export async function updateProfile(profileInfo: IUserProfile) {
 }
 
 // region Get Profile
-export async function getProfile<T = IUserProfile>(uid: string): Promise<T> {
+export async function getProfile<T = IUserProfile>(userName: string): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
-    const result = await firestore
+    const profileDocs = await firestore
+      .collection(firebase.collections.profiles)
+      .doc(userName)
+      .get();
+
+    return profileDocs?.data() as T;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile get error:', message);
+    throw error;
+  }
+}
+
+// region Get Profile Details
+// Profile with Songs..
+export async function getProfileDetails<T = IUserProfile>(uid: string): Promise<T> {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const profileDocs = await firestore
       .collection(firebase.collections.profiles)
       .doc(uid)
       .get();
-    return result.data() as T;
+
+    const profileData = profileDocs.data();
+    const userSongs = await getUserSongs(uid);
+    const userProfile = {
+      ...profileData,
+      songs: userSongs,
+    };
+
+    return userProfile as T;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile get error:', message);
+    throw error;
+  }
+}
+
+// User/Author Specific Songs..
+// region User Specific songs
+export async function getUserSongs(userId: string) {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+
+    const songsSnapshot = await firestore
+      .collection(firebase.collections.songs)
+      .where('user_id', '==', userId)
+      .where('is_trashed', '==', false)
+      .where('is_public', '==', true)
+      .get();
+    const songs = songsSnapshot.docs.map((song) => ({
+      id: song.id,
+      ...song.data(),
+    }));
+
+    return songs;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile get error:', message);
@@ -65,7 +118,7 @@ export async function updateProfileWithFile(
 
     const updatedProfile = await collection
       .doc(profileID)
-      .update(profileInfo as { [key: string]: any });
+      .set(profileInfo as { [key: string]: any }, { merge: true });
     return updatedProfile;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;

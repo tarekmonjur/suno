@@ -69,7 +69,7 @@ export function validateUpdateSongRequest(payload: IUnsafeObject) {
 export function validateProfileUpdateRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
-      name: createStringSchema('displayName', 5, 100),
+      displayName: createStringSchema('displayName', 3, 100),
     });
     schema.parse(payload);
   } catch (error) {
