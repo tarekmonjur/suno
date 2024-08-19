@@ -74,7 +74,7 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
             <MobileNavItems
               icon={EIconName.LIBRARY}
               name="Library"
-              path="/playlists"
+              path={isLoggedIn ? '/playlists' : '/playlist'}
               onClick={handleClick}
             />
             <MobileNavItems
