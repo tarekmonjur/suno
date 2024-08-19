@@ -19,7 +19,7 @@ deploy-network:
 	docker network create -d overlay suno-app-network
 
 deploy-build:
-	docker build . -t deploy-suno-app -f ./deploy/Dockerfile
+	docker build --platform linux/amd64 . -t deploy-suno-app -f ./deploy/Dockerfile
 
 deploy-tag:
 	docker tag deploy-suno-app:latest tarekmonjur/suno:latest
@@ -30,7 +30,7 @@ deploy-push:
 
 deploy-pull:
 	docker login
-	docker pull tarekmonjur/suno:latest
+	docker pull --platform linux/amd64 tarekmonjur/suno:latest
 
 deploy:
 	docker compose -f deploy/docker-compose-test.yml up -d
