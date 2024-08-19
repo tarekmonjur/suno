@@ -11,6 +11,7 @@ interface INavItemsProp {
   path: string;
   className?: string;
   onClick?: () => void;
+  isLoggedIn?: boolean;
 }
 
 interface INavItemProp {
@@ -39,6 +40,7 @@ export default function NavItems({
   name,
   path,
   className = 'xs:text-4xl sm:text-4xl md:text-4xl',
+  isLoggedIn = false,
 }: INavItemsProp) {
   const currentPath = usePathname();
   let activeClass = 'text-black';
@@ -85,8 +87,11 @@ export default function NavItems({
             >
               <NavIcons name={EIconName.TRIANGLE} />
             </span>
-            <NavSubItems name="Songs" path="/songs" />
-            <NavSubItems name="Playlists" path="/playlists" />
+            <NavSubItems name="Songs" path={isLoggedIn ? '/songs' : '/song'} />
+            <NavSubItems
+              name="Playlists"
+              path={isLoggedIn ? '/playlists' : '/playlist'}
+            />
             <NavSubItems name="Following" path="/following" />
             <NavSubItems name="followers" path="/followers" />
           </span>
