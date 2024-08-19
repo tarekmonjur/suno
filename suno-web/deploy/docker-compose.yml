@@ -3,6 +3,7 @@ version: '3.8'
 services: 
   suno-app:
     image: tarekmonjur/suno:latest
+    platform: linux/arm64
     restart: always
     environment:
       - NODE_ENV=production

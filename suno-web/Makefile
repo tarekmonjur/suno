@@ -19,7 +19,7 @@ deploy-network:
 	docker network create -d overlay suno-app-network
 
 deploy-build:
-	docker build . -t deploy-suno-app -f ./deploy/Dockerfile
+	buildx build --platform linux/amd64,linux/arm64 . -t deploy-suno-app -f ./deploy/Dockerfile
 
 deploy-tag:
 	docker tag deploy-suno-app:latest tarekmonjur/suno:latest
@@ -39,7 +39,7 @@ deploy-down:
 	docker compose -f deploy/docker-compose-test.yml down
 
 deploy-stack:
-	docker stack deploy -c deploy/docker-compose.yml suno-app-stack
+	docker stack deploy -c deploy/docker-compose.yml suno-app-stack --with-registry-auth
 
 deploy-stack-rm:
 	docker stack rm suno-app-stack
