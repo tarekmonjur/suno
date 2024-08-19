@@ -2,7 +2,7 @@ version: '3.8'
 
 services: 
   suno-app:
-    image: deploy-suno-app:latest
+    image: tarekmonjur/suno:latest
     restart: always
     environment:
       - NODE_ENV=production
