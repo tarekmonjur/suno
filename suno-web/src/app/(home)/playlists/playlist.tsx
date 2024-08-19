@@ -26,8 +26,6 @@ const Playlist: React.FC = () => {
     null,
   );
 
-  console.log('DATA HERE -- ', data);
-
   // #region Select Filter
   const handleSelectFilter = (selected: string) => {
     setQueryParams((prev) => ({
@@ -114,7 +112,7 @@ const Playlist: React.FC = () => {
       {isClient && isLoading ? (
         <SkeletonLoading variant="multiple" />
       ) : (
-        <ScrollWrapper variant={'playlist'}>
+        <ScrollWrapper variant={'playlists'}>
           <AddPlaylistButton
             onClick={handleCreatePlaylist}
             isLoading={playlistResults?.isLoading}

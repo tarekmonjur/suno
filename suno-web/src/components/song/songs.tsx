@@ -1,10 +1,9 @@
 'use client';
 
-import React from 'react';
-import { EditIcon } from '../common/Icons';
+import React, { useState } from 'react';
+import { EditIcon, LikedIconToggle } from '../common/Icons';
 import {
   ClockIcon,
-  LikeIcon,
   SharedIcon,
   ProfileIcon,
   PlaySongIcon,
@@ -20,11 +19,13 @@ import {
   isPlaySelector,
   playTrack,
   useAppDispatch,
+  userSelector,
+  useUpdateSongFieldsMutation,
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
 import { usePathname } from 'next/navigation';
-import { ToastMessage, ToastMessageWrapper } from '../wrapper';
+import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
 
@@ -88,7 +89,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
 
     case 'SEARCH':
       return (
-        <div className="mt-5">
+        <div className="">
           <Song
             className={{
               title: '',
@@ -219,9 +220,12 @@ const Song = ({
   link,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
+  const [updateSong] = useUpdateSongFieldsMutation();
+  const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
-  const isPlaying = currentTrack?.id == data?.id && isPlay;
+  const [song, setSong] = useState(() => data);
+  const isPlaying = currentTrack?.id == song?.id && isPlay;
   const [showOptions, setShowOptions] = React.useState(false);
   const pathName = usePathname();
   const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
@@ -232,25 +236,45 @@ const Song = ({
 
     switch (option?.toUpperCase()) {
       case 'ADD-TO-PLAYLIST':
-        handleAddToPlaylist && handleAddToPlaylist(data?.id);
+        handleAddToPlaylist && handleAddToPlaylist(song?.id);
         break;
 
       case 'REMOVE-FROM-PLAYLIST':
-        handleRemoveFromPlaylist && handleRemoveFromPlaylist(data?.id);
+        handleRemoveFromPlaylist && handleRemoveFromPlaylist(song?.id);
         break;
 
       case 'DOWNLOAD':
-        handleDownload(data?.audio_url);
+        handleDownload(song?.audio_url);
         break;
 
       case 'MOVE-TO-TRASH':
-        setupMoveToTrashModal && setupMoveToTrashModal(data?.id);
+        setupMoveToTrashModal && setupMoveToTrashModal(song?.id);
         break;
 
       default:
         break;
     }
     setShowOptions(false);
+  };
+
+  const handleLike = () => {
+    if (!authUser?.uid) {
+      ToastWarningMessage({
+        title: 'Login First',
+        message: 'You have to login in your account.',
+      });
+      return;
+    }
+    const likes = [...(song?.likes ?? [])];
+    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    if (idIndex > -1) {
+      likes.splice(idIndex, 1);
+      updateSong({ songId: song?.id, data: { like_count: false } });
+    } else {
+      likes.push(authUser?.uid ?? '');
+      updateSong({ songId: song?.id, data: { like_count: true } });
+    }
+    setSong({ ...song, likes });
   };
 
   // region Handle Download Song
@@ -275,10 +299,10 @@ const Song = ({
 
   const handlePlayPause = () => {
     dispatch(playTrack(!isPlay));
-    onPlay && onPlay(data, !isPlay);
+    onPlay && onPlay(song, !isPlay);
 
-    if (currentTrack?.id !== data?.id) {
-      dispatch(addCurrentTrack(data));
+    if (currentTrack?.id !== song?.id) {
+      dispatch(addCurrentTrack(song));
     }
   };
 
@@ -288,50 +312,62 @@ const Song = ({
     >
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
         <Link
-          href={`${link}/${data?.id}`}
+          href={`${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`}
           className="relative max-h-40 max-w-40"
         >
           <img
             src={
-              data?.image_url && data.image_url !== ''
-                ? data?.image_url
+              song?.image_url && song.image_url !== ''
+                ? song?.image_url
                 : '/img/song-lyrics.png'
             }
-            alt={data?.title}
+            alt={song?.title}
             className={`h-24 max-h-28 w-36 max-w-40 rounded object-cover xs:max-h-28 xs:max-w-36 sm:max-h-28 sm:max-w-40 ${className.image}`}
           />
           <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
             <ClockIcon />
-            <p>{formatTime(+(data?.metadata?.duration ?? 0)) || '0:00'}</p>
+            <p>{formatTime(+(song?.metadata?.duration ?? 0)) || '0:00'}</p>
           </span>
         </Link>
         <div className="flex flex-col justify-center gap-1">
           <span className="flex gap-4 md:flex-col lg:flex-row">
             <Link
-              href={`${link}/${data?.id}`}
+              href={`${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
-              {data?.title ?? 'Whispers in the Wind'}
+              {song?.title ?? 'Whispers in the Wind'}
             </Link>
-            <span className="flex md:flex-row md:gap-4">
-              <button>
-                <LikeIcon size={className.icon ?? undefined} color="white" />
-              </button>
-              <button>
-                <SharedIcon size={className.icon ?? undefined} color="white" />
-              </button>
-            </span>
+            {!song?.is_source && (
+              <span className="flex md:flex-row md:gap-4">
+                <button onClick={handleLike}>
+                  <LikedIconToggle
+                    size={className.icon ?? undefined}
+                    isLiked={song?.likes?.includes(authUser?.uid ?? '')}
+                  />
+                </button>
+                <button>
+                  <SharedIcon
+                    size={className.icon ?? undefined}
+                    color="white"
+                  />
+                </button>
+              </span>
+            )}
           </span>
           <p
             className={`text-md font-normal text-gray-300 ${className.subTitle}`}
           >
-            {data?.metadata?.prompt
-              ? getShortText(data?.metadata?.prompt)
+            {song?.metadata?.prompt
+              ? getShortText(song?.metadata?.prompt)
               : 'bossa nova, uk drill, electric piano, male singer'}
           </p>
           <span className="flex">
             <Link
-              href={`/profile/${data?.author?.user_name}`}
+              href={
+                song?.author?.user_name
+                  ? `/profile/${song?.author?.user_name}`
+                  : '#'
+              }
               className={`text-md flex font-normal text-gray-100 ${className.author}`}
             >
               <span className="m-auto">
@@ -340,7 +376,7 @@ const Song = ({
                   color="white"
                 />
               </span>
-              {data?.author?.display_name ?? 'VibeMaster Mike'}
+              {song?.author?.display_name ?? 'VibeMaster Mike'}
             </Link>
           </span>
         </div>

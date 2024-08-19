@@ -900,11 +900,11 @@ export const UnMutedIcon = () => {
  * @param param0
  * @returns
  */
-export const LikedIconToggle = ({ isLiked = false }) => {
+export const LikedIconToggle = ({ size = 24, isLiked = false }: any) => {
   return (
     <svg
-      width="24"
-      height="24"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill={isLiked ? 'white' : 'none'}
       xmlns="http://www.w3.org/2000/svg"
@@ -1973,11 +1973,11 @@ export const AddPlaylistIcon = ({ size = 69, color = '#fff' }) => {
  * @param param0
  * @returns
  */
-export const Play = () => {
+export const Play = ({ color = '#753DC1', size = 36 }: IIcon) => {
   return (
     <svg
-      width="36"
-      height="36"
+      width={size}
+      height={size}
       viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -1985,7 +1985,7 @@ export const Play = () => {
       <circle cx="18" cy="18" r="18" fill="white" />
       <path
         d="M24.8906 18.846C24.5371 20.189 22.8667 21.138 19.5257 23.0361C16.296 24.8709 14.6812 25.7884 13.3798 25.4196C12.8418 25.2671 12.3516 24.9776 11.9562 24.5787C11 23.6139 11 21.7426 11 18C11 14.2574 11 12.3861 11.9562 11.4213C12.3516 11.0225 12.8418 10.7329 13.3798 10.5804C14.6812 10.2117 16.296 11.1291 19.5257 12.9639C22.8667 14.862 24.5371 15.811 24.8906 17.154C25.0365 17.7084 25.0365 18.2916 24.8906 18.846Z"
-        stroke="#0411C6"
+        stroke={color}
         stroke-width="2"
         stroke-linejoin="round"
       />

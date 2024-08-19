@@ -52,8 +52,6 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
-    const ids = request.nextUrl.searchParams.get('song_ids');
-    const songIds: string[] = ids ? ids.split(',') : [];
     const isSuno = request.nextUrl.searchParams.get('source') === 'true';
     const search = request.nextUrl.searchParams.get('search') ?? '';
     const isPublic = request.nextUrl.searchParams.get('is_public');
@@ -66,11 +64,13 @@ export async function GET(request: NextRequest) {
     let songsData: ISong[] = [];
     const metadata = {
       total: 0,
+      perPage,
     } as IApiResponseMetadata;
 
     if (isSuno !== true) {
       const query: ISongsQuery = {
         search,
+        isTrashed: false,
         where: [
           {
             field: 'status',
@@ -80,10 +80,10 @@ export async function GET(request: NextRequest) {
         ],
       };
       if (isPublic) {
-        query.isPublic = isPublic == 'true' ?? false;
+        query.isPublic = isPublic == 'true' ? true : false;
       }
       if (isPopular) {
-        query.isPopular = isPopular == 'true' ?? false;
+        query.isPopular = isPopular == 'true' ? true : false;
       }
       if (perPage) {
         query.limit = perPage;
@@ -92,8 +92,11 @@ export async function GET(request: NextRequest) {
       metadata.total = songsData ? songsData?.length : 0;
     }
 
-    if (isSuno === true || (metadata?.total ?? 0) < 20 || rankBy) {
-      const sunoSongsData = await getSongsFromSuno({ songIds, search, rankBy });
+    if (isSuno === true || (metadata?.total ?? 0) < perPage || rankBy) {
+      const sunoSongsData = await getSongsFromSuno({
+        search: search ?? '',
+        rankBy,
+      });
       songsData = [...songsData, ...sunoSongsData];
       metadata.total = songsData ? songsData?.length : 0;
     }

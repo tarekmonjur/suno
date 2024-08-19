@@ -15,6 +15,7 @@ export interface IPlaylist {
   author?: IPlaylistAuthor;
   songs?: string[] | ISong[];
   createdAt?: string;
+  is_source?: boolean;
 }
 
 export interface IPlaylistUpdate {
@@ -50,4 +51,5 @@ export interface IPlaylistData {
   like_count?: number;
   play_count: number;
   createdAt?: string;
+  is_source?: boolean;
 }

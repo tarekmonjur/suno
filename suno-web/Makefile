@@ -1,4 +1,4 @@
-.PHONY: network build up deploy-build deploy deploy-down deploy-stack deploy-stack-rm deploy-network
+.PHONY: network build up deploy-build deploy deploy-down deploy-stack deploy-stack-rm deploy-network deploy-push deploy-tag deploy-pull
 
 default:
 	docker compose up
@@ -21,11 +21,22 @@ deploy-network:
 deploy-build:
 	docker build . -t deploy-suno-app -f ./deploy/Dockerfile
 
+deploy-tag:
+	docker tag deploy-suno-app:latest tarekmonjur/suno:latest
+
+deploy-push:
+	docker login
+	docker push tarekmonjur/suno:latest
+
+deploy-pull:
+	docker login
+	docker pull tarekmonjur/suno:latest
+
 deploy:
-	docker compose -f deploy/docker-compose.yml up -d
+	docker compose -f deploy/docker-compose-test.yml up -d
 
 deploy-down:
-	docker compose -f deploy/docker-compose.yml down
+	docker compose -f deploy/docker-compose-test.yml down
 
 deploy-stack:
 	docker stack deploy -c deploy/docker-compose.yml suno-app-stack

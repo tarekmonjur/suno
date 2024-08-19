@@ -18,7 +18,12 @@ export default function MainNavbar(): React.ReactElement {
         <div className="flex w-full items-center justify-between space-x-8 lg:space-x-6">
           <NavItems icon={EIconName.HOME} name="Home" path="/" />
           <NavItems icon={EIconName.CREATE} name="Create" path="/create" />
-          <NavItems icon={EIconName.LIBRARY} name="Library" path="/songs" />
+          <NavItems
+            icon={EIconName.LIBRARY}
+            name="Library"
+            path={isLoggedIn ? '/songs' : '/song'}
+            isLoggedIn={isLoggedIn}
+          />
           <NavItems icon={EIconName.EXPLORE} name="Explore" path="/explore" />
           {!isLoggedIn && (
             <>

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import * as authService from '@api/auth/auth.service';
 import { PrepareApiResponse } from '@/shared/utils';
 import { IsAuthenticated } from '@/app/api/helpers';

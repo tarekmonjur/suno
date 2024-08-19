@@ -460,6 +460,48 @@ export class SunoSDK {
   }
 
   /**
+   // region GET Playlist
+   * Get playlist by Id
+   */
+  async getPlaylist(playlistId: string) {
+    const res = await this.fetch(
+      `https://studio-api.suno.ai/api/playlist/${playlistId}`,
+      {
+        headers: {
+          accept: '*/*',
+          'accept-language': 'en-US,en;q=0.5',
+          //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+          'cache-control': 'no-cache',
+          pragma: 'no-cache',
+          priority: 'u=1, i',
+          'sec-ch-ua':
+            '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+          'sec-ch-ua-mobile': '?0',
+          'sec-ch-ua-platform': '"Windows"',
+          'sec-fetch-dest': 'empty',
+          'sec-fetch-mode': 'cors',
+          'sec-fetch-site': 'cross-site',
+          Referer: 'https://suno.com/',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        },
+        body: null,
+        method: 'GET',
+      },
+      { isRefreshingToken: true },
+    );
+
+    // Handle unknown non-ok statuses
+    if (!res.ok) throw new Errors.FeedError('Failed to get playlist', res);
+
+    // Get result
+    const result: Record<string, any> = (await res.json()) as Record<
+      string,
+      any
+    >;
+    return result as Suno.IPlaylist;
+  }
+
+  /**
    // region Playlist Search
    * Get playlist by search
    */

@@ -4,6 +4,7 @@ import { ShareIcon, OptionsIcon } from '@/components/common/Icons';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Options from '@/components/widgets/Options';
+import { getShortText } from '@/shared/utils/helpers.util';
 
 interface IPlaylistCardProps {
   item: {
@@ -89,7 +90,7 @@ const PlaylistCard = ({
           <img
             src={item?.image_url ? item?.image_url : '/img/playlist-card.jpeg'}
             alt="Background Image"
-            className="h-[280px] w-full object-cover lg:h-[300px] 2xl:[320px]"
+            className="2xl:[320px] h-[280px] w-full object-cover lg:h-[300px]"
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">
@@ -117,7 +118,7 @@ const PlaylistCard = ({
                   href={`/playlists/${item?.id}`}
                   className="text-xl font-normal md:text-xs lg:text-xs xl:text-sm 2xl:text-lg"
                 >
-                  {item?.description}
+                  {getShortText(item?.description, 10)}
                 </Link>
                 <Link
                   href={`/playlists/${item?.id}`}

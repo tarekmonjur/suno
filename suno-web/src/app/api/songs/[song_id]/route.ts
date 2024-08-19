@@ -6,19 +6,21 @@ import {
 } from '@/app/api/songs/songs.service';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { NextRequest } from 'next/server';
-import { HttpStatus } from '@/shared/types';
+import { HttpStatus, IUnsafeObject } from '@/shared/types';
+import { validateUpdateSongRequest } from '@/shared/validations';
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: { song_id: string } },
 ) {
   try {
-    const authUser = await IsAuthenticated();
+    const authUser = await IsAuthenticated(undefined, true);
     const songId = params?.song_id;
     if (!songId) {
       throw new Error('Song id is required');
     }
-    const song = await getSongDetails(songId, authUser.uid);
+
+    const song = await getSongDetails(songId, authUser?.uid as string);
     return PrepareApiResponse.response({
       data: song,
       message: song ? 'Song details success' : 'Song not found.',
@@ -29,12 +31,12 @@ export async function GET(
   }
 }
 
-export async function PATCH(
+export async function PUT(
   request: NextRequest,
   { params }: { params: { song_id: string } },
 ) {
   try {
-    await IsAuthenticated();
+    const authUser = await IsAuthenticated();
     const songId = params.song_id;
     const contentType = request.headers.get('content-type');
 
@@ -42,15 +44,28 @@ export async function PATCH(
       const formData = await request.formData();
       const file = formData.get('file') as File | null;
       const title = formData.get('title') as string;
-      const isPublic = formData.get('is_public') as string | boolean;
+      const description = formData.get('description') as string;
 
-      const payload: {
+      let payload: {
         title?: string;
+        metadata?: {
+          gpt_description_prompt?: string;
+        };
         image?: Buffer;
-        is_public?: boolean | string;
       } = {
         title,
       };
+
+      if (description) {
+        payload = {
+          ...payload,
+          metadata: {
+            gpt_description_prompt: description,
+          },
+        };
+      }
+
+      validateUpdateSongRequest(payload);
 
       let buffer: Buffer | undefined;
       if (file && file instanceof File) {
@@ -59,14 +74,11 @@ export async function PATCH(
         payload.image = buffer;
       }
 
-      if (['true', true].includes(isPublic)) {
-        payload.is_public = true;
-      }
-      if (['false', false].includes(isPublic)) {
-        payload.is_public = false;
-      }
-
-      const songResult = await updateSongWithFile(songId, payload);
+      const songResult = await updateSongWithFile(
+        songId,
+        payload,
+        authUser?.uid,
+      );
 
       return PrepareApiResponse.response({
         data: songResult,
@@ -87,15 +99,47 @@ export async function PATCH(
  * @param param1
  * @returns
  */
-export async function PUT(
+export async function PATCH(
   request: Request,
   { params }: { params: { song_id: string } },
 ) {
   try {
-    await IsAuthenticated();
     const songId = params.song_id;
-    const payload = await request.json();
-    const songResult = await updateSong(songId, payload);
+    const requestPayload = await request.json();
+
+    const payload = {} as IUnsafeObject;
+    if (['true', true].includes(requestPayload.like_count)) {
+      payload.like_count = true;
+    }
+    if (['false', false].includes(requestPayload.like_count)) {
+      payload.like_count = false;
+    }
+    if (['true', true].includes(requestPayload.play_count)) {
+      payload.play_count = true;
+    }
+
+    if (['true', true].includes(requestPayload.is_public)) {
+      payload.is_public = true;
+    }
+    if (['false', false].includes(requestPayload.is_public)) {
+      payload.is_public = false;
+    }
+
+    if (['true', true].includes(requestPayload.is_trashed)) {
+      payload.is_trashed = true;
+    }
+    if (['false', false].includes(requestPayload.is_trashed)) {
+      payload.is_trashed = false;
+    }
+
+    let authUser: IUnsafeObject<any> = {};
+    if (payload?.play_count) {
+      authUser = await IsAuthenticated('', true);
+    } else {
+      authUser = await IsAuthenticated();
+    }
+
+    const songResult = await updateSong(songId, payload, authUser?.uid);
     return PrepareApiResponse.response({
       data: songResult,
       message: 'Songs successfully updated',

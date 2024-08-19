@@ -53,3 +53,26 @@ export function validateCreateSongRequest(payload: IUnsafeObject) {
     throw new ValidationError(error as z.ZodError, 'Generate song!');
   }
 }
+
+export function validateUpdateSongRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      title: createStringSchema('Title', 5, 100),
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Update song!');
+  }
+}
+
+// region Validate Profile Update
+export function validateProfileUpdateRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      displayName: createStringSchema('displayName', 3, 100),
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Update profile!');
+  }
+}

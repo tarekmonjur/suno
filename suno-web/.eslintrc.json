@@ -25,6 +25,7 @@
         "format": ["PascalCase"],
         "prefix": ["I", "T"]
       }
-    ]
+    ],
+    "@next/next/no-img-element": "off"
   }
 }

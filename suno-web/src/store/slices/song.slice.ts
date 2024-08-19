@@ -1,7 +1,7 @@
 'use client';
 
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
+import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
 import {
   IApiResponse,
   ISong,
@@ -256,8 +256,8 @@ export const SongSlice = createApi({
         providesTags: ['Songs'],
       }),
       // region Get Songs
-      getSong: build.query<ISong, string>({
-        query: (songId) => {
+      getSong: build.query<ISong, IUnsafeObject>({
+        query: ({ songId, source }) => {
           return {
             url: `/songs/${songId}`,
             method: 'get',
@@ -265,6 +265,20 @@ export const SongSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            clientRequest: source
+              ? (api: IBaseQueryApi) => {
+                  const state = api.getState() as any;
+                  const song = state?.contextSlice.songs.find(
+                    (s: any) => s?.id == songId,
+                  );
+                  if (song) {
+                    return { data: { data: song } };
+                  }
+                  return {
+                    error: { message: 'Song not found', statusCode: 404 },
+                  };
+                }
+              : null,
           };
         },
         transformResponse: async (
@@ -277,13 +291,16 @@ export const SongSlice = createApi({
         transformErrorResponse: (
           response: IApiResponse<IUnsafeObject>,
           _meta,
-          _arg,
+          arg,
         ) => {
           const error = response?.error as any;
           ToastErrorMessage({
             title: response?.message,
             message: error?.message || error,
-            redirect: response?.statusCode == 404 ? '/songs' : null,
+            redirect:
+              response?.statusCode == 404
+                ? (arg?.redirectTo ?? '/songs')
+                : null,
           });
           return response;
         },
@@ -297,11 +314,11 @@ export const SongSlice = createApi({
         query: (payload) => {
           const formData = new FormData();
           formData.append('title', payload.data.title);
+          formData.append('description', payload.data.description);
           formData.append('file', payload.data.image);
-          formData.append('is_public', payload.data.is_public);
           return {
             url: `/songs/${payload?.songId}`,
-            method: 'PATCH',
+            method: 'PUT',
             headers: {
               accept: 'application/json',
               'Content-Type': 'multipart/form-data',
@@ -334,7 +351,7 @@ export const SongSlice = createApi({
         query: (payload) => {
           return {
             url: `/songs/${payload?.songId}`,
-            method: 'PUT',
+            method: 'PATCH',
             headers: {
               accept: 'application/json',
               'Content-Type': 'application/json',
@@ -342,12 +359,17 @@ export const SongSlice = createApi({
             data: payload?.data,
           };
         },
-        transformResponse: async (response: IApiResponse) => {
+        transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
-            ToastSuccessMessage({
-              title: 'Update Success',
-              message: response?.message as string,
-            });
+            if (
+              !Object.hasOwn(arg?.data, 'like_count') ||
+              Object.hasOwn(arg?.data, 'play_count')
+            ) {
+              ToastSuccessMessage({
+                title: 'Update Success',
+                message: response?.message as string,
+              });
+            }
           }
           return response?.data;
         },

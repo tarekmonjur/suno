@@ -1,5 +1,5 @@
 import { FirebaseAdmin } from '@/lib/firebase/firebaseAdmin';
-import { getSearchSunoPlaylist } from '@/lib/suno/sunoService';
+import { getSearchSunoPlaylist, getSunoPlaylist } from '@/lib/suno/sunoService';
 import { Suno } from '@/lib/suno/types/Suno';
 import {
   IUnsafeObject,
@@ -8,6 +8,7 @@ import {
   IPlaylistData,
   IUserProfile,
   ISong,
+  ISongsQuery,
 } from '@/shared/types';
 import { formatDate } from '@/shared/utils';
 const firebaseAdminInit = FirebaseAdmin.init();
@@ -15,6 +16,7 @@ const DB = firebaseAdminInit.getFireStore();
 import admin from 'firebase-admin';
 import { prepareSongData } from '../songs/songs.service';
 import { getSunoAccount } from '@/app/api/suno/suno.service';
+import { CustomError } from '@/shared/validations';
 
 /**
  * CREATE PLAYLIST
@@ -70,17 +72,122 @@ export async function getPlaylists(userId: string, sortBy: string) {
 }
 
 /**
+ * GET PLAYLISTS
+ // #region Get Playlists
+ * @param userId 
+ * @returns 
+ */
+export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
+  try {
+    let collection: any = DB.collection(
+      firebaseAdminInit.collections.playlists,
+    );
+    if (condition?.userId) {
+      collection = collection.where('user_id', '==', condition?.userId);
+    }
+    collection = collection.where('songs', '!=', []);
+    if (condition?.search) {
+      collection = collection
+        .where('name', '>=', condition?.search)
+        .where('name', '<=', condition?.search + '\uf8ff');
+    }
+    if (condition?.isPublic === true || condition?.isPublic === false) {
+      collection = collection.where('is_public', '==', condition?.isPublic);
+    }
+
+    if (condition?.isTrashed === true || condition?.isTrashed === false) {
+      collection = collection.where('is_trashed', '==', condition?.isTrashed);
+    }
+
+    if (condition?.isLike) {
+      collection = collection.where('like_count', '>', 0);
+    }
+
+    if (condition?.isRecent) {
+      collection = collection.orderBy('createdAt', 'desc');
+      if (!condition?.limit) {
+        collection = collection.limit(20);
+      }
+    }
+
+    if (condition?.isPopular) {
+      collection = collection.orderBy('like_count', 'desc');
+      collection = collection.orderBy('play_count', 'desc');
+      if (!condition?.limit) {
+        collection = collection.limit(20);
+      }
+    }
+
+    if (condition?.limit) {
+      collection = collection.limit(condition?.limit);
+    }
+
+    const results = (await collection.get()).docs;
+    const playlists: IPlaylistData[] = [];
+    for (const doc of results) {
+      const playlist = doc.data() as IPlaylist;
+      if (playlist?.songs && playlist?.songs?.length > 0) {
+        const songIds = Array.from(
+          new Set(playlist?.songs as string[]),
+        ) as string[];
+        const songs = (await getPlaylistSongsByIds(songIds)) as ISong[];
+        if (songs?.length > 0) {
+          playlist.songs = songs;
+          playlists.push(playlist as IPlaylistData);
+        }
+      }
+    }
+
+    return playlists;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Get Playlists ERROR: ', message);
+    throw error;
+  }
+}
+
+/**
  // #region UPDATE PLAYLIST
  * @param playlistId 
  * @param playlistInfo 
  * @returns 
  */
-export async function updatePlaylist(playlistId: string, playlistInfo: any) {
+export async function updatePlaylist(
+  playlistId: string,
+  playlistInfo: any,
+  userId: string,
+) {
   try {
     const collection = DB.collection(firebaseAdminInit.collections.playlists);
+    const playlist = (await collection.doc(playlistId).get()).data() as ISong;
+
+    if (playlistInfo.play_count) {
+      playlistInfo.play_count = admin.firestore.FieldValue.increment(1);
+      playlistInfo.updated_at = new Date().toISOString();
+    }
+
+    if (playlist?.user_id === userId && playlistInfo?.is_trashed) {
+      playlistInfo.timestamp = admin.firestore.Timestamp.now()
+        .toDate()
+        .setHours(24 * 7);
+      playlistInfo.deleted_at = new Date().toISOString();
+    }
+
+    if (userId && playlistInfo.like_count === true) {
+      playlistInfo.like_count = admin.firestore.FieldValue.increment(1);
+      playlistInfo.likes = admin.firestore.FieldValue.arrayUnion(userId);
+      playlistInfo.updated_at = new Date().toISOString();
+    }
+
+    if (userId && playlistInfo.like_count === false) {
+      playlistInfo.like_count = admin.firestore.FieldValue.increment(-1);
+      playlistInfo.likes = admin.firestore.FieldValue.arrayRemove(userId);
+      playlistInfo.updated_at = new Date().toISOString();
+    }
+
     const playlistUpdate = await collection
       .doc(playlistId)
-      .update(playlistInfo);
+      .set(playlistInfo, { merge: true });
     return playlistUpdate;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
@@ -98,9 +205,17 @@ export async function updatePlaylist(playlistId: string, playlistInfo: any) {
 export async function updatePlaylistWithFile(
   playlistId: string,
   playlistInfo: IUnsafeObject,
+  userId: string,
 ) {
   try {
     const collection = DB.collection(firebaseAdminInit.collections.playlists);
+    let result = (await collection.doc(playlistId).get()).data();
+
+    if (result?.user_id !== userId) {
+      throw new CustomError('Invalid Request', {
+        message: 'Playlist id is invalid',
+      });
+    }
 
     if (playlistInfo?.image) {
       const fileName = `${playlistId}-${Date.now()}`;
@@ -114,11 +229,11 @@ export async function updatePlaylistWithFile(
       delete playlistInfo.image;
     }
 
-    const playlistUpdate = await collection
+    result = await collection
       .doc(playlistId)
-      .update(playlistInfo);
+      .set(playlistInfo, { merge: true });
 
-    return playlistUpdate;
+    return result;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Update Playlist ERROR: ', message);
@@ -139,15 +254,13 @@ export async function getPlaylistDetails(playlistId: string, userId?: string) {
     const result = await playlistCollection.doc(playlistId).get();
     const playlist = result.data() as IPlaylist;
 
-    if (userId && userId !== playlist?.user_id) {
-      return null;
-    }
-
-    if (!userId && playlist?.is_public === false) {
-      return null;
-    }
-
-    if (playlist?.is_trashed === true) {
+    if (
+      (!userId && playlist?.is_public === false) ||
+      (userId &&
+        playlist?.user_id !== userId &&
+        playlist?.is_public === false) ||
+      playlist?.is_trashed === true
+    ) {
       return null;
     }
 
@@ -167,7 +280,7 @@ export async function getPlaylistDetails(playlistId: string, userId?: string) {
       playlist.songs = songs;
     }
 
-    return playlist;
+    return playlist as IPlaylistData;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Details Playlist ERROR: ', message);
@@ -274,14 +387,20 @@ export function prepareSunoPlaylist(playlists: Suno.IPlaylist[]) {
   let data: IPlaylistData[] = [];
   if (playlists?.length) {
     data = playlists.map((playlist: Suno.IPlaylist) => {
-      const playlistData = preparePlaylistData(playlist, {} as IPlaylist);
+      const playlistData = {
+        ...preparePlaylistData(playlist, {} as IPlaylist),
+        is_source: true,
+      };
       if (
         Array.isArray(playlist?.playlist_clips) &&
         playlist?.playlist_clips?.length
       ) {
         playlistData.songs = playlist.playlist_clips.map(
           (clip: IUnsafeObject) => {
-            return prepareSongData(clip.clip as Suno.TClip, {} as ISong);
+            return {
+              ...prepareSongData(clip.clip as Suno.TClip, {} as ISong),
+              is_source: true,
+            };
           },
         );
       }
@@ -291,8 +410,8 @@ export function prepareSunoPlaylist(playlists: Suno.IPlaylist[]) {
   return data;
 }
 
-// region GET SUNO PLAYLIST
-export async function getPlaylistFromSuno({
+// region GET SUNO PLAYLISTS
+export async function getPlaylistsFromSuno({
   search,
   rankBy,
 }: {
@@ -308,6 +427,19 @@ export async function getPlaylistFromSuno({
     );
     const playlistData: IPlaylistData[] = prepareSunoPlaylist(sunoPlaylist);
     return playlistData;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('get suno songs error:', message);
+    throw error;
+  }
+}
+
+// region GET SUNO PLAYLIST
+export async function getPlaylistFromSuno(playlistId: string) {
+  try {
+    const sunoPlaylist = await getSunoPlaylist(playlistId);
+    const playlistData: IPlaylistData[] = prepareSunoPlaylist([sunoPlaylist]);
+    return playlistData?.length ? playlistData[0] : null;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get suno songs error:', message);

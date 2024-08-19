@@ -1,5 +1,6 @@
 'use client';
-import React from 'react';
+
+import React, { useState } from 'react';
 import { SettingsSideBar } from '@/components/common/sidebar';
 import {
   MainContainerWrapper,
@@ -7,11 +8,16 @@ import {
   ScrollWrapper,
 } from '@/components/wrapper';
 import PricingCard from '@/components/widgets/PricingCard';
-import { useGetSubscriptionProductsQuery } from '@/store';
+import {
+  useGetSubscriptionProductsQuery,
+  useGetUserSubscriptionQuery,
+} from '@/store';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 
 const Pricing = () => {
+  const [currentPrice, setCurrentPrice] = useState<number>(0);
   const { data, isLoading } = useGetSubscriptionProductsQuery();
+  const { data: profile } = useGetUserSubscriptionQuery();
 
   return (
     <div>
@@ -45,28 +51,15 @@ const Pricing = () => {
                 </>
               ) : (
                 (data?.data || []).map((product, index) => (
-                  <PricingCard key={index} product={product} />
+                  <PricingCard
+                    key={index}
+                    product={product}
+                    profile={profile}
+                    currentPrice={currentPrice}
+                    addCurrentPrice={setCurrentPrice}
+                  />
                 ))
               )}
-              {/* <PricingCard
-                title="Basic Plan"
-                price={0}
-                priceBenifits={freeBenifits}
-                isFree
-                onClick={handleBasicActionPlan}
-              />
-              <PricingCard
-                title="Premium Plan"
-                price={50}
-                priceBenifits={premiumBenifits}
-                onClick={handlePremiumActionPlan}
-              />
-              <PricingCard
-                title="Advanced Plan"
-                price={100}
-                priceBenifits={advandedBenifits}
-                onClick={handleAdvandedActionPlan}
-              /> */}
             </div>
           </ScrollWrapper>
         </MainContainerWrapper>

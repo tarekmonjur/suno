@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { IWrapperProps } from './type';
 
 /**
@@ -8,6 +9,12 @@ import { IWrapperProps } from './type';
  * @returns
  */
 export const MainWrapper: React.FC<IWrapperProps> = (props) => {
+  useEffect(() => {
+    if (window.innerWidth < 770 && document.getElementById('body')) {
+      const doc = document.getElementById('body') as unknown as any;
+      doc.style.backgroundColor = '#f5f5f5';
+    }
+  }, []);
   return (
     <div className="flex w-full bg-[#F5F5F5] sm:justify-center 2xl:justify-around">
       <div

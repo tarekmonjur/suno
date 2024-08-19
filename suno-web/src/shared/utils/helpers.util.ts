@@ -60,7 +60,7 @@ export async function downloadAudio(
     let receivedLength = 0;
 
     while (true) {
-      const { done, value } = await reader?.read()!;
+      const { done, value } = (await reader?.read()) as any;
       if (done) break;
       chunks.push(value);
       receivedLength += value.length;
@@ -75,7 +75,8 @@ export async function downloadAudio(
 
     const link = document.createElement('a');
     link.href = url;
-    link.download = Date.now()+'-'+audioUrl.split('/').pop() || 'download.mp3';
+    link.download =
+      Date.now() + '-' + audioUrl.split('/').pop() || 'download.mp3';
     link.title = link.download;
     document.body.appendChild(link);
     link.click();

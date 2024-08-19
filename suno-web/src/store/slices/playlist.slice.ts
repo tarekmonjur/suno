@@ -1,7 +1,7 @@
 'use client';
 
 import { createApi } from '@reduxjs/toolkit/query/react';
-import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
+import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
 import {
   IApiResponse,
   IPlaylist,
@@ -50,7 +50,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['UserPlaylist'],
       }),
-      // #region Get Playlists Query
+      // #region Get User Playlists Query
       getUserPlaylists: build.query<IPlaylist[], IUnsafeObject>({
         query: (query: any) => {
           return {
@@ -79,8 +79,8 @@ export const PlaylistSlice = createApi({
         providesTags: ['UserPlaylist'],
       }),
       // #region Details Playlist Mutation
-      getPlaylistDetails: build.query<IPlaylistData, string>({
-        query: (playlistId) => {
+      getPlaylist: build.query<IPlaylistData, IUnsafeObject>({
+        query: ({ playlistId, source }) => {
           return {
             url: `/playlists/${playlistId}`,
             method: 'GET',
@@ -88,17 +88,39 @@ export const PlaylistSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            params: { source },
+            clientRequest: source
+              ? (api: IBaseQueryApi) => {
+                  const state = api.getState() as any;
+                  const playlist = state?.contextSlice.playlists.find(
+                    (s: any) => s?.id == playlistId,
+                  );
+                  if (playlist) {
+                    return { data: { data: playlist, statusCode: 200 } };
+                  }
+                  return {
+                    error: {
+                      message: 'Playlist not found',
+                      statusCode: 404,
+                      server: true,
+                    },
+                  };
+                }
+              : null,
           };
         },
         transformResponse: async (response: IApiResponse<IPlaylistData>) => {
           return response?.data;
         },
-        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+        transformErrorResponse: (response: IApiResponse, _meta, arg) => {
           if (!response?.success) {
             ToastErrorMessage({
               title: 'Playlist Error',
               message: response?.message as string,
-              redirect: response?.statusCode == 404 ? '/playlists' : null,
+              redirect:
+                response?.statusCode == 404
+                  ? (arg?.redirectTo ?? '/playlists')
+                  : null,
             });
           }
           return response?.data;
@@ -154,12 +176,17 @@ export const PlaylistSlice = createApi({
             data: payload?.data,
           };
         },
-        transformResponse: async (response: IApiResponse) => {
+        transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
-            ToastSuccessMessage({
-              title: 'Playlist Success',
-              message: response?.message as string,
-            });
+            if (
+              !Object.hasOwn(arg?.data, 'like_count') ||
+              Object.hasOwn(arg?.data, 'play_count')
+            ) {
+              ToastSuccessMessage({
+                title: 'Playlist Success',
+                message: response?.message as string,
+              });
+            }
           }
           return response?.data;
         },
@@ -240,6 +267,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['Playlists'],
       }),
+      // region Get Playlists Query
       getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
         query: (query) => {
           return {
@@ -259,6 +287,12 @@ export const PlaylistSlice = createApi({
           return response as IApiResponse<IPlaylistData[]>;
         },
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            ToastErrorMessage({
+              title: 'Playlist Error',
+              message: response?.message as string,
+            });
+          }
           return response;
         },
         forceRefetch({ currentArg, previousArg }) {
@@ -274,7 +308,7 @@ export const {
   useCreatePlaylistMutation,
   useGetUserPlaylistsQuery,
   useGetPlaylistsQuery,
-  useGetPlaylistDetailsQuery,
+  useGetPlaylistQuery,
   useUpdatePlaylistMutation,
   useUpdatePlaylistFormMutation,
   useAddSongToPlaylistMutation,
