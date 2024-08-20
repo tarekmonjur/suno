@@ -1,7 +1,6 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  AvatarIcon,
   SimplePlayIcon,
   LikeIcon,
   EditIconTwo,
@@ -29,12 +28,11 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
 
   useEffect(() => {
     if (avatarPreview && avatarPreview !== null && data?.photoUrl) {
-      console.log('IMAGE HERE -- ', data);
       onSubmit(
         new Event('submit') as unknown as React.FormEvent<HTMLFormElement>,
       );
     }
-  }, [avatarPreview]);
+  }, [avatarPreview, data, onSubmit]);
 
   // File / Image Change Handle Funcitons..
   const handleProfileFileChange = (event: any) => {
@@ -138,7 +136,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
                 onChange={handleChangeName}
                 onKeyDown={handleKeyPressName}
                 onBlur={(event) => {
-                  setEditName(false)
+                  setEditName(false);
                   onSubmit(event);
                 }}
               />
@@ -182,20 +180,24 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
 
       <div className="mt-5 xs:mt-0 sm:mt-0 md:ml-[-214px] md:mt-20 lg:mt-20">
         <div className="mt-20 flex gap-2 xs:mt-4 sm:mt-0 md:gap-6 lg:gap-8">
-          <div className="flex items-center justify-center gap-1">
+          {/* <div className="flex items-center justify-center gap-1">
             <AvatarIcon size={16} />
             <span className="text-sm">230897</span>
-          </div>
+          </div> */}
 
-          <div className="flex items-center justify-center gap-1">
-            <SimplePlayIcon />
-            <span className="text-sm">919054</span>
-          </div>
+          {data?.play_count ? (
+            <div className="flex items-center justify-center gap-1">
+              <SimplePlayIcon />
+              <span className="text-sm">{data?.play_count ?? 0}</span>
+            </div>
+          ) : null}
 
-          <div className="flex items-center justify-center gap-1">
-            <LikeIcon size={20} color={'white'} />
-            <span className="text-sm">23282</span>
-          </div>
+          {data?.like_count ? (
+            <div className="flex items-center justify-center gap-1">
+              <LikeIcon size={20} color={'white'} />
+              <span className="text-sm">{data?.like_count ?? 0}</span>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

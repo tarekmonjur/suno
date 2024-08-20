@@ -17,6 +17,9 @@ export interface IUserProfile {
   subscription?: ISubscription;
   sunoAccountID?: string;
   lastSunoAccountID?: string;
+  play_count?: number;
+  likes?: string[];
+  likes_count?: number;
 }
 
 export interface IUpdateUserProfile {

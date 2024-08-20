@@ -15,15 +15,12 @@ const OwnProfile: React.FC = () => {
     displayName: '',
     description: '',
     photoUrl: '',
+    songs: [],
   });
 
   // #region Submit Update FormData..
-  const updateSubmit = (
-    event: React.FormEvent<HTMLFormElement | Element>,
-  ) => {
+  const updateSubmit = (event: React.FormEvent<HTMLFormElement | Element>) => {
     event.preventDefault();
-
-    console.log('SUBMIT - ', profileData);
 
     const formData = new FormData();
     if (profileData?.displayName && profileData?.displayName?.trim() !== '') {
@@ -81,23 +78,24 @@ const OwnProfile: React.FC = () => {
                 <span>Sort By</span>
                 <select className="rounded-lg border border-gray-300 p-2">
                   <option>Latest</option>
-                  <option>Most Popular</option>
-                  <option>Favourites</option>
-                  <option>Name (A-Z)</option>
+                  <option>Popular</option>
                 </select>
               </div>
             </div>
 
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
-            <SongCard variant="profile" />
+            {profileData.songs && profileData.songs.length > 0 ? (
+              profileData.songs.map((song, index) => (
+                <SongCard
+                  key={index}
+                  variant="profile"
+                  data={song}
+                  link="/song"
+                  isEdit
+                />
+              ))
+            ) : (
+              <SkeletonLoading variant="song" />
+            )}
           </div>
         </div>
       </MainContainerWrapper>

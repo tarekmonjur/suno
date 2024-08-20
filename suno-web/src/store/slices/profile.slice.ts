@@ -10,10 +10,35 @@ export const ProfileSlice = createApi({
   baseQuery: axiosBaseQuery({
     baseUrl: '',
   }),
-  tagTypes: ['Profile'],
+  tagTypes: ['Profile', 'PublicProfile'],
   endpoints(build) {
     return {
-      // #region Get Profile Query
+      // #region Get Public Profile
+      getPublicProfile: build.query<any, any>({
+        query: (payload: any) => {
+          return {
+            url: `/user/${payload?.userName}`,
+            method: 'GET',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: payload?.data,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          const responseData = response?.data as IUserProfile;
+          return responseData;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['PublicProfile'],
+      }),
+      // #region Get Profile (Me)
       getProfile: build.query<IUserProfile, void>({
         query: (payload: any) => {
           return {
@@ -38,7 +63,7 @@ export const ProfileSlice = createApi({
         },
         providesTags: ['Profile'],
       }),
-      // #region Update Profile Mutation
+      // #region Update Profile
       updateProfileForm: build.mutation({
         query: (payload) => {
           return {
@@ -75,5 +100,8 @@ export const ProfileSlice = createApi({
   },
 });
 
-export const { useGetProfileQuery, useUpdateProfileFormMutation } =
-  ProfileSlice;
+export const {
+  useGetPublicProfileQuery,
+  useGetProfileQuery,
+  useUpdateProfileFormMutation,
+} = ProfileSlice;
