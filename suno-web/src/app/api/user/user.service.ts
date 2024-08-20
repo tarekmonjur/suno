@@ -201,7 +201,6 @@ export async function getTopUsersProfile() {
       firebase.collections.profiles,
     );
     const profileSnapshot = await profileCollection
-      .where('is_public', '==', false)
       .where('uid', 'in', userIds)
       .get();
 

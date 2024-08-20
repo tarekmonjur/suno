@@ -27,21 +27,23 @@ const OwnProfile: React.FC = () => {
   const [profileSongs, setProfileSongs] = useState<any[]>([]);
 
   // #region Submit Update FormData..
-  const updateSubmit = (event: React.FormEvent<HTMLFormElement | Element>) => {
-    event.preventDefault();
-
+  const updateSubmit = (data: any) => {
     const formData = new FormData();
-    if (profileData?.displayName && profileData?.displayName?.trim() !== '') {
-      formData.append('displayName', profileData?.displayName);
+    console.log(data);
+    if (data?.displayName && data?.displayName?.trim() !== '') {
+      formData.append('displayName', data?.displayName);
     }
-    if (profileData?.description && profileData?.description?.trim() !== '') {
-      formData.append('description', profileData?.description);
+    if (data?.description && data?.description?.trim() !== '') {
+      formData.append('description', data?.description);
     }
-    if (profileData?.photoUrl && profileData?.photoUrl !== '') {
-      formData.append('file', profileData?.photoUrl);
+    if (data?.photoUrl && data?.photoUrl !== '') {
+      formData.append('file', data?.photoUrl);
     }
-
     updateProfile(formData);
+    setProfileData({
+      ...profileData,
+      ...data,
+    });
   };
 
   const [isClient, setIsClient] = useState(false);
@@ -90,7 +92,7 @@ const OwnProfile: React.FC = () => {
                   profileSongs?.map((song, index) => (
                     <SongCard
                       key={index}
-                      variant="profile"
+                      variant="songs"
                       data={song}
                       link="/song"
                       isEdit
