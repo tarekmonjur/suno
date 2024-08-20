@@ -178,7 +178,7 @@ paths:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
           $ref: "#/components/schemas/DefaultResponse"
-  
+
   /api/user/me:
     get:
       description: It will retrieve all top users profile.
@@ -235,6 +235,134 @@ paths:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
           $ref: "#/components/schemas/DefaultResponse"
+
+  /api/user/followers:
+    get:
+      summary: Get followers of a user
+      description: Retrieve a list of followers for the specified user, including their username, displayName, and avatar.
+      tags:
+        - User
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+            example: "user123"
+          description: The ID of the user whose followers are being retrieved.
+      responses:
+        200:
+          description: A list of followers with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "follower1"
+                        displayName:
+                          type: string
+                          example: "Follower One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followers.
+
+  /api/user/followings:
+    get:
+      summary: Get followings of a user
+      description: Retrieve a list of users that the specified user is following, including their username, displayName, and avatar.
+      tags:
+        - User
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+            example: "user123"
+          description: The ID of the user whose followings are being retrieved.
+      responses:
+        200:
+          description: A list of followings with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "following1"
+                        displayName:
+                          type: string
+                          example: "Following One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followings.
+
+  /api/user/follow/{following_id}:
+    post:
+      summary: Follow a user
+      description: Follow a target user by the current user.
+      tags:
+        - User
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                  description: The ID of the user who is following.
+                  example: "user123"
+                targetUserId:
+                  type: string
+                  description: The ID of the user being followed.
+                  example: "targetUser456"
+      responses:
+        200:
+          description: Successfully followed the user.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    description: The profile of the followed user.
+        400:
+          description: Bad Request - Invalid input.
+        500:
+          description: Server Error - Unable to follow the user.
 
   # region - Lyrics endpoint
   /api/lyrics:
