@@ -24,7 +24,7 @@ import {
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
@@ -229,6 +229,7 @@ const Song = ({
   const [showOptions, setShowOptions] = React.useState(false);
   const pathName = usePathname();
   const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
+  const route = useRouter();
 
   // #region Handle Select Option
   const handleClickOptions = (event: any, option: string) => {
@@ -266,7 +267,7 @@ const Song = ({
       return;
     }
     const likes = [...(song?.likes ?? [])];
-    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    const idIndex = likes.findIndex((id) => id === authUser?.uid);
     if (idIndex > -1) {
       likes.splice(idIndex, 1);
       updateSong({ songId: song?.id, data: { like_count: false } });
@@ -383,7 +384,10 @@ const Song = ({
       </section>
       <section className="z-20 flex items-center justify-between gap-4 pr-4 xs:absolute xs:right-0 xs:top-[10%] sm:absolute sm:right-0 sm:top-[10%] md:relative md:pr-0 lg:pr-4">
         {isEdit && (
-          <button className="text-white">
+          <button
+            className="text-white"
+            onClick={() => route.push(`/songs/${song?.id}?edit=true`)}
+          >
             <EditIcon />
           </button>
         )}

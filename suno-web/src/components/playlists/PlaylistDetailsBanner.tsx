@@ -65,7 +65,7 @@ const PlaylistDetailsBanner: React.FC<any> = ({
       return;
     }
     const likes = [...(playlist?.likes ?? [])];
-    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    const idIndex = likes.findIndex((id) => id === authUser?.uid);
     if (idIndex > -1) {
       likes.splice(idIndex, 1);
       updatePlaylist({ playlistId: playlist?.id, data: { like_count: false } });

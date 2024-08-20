@@ -14,6 +14,7 @@ import {
 import { useEffect } from 'react';
 import { ISong } from '@/shared/types';
 import { useSelector } from 'react-redux';
+import { useSearchParams } from 'next/navigation';
 
 interface ISongDetailsProps {
   params: {
@@ -22,6 +23,8 @@ interface ISongDetailsProps {
 }
 
 const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
+  const searchParams = useSearchParams();
+  const isEdit = searchParams.get('edit') ?? false;
   const dispatch = useAppDispatch();
   const currentTrack = useSelector(currentTrackSelector);
   const songId = params.song_id;
@@ -52,7 +55,7 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
         <SkeletonLoading />
       ) : (
         <>
-          <SongDetailsBanner data={data} />
+          <SongDetailsBanner data={data} isEdit={isEdit} />
 
           <div className="ml-[2rem] mt-5 flex w-[95%] justify-start xs:ml-[0.5rem] xs:mt-2 xs:flex-col sm:ml-[0.5rem] sm:mt-2 sm:flex-col md:ml-[0.5rem] md:mt-1 md:w-[98%] xl:ml-[2rem] xl:mt-5 xl:w-[96%]">
             <section className="w-2/5 xs:min-h-[50vh] xs:w-full sm:min-h-[50vh] sm:w-full xl:min-h-[100%] xl:w-2/5">
