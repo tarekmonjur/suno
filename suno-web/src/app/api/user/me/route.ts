@@ -2,7 +2,10 @@ export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { getProfileDetails, updateProfileWithFile } from '@/app/api/user/user.service';
+import {
+  getProfileDetails,
+  updateProfileWithFile,
+} from '@/app/api/user/user.service';
 import { IUpdateUserProfile, IUnsafeObject } from '@/shared/types';
 import { validateProfileUpdateRequest } from '@/shared/validations';
 

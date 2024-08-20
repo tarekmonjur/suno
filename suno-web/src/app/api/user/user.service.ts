@@ -5,6 +5,15 @@ import {
   IUpdateUserProfile,
 } from '@/shared/types';
 
+export function preparePublicProfile(profile: IUserProfile) {
+  return {
+    userName: profile?.userName,
+    displayName: profile?.displayName,
+    description: profile?.description,
+    photoUrl: profile.photoUrl,
+  };
+}
+
 // region Update Profile
 export async function updateProfile(profileInfo: IUserProfile) {
   const firebase = FirebaseAdmin.init();
@@ -24,7 +33,9 @@ export async function updateProfile(profileInfo: IUserProfile) {
 }
 
 // region Get Profile
-export async function getProfile<T = IUserProfile>(userName: string): Promise<T> {
+export async function getProfile<T = IUserProfile>(
+  userName: string,
+): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
@@ -43,7 +54,9 @@ export async function getProfile<T = IUserProfile>(userName: string): Promise<T>
 
 // region Get Profile Details
 // Profile with Songs..
-export async function getProfileDetails<T = IUserProfile>(uid: string): Promise<T> {
+export async function getProfileDetails<T = IUserProfile>(
+  uid: string,
+): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
@@ -123,6 +136,39 @@ export async function updateProfileWithFile(
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile update error:', message);
+    throw error;
+  }
+}
+
+export async function getTopUsersProfile() {
+  const firebase = FirebaseAdmin.init();
+  try {
+    const firestore = firebase.getFireStore();
+    const songCollection = firestore.collection(firebase.collections.songs);
+    const songsSnapshot = await songCollection
+      .select('user_id')
+      .where('is_public', '==', true)
+      .where('is_trashed', '==', false)
+      .orderBy('like_count', 'desc')
+      .orderBy('play_count', 'desc')
+      .get();
+    const userIds = songsSnapshot.docs.map((doc: any) => doc.data()?.user_id);
+    const profileCollection = firestore.collection(
+      firebase.collections.profiles,
+    );
+    const profileSnapshot = await profileCollection
+      .where('is_public', '==', false)
+      .where('uid', 'in', userIds)
+      .get();
+
+    const profiles = profileSnapshot.docs.map((doc: any) =>
+      preparePublicProfile(doc.data()),
+    );
+    console.log(userIds, profiles);
+    return profiles;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile get error:', message);
     throw error;
   }
 }

@@ -241,3 +241,14 @@ components:
         prompt:
           type: string
           required: true
+
+    UserUpdateRequest:
+      type: object
+      properties:
+        file:
+          type: file
+        displayName:
+          type: string
+        description:
+          type: string
+      

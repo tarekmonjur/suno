@@ -18,9 +18,7 @@ const OwnProfile: React.FC = () => {
   });
 
   // #region Submit Update FormData..
-  const updateSubmit = (
-    event: React.FormEvent<HTMLFormElement | Element>,
-  ) => {
+  const updateSubmit = (event: React.FormEvent<HTMLFormElement | Element>) => {
     event.preventDefault();
 
     console.log('SUBMIT - ', profileData);

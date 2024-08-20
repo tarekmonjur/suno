@@ -11,7 +11,7 @@ import { getProfile } from '@/app/api/user/user.service';
  */
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { user_name: string } }
+  { params }: { params: { user_name: string } },
 ) {
   try {
     const userName = params.user_name;

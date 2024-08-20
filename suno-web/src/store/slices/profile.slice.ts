@@ -13,6 +13,30 @@ export const ProfileSlice = createApi({
   tagTypes: ['Profile'],
   endpoints(build) {
     return {
+      // #region Get Profiles Query
+      getProfiles: build.query<IUserProfile[], void>({
+        query: () => {
+          return {
+            url: '/user',
+            method: 'GET',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          const responseData = response?.data as IUserProfile[];
+          return responseData;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Profile'],
+      }),
       // #region Get Profile Query
       getProfile: build.query<IUserProfile, void>({
         query: (payload: any) => {
@@ -75,5 +99,8 @@ export const ProfileSlice = createApi({
   },
 });
 
-export const { useGetProfileQuery, useUpdateProfileFormMutation } =
-  ProfileSlice;
+export const {
+  useGetProfileQuery,
+  useGetProfilesQuery,
+  useUpdateProfileFormMutation,
+} = ProfileSlice;

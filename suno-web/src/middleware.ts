@@ -56,6 +56,7 @@ export const config = {
   matcher: [
     '/songs',
     '/playlists',
+    '/api/user/me',
     /*
      * Match all request paths except for the ones starting with:
      * - api (API routes)
@@ -63,6 +64,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    '/((?!api-docs|api/health.*|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlists.*|api/products.*|api/users/*|explore|song(?:\\?.*)?|song/.*|playlist(?:\\?.*)?|playlist/.*|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api-docs|api/health.*|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlists.*|api/products.*|api/user.*|explore|song(?:\\?.*)?|song/.*|playlist(?:\\?.*)?|playlist/.*|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

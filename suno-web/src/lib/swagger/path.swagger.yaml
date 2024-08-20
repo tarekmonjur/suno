@@ -165,8 +165,24 @@ paths:
   # region - User endpoint
   /api/user:
     get:
-      description: It will retrieve the current user details.
-      summary: get current user
+      description: It will retrieve all top users profile.
+      summary: Get users profile
+      tags:
+        - User
+      responses:
+        200:
+          description: user response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+  
+  /api/user/me:
+    get:
+      description: It will retrieve all top users profile.
+      summary: Get current user
       security:
         - BearerAuth: [bearer]
       tags:
@@ -182,7 +198,12 @@ paths:
           $ref: "#/components/schemas/DefaultResponse"
     put:
       description: update user profile information.
-      summary: update user
+      summary: Update current user
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UserUpdateRequest"
       security:
         - BearerAuth: [bearer]
       tags:
@@ -199,8 +220,8 @@ paths:
 
   /api/user/{user_name}:
     get:
-      description: It will retrieve the user profile information.
-      summary: get user profile
+      description: It will retrieve user public profile.
+      summary: Get public profile
       tags:
         - User
       parameters:

@@ -138,7 +138,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
                 onChange={handleChangeName}
                 onKeyDown={handleKeyPressName}
                 onBlur={(event) => {
-                  setEditName(false)
+                  setEditName(false);
                   onSubmit(event);
                 }}
               />
