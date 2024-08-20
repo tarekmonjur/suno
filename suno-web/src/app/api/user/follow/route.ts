@@ -2,28 +2,34 @@ import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
 import * as followService from '@/app/api/user/follow.service';
+import { validateFollowRequest } from '@/shared/validations';
 
-// region POST - /user/follow/:{following_user_id}
+// region POST - /user/follow
 export async function POST(
-  _request: NextRequest,
-  { params }: { params: { following_user_id: string } },
+  request: NextRequest,
 ) {
-  const { following_user_id } = params;
   try {
     const authUser = await IsAuthenticated();
-    const currentUserId = authUser?.uid;
+    const authUserId = authUser?.uid;
+    const payload = await request.json();
+    validateFollowRequest(payload);
 
-    if (!following_user_id) {
+    if (authUserId !== payload?.follower_id) {
+      throw new Error('You are not able to follow/unfollow this user');
+    } 
+
+    if (!payload?.following_id) {
       throw new Error('Not Following ID Selected');
     }
 
-    if (currentUserId === following_user_id) {
+    if (payload?.follower_id === payload?.following_id || authUser?.uid === payload?.following_id) {
       throw new Error('You cannot follow/unfollow yourself');
     }
 
     const followData = await followService.followUnfollow(
-      currentUserId,
-      following_user_id,
+      payload?.follower_id,
+      payload?.following_id,
+      payload?.follow
     );
 
     return PrepareApiResponse.response({

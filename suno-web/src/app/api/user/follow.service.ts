@@ -12,7 +12,7 @@ const DB = firebaseAdminInit.getFireStore();
  * @param targetUserId
  * @returns
  */
-export async function followUnfollow(userId: string, targetUserId: string) {
+export async function followUnfollow(userId: string, targetUserId: string, follow: boolean) {
   try {
     const currentProfileRef = DB.collection(firebaseAdminInit.collections.following_follower).doc(userId);
     const targetProfileRef = DB.collection(firebaseAdminInit.collections.following_follower).doc(targetUserId);
@@ -23,7 +23,7 @@ export async function followUnfollow(userId: string, targetUserId: string) {
     const currentUserDoc = await currentProfileRef.get();
     const currentUserFollowings = currentUserDoc.data()?.followings || [];
 
-    if (currentUserFollowings.includes(targetUserId)) {
+    if (currentUserFollowings.includes(targetUserId) && !follow) {
       // Unfollow..
       batch.update(currentProfileRef, {
         followings: admin.firestore.FieldValue.arrayRemove(targetUserId),
@@ -61,7 +61,7 @@ export async function followUnfollow(userId: string, targetUserId: string) {
 
     await batch.commit();
     return (await targetProfileRef.get()).data();
-    
+
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Follow/Unfollow update error:', message);
