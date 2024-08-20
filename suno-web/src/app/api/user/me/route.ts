@@ -2,7 +2,10 @@ export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
-import { getProfileDetails, updateProfileWithFile } from '@/app/api/user/user.service';
+import {
+  getProfileWithSongs,
+  updateProfileWithFile,
+} from '@/app/api/user/user.service';
 import { IUpdateUserProfile, IUnsafeObject } from '@/shared/types';
 import { validateProfileUpdateRequest } from '@/shared/validations';
 
@@ -15,7 +18,7 @@ import { validateProfileUpdateRequest } from '@/shared/validations';
 export async function GET(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();
-    const profile = await getProfileDetails(authData?.uid);
+    const profile = await getProfileWithSongs(authData?.uid);
     return PrepareApiResponse.response({
       data: profile,
       message: 'User data',
