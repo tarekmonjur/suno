@@ -4,6 +4,11 @@ import {
   IUserProfile,
   IUpdateUserProfile,
 } from '@/shared/types';
+import {
+  DocumentData,
+  DocumentSnapshot,
+  QuerySnapshot,
+} from 'firebase/firestore';
 
 // region Update Profile
 export async function updateProfile(profileInfo: IUserProfile) {
@@ -23,17 +28,20 @@ export async function updateProfile(profileInfo: IUserProfile) {
   }
 }
 
-// region Get Profile
-export async function getProfile<T = IUserProfile>(userName: string): Promise<T> {
+/**
+ * GET PROIFLE
+ * @param uid
+ * @returns
+ */
+export async function getProfile<T = IUserProfile>(uid: string): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
-    const profileDocs = await firestore
+    const result = await firestore
       .collection(firebase.collections.profiles)
-      .doc(userName)
+      .doc(uid)
       .get();
-
-    return profileDocs?.data() as T;
+    return result.data() as T;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile get error:', message);
@@ -41,19 +49,59 @@ export async function getProfile<T = IUserProfile>(userName: string): Promise<T>
   }
 }
 
-// region Get Profile Details
-// Profile with Songs..
-export async function getProfileDetails<T = IUserProfile>(uid: string): Promise<T> {
+/**
+ * GET PROFILE WITH SONGS
+ // #region Get Profile with songs
+ * @param identifier
+ * @param identifierType
+ * @returns
+ */
+export async function getProfileWithSongs<T = IUserProfile>(
+  identifier: string,
+  identifierType: 'USER_NAME' | 'USER_ID' = 'USER_ID',
+): Promise<T> {
   const firebase = FirebaseAdmin.init();
   try {
     const firestore = firebase.getFireStore();
-    const profileDocs = await firestore
-      .collection(firebase.collections.profiles)
-      .doc(uid)
-      .get();
+    let profileDocs;
 
-    const profileData = profileDocs.data();
-    const userSongs = await getUserSongs(uid);
+    // Determine the field to query by (either userName or uid)
+    if (identifierType === 'USER_NAME') {
+      profileDocs = await firestore
+        .collection(firebase.collections.profiles)
+        .where('userName', '==', identifier)
+        .get();
+    } else {
+      profileDocs = await firestore
+        .collection(firebase.collections.profiles)
+        .doc(identifier)
+        .get();
+    }
+
+    // Handle case where profile is not found
+    if (
+      identifierType === 'USER_NAME' &&
+      (profileDocs as unknown as QuerySnapshot<DocumentData>).empty
+    ) {
+      throw new Error('Profile not found');
+    } else if (
+      identifierType === 'USER_ID' &&
+      (!(profileDocs as unknown as DocumentSnapshot<DocumentData>).exists ||
+        identifier !==
+          (profileDocs as unknown as DocumentSnapshot<DocumentData>).data()
+            ?.uid)
+    ) {
+      throw new Error('Profile not found');
+    }
+
+    const profileData =
+      identifierType === 'USER_NAME'
+        ? (profileDocs as unknown as QuerySnapshot<DocumentData>).docs[0].data()
+        : (profileDocs as unknown as DocumentSnapshot<DocumentData>).data();
+
+    const userId = profileData?.uid;
+    const userSongs = await getUserSongs(userId);
+
     const userProfile = {
       ...profileData,
       songs: userSongs,

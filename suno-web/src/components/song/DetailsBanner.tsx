@@ -60,7 +60,7 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
       return;
     }
     const likes = [...(song?.likes ?? [])];
-    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    const idIndex = likes.findIndex((id) => id === (authUser?.uid || ''));
     if (idIndex > -1) {
       likes.splice(idIndex, 1);
       updateSong({ songId: song?.id, data: { like_count: false } });
