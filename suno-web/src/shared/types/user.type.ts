@@ -20,6 +20,7 @@ export interface IUserProfile {
   play_count?: number;
   likes?: string[];
   likes_count?: number;
+  songs(songs: any): unknown;
 }
 
 export interface IUpdateUserProfile {

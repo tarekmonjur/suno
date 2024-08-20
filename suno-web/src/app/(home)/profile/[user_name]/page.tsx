@@ -1,6 +1,5 @@
 import React from 'react';
 import PublicProfile from './PublicProfile';
-import { MainWrapper } from '@/components/wrapper';
 
 const PublicProfilePage: React.FC<{ params: { user_name: string } }> = ({
   params,
@@ -9,9 +8,9 @@ const PublicProfilePage: React.FC<{ params: { user_name: string } }> = ({
 }) => {
   return (
     <>
-      <MainWrapper>
+      <div className="mt-[90px] h-[calc(100vh-90px)] w-full bg-[#F5F5F5] pb-[30px]">
         <PublicProfile params={params} />
-      </MainWrapper>
+      </div>
     </>
   );
 };

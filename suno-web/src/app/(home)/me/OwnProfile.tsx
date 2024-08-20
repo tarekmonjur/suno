@@ -1,15 +1,22 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { SortByIcon } from '@/components/common/Icons';
 import { MainContainerWrapper } from '@/components/wrapper';
 import SongCard from '@/components/song/songs';
 import OwnProfileBanner from '@/components/profile/OwnProfileBanner';
-import { useGetProfileQuery, useUpdateProfileFormMutation } from '@/store';
+import {
+  useGetProfileQuery,
+  useUpdateProfileFormMutation,
+  currentTrackSelector,
+} from '@/store';
 import SkeletonLoading from '@/components/common/SkeletonLoading';
+import EmptyProfile from '@/components/profile/EmptyProfile';
+import ProfileFilters from '@/components/profile/ProfileFilters';
+import { useSelector } from 'react-redux';
 
 const OwnProfile: React.FC = () => {
   const { data, isLoading } = useGetProfileQuery();
   const [updateProfile, updatedProfileResult] = useUpdateProfileFormMutation();
+  const currentTrack = useSelector(currentTrackSelector);
   // Profile Data..
   const [profileData, setProfileData] = useState({
     displayName: '',
@@ -17,6 +24,7 @@ const OwnProfile: React.FC = () => {
     photoUrl: '',
     songs: [],
   });
+  const [profileSongs, setProfileSongs] = useState<any[]>([]);
 
   // #region Submit Update FormData..
   const updateSubmit = (event: React.FormEvent<HTMLFormElement | Element>) => {
@@ -45,6 +53,7 @@ const OwnProfile: React.FC = () => {
   useEffect(() => {
     if (data) {
       setProfileData(data as any);
+      setProfileSongs(data?.songs as unknown as any[] ?? []);
     }
   }, [data]);
 
@@ -63,41 +72,39 @@ const OwnProfile: React.FC = () => {
           onSubmit={updateSubmit}
           isLoading={updatedProfileResult?.isLoading}
         />
-        {/* content */}
-        <div
-          className="scroll-vertical overflow-y-auto md:ml-[2rem]"
-          style={{ maxHeight: `calc(100vh - 90px - 260px - 90px)` }}
-        >
-          <div className="ml-[2rem] w-[95%] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem]">
-            <div className="mb-3 mt-8 flex justify-between">
-              <h3 className="text-3xl font-medium">Songs</h3>
-              <div className="font-poppins flex items-center space-x-2 text-base text-gray-500">
-                <span>
-                  <SortByIcon />
-                </span>
-                <span>Sort By</span>
-                <select className="rounded-lg border border-gray-300 p-2">
-                  <option>Latest</option>
-                  <option>Popular</option>
-                </select>
+
+        {profileData?.songs && profileData?.songs.length ? (
+          <div
+            className="xl:scroll-vertical px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:overflow-y-auto"
+            style={{
+              maxHeight: `calc(100vh - 90px - ${currentTrack ? '260px' : '170px'} - 90px)`,
+            }}
+          >
+            <div className="w-[95%] xs:ml-[0.5rem] sm:ml-[0.5rem] md:ml-[0.5rem]">
+              <div className="mb-3 mt-8 flex justify-between">
+                <h3 className="text-3xl font-medium">Songs</h3>
+                <ProfileFilters data={profileSongs} setData={setProfileSongs} />
+              </div>
+              <div className="xs:w-[100%] sm:w-[100%]">
+                {!isLoading ? (
+                  profileSongs?.map((song, index) => (
+                    <SongCard
+                      key={index}
+                      variant="profile"
+                      data={song}
+                      link="/song"
+                      isEdit
+                    />
+                  ))
+                ) : (
+                  <SkeletonLoading variant="song" />
+                )}
               </div>
             </div>
-
-            {profileData.songs && profileData.songs.length > 0 ? (
-              profileData.songs.map((song, index) => (
-                <SongCard
-                  key={index}
-                  variant="profile"
-                  data={song}
-                  link="/song"
-                  isEdit
-                />
-              ))
-            ) : (
-              <SkeletonLoading variant="song" />
-            )}
           </div>
-        </div>
+        ) : (
+          <EmptyProfile ownProfile />
+        )}
       </MainContainerWrapper>
     );
   }
