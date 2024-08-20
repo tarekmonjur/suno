@@ -40,7 +40,7 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
           <PlaylistDetailsBanner data={playlistDetails} />
           {playlistDetails?.songs && playlistDetails?.songs.length ? (
             <div
-              className="xl:scroll-vertical bg-white px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:w-[80%] md:overflow-y-auto"
+              className="xl:scroll-vertical bg-white px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:w-[80%] md:overflow-y-auto 4xl:w-[60%]"
               style={{
                 maxHeight: `calc(100vh - 90px - ${currentTrack ? '260px' : '170px'} - 90px)`,
               }}
@@ -65,8 +65,13 @@ const PlaylistDetails: React.FC<IPlaylistDetailsProps> = ({ params }) => {
           )}
         </MainContainerWrapper>
       ) : (
-        <MainContainerWrapper className="md:min-w-[100%]" withBanner>
-          <SkeletonLoading />
+        <MainContainerWrapper
+          className="sm:min-h-auto md:min-w-[100%]"
+          withBanner
+        >
+          <div className="xl:scroll-vertical px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:w-[80%] md:overflow-y-auto 4xl:w-[60%]">
+            <SkeletonLoading />
+          </div>
         </MainContainerWrapper>
       )}
     </>

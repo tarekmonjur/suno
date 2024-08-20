@@ -67,7 +67,12 @@ const SongsPage = (): React.ReactElement => {
         {isClient && isLoading && <SkeletonLoader variant="song" />}
         {isClient &&
           getSongsData(data, true).map((song: ISong) => (
-            <SongCard key={song?.id} variant="create" data={song} />
+            <SongCard
+              key={song?.id}
+              variant="create"
+              data={song}
+              link="/songs"
+            />
           ))}
       </ScrollWrapper>
     </>
