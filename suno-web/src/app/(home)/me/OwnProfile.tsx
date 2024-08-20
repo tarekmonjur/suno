@@ -53,7 +53,7 @@ const OwnProfile: React.FC = () => {
   useEffect(() => {
     if (data) {
       setProfileData(data as any);
-      setProfileSongs(data?.songs as unknown as any[] ?? []);
+      setProfileSongs((data?.songs as unknown as any[]) ?? []);
     }
   }, [data]);
 

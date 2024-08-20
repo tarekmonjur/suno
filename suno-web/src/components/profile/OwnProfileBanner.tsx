@@ -170,7 +170,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
                   {data?.description || 'No description'}
                 </p>
               )}
-              <div className="ml-[-27px] xs:ml-[-8px] xs:mt-0 sm:ml-1 sm:mt-1 mt-4 lg:ml-[-2rem] lg:mt-[-15px]">
+              <div className="ml-[-27px] mt-4 xs:ml-[-8px] xs:mt-0 sm:ml-1 sm:mt-1 lg:ml-[-2rem] lg:mt-[-15px]">
                 <button onClick={() => setEditDescription(!isEditDescription)}>
                   {isLoading ? <Loading /> : <EditIconTwo />}
                 </button>
@@ -179,7 +179,7 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
           </div>
         </div>
       ) : (
-        <div className='contents items-center justify-center'>
+        <div className="contents items-center justify-center">
           <Loading size={10} />
         </div>
       )}
