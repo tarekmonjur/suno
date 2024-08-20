@@ -23,7 +23,7 @@ export function GoogleAuth({ authAction }: { authAction: EAuthAction }) {
       const idToken = await result.user.getIdToken();
       if (idToken) {
         if (authAction == EAuthAction.SIGNIN) {
-          await dispatch(authProviderSignin(idToken as string)).unwrap();
+          await dispatch(authProviderSignin(idToken as string));
         }
         if (authAction == EAuthAction.SIGNUP) {
           await dispatch(authProviderSignup(idToken));
