@@ -43,19 +43,21 @@ export const axiosBaseQuery =
     }
 
     try {
+      // console.log({ requestUrl: baseUrl + url });
       const state = api.getState() as { authSlice: IAuthSliceState };
       const tokenExpiredTime = state?.authSlice?.user?.tokenExpireAt ?? 0;
       const expiredTime = new Date(
-        new Date().setMinutes(new Date().getMinutes() - 2),
+        new Date().setMinutes(new Date().getMinutes() + 1),
       ).getTime();
       let accessToken =
         state?.authSlice?.user?.accessToken || getAuthTokenFromCookie();
-      if (tokenExpiredTime > expiredTime) {
+      if (tokenExpiredTime <= expiredTime) {
         const user = await api.dispatch(authToken({})).unwrap();
-        accessToken = user?.accessToken;
+        if (user) {
+          accessToken = user?.accessToken;
+        }
       }
 
-      // console.log({ accessToken, baseUrl: baseUrl + url });
       headers = {
         ...headers,
         Authorization: `bearer ${accessToken}`,
@@ -72,7 +74,7 @@ export const axiosBaseQuery =
       return { data: result?.data };
     } catch (errors) {
       const error = errors as IApiResponse;
-      // console.log('axiosBaseQuery', error);
+      console.log('axiosBaseQuery', error);
       if (error?.statusCode === 401) {
         error.message = 'Something was wrong.Try again.';
         if (typeof error?.error === 'object') {

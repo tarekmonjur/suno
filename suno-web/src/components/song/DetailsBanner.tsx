@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AvatarIcon,
   ClockIcon,
@@ -31,9 +31,13 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const [updateSong] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
-  const [song, setSong] = useState(() => data);
+  const [song, setSong] = useState({} as ISong);
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = isPlay && currentTrack?.id == data?.id;
+
+  useEffect(() => {
+    setSong(data);
+  }, [data]);
 
   // Image Source Render..
   const imageSrcRender = () => {

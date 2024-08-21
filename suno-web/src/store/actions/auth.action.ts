@@ -197,10 +197,10 @@ const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
     const state = thunkAPI.getState() as { authSlice: IAuthSliceState };
     const tokenExpiredTime = state?.authSlice?.user?.tokenExpireAt ?? 0;
     const expiredTime = new Date(
-      new Date().setMinutes(new Date().getMinutes() - 2),
+      new Date().setMinutes(new Date().getMinutes() + 1),
     ).getTime();
-    if (tokenExpiredTime > expiredTime) {
-      const result = await new Promise((resolve, reject) => {
+    if (tokenExpiredTime <= expiredTime) {
+      const result = await new Promise((resolve, _reject) => {
         FirebaseClient.auth.onAuthStateChanged(async (authUser) => {
           if (authUser?.uid) {
             const newToken = await authUser.getIdTokenResult(true);
@@ -212,7 +212,7 @@ const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
             setAuthTokenToCookie(user?.accessToken);
             resolve(user);
           } else {
-            reject(null);
+            resolve(null);
           }
         });
       });
@@ -221,7 +221,7 @@ const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
 
     return state?.authSlice?.user;
   } catch (error) {
-    console.log('failed auth forgot password', error);
+    console.log('failed auth refresh token', error);
     return thunkAPI.rejectWithValue(error);
   }
 });

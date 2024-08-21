@@ -137,7 +137,71 @@ components:
               example: Your account has been successfully created
             error:
               example: null  
+
+    SongCreateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the song
+        prompt:
+          type: string
+          description: The Prompt/Lyrics of the song
+        tags:
+          type: string
+          description: Tags of the song
     
+    SongUploadRequest:
+      type: object
+      properties:
+        title:
+          required: true,
+          type: string
+          description: The title of the song
+        file:
+          required: true,
+          type: binary
+          format: mp3,mpeg
+          description: The audio file to upload
+    
+    SongUpdateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          description: The title of the song
+        description:
+          type: string
+          description: The description of the song
+        file:
+          type: binary
+          format: png,jpeg
+          description: The image file to upload
+
+    PlaylistCreateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          required: false
+
+    PlaylistUpdateRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The title of the playlist
+        description:
+          type: string
+          description: The description of the playlist
+        file:
+          type: string
+          format: binary
+          description: The image file to upload
+        is_public:
+          type: boolean
+          description: Make Playist Public or Private
+
     PlaylistRequest:
       type: object
       properties:
