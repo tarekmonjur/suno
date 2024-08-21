@@ -1,3 +1,4 @@
+import { ISong } from './songs.type';
 import { ISubscription } from './subscription.type';
 
 export type TUserType = 'free' | 'premium';
@@ -8,6 +9,7 @@ export interface IUserProfile {
   stripeCustomerId?: string;
   type?: TUserType;
   displayName?: string;
+  description?: string;
   email?: string;
   userName?: string;
   photoUrl?: string;
@@ -16,4 +18,15 @@ export interface IUserProfile {
   subscription?: ISubscription;
   sunoAccountID?: string;
   lastSunoAccountID?: string;
+  play_count?: number;
+  likes?: string[];
+  likes_count?: number;
+  songs?: ISong[];
+}
+
+export interface IUpdateUserProfile {
+  displayName?: string | null;
+  description?: string | null;
+  photoUrl?: string | null;
+  image?: Buffer | null;
 }

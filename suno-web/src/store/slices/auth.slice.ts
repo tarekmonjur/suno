@@ -70,7 +70,7 @@ export const AuthSlice = createSlice({
     builder.addCase(authSignin.fulfilled, (state, action) => {
       state.isLoading = false;
       state.user = action.payload?.data;
-      state.result = { ...action.payload, redirectTo: '/' };
+      state.result = { ...action.payload, redirectTo: '/create' };
     });
     builder.addCase(authSignin.rejected, (state, action) => {
       state.isLoading = false;
@@ -85,7 +85,7 @@ export const AuthSlice = createSlice({
     builder.addCase(authProviderSignin.fulfilled, (state, action) => {
       state.isLoading = false;
       state.user = action.payload?.data;
-      state.result = { ...action.payload, redirectTo: '/' };
+      state.result = { ...action.payload, redirectTo: '/create' };
     });
     builder.addCase(authProviderSignin.rejected, (state, action) => {
       state.isLoading = false;
@@ -118,7 +118,7 @@ export const AuthSlice = createSlice({
       state.isLoading = false;
       if (action.payload?.statusCode === 200) {
         state.user = action.payload?.data;
-        state.result = { ...action.payload, redirectTo: '/' };
+        state.result = { ...action.payload, redirectTo: '/create' };
       }
     });
     builder.addCase(authProviderSignup.rejected, (state, action) => {
@@ -150,7 +150,7 @@ export const AuthSlice = createSlice({
     });
     builder.addCase(authSendForgotPasswordEmail.fulfilled, (state, action) => {
       state.isLoading = false;
-      state.result = { ...action.payload, redirectTo: '' };
+      state.result = { ...action.payload, redirectTo: '/signin' };
     });
     builder.addCase(authSendForgotPasswordEmail.rejected, (state, action) => {
       state.isLoading = false;

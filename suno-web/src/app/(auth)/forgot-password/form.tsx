@@ -77,6 +77,8 @@ export default function ForgotPasswordForm() {
     }
   }, [authResult]);
 
+  console.log('authSendForgotPasswordEmail');
+
   return (
     <>
       <form className="space-y-2" onSubmit={handleSubmit}>

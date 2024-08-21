@@ -54,6 +54,8 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
     dispatch(contextSongs(tracks));
   }, [data, songs]);
 
+  console.log('data', data);
+
   return (
     <>
       <MainContainerWrapper
@@ -61,12 +63,14 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
         withBanner
       >
         {isLoading ? (
-          <SkeletonLoading />
+          <div className="flex w-full justify-start px-8 pt-4 xs:mt-2 xs:flex-col xs:px-4 sm:mt-2 sm:flex-col sm:px-4 md:m-auto md:w-[80%] 4xl:w-[60%]">
+            <SkeletonLoading />
+          </div>
         ) : (
           <>
             <DetailsBanner data={data} />
 
-            <div className="flex w-full justify-start bg-white px-8 pt-4 xs:mt-2 xs:flex-col xs:px-4 sm:mt-2 sm:flex-col sm:px-4 md:m-auto md:w-[80%]">
+            <div className="flex w-full justify-start bg-white px-8 pt-4 xs:mt-2 xs:flex-col xs:px-4 sm:mt-2 sm:flex-col sm:px-4 md:m-auto md:w-[80%] 4xl:w-[60%]">
               <section className="w-2/5 xs:min-h-[50vh] xs:w-full sm:min-h-[50vh] sm:w-full xl:min-h-[100%] xl:w-2/5">
                 <h2 className="mb-3 text-3xl md:text-xl xl:text-3xl">
                   Song Lyrics

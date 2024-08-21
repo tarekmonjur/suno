@@ -165,8 +165,24 @@ paths:
   # region - User endpoint
   /api/user:
     get:
-      description: It will retrieve the current user details.
-      summary: get current user
+      description: It will retrieve all top users profile.
+      summary: Get users profile
+      tags:
+        - User
+      responses:
+        200:
+          description: user response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
+  /api/user/me:
+    get:
+      description: It will retrieve all top users profile.
+      summary: Get current user
       security:
         - BearerAuth: [bearer]
       tags:
@@ -182,7 +198,12 @@ paths:
           $ref: "#/components/schemas/DefaultResponse"
     put:
       description: update user profile information.
-      summary: update user
+      summary: Update current user
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/UserUpdateRequest"
       security:
         - BearerAuth: [bearer]
       tags:
@@ -199,8 +220,8 @@ paths:
 
   /api/user/{user_name}:
     get:
-      description: It will retrieve the user profile information.
-      summary: get user profile
+      description: It will retrieve user public profile.
+      summary: Get public profile
       tags:
         - User
       parameters:
@@ -214,6 +235,128 @@ paths:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
           $ref: "#/components/schemas/DefaultResponse"
+
+  /api/user/follow:
+    post:
+      summary: Follow / Unfollow a user
+      description: Follow a target user by the current user.
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                follower_id:
+                  type: string
+                  description: The ID of the user who is following.
+                  example: "user123"
+                following_id:
+                  type: string
+                  description: The ID of the user being followed.
+                  example: "targetUser456"
+                follower:
+                  type: boolean
+                  description: Whether the user is following or unfollowing.
+                  example: true
+      responses:
+        200:
+          description: Successfully followed the user.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: object
+                    description: The profile of the followed user.
+        400:
+          description: Bad Request - Invalid input.
+        500:
+          description: Server Error - Unable to follow the user.
+
+  /api/user/followers:
+    get:
+      summary: Get followers of a user
+      description: Retrieve a list of followers for the specified user, including their username, displayName, and avatar.
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: A list of followers with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "follower1"
+                        displayName:
+                          type: string
+                          example: "Follower One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followers.
+
+  /api/user/followings:
+    get:
+      summary: Get followings of a user
+      description: Retrieve a list of users that the specified user is following, including their username, displayName, and avatar.
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: A list of followings with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "following1"
+                        displayName:
+                          type: string
+                          example: "Following One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followings.
 
   # region - Lyrics endpoint
   /api/lyrics:
@@ -310,6 +453,11 @@ paths:
         - Songs
       security:
         - BearerAuth: [bearer]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SongCreateRequest"   
       responses:
         200:
           description: create song response
@@ -318,7 +466,31 @@ paths:
               schema:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: "#/components/schemas/DefaultResponse"
+          $ref: "#/components/schemas/DefaultResponse"     
+
+  /api/song/upload:
+    post:
+      description: Upload audio song.
+      summary: Upload audio song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SongUploadRequest"  
+      responses:
+        200:
+          description: Upload song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse" 
+
 
   /api/songs/{song_id}:
     get:
@@ -346,6 +518,12 @@ paths:
         - BearerAuth: [bearer]
       parameters:
         - $ref: "#/components/parameters/SongParameter"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SongUpdateRequest"
       responses:
         200:
           description: update song response
@@ -404,6 +582,12 @@ paths:
         - Playlists
       security:
         - BearerAuth: [bearer]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaylistCreateRequest"  
       responses:
         200:
           description: playlist response
@@ -420,7 +604,7 @@ paths:
       tags:
         - Playlists
       security:
-        - BearerAuth: []
+        - BearerAuth: [bearer]
       parameters:
         - name: playlist_id
           in: path
@@ -433,21 +617,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                  description: The title of the playlist
-                description:
-                  type: string
-                  description: The description of the playlist
-                file:
-                  type: string
-                  format: binary
-                  description: The image file to upload
-                is_public:
-                  type: boolean
-                  description: Make Playist Public or Private
+              $ref: "#/components/schemas/PlaylistUpdateRequest"
       responses:
         200:
           description: Playlist updated successfully
@@ -484,7 +654,7 @@ paths:
   /api/playlists/me:
     get:
       description: It will retrieve the user playlists.
-      summary: Own Playlists
+      summary: Get Own Playlists
       tags:
         - Playlists
       security:

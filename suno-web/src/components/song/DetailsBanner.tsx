@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AvatarIcon,
   ClockIcon,
@@ -31,9 +31,13 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const [updateSong] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
-  const [song, setSong] = useState(() => data);
+  const [song, setSong] = useState({} as ISong);
   const isPlay = useSelector(isPlaySelector);
   const isPlaying = isPlay && currentTrack?.id == data?.id;
+
+  useEffect(() => {
+    setSong(data);
+  }, [data]);
 
   // Image Source Render..
   const imageSrcRender = () => {
@@ -60,7 +64,7 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
       return;
     }
     const likes = [...(song?.likes ?? [])];
-    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    const idIndex = likes.findIndex((id) => id === (authUser?.uid || ''));
     if (idIndex > -1) {
       likes.splice(idIndex, 1);
       updateSong({ songId: song?.id, data: { like_count: false } });
@@ -73,7 +77,7 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%]">
+    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%] 4xl:px-[20%]">
       <div className="hero-content flex flex-col items-center gap-5 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
         <div className="xs:mt-2 sm:mt-2">
           <div className="relative">

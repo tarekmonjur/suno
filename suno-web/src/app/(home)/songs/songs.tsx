@@ -29,7 +29,8 @@ const SongsPage = (): React.ReactElement => {
   const dispatch = useAppDispatch();
   const router = useRouter();
   const [songs, setSongs] = useState<ISong[]>([]);
-  const { data, isLoading, refetch } = useGetUserSongsQuery({});
+  const [filter, setFilter] = useState({});
+  const { data, isLoading, refetch } = useGetUserSongsQuery(filter);
   const [addSongToPlaylist, playlistUpdated] = useAddSongToPlaylistMutation();
   const [updateSongField, updateSongFieldsResult] =
     useUpdateSongFieldsMutation();
@@ -40,13 +41,14 @@ const SongsPage = (): React.ReactElement => {
   const [selectedSongId, setSelectedSongId] = useState<string | null>(null);
 
   const handleFilter = (filter: IFilters) => {
+    if (Object.hasOwn(filter, 'is_like')) {
+      setFilter(filter);
+      return;
+    }
     const songsData = data?.data ?? [];
     const results = [];
 
     for (const song of songsData) {
-      if (filter?.is_like && song?.like_count <= 0) {
-        continue;
-      }
       if (filter?.is_public && !song?.is_public) {
         continue;
       }

@@ -5,12 +5,10 @@ import { useRouter } from 'next/navigation';
 import TopArtist from '@/components/home/TopArtist';
 import SearchSongs from '@/components/home/SearchSongs';
 import Link from 'next/link';
-import { useGetSongsQuery } from '@/store';
+import { useGetProfilesQuery } from '@/store';
 
 export default function Hero() {
-  const { data, isLoading } = useGetSongsQuery({
-    is_popular: true,
-  });
+  const { data, isLoading } = useGetProfilesQuery({});
   const route = useRouter();
   const handleSearch = (search?: string) => {
     route.push('/song/?query=' + search ?? '');
@@ -57,11 +55,13 @@ export default function Hero() {
               />
             </div>
           </div>
-          <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
-            {isClient && (
-              <TopArtist isLoading={isLoading} data={data?.data || []} />
-            )}
-          </div>
+          {isClient && data?.length ? (
+            <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
+              <TopArtist isLoading={isLoading} data={data || []} />
+            </div>
+          ) : (
+            <></>
+          )}
         </div>
       </div>
     </section>

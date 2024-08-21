@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AvatarIcon,
   PlaySongIcon,
@@ -36,8 +36,13 @@ const PlaylistDetailsBanner: React.FC<any> = ({
   const authUser = useSelector(userSelector);
   const currentPlaylist = useSelector(currentPlaylistSelector);
   const isPlay = useSelector(isPlaySelector);
-  const [playlist, setPlaylist] = useState(() => data);
+  const [playCount, setPlayCount] = useState<string[]>([]);
+  const [playlist, setPlaylist] = useState({} as IPlaylistData);
   const isPlaying = isPlay && currentPlaylist?.id == data?.id;
+
+  useEffect(() => {
+    setPlaylist(data);
+  }, [data]);
 
   const imageSrcRender = () => {
     if (playlist?.image_url) {
@@ -53,6 +58,14 @@ const PlaylistDetailsBanner: React.FC<any> = ({
       dispatch(addCurrentTrack(playlist?.songs?.[0] || {}));
       dispatch(addTracks(playlist?.songs));
       dispatch(addCurrentPlaylist(playlist));
+      if (!playlist?.is_source && !playCount.includes(playlist?.id as string)) {
+        playCount.push(playlist?.id as string);
+        setPlayCount(playCount);
+        updatePlaylist({
+          playlistId: playlist?.id,
+          data: { play_count: true },
+        });
+      }
     }
   };
 
@@ -65,7 +78,7 @@ const PlaylistDetailsBanner: React.FC<any> = ({
       return;
     }
     const likes = [...(playlist?.likes ?? [])];
-    const idIndex = likes.findIndex((id) => id === authUser?.uid ?? '');
+    const idIndex = likes.findIndex((id) => id === authUser?.uid);
     if (idIndex > -1) {
       likes.splice(idIndex, 1);
       updatePlaylist({ playlistId: playlist?.id, data: { like_count: false } });
@@ -86,7 +99,7 @@ const PlaylistDetailsBanner: React.FC<any> = ({
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%]">
+    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%] 4xl:px-[20%]">
       <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0">
         <div className="xs:mt-2 sm:mt-2">
           <div className="relative">

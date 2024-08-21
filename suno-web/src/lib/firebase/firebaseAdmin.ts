@@ -14,6 +14,7 @@ export class FirebaseAdmin {
     [ECollections.SUNO_ACCOUNT]: ECollections.SUNO_ACCOUNT,
     [ECollections.PLAYLIST]: ECollections.PLAYLIST,
     [ECollections.SONGS]: ECollections.SONGS,
+    [ECollections.FOLLOWING_FOLLOWER]: ECollections.FOLLOWING_FOLLOWER,
   } as ICollections;
 
   static init() {

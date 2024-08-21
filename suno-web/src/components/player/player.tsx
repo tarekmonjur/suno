@@ -22,6 +22,7 @@ import {
   playTrack,
   tracksSelector,
   useAppDispatch,
+  useUpdateSongFieldsMutation,
 } from '@/store';
 import { Loading } from '@/components/common';
 import { formatTime } from '@/shared/utils/helpers.util';
@@ -49,6 +50,7 @@ const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
 export const MusicPlayer: React.FC<{ className?: string }> = ({
   className,
 }) => {
+  const [updateSong] = useUpdateSongFieldsMutation();
   const dispatch = useAppDispatch();
   const tracks = useSelector(tracksSelector);
   const currentTrack = useSelector(currentTrackSelector);
@@ -64,6 +66,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isShared, setIsShared] = useState<boolean>(false);
+  const [playCount, setPlayCount] = useState<string[]>([]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -105,6 +108,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
       setCurrentIndex(index);
       dispatch(addCurrentTrack(tracks[index]));
     }
+    setPlayCount([]);
   };
 
   const handleNext = () => {
@@ -120,6 +124,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
       setCurrentIndex(0);
       dispatch(addCurrentTrack(tracks[0]));
     }
+    setPlayCount([]);
   };
 
   const handleSeek = (e: ChangeEvent<HTMLInputElement>) => {
@@ -136,6 +141,20 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
 
   const handleDurationUpdate = () => {
     if (audioRef.current) {
+      if (
+        audioRef.current.currentTime > 10 &&
+        !currentTrack?.is_source &&
+        !playCount.includes(currentTrack?.id as string)
+      ) {
+        playCount.push(currentTrack?.id as string);
+        setPlayCount(playCount);
+        updateSong({
+          songId: currentTrack?.id,
+          data: {
+            play_count: true,
+          },
+        });
+      }
       setCurrentTime(audioRef.current.currentTime);
       setDuration(audioRef.current.duration);
     }

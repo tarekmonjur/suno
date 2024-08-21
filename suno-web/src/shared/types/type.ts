@@ -7,6 +7,7 @@ export enum ECollections {
   SUNO_ACCOUNT = 'sunoAccounts',
   PLAYLIST = 'playlists',
   SONGS = 'songs',
+  FOLLOWING_FOLLOWER = 'following_follower',
 }
 
 export interface ICollections {
@@ -14,6 +15,7 @@ export interface ICollections {
   [ECollections.SUNO_ACCOUNT]: ECollections;
   [ECollections.PLAYLIST]: ECollections;
   [ECollections.SONGS]: ECollections;
+  [ECollections.FOLLOWING_FOLLOWER]: ECollections;
 }
 
 export interface IWhereQuery {

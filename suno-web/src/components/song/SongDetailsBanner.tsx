@@ -88,10 +88,20 @@ export const SongDetailsBanner: React.FC<any> = ({
         }
         break;
       case 'MAKE-PUBLIC':
-        updateSongField({ is_public: true });
+        updateSongField({
+          songId: data?.id,
+          data: {
+            is_public: true,
+          },
+        });
         break;
       case 'MAKE-PRIVATE':
-        updateSongField({ is_public: false });
+        updateSongField({
+          songId: data?.id,
+          data: {
+            is_public: false,
+          },
+        });
         break;
       default:
         break;
@@ -201,11 +211,11 @@ export const SongDetailsBanner: React.FC<any> = ({
                 onKeyDown={handleKeyPress}
               />
             )}
-            <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
+            <div className="relative ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               {!isEditing && <ShareIcon />}
 
               {!isEditing && (
-                <button onClick={() => setShowOptions(!showOptions)}>
+                <button onClick={() => setShowOptions(() => !showOptions)}>
                   {updateSongResult?.isLoading ||
                   updateSongFieldResult?.isLoading ? (
                     <Loading />
@@ -224,7 +234,7 @@ export const SongDetailsBanner: React.FC<any> = ({
                     'Add to Playlist',
                     `Make ${data?.is_public ? 'Private' : 'Public'}`,
                   ]}
-                  className="translate-x-1/5 left-1/2 top-[11rem]"
+                  className="translate-x-1/5 absolute left-1/2 top-[2rem] !w-40"
                   handleClickOptions={handleClickOptions}
                 />
               ) : null}
