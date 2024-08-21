@@ -76,3 +76,17 @@ export function validateProfileUpdateRequest(payload: IUnsafeObject) {
     throw new ValidationError(error as z.ZodError, 'Update profile!');
   }
 }
+
+// region Validate Follow/Unfollow
+export function validateFollowRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      follower_id: createStringSchema('follower_id', 1, 100),      
+      following_id: createStringSchema('following_id', 1, 100),
+      follow: z.boolean(),      
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Follow/Unfollow!');
+  }
+}

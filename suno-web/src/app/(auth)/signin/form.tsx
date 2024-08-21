@@ -71,7 +71,7 @@ export default function SignInForm() {
           message: authResult.message,
         });
         toast(authResult?.message as string);
-        router.push((authResult?.redirectTo as string) ?? '/');
+        router.replace((authResult?.redirectTo as string) ?? '/create');
       } else {
         setFormData({
           valid: false,

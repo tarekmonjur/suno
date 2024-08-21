@@ -73,7 +73,7 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   };
 
   return (
-    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%]">
+    <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%] 4xl:px-[20%]">
       <div className="hero-content flex flex-col items-center gap-5 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
         <div className="xs:mt-2 sm:mt-2">
           <div className="relative">

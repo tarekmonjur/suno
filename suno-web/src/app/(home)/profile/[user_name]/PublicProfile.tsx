@@ -53,7 +53,7 @@ const PublicProfile: React.FC<{ params: { user_name: string } }> = ({
 
         {profileData?.songs && profileData?.songs.length ? (
           <div
-            className="xl:scroll-vertical bg-white px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:w-[80%] md:overflow-y-auto"
+            className="xl:scroll-vertical bg-white px-8 pb-4 xs:overflow-y-hidden xs:px-4 sm:px-4 md:m-auto md:w-[80%] md:overflow-y-auto 4xl:w-[60%]"
             style={{
               maxHeight: `calc(100vh - 90px - ${currentTrack ? '260px' : '170px'} - 90px)`,
             }}
@@ -68,10 +68,9 @@ const PublicProfile: React.FC<{ params: { user_name: string } }> = ({
                   profileSongs?.map((song, index) => (
                     <SongCard
                       key={index}
-                      variant="profile"
+                      variant="playlist"
                       data={song}
                       link="/song"
-                      isEdit
                     />
                   ))
                 ) : (

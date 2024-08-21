@@ -67,7 +67,7 @@ export default function FeaturedCard({
 
   return (
     <div
-      className={`max-h-full w-[380px] rounded-xl bg-gradient-to-b p-5 sm:w-[230px] md:w-[250px] lg:w-[32%] xl:w-[32%] 2xl:w-[460px] ${bgGradient} sh box-border max-h-[326px] min-h-[326px]`}
+      className={`mb-5 max-h-full w-[380px] rounded-xl bg-gradient-to-b p-5 sm:w-[230px] md:w-[250px] lg:w-[32%] xl:w-[32%] 2xl:w-[460px] ${bgGradient} sh box-border max-h-[326px] min-h-[326px]`}
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
