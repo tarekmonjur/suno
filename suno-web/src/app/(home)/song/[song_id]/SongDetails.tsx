@@ -54,6 +54,8 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
     dispatch(contextSongs(tracks));
   }, [data, songs]);
 
+  console.log('data', data);
+
   return (
     <>
       <MainContainerWrapper

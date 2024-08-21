@@ -44,7 +44,12 @@ export const ToastMessageWrapper = ({
   return (
     <div className={className}>
       {title && <h5 className={` ${titleClass}`}>{title}</h5>}
-      {message && <p className={messageTextClass}>{message}</p>}
+      {message && (
+        <p
+          className={messageTextClass}
+          dangerouslySetInnerHTML={{ __html: message }}
+        ></p>
+      )}
     </div>
   );
 };

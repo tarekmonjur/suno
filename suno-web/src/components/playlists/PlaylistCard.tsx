@@ -109,6 +109,7 @@ const PlaylistCard = ({
                   setShowOptions={setShowOptions}
                   handleClickOptions={handleClickOptions}
                   options={['Edit', 'Add Songs', 'Move to Trash']}
+                  className="!top-8 !w-44"
                 />
               )}
             </div>

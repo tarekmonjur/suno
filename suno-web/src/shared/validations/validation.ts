@@ -54,6 +54,30 @@ export function validateCreateSongRequest(payload: IUnsafeObject) {
   }
 }
 
+export function validateUploadSongRequest(payload: IUnsafeObject) {
+  try {
+    const maxSizeInBytes = 5 * 1024 * 1024; // 5MB
+    const ValidMimeTypes = ['audio/mp3', 'audio/mpeg'];
+    const schema = z.object({
+      title: createStringSchema('Title', 5, 100),
+      audio: z
+        .instanceof(File)
+        .refine(
+          (file: File) => file?.size <= maxSizeInBytes,
+          `Max audio size is 5MB.`,
+        )
+        .refine(
+          (file: File) => ValidMimeTypes.includes(file?.type),
+          'Only .mp3 and .mpeg formats are supported.',
+        ),
+    });
+    console.log(payload);
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Upload song!');
+  }
+}
+
 export function validateUpdateSongRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
@@ -81,9 +105,9 @@ export function validateProfileUpdateRequest(payload: IUnsafeObject) {
 export function validateFollowRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
-      follower_id: createStringSchema('follower_id', 1, 100),      
+      follower_id: createStringSchema('follower_id', 1, 100),
       following_id: createStringSchema('following_id', 1, 100),
-      follow: z.boolean(),      
+      follow: z.boolean(),
     });
     schema.parse(payload);
   } catch (error) {

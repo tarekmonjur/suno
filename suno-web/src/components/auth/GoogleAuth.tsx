@@ -1,16 +1,18 @@
 'use client';
 
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
-import { EAuthAction, IUnsafeObject } from '@/shared/types';
+import { EAuthAction, HttpStatus, IUnsafeObject } from '@/shared/types';
 import { useAppDispatch } from '@/store';
 import { authProviderSignin, authProviderSignup } from '@/store/actions';
 import { useState } from 'react';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { toast } from 'react-toastify';
 import googlePic from '@/public/img/google-logo.png';
 import { Loading } from '@/components/common';
 
 export function GoogleAuth({ authAction }: { authAction: EAuthAction }) {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const [loading, setLoading] = useState(false);
 
@@ -22,11 +24,18 @@ export function GoogleAuth({ authAction }: { authAction: EAuthAction }) {
       const result = await FirebaseClient.signInWithGooglePopup();
       const idToken = await result.user.getIdToken();
       if (idToken) {
+        let result = {} as any;
         if (authAction == EAuthAction.SIGNIN) {
-          await dispatch(authProviderSignin(idToken as string));
+          result = await dispatch(
+            authProviderSignin(idToken as string),
+          ).unwrap();
         }
         if (authAction == EAuthAction.SIGNUP) {
-          await dispatch(authProviderSignup(idToken));
+          result = await dispatch(authProviderSignup(idToken)).unwrap();
+        }
+        if (result?.success && result?.statusCode == HttpStatus.OK) {
+          setLoading(false);
+          router.prefetch((result?.redirectTo as string) ?? '/create');
         }
       }
       setLoading(false);

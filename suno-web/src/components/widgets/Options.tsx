@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 
 interface IOptionsProps {
   showOptions?: boolean;
-  setShowOptions?: React.Dispatch<React.SetStateAction<boolean>>;
+  setShowOptions: any;
   handleClickOptions?: (event: any, option: string) => void;
   options: string[];
   className?: string;
@@ -21,15 +21,15 @@ const Options: React.FC<IOptionsProps> = ({
   // Add event listener for click outside options
   useEffect(() => {
     if (showOptions) {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener('click', handleClickOutside);
     } else {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
     };
-  }, [showOptions]);
+  }, []);
 
   // Utility function to convert strings like 'Move to Trash' to 'move-to-trash'
   const formatOption = (option: string) => {
@@ -37,10 +37,11 @@ const Options: React.FC<IOptionsProps> = ({
   };
 
   // Handle Click Outside
-  const handleClickOutside = (event: MouseEvent) => {
+  const handleClickOutside = (event: any) => {
     if (
       optionsRef.current &&
-      !optionsRef.current.contains(event.target as Node)
+      !optionsRef.current.contains(event.target as Node) &&
+      showOptions
     ) {
       setShowOptions && setShowOptions(false);
     }
