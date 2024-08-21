@@ -15,6 +15,8 @@ export async function GET(request: NextRequest) {
     const songIds: string[] = ids ? ids.split(',') : [];
     const isSync = request.nextUrl.searchParams.get('sync') === 'true';
     const isRecent = request.nextUrl.searchParams.get('recent') === 'true';
+    const isLIke = request.nextUrl.searchParams.get('is_like') === 'true';
+    const perPage = request.nextUrl.searchParams.get('per_page');
     let songsData: ISong[];
     const userSession = await IsAuthenticated();
 
@@ -36,6 +38,8 @@ export async function GET(request: NextRequest) {
         userId: userSession?.uid,
         isRecent: isRecent,
         isTrashed: false,
+        limit: perPage ? +perPage : 0,
+        isLike: isLIke ? true : false,
       });
     }
 

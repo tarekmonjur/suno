@@ -18,18 +18,21 @@ import {
   useAppDispatch,
   CREATE_SONG_TYPE,
   useGetUserSubscriptionQuery,
+  addCurrentTrack,
+  useUploadSongMutation,
 } from '@/store';
+import { Loading } from '../Loading';
 
 interface ISideBarProps {}
 
 export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
+  const [uploadSong, uploadSongResult] = useUploadSongMutation();
   const { data } = useGetUserSubscriptionQuery();
   const creteSong = useSelector(contextSelector).creteSong;
   const dispatch = useAppDispatch();
   const [maxHeight, seMaxHight] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [inputStyle, setInputStyle] = useState<string>('');
-  const [audioSrc, setAudioSrc] = useState<string | null>(null);
 
   const addTag = (tag: string) => {
     let addTag = creteSong?.tags ? creteSong?.tags.split(',') : [];
@@ -95,8 +98,12 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     const file = event.target.files?.[0];
     if (file) {
       const fileURL = URL.createObjectURL(file);
-      setAudioSrc(fileURL);
-      console.log('Selected file:', file);
+      if (fileURL && file?.name) {
+        uploadSong({
+          title: file?.name,
+          audio: file,
+        });
+      }
     }
   };
 
@@ -106,6 +113,10 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         ? window.innerHeight
         : window.innerHeight - 90 - 30;
     seMaxHight(maxHeight);
+    if (uploadSongResult?.isSuccess && uploadSongResult?.data?.success) {
+      dispatch(addCurrentTrack(uploadSongResult?.data?.data));
+      uploadSongResult.reset();
+    }
   }, []);
 
   return (
@@ -146,26 +157,28 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           </div>
           {/* Upload Section */}
           <div className="flex">
-            <button
-              onClick={handleButtonClick}
-              className={`flex items-center gap-4 pl-2 text-xl font-medium text-gray-900`}
-            >
-              <UPloadIcon />
-              Upload Audio
-            </button>
-            <input
-              type="file"
-              ref={fileInputRef}
-              accept="audio/*"
-              style={{ display: 'none' }}
-              onChange={handleFileChange}
-            />
-            {audioSrc && (
-              <div className="mt-4">
-                <audio controls src={audioSrc} className="w-full">
-                  Your browser does not support the audio element.
-                </audio>
-              </div>
+            {!uploadSongResult?.isLoading ? (
+              <>
+                <button
+                  onClick={handleButtonClick}
+                  className={`flex items-center gap-4 pl-2 text-xl font-medium text-gray-900`}
+                >
+                  <UPloadIcon />
+                  Upload Audio
+                </button>
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  accept="audio/*"
+                  style={{ display: 'none' }}
+                  onChange={handleFileChange}
+                />
+              </>
+            ) : (
+              <>
+                <Loading type="btn" />
+                Audio Uploading
+              </>
             )}
           </div>
         </div>

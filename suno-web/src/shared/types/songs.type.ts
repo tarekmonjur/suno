@@ -64,6 +64,7 @@ export interface ISongsFilter {
   search?: string;
   source?: boolean;
   is_public?: boolean;
+  is_like?: boolean;
   is_popular?: boolean;
   rank_by?: ERankBy;
   song_ids?: string[];

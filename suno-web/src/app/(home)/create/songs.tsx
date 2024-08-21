@@ -12,6 +12,7 @@ const SongsPage = (): React.ReactElement => {
     useGetGenerateSongsMutation();
   const { data, isLoading } = useGetUserSongsQuery({
     recent: true,
+    per_page: 10,
   });
 
   const getSongsData = (
@@ -38,7 +39,12 @@ const SongsPage = (): React.ReactElement => {
       });
     }
 
-    if (!isComplete && songIds.length && !getGenerateSongResult?.isLoading) {
+    if (
+      !isComplete &&
+      songIds.length &&
+      !getGenerateSongResult?.isLoading &&
+      !getGenerateSongResult?.isError
+    ) {
       getGenerateSong(songIds.join(',') as string);
     }
 

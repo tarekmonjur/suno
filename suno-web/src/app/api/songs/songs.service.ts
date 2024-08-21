@@ -39,7 +39,7 @@ export function prepareSongData(
     metadata: {
       tags: song?.metadata?.tags ?? '',
       prompt: song?.metadata?.prompt ?? '',
-      gpt_description_prompt: song?.metadata.gpt_description_prompt ?? '',
+      gpt_description_prompt: song?.metadata?.gpt_description_prompt ?? '',
       audio_prompt_id: song?.metadata?.audio_prompt_id ?? '',
       duration: song?.metadata?.duration ?? 0,
       error_type: song?.metadata?.error_type ?? '',
@@ -150,17 +150,11 @@ export async function getSongs(condition?: ISongsQuery) {
 
     if (condition?.isRecent) {
       docRef = docRef.orderBy('created_at', 'desc');
-      if (!condition?.limit) {
-        docRef = docRef.limit(20);
-      }
     }
 
     if (condition?.isPopular) {
       docRef = docRef.orderBy('like_count', 'desc');
       docRef = docRef.orderBy('play_count', 'desc');
-      if (!condition?.limit) {
-        docRef = docRef.limit(20);
-      }
     }
 
     if (condition?.limit) {
@@ -245,6 +239,64 @@ export async function getSongDetails(songId: string, userId: string) {
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('get song details error:', message);
+    throw error;
+  }
+}
+
+/**
+ // #region UPLOAD SONG
+ * @param songId 
+ * @param Payload 
+ * @returns 
+ */
+export async function createSongWithFile(
+  userId: string,
+  payload: {
+    title: string;
+    audio: Buffer;
+  },
+) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const firestore = firebase.getFireStore();
+
+    if (payload.title && payload?.audio) {
+      const songId = uuidv7();
+      const fileName = `${songId}-${Date.now()}`;
+      const audioUrl = await firebase.storeFile({
+        folderName: 'songs',
+        fileName,
+        file: payload.audio,
+        type: 'audio/mp3',
+      });
+
+      const user = (
+        await firestore
+          .collection(firebase.collections.profiles)
+          .doc(userId)
+          .get()
+      ).data() as IUserProfile;
+      const songData = prepareSongData(
+        {
+          id: songId,
+          title: payload.title,
+          audio_url: audioUrl,
+          status: 'complete',
+        } as Suno.TClip,
+        {} as any,
+        user,
+      );
+      firestore
+        .collection(firebase.collections.songs)
+        .doc(songId)
+        .create(songData);
+      return songData;
+    } else {
+      throw new Error('Title/File is required');
+    }
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update song error: ', message);
     throw error;
   }
 }

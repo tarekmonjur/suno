@@ -207,7 +207,6 @@ export async function getTopUsersProfile() {
     const profiles = profileSnapshot.docs.map((doc: any) =>
       preparePublicProfile(doc.data()),
     );
-    console.log(userIds, profiles);
     return profiles;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;

@@ -1,3 +1,4 @@
+import { ISong } from './songs.type';
 import { ISubscription } from './subscription.type';
 
 export type TUserType = 'free' | 'premium';
@@ -20,7 +21,7 @@ export interface IUserProfile {
   play_count?: number;
   likes?: string[];
   likes_count?: number;
-  songs(songs: any): unknown;
+  songs?: ISong[];
 }
 
 export interface IUpdateUserProfile {

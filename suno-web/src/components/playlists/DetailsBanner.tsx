@@ -198,7 +198,7 @@ const DetailsBanner: React.FC<any> = ({
                 onKeyDown={handleKeyPress}
               />
             )}
-            <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
+            <div className="relative ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               {!isEditing && (
                 <>
                   <ShareIcon />
@@ -217,7 +217,7 @@ const DetailsBanner: React.FC<any> = ({
                     'Add Song',
                     `Make ${data?.is_public ? 'Private' : 'Public'}`,
                   ]}
-                  className="translate-x-1/5 left-1/2 top-[11rem]"
+                  className="translate-x-1/5 absolute left-1/2 top-[2rem] !w-40"
                   handleClickOptions={handleClickOptions}
                 />
               ) : null}

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useGetProfilesQuery } from '@/store';
 
 export default function Hero() {
-  const { data, isLoading } = useGetProfilesQuery();
+  const { data, isLoading } = useGetProfilesQuery({});
   const route = useRouter();
   const handleSearch = (search?: string) => {
     route.push('/song/?query=' + search ?? '');

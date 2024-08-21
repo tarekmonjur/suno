@@ -25,7 +25,7 @@ export default function TopArtist({
       }}
       className="w-full"
     >
-      <CarouselContent>
+      <CarouselContent className="justify-center">
         {isLoading
           ? Array.from([1, 2, 3, 4, 5, 6]).map((index) => (
               <CarouselItem

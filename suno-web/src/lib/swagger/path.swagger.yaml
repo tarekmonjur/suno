@@ -331,6 +331,11 @@ paths:
         - Songs
       security:
         - BearerAuth: [bearer]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SongCreateRequest"   
       responses:
         200:
           description: create song response
@@ -339,7 +344,31 @@ paths:
               schema:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
-          $ref: "#/components/schemas/DefaultResponse"
+          $ref: "#/components/schemas/DefaultResponse"     
+
+  /api/song/upload:
+    post:
+      description: Upload audio song.
+      summary: Upload audio song
+      tags:
+        - Songs
+      security:
+        - BearerAuth: [bearer]
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SongUploadRequest"  
+      responses:
+        200:
+          description: Upload song response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse" 
+
 
   /api/songs/{song_id}:
     get:
@@ -367,6 +396,12 @@ paths:
         - BearerAuth: [bearer]
       parameters:
         - $ref: "#/components/parameters/SongParameter"
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/SongUpdateRequest"
       responses:
         200:
           description: update song response
@@ -425,6 +460,12 @@ paths:
         - Playlists
       security:
         - BearerAuth: [bearer]
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PlaylistCreateRequest"  
       responses:
         200:
           description: playlist response
@@ -441,7 +482,7 @@ paths:
       tags:
         - Playlists
       security:
-        - BearerAuth: []
+        - BearerAuth: [bearer]
       parameters:
         - name: playlist_id
           in: path
@@ -454,21 +495,7 @@ paths:
         content:
           multipart/form-data:
             schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                  description: The title of the playlist
-                description:
-                  type: string
-                  description: The description of the playlist
-                file:
-                  type: string
-                  format: binary
-                  description: The image file to upload
-                is_public:
-                  type: boolean
-                  description: Make Playist Public or Private
+              $ref: "#/components/schemas/PlaylistUpdateRequest"
       responses:
         200:
           description: Playlist updated successfully
@@ -505,7 +532,7 @@ paths:
   /api/playlists/me:
     get:
       description: It will retrieve the user playlists.
-      summary: Own Playlists
+      summary: Get Own Playlists
       tags:
         - Playlists
       security:

@@ -181,6 +181,60 @@ export const SongSlice = createApi({
         },
         invalidatesTags: ['Songs'],
       }),
+      // region Upload Song
+      uploadSong: build.mutation({
+        query: (payload) => {
+          ToastMessage({
+            title: 'Uploading Song...',
+            options: { type: 'info', isLoading: true, toastId: SongToastID },
+          });
+          const formData = new FormData();
+          formData.append('title', payload.title);
+          formData.append('file', payload.audio);
+          return {
+            url: `/songs/upload`,
+            method: 'POST',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'multipart/form-data',
+            },
+            data: formData,
+          };
+        },
+        transformResponse: async (
+          response: IApiResponse<ISong[]>,
+          _meta,
+          _arg,
+        ) => {
+          if (response?.success) {
+            toast.update(SongToastID, {
+              type: 'success',
+              render: 'Song Upload Done',
+              autoClose: 5000,
+              isLoading: false,
+            });
+          } else {
+            toast.dismiss(SongToastID);
+          }
+          return response;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          const error = response?.error as any;
+          ToastErrorMessage({
+            title: response?.message,
+            message:
+              error?.message ||
+              `${response?.data?.title ? response?.data?.title + '<br />' : ''} ${response?.data?.audio ?? ''}`,
+          });
+          toast.dismiss(SongToastID);
+          return response;
+        },
+        invalidatesTags: ['Songs'],
+      }),
       // region Get User Songs
       getUserSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
         query: (query) => {
@@ -255,7 +309,7 @@ export const SongSlice = createApi({
         },
         providesTags: ['Songs'],
       }),
-      // region Get Songs
+      // region Get Single Song
       getSong: build.query<ISong, IUnsafeObject>({
         query: ({ songId, source }) => {
           return {
@@ -362,8 +416,8 @@ export const SongSlice = createApi({
         transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
             if (
-              !Object.hasOwn(arg?.data, 'like_count') ||
-              Object.hasOwn(arg?.data, 'play_count')
+              !Object.hasOwn(arg?.data, 'like_count') &&
+              !Object.hasOwn(arg?.data, 'play_count')
             ) {
               ToastSuccessMessage({
                 title: 'Update Success',
@@ -398,4 +452,5 @@ export const {
   useGetSongQuery,
   useUpdateSongMutation,
   useUpdateSongFieldsMutation,
+  useUploadSongMutation,
 } = SongSlice;

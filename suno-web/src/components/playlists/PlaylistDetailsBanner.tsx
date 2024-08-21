@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AvatarIcon,
   PlaySongIcon,
@@ -36,8 +36,13 @@ const PlaylistDetailsBanner: React.FC<any> = ({
   const authUser = useSelector(userSelector);
   const currentPlaylist = useSelector(currentPlaylistSelector);
   const isPlay = useSelector(isPlaySelector);
-  const [playlist, setPlaylist] = useState(() => data);
+  const [playCount, setPlayCount] = useState<string[]>([]);
+  const [playlist, setPlaylist] = useState({} as IPlaylistData);
   const isPlaying = isPlay && currentPlaylist?.id == data?.id;
+
+  useEffect(() => {
+    setPlaylist(data);
+  }, [data]);
 
   const imageSrcRender = () => {
     if (playlist?.image_url) {
@@ -53,6 +58,14 @@ const PlaylistDetailsBanner: React.FC<any> = ({
       dispatch(addCurrentTrack(playlist?.songs?.[0] || {}));
       dispatch(addTracks(playlist?.songs));
       dispatch(addCurrentPlaylist(playlist));
+      if (!playlist?.is_source && !playCount.includes(playlist?.id as string)) {
+        playCount.push(playlist?.id as string);
+        setPlayCount(playCount);
+        updatePlaylist({
+          playlistId: playlist?.id,
+          data: { play_count: true },
+        });
+      }
     }
   };
 

@@ -18,7 +18,7 @@ export const PlaylistSlice = createApi({
   tagTypes: ['Playlist', 'UserPlaylist', 'Playlists'],
   endpoints(build) {
     return {
-      // #region Create Playlist Mutation
+      // #region Create Playlist
       createPlaylist: build.mutation<IApiResponse, void>({
         query: () => {
           return {
@@ -42,7 +42,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Create Playlist',
               message: response?.message as string,
             });
           }
@@ -50,7 +50,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['UserPlaylist'],
       }),
-      // #region Get User Playlists Query
+      // #region Get User Playlists
       getUserPlaylists: build.query<IPlaylist[], IUnsafeObject>({
         query: (query: any) => {
           return {
@@ -78,7 +78,7 @@ export const PlaylistSlice = createApi({
         },
         providesTags: ['UserPlaylist'],
       }),
-      // #region Details Playlist Mutation
+      // #region Get Playlist Details
       getPlaylist: build.query<IPlaylistData, IUnsafeObject>({
         query: ({ playlistId, source }) => {
           return {
@@ -115,7 +115,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Get Playlist',
               message: response?.message as string,
               redirect:
                 response?.statusCode == 404
@@ -130,7 +130,7 @@ export const PlaylistSlice = createApi({
         },
         providesTags: ['Playlists'],
       }),
-      // #region Update Playlist Form Mutation
+      // #region Update Playlist PUT
       updatePlaylistForm: build.mutation({
         query: (payload) => {
           return {
@@ -155,7 +155,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Update Playlist',
               message: response?.message as string,
             });
           }
@@ -163,7 +163,7 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['Playlists'],
       }),
-      // #region Update Playlist Mutation
+      // #region Update Playlist PATCH
       updatePlaylist: build.mutation({
         query: (payload) => {
           return {
@@ -179,8 +179,8 @@ export const PlaylistSlice = createApi({
         transformResponse: async (response: IApiResponse, _meta, arg) => {
           if (response?.success) {
             if (
-              !Object.hasOwn(arg?.data, 'like_count') ||
-              Object.hasOwn(arg?.data, 'play_count')
+              !Object.hasOwn(arg?.data, 'like_count') &&
+              !Object.hasOwn(arg?.data, 'play_count')
             ) {
               ToastSuccessMessage({
                 title: 'Playlist Success',
@@ -193,7 +193,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Update Playlist',
               message: response?.message as string,
             });
           }
@@ -226,7 +226,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Remove Song from Playlist',
               message: response?.message as string,
             });
           }
@@ -259,7 +259,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Add Song to Playlist',
               message: response?.message as string,
             });
           }
@@ -267,9 +267,10 @@ export const PlaylistSlice = createApi({
         },
         invalidatesTags: ['Playlists'],
       }),
-      // region Get Playlists Query
+      // region Get Playlists
       getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
         query: (query) => {
+          console.log('sdfa fasd fasdf adsf');
           return {
             url: '/playlists',
             method: 'GET',
@@ -289,7 +290,7 @@ export const PlaylistSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
             ToastErrorMessage({
-              title: 'Playlist Error',
+              title: 'Get Playlists',
               message: response?.message as string,
             });
           }
