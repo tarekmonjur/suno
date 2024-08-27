@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     validateFollowRequest(payload);
 
     if (authUserId !== payload?.follower_id) {
-      throw new Error('You are not able to follow/unfollow this user');
+      throw new Error('You are not able to follow/unfollow Your-Self');
     }
 
     if (!payload?.following_id) {

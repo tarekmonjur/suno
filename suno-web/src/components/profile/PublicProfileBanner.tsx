@@ -89,28 +89,34 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
       </div>
 
       <div className="gap-y-15 mt-5 grid justify-items-end xs:mt-2 xs:flex xs:flex-col-reverse xs:items-center xs:gap-2 xs:pb-4 sm:mt-2 sm:flex sm:flex-col-reverse sm:items-center sm:gap-0 sm:gap-y-0 sm:pb-4 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
-        <button
-          className="relative mr-20 rounded-lg border-2 border-[white] bg-[#F0F0F0] px-2 py-2 text-black xs:invisible xs:absolute sm:invisible sm:absolute md:visible md:mr-0 lg:visible"
-          onClick={handleFollowUnfollow}
-          disabled={updateFollowResult?.isLoading}
-        >
-          {followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
-          -1 ? (
-            <span className="flex items-center justify-center gap-2">
-              <SubsFollowingsIcon size={24} />
-              <span>
-                {!updateFollowResult?.isLoading ? 'Unfollow' : 'Unfollowing...'}
+        {authUser?.uid !== data?.uid ? (
+          <button
+            className="relative mr-20 rounded-lg border-2 border-[white] bg-[#F0F0F0] px-2 py-2 text-black xs:invisible xs:absolute sm:invisible sm:absolute md:visible md:mr-0 lg:visible"
+            onClick={handleFollowUnfollow}
+            disabled={updateFollowResult?.isLoading}
+          >
+            {followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
+            -1 ? (
+              updateFollowResult?.isLoading ? (
+                <Loading type="btn" size={6} />
+              ) : (
+                <span className="flex items-center justify-center gap-2">
+                  <SubsFollowingsIcon size={24} />
+                  <span>{'Unfollow'}</span>
+                </span>
+              )
+            ) : updateFollowResult?.isLoading ? (
+              <Loading type="btn" size={6} />
+            ) : (
+              <span className="flex items-center justify-center gap-2">
+                <AddFollowerIcon size={24} />
+                <span>
+                  {!updateFollowResult?.isLoading ? 'Follow' : 'Following...'}
+                </span>
               </span>
-            </span>
-          ) : (
-            <span className="flex items-center justify-center gap-2">
-              <AddFollowerIcon size={24} />
-              <span>
-                {!updateFollowResult?.isLoading ? 'Follow' : 'Following...'}
-              </span>
-            </span>
-          )}
-        </button>
+            )}
+          </button>
+        ) : null}
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mr-0 md:mt-16 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">

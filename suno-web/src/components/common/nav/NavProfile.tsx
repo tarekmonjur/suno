@@ -48,11 +48,11 @@ export default function NavProfile() {
             name="Profile"
             path="/me"
           />
-          <NavSubItems
+          {/* <NavSubItems
             icon={{ name: EIconName.NOTIFICATION }}
             name="Notification"
             path="/notification"
-          />
+          /> */}
           <NavSubItems
             icon={{ name: EIconName.PRIVACY }}
             name="Privacy"
