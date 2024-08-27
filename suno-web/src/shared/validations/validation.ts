@@ -105,9 +105,9 @@ export function validateProfileUpdateRequest(payload: IUnsafeObject) {
 export function validateFollowRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
-      follower_id: createStringSchema('follower_id', 1, 100),      
+      follower_id: createStringSchema('follower_id', 1, 100),
       following_id: createStringSchema('following_id', 1, 100),
-      follow: z.boolean(),      
+      follow: z.boolean(),
     });
     schema.parse(payload);
   } catch (error) {

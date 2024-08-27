@@ -5,8 +5,8 @@ import * as followService from '@/app/api/user/follow.service';
 
 /**
  * GET - /user/followers
- * @param _request 
- * @returns 
+ * @param _request
+ * @returns
  */
 export async function GET(_request: NextRequest) {
   try {
@@ -18,7 +18,6 @@ export async function GET(_request: NextRequest) {
       data: followingsData,
       message: 'Followings Data',
     });
-
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }

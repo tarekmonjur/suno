@@ -18,17 +18,16 @@ import { v7 as uuidv7 } from 'uuid';
  * @param request 
  * @returns 
  */
-export async function POST(request: NextRequest) {
+export async function POST(_request: NextRequest) {
   try {
     const authData = await IsAuthenticated();
-    const requestBody = await request.json();
     const profile = await getProfile(authData?.uid);
     const uid = uuidv7();
     const playlistData: IPlaylistData = playlistsService.preparePlaylistData(
       {} as any,
       {
         id: uid,
-        name: requestBody?.name ?? 'Untitled',
+        name: 'Untitled',
       } as IPlaylist,
       profile,
     );

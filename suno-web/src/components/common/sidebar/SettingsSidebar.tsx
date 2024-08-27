@@ -15,7 +15,7 @@ export const SettingsSideBar: React.FC<ISideBarProps> = ({}) => {
         <div className="">
           <ul className="items-center space-y-2 xs:flex xs:justify-evenly sm:flex sm:justify-evenly md:flex-none">
             <SidebarItem name="Profile" path="/me" />
-            <SidebarItem name="Notification" path="/notification" />
+            {/* <SidebarItem name="Notification" path="/notification" /> */}
             <SidebarItem name="Privacy" path="/privacy" />
             <SidebarItem name="Subscription" path="/subscription" />
           </ul>

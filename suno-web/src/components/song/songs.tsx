@@ -108,7 +108,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
 
     case 'SONGS':
       return (
-        <div className="">
+        <div className="mb-2">
           <Song
             className={{
               title: '',
