@@ -3,6 +3,8 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
 import { IApiResponse, IUserProfile } from '@/shared/types';
+import { toast } from 'react-toastify';
+import { ToastSuccessMessage } from '@/components/wrapper';
 // import { ToastSuccessMessage, ToastErrorMessage } from '@/components/wrapper';
 
 export const FollowSlice = createApi({
@@ -83,6 +85,34 @@ export const FollowSlice = createApi({
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           return response;
         },
+        invalidatesTags: ['Follower', 'Following'],
+      }),
+      // #region Remove Follower
+      removeFollower: build.mutation<IUserProfile, any>({
+        query: (payload: any) => {
+          return {
+            url: '/user/followers',
+            method: 'DELETE',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          const responseData = response?.data as IUserProfile;
+
+          ToastSuccessMessage({
+            title: response?.message,
+          });
+
+          return responseData;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          return response;
+        },
+        invalidatesTags: ['Follower', 'Following'],
       }),
     };
   },
@@ -92,4 +122,5 @@ export const {
   useGetFollowersQuery,
   useGetFollowingsQuery,
   useUpdateFollowMutation,
+  useRemoveFollowerMutation,
 } = FollowSlice;
