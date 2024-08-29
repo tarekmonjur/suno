@@ -33,7 +33,7 @@ export default function PricingCard({
   if (isCurrent) {
     if (product?.free) {
       buttonName = 'Active Subscription';
-      warningMessage = () => 
+      warningMessage = () =>
         'Your are using free subscription. Please upgrade your subscription for better experience.';
     } else {
       if (status === ESubscriptionStatus.ACTIVE) {
