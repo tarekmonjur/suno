@@ -1,43 +1,13 @@
 import { LibrarySideBar } from '@/components/common/sidebar';
-import SearchWithSortby from '@/components/common/SearchWithSortby';
-import Card from '@/components/widgets/Card';
-import {
-  MainWrapper,
-  MainContainerWrapper,
-  ScrollWrapper,
-} from '@/components/wrapper';
+import { MainWrapper } from '@/components/wrapper';
+import Followings from './Followings';
 
 const Following = (): React.ReactElement => {
   return (
     <>
       <MainWrapper>
         <LibrarySideBar />
-
-        <MainContainerWrapper>
-          <SearchWithSortby variant={'sort'} />
-
-          <ScrollWrapper variant="following">
-            <Card variant="following" />
-            <Card variant="followings" />
-            <Card variant="following" />
-            <Card variant="following" />
-
-            <Card variant="following" />
-            <Card variant="followings" />
-            <Card variant="following" />
-            <Card variant="following" />
-
-            <Card variant="following" />
-            <Card variant="followings" />
-            <Card variant="following" />
-            <Card variant="following" />
-
-            <Card variant="following" />
-            <Card variant="followings" />
-            <Card variant="following" />
-            <Card variant="following" />
-          </ScrollWrapper>
-        </MainContainerWrapper>
+        <Followings />
       </MainWrapper>
     </>
   );

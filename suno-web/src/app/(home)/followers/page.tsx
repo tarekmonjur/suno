@@ -1,46 +1,15 @@
 import { LibrarySideBar } from '@/components/common/sidebar';
-import SearchWithSortby from '@/components/common/SearchWithSortby';
-import Card from '@/components/widgets/Card';
-import {
-  MainWrapper,
-  MainContainerWrapper,
-  ScrollWrapper,
-} from '@/components/wrapper';
+import { MainWrapper } from '@/components/wrapper';
+import Followers from './Followers';
 
-const Followers = () => {
+const FollowersPage = () => {
   return (
     <>
       <MainWrapper>
         <LibrarySideBar />
-
-        <MainContainerWrapper>
-          <SearchWithSortby variant={'sort'} />
-
-          <ScrollWrapper variant="following">
-            <Card variant="follower" />
-            <Card variant="followers" />
-            <Card variant="follower" />
-            <Card variant="follower" />
-
-            <Card variant="follower" />
-            <Card variant="followers" />
-            <Card variant="follower" />
-            <Card variant="follower" />
-
-            <Card variant="follower" />
-            <Card variant="followers" />
-            <Card variant="follower" />
-            <Card variant="follower" />
-
-            <Card variant="follower" />
-            <Card variant="followers" />
-            <Card variant="follower" />
-            <Card variant="follower" />
-          </ScrollWrapper>
-        </MainContainerWrapper>
+        <Followers />
       </MainWrapper>
     </>
   );
 };
-
-export default Followers;
+export default FollowersPage;
