@@ -14,7 +14,7 @@ import {
 import { IPlaylist } from '@/shared/types';
 import Options from '@/components/widgets/Options';
 import { useRouter } from 'next/navigation';
-import { Loading } from '@/components/common';
+import { Loading, Share } from '@/components/common';
 
 import {
   addCurrentPlaylist,
@@ -26,6 +26,7 @@ import {
   useAppDispatch,
 } from '@/store';
 import { useSelector } from 'react-redux';
+import TooltipWrapper from '@/components/ui/tooltip';
 
 const DetailsBanner: React.FC<any> = ({
   data,
@@ -201,7 +202,21 @@ const DetailsBanner: React.FC<any> = ({
             <div className="relative ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               {!isEditing && (
                 <>
-                  <ShareIcon />
+                  {data?.is_public && (
+                    <button className="pt-1">
+                      <TooltipWrapper
+                        content={
+                          <Share
+                            url={`/playlist/${data?.is_source ? data?.id + '?source=true' : data?.id}`}
+                            title={data?.name}
+                            description={data?.description}
+                          />
+                        }
+                      >
+                        <ShareIcon />
+                      </TooltipWrapper>
+                    </button>
+                  )}
                   <button onClick={() => setShowOptions(!showOptions)}>
                     {isLoading ? <Loading /> : <OptionsIcon />}
                   </button>
