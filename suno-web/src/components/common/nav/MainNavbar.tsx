@@ -37,7 +37,7 @@ export default function MainNavbar(): React.ReactElement {
       </div>
 
       {/* below section only for MD screen and mobile screens */}
-      <MobileNavBar isLoggedIn={isLoggedIn} />
+      <MobileNavBar isLoggedIn={isLoggedIn} user={data} />
     </NavbarContainer>
   );
 }
