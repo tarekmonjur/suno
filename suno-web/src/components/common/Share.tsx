@@ -29,6 +29,7 @@ interface IShare {
 }
 
 export function Share({ url, title, description, className }: IShare) {
+  url = process.env.NEXT_PUBLIC_API_URL + url;
   return (
     <div className={`flex gap-2 ${className}`}>
       <FacebookShareButton url={url}>

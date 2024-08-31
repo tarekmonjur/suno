@@ -11,7 +11,7 @@ import NavbarContainer from './NavContainer';
 import { useFirebaseAuthUser } from '@/store';
 
 export default function MainNavbar(): React.ReactElement {
-  const { isLoggedIn } = useFirebaseAuthUser();
+  const { isLoggedIn, data } = useFirebaseAuthUser();
   return (
     <NavbarContainer>
       <div className="hidden w-full items-center justify-between lg:flex lg:space-x-4">
@@ -31,7 +31,7 @@ export default function MainNavbar(): React.ReactElement {
               <NavItemSignUp />
             </>
           )}
-          {isLoggedIn && <NavProfile />}
+          {isLoggedIn && <NavProfile user={data} />}
         </div>
         <NavLangs />
       </div>
