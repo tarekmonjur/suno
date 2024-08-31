@@ -42,7 +42,7 @@ export default function BlogCard({ colorIndex = 1, data }: IColors) {
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
-          <button className="absolute left-0 top-0 p-4">
+          <div className="absolute left-0 top-0 p-4">
             <TooltipWrapper
               content={
                 <Share
@@ -54,7 +54,7 @@ export default function BlogCard({ colorIndex = 1, data }: IColors) {
             >
               <ShareIcon />
             </TooltipWrapper>
-          </button>
+          </div>
           <img
             src={
               data?.image_url
