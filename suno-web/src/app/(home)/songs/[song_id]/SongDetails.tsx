@@ -30,7 +30,7 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
   const songId = params.song_id;
   const { data, isLoading } = useGetSongQuery({ songId });
   const { data: songs, isLoading: songLoading } = useGetSongsQuery({
-    search: data?.title ?? '',
+    search: data?.title || data?.metadata?.gpt_description_prompt,
     source: true,
   });
 

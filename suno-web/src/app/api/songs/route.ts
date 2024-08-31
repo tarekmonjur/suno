@@ -85,6 +85,12 @@ export async function GET(request: NextRequest) {
       if (isPopular) {
         query.isPopular = isPopular == 'true' ? true : false;
       }
+      if (rankBy == ERankBy.MOST_RECENT) {
+        query.isRecent = true;
+      }
+      if (rankBy == ERankBy.TRENDING_NOW) {
+        query.isPopular = true;
+      }
       if (perPage) {
         query.limit = perPage;
       }

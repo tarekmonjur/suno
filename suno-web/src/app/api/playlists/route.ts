@@ -58,7 +58,7 @@ export async function GET(request: NextRequest) {
     const isRecent = request.nextUrl.searchParams.get('is_recent');
     const rankBy = request.nextUrl.searchParams.get('rank_by') as ERankBy;
     const perPage = +(
-      request.nextUrl.searchParams.get('per_page') ?? 20
+      request.nextUrl.searchParams.get('per_page') ?? 50
     ) as number;
 
     let playlistData: any[] = [];

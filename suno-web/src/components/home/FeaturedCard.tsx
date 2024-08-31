@@ -3,7 +3,13 @@
 import { Clock5, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
 import { ISong } from '@/shared/types';
-import { ProfileIcon, Play, Pause, ShareIcon } from '@/components/common';
+import {
+  ProfileIcon,
+  Play,
+  Pause,
+  ShareIcon,
+  Share,
+} from '@/components/common';
 import { formatTime, getShortText } from '@/shared/utils/helpers.util';
 import {
   addCurrentTrack,
@@ -14,6 +20,8 @@ import {
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
+import TooltipWrapper from '@/components/ui/tooltip';
+
 interface IColors {
   colorIndex?: number;
   data: ISong;
@@ -65,15 +73,27 @@ export default function FeaturedCard({
     }
   };
 
+  const songUrl = `/song/${data?.id}${data?.is_source ? `?source=true&title=${data?.title}` : ''}`;
+
   return (
     <div
       className={`mb-5 max-h-full w-[380px] rounded-xl bg-gradient-to-b p-5 sm:w-[230px] md:w-[250px] lg:w-[32%] xl:w-[32%] 2xl:w-[460px] ${bgGradient} sh box-border max-h-[326px] min-h-[326px]`}
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
-          <div className="absolute left-0 top-0 p-4">
-            {!data?.is_source && <ShareIcon />}
-          </div>
+          <button className="absolute left-0 top-0 p-4">
+            <TooltipWrapper
+              content={
+                <Share
+                  url={songUrl}
+                  title={data?.title}
+                  description={data?.metadata?.gpt_description_prompt}
+                />
+              }
+            >
+              <ShareIcon />
+            </TooltipWrapper>
+          </button>
           <button className="absolute right-2 top-2" onClick={handlePlayPause}>
             {!isPlaying ? <Play /> : <Pause />}
           </button>
@@ -103,7 +123,7 @@ export default function FeaturedCard({
 
         <div className="flex flex-col gap-1">
           <Link
-            href={`/song/${data?.id}${data?.is_source ? '?source=true' : ''}`}
+            href={songUrl}
             className="text-[22px] font-medium text-[#F0F0F0]"
           >
             {data?.title}

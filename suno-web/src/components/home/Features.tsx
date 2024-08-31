@@ -55,6 +55,7 @@ export default function Features({
     }
 
     dispatch(addTracks(songsData));
+    dispatch(contextSongs(songsData));
     setSongs(songsData);
   };
 
