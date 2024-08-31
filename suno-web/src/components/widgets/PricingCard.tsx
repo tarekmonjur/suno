@@ -33,7 +33,7 @@ export default function PricingCard({
   if (isCurrent) {
     if (product?.free) {
       buttonName = 'Active Subscription';
-      warningMessage =
+      warningMessage = () =>
         'Your are using free subscription. Please upgrade your subscription for better experience.';
     } else {
       if (status === ESubscriptionStatus.ACTIVE) {
@@ -76,8 +76,8 @@ export default function PricingCard({
         const nextDays = Math.floor(compareTime / 1000 / (3600 * 24));
         warningMessage = () => (
           <>
-            {`Your subscription has been expired. It's will be inactive
-            <b>after next ${nextDays} days.</b>`}
+            {`Your subscription has been expired. It's will be inactive `}
+            <b>after next ${nextDays} days.</b>
           </>
         );
       }

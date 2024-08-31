@@ -3,6 +3,7 @@ import {
   getSongDetails,
   updateSongWithFile,
   updateSong,
+  getSongsFromSuno,
 } from '@/app/api/songs/songs.service';
 import { IsAuthenticated } from '@/app/api/helpers';
 import { NextRequest } from 'next/server';
@@ -10,17 +11,28 @@ import { HttpStatus, IUnsafeObject } from '@/shared/types';
 import { validateUpdateSongRequest } from '@/shared/validations';
 
 export async function GET(
-  _request: NextRequest,
+  request: NextRequest,
   { params }: { params: { song_id: string } },
 ) {
   try {
     const authUser = await IsAuthenticated(undefined, true);
+    const isSuno = request.nextUrl.searchParams.get('source') === 'true';
+    const search = request.nextUrl.searchParams.get('title') as string;
     const songId = params?.song_id;
     if (!songId) {
       throw new Error('Song id is required');
     }
 
-    const song = await getSongDetails(songId, authUser?.uid as string);
+    let song;
+    if (isSuno && search) {
+      const sunoSongs = await getSongsFromSuno({ search });
+      if (Array.isArray(sunoSongs) && sunoSongs.length) {
+        song = sunoSongs[0];
+      }
+    } else {
+      song = await getSongDetails(songId, authUser?.uid as string);
+    }
+
     return PrepareApiResponse.response({
       data: song,
       message: song ? 'Song details success' : 'Song not found.',

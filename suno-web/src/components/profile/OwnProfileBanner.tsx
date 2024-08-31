@@ -5,6 +5,7 @@ import {
   LikeIcon,
   EditIconTwo,
   Camera,
+  AvatarIcon,
 } from '@/components/common/Icons';
 import { Loading } from '@/components/common';
 
@@ -209,10 +210,10 @@ const OwnProfileBanner: React.FC<IOwnProfileBanner> = ({
 
       <div className="mt-5 xs:mt-0 sm:mt-0 md:ml-[-214px] md:mt-20 lg:mt-20">
         <div className="mt-20 flex gap-2 xs:mt-4 sm:mt-0 md:gap-6 lg:gap-8">
-          {/* <div className="flex items-center justify-center gap-1">
+          <div className="flex items-center justify-center gap-1">
             <AvatarIcon size={16} />
-            <span className="text-sm">230897</span>
-          </div> */}
+            <span className="text-sm">{data?.follower_count}</span>
+          </div>
 
           {data?.play_count ? (
             <div className="flex items-center justify-center gap-1">

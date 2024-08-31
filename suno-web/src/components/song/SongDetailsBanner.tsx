@@ -15,7 +15,7 @@ import {
 import { ISong, IUnsafeObject } from '@/shared/types';
 import Options from '@/components/widgets/Options';
 import { useRouter } from 'next/navigation';
-import { Loading } from '@/components/common';
+import { Loading, Share } from '@/components/common';
 import {
   addCurrentTrack,
   currentTrackSelector,
@@ -28,6 +28,7 @@ import {
 import { useSelector } from 'react-redux';
 import { formatTime } from '@/shared/utils/helpers.util';
 import { formatDate } from '@/shared/utils/date.util';
+import TooltipWrapper from '@/components/ui/tooltip';
 
 export const SongDetailsBanner: React.FC<any> = ({
   data,
@@ -154,6 +155,8 @@ export const SongDetailsBanner: React.FC<any> = ({
     }
   };
 
+  const songUrl = `/song/${data?.id}${data?.is_source ? `?source=true&title=${data?.title}` : ''}`;
+
   return (
     <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:h-fit xs:justify-normal sm:h-fit sm:justify-normal md:h-60 md:flex-row md:px-3 lg:h-64 lg:px-8">
       <div className="hero-content flex flex-col items-center gap-5 xs:w-full xs:gap-0 xs:pt-4 sm:w-full sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
@@ -212,7 +215,19 @@ export const SongDetailsBanner: React.FC<any> = ({
               />
             )}
             <div className="relative ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
-              {!isEditing && <ShareIcon />}
+              {!isEditing && data?.is_public && (
+                <TooltipWrapper
+                  content={
+                    <Share
+                      url={songUrl}
+                      title={data?.title}
+                      description={data?.metadata?.gpt_description_prompt}
+                    />
+                  }
+                >
+                  <ShareIcon />
+                </TooltipWrapper>
+              )}
 
               {!isEditing && (
                 <button onClick={() => setShowOptions(() => !showOptions)}>

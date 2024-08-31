@@ -9,6 +9,7 @@ import {
   PlaySongIcon,
   OptionIcon,
   Pause,
+  Share,
 } from '@/components/common';
 import Link from 'next/link';
 import { ISong } from '@/shared/types';
@@ -28,6 +29,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
+import TooltipWrapper from '../ui/tooltip';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -307,15 +309,15 @@ const Song = ({
     }
   };
 
+  const songUrl = `${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`;
+  const songShareUrl = `/song/${song?.id}${song?.is_source ? `?source=true&title=${song?.title}` : ''}`;
+
   return (
     <div
       className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
     >
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
-        <Link
-          href={`${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`}
-          className="relative max-h-40 max-w-40"
-        >
+        <Link href={songUrl} className="relative max-h-40 max-w-40">
           <img
             src={
               song?.image_url && song.image_url !== ''
@@ -333,27 +335,40 @@ const Song = ({
         <div className="flex flex-col justify-center gap-1">
           <span className="flex gap-4 md:flex-col lg:flex-row">
             <Link
-              href={`${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`}
+              href={songUrl}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
               {song?.title ?? 'Whispers in the Wind'}
             </Link>
-            {!song?.is_source && (
-              <span className="flex md:flex-row md:gap-4">
+
+            <span className="flex md:flex-row md:gap-4">
+              {!song?.is_source && (
                 <button onClick={handleLike}>
                   <LikedIconToggle
                     size={className.icon ?? undefined}
                     isLiked={song?.likes?.includes(authUser?.uid ?? '')}
                   />
                 </button>
-                <button>
-                  <SharedIcon
-                    size={className.icon ?? undefined}
-                    color="white"
-                  />
+              )}
+              {song?.is_public && (
+                <button className="pt-1">
+                  <TooltipWrapper
+                    content={
+                      <Share
+                        url={songShareUrl}
+                        title={data?.title}
+                        description={data?.metadata?.gpt_description_prompt}
+                      />
+                    }
+                  >
+                    <SharedIcon
+                      size={className.icon ?? undefined}
+                      color="white"
+                    />
+                  </TooltipWrapper>
                 </button>
-              </span>
-            )}
+              )}
+            </span>
           </span>
           <p
             className={`text-md font-normal text-gray-300 ${className.subTitle}`}

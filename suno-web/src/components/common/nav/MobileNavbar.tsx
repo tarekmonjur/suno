@@ -14,9 +14,13 @@ import instagramPic from '@/public/img/instagram.png';
 
 interface IMobileNavOption {
   isLoggedIn?: boolean;
+  user?: any;
 }
 
-export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
+export default function MobileNavBar({
+  isLoggedIn = false,
+  user,
+}: IMobileNavOption) {
   const [navToggle, setNavToggle] = useState<boolean>(false);
   const handleClick = () => {
     setNavToggle(!navToggle);
@@ -26,7 +30,7 @@ export default function MobileNavBar({ isLoggedIn = false }: IMobileNavOption) {
     <>
       <section className="flex w-full items-center justify-end space-x-6 pr-7 lg:hidden">
         <NavLangs />
-        {isLoggedIn && <NavProfile />}
+        {isLoggedIn && <NavProfile user={user} />}
         {!isLoggedIn && (
           <>
             <div className="xs:hidden sm:hidden">

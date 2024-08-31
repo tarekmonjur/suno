@@ -25,6 +25,8 @@ import { useSelector } from 'react-redux';
 import { formatTime } from '@/shared/utils/helpers.util';
 import { formatDate } from '@/shared/utils/date.util';
 import { ToastWarningMessage } from '../wrapper';
+import TooltipWrapper from '@/components/ui/tooltip';
+import { Share } from '@/components/common/Share';
 
 export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const dispatch = useAppDispatch();
@@ -76,6 +78,8 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
     }
   };
 
+  const songUrl = `/song/${data?.id}${data?.is_source ? `?source=true&title=${data?.title}` : ''}`;
+
   return (
     <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%] 4xl:px-[20%]">
       <div className="hero-content flex flex-col items-center gap-5 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0 lg:pt-10">
@@ -106,7 +110,17 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
                   />
                 </button>
               )}
-              <ShareIcon />
+              <TooltipWrapper
+                content={
+                  <Share
+                    url={songUrl}
+                    title={data?.title}
+                    description={data?.metadata?.gpt_description_prompt}
+                  />
+                }
+              >
+                <ShareIcon />
+              </TooltipWrapper>
             </div>
           </div>
           <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:text-sm lg:w-[450px] xl:w-[550px] xl:text-lg">

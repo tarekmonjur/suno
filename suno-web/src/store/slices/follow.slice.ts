@@ -3,9 +3,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
 import { IApiResponse, IUserProfile } from '@/shared/types';
-import { toast } from 'react-toastify';
 import { ToastSuccessMessage } from '@/components/wrapper';
-// import { ToastSuccessMessage, ToastErrorMessage } from '@/components/wrapper';
 
 export const FollowSlice = createApi({
   reducerPath: 'followSlice',

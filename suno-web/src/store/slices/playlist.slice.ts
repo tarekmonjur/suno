@@ -270,7 +270,6 @@ export const PlaylistSlice = createApi({
       // region Get Playlists
       getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
         query: (query) => {
-          console.log('sdfa fasd fasdf adsf');
           return {
             url: '/playlists',
             method: 'GET',

@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
 import { type NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
@@ -42,7 +43,10 @@ export async function DELETE(request: NextRequest) {
       throw new Error('You are not able to remove this follower');
     }
 
-    const removeFollowerData = await followService.removeFollower(currentUserId, payload?.follower_id);
+    const removeFollowerData = await followService.removeFollower(
+      currentUserId,
+      payload?.follower_id,
+    );
     return PrepareApiResponse.response({
       data: removeFollowerData,
       message: 'Follower Removed',

@@ -65,6 +65,6 @@ export const config = {
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
      */
-    '/((?!api-docs|api/health.*|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlists.*|api/products.*|api/user.*|explore|song(?:\\?.*)?|song/.*|playlist(?:\\?.*)?|playlist/.*|profile.*/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!api-docs|about|contact|blogs|terms-conditions|api/health.*|api/auth/signin|api/auth/signup|api/suno|api/songs.*|api/playlists.*|api/products.*|api/user.*|explore|song(?:\\?.*)?|song/.*|playlist(?:\\?.*)?|playlist/.*|profile.*/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

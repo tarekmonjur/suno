@@ -20,6 +20,7 @@ interface ISongDetailsProps {
   params: {
     song_id: string;
     source: boolean | string;
+    title: string;
   };
 }
 
@@ -28,13 +29,15 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
   const currentTrack = useSelector(currentTrackSelector);
   const songId = params.song_id;
   const source = params.source;
+  const title = params.title;
   const { data, isLoading } = useGetSongQuery({
     songId,
     source,
+    title,
     redirectTo: '/song',
   });
   const { data: songs, isLoading: songLoading } = useGetSongsQuery({
-    search: data?.title ?? '',
+    search: data?.title ?? title,
     source: true,
   });
 
@@ -53,8 +56,6 @@ const SongDetails: React.FC<ISongDetailsProps> = ({ params }) => {
     }
     dispatch(contextSongs(tracks));
   }, [data, songs]);
-
-  console.log('data', data);
 
   return (
     <>

@@ -3,6 +3,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery, IBaseQueryApi } from '@/store/client/apiBaseQuery';
 import {
+  HttpStatus,
   IApiResponse,
   ISong,
   ISongsFilter,
@@ -311,7 +312,7 @@ export const SongSlice = createApi({
       }),
       // region Get Single Song
       getSong: build.query<ISong, IUnsafeObject>({
-        query: ({ songId, source }) => {
+        query: ({ songId, source, title }) => {
           return {
             url: `/songs/${songId}`,
             method: 'get',
@@ -319,6 +320,7 @@ export const SongSlice = createApi({
               accept: 'application/json',
               'Content-Type': 'application/json',
             },
+            params: { source, title },
             clientRequest: source
               ? (api: IBaseQueryApi) => {
                   const state = api.getState() as any;
@@ -329,7 +331,11 @@ export const SongSlice = createApi({
                     return { data: { data: song } };
                   }
                   return {
-                    error: { message: 'Song not found', statusCode: 404 },
+                    error: {
+                      message: 'Song not found',
+                      statusCode: 404,
+                      server: true,
+                    },
                   };
                 }
               : null,
@@ -391,9 +397,17 @@ export const SongSlice = createApi({
         },
         transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
           if (!response?.success) {
+            const errorTitle =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? response?.message
+                : 'Update Failed';
+            const errorMessage =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? (response?.error as any)?.[0]?.message
+                : response?.message;
             ToastErrorMessage({
-              title: 'Update Failed',
-              message: response?.message as string,
+              title: errorTitle,
+              message: errorMessage,
             });
           }
           return response?.data;
