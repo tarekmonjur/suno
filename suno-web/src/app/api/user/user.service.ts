@@ -173,10 +173,49 @@ export async function updateProfileWithFile(
       delete profileInfo.image;
     }
 
-    const updatedProfile = await collection
-      .doc(profileID)
-      .set(profileInfo as { [key: string]: any }, { merge: true });
-    return updatedProfile;
+    // update songs author data also by id of user_id in songs collection do with batch firebase
+    const batch = firestore.batch();
+    const songsCollection = firestore.collection(firebase.collections.songs);
+    const songsSnapshot = await songsCollection
+      .where('user_id', '==', profileID)
+      .get();
+
+    songsSnapshot.forEach((song) => {
+      const songDoc = songsCollection.doc(song.id);
+      batch.update(songDoc, {
+        author: {
+          ...song.data().author,
+          display_name: profileInfo.displayName,
+          avatar_image_url: profileInfo.photoUrl,
+        },
+      });
+    });
+
+    // update playlist author data also by id of user_id in playlist collection do with batch firebase
+    const playlistCollection = firestore.collection(
+      firebase.collections.playlists,
+    );
+    const playlistSnapshot = await playlistCollection
+      .where('user_id', '==', profileID)
+      .get();
+    playlistSnapshot.forEach((playlist) => {
+      const playlistDoc = playlistCollection.doc(playlist.id);
+      batch.update(playlistDoc, {
+        author: {
+          ...playlist.data(),
+          display_name: profileInfo.displayName,
+          avatar_image_url: profileInfo.photoUrl,
+        },
+      });
+    });
+
+    // Update profile documents with the new data..
+    batch.set(collection.doc(profileID), profileInfo, { merge: true });
+    await batch.commit();
+
+    // Return the updated profile document
+    const updatedProfileDoc = await collection.doc(profileID).get();
+    return updatedProfileDoc.data();
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile update error:', message);
@@ -184,6 +223,7 @@ export async function updateProfileWithFile(
   }
 }
 
+// region Get Top Profile
 export async function getTopUsersProfile() {
   const firebase = FirebaseAdmin.init();
   try {

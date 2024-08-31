@@ -5,6 +5,7 @@ import {
   LikeIcon,
   AddFollowerIcon,
   SubsFollowingsIcon,
+  AvatarIcon,
 } from '@/components/common/Icons';
 import {
   useGetFollowingsQuery,
@@ -120,6 +121,11 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mr-0 md:mt-16 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">
+            <div className="flex items-center justify-center gap-1">
+              <AvatarIcon size={16} />
+              <span className="text-sm">{data?.follower_count}</span>
+            </div>
+
             {data?.play_count ? (
               <div className="flex items-center justify-center gap-1">
                 <SimplePlayIcon />
@@ -139,5 +145,4 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
     </div>
   );
 };
-
 export default PublicProfileBanner;
