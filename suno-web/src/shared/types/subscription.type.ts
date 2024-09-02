@@ -27,4 +27,7 @@ export interface ISubscription {
   jobsLimit?: number;
   jobsUsage?: number;
   jobsRemain?: number;
+  currency?: string;
+  cancelAtPeriodEnd?: boolean;
+  cancelAt?: string | null;
 }
