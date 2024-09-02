@@ -1,4 +1,5 @@
 import React from 'react';
+import { Loading } from '@/components/common';
 
 interface IConfirmationModal {
   isOpen: boolean;
@@ -10,7 +11,7 @@ interface IConfirmationModal {
   confirmBtnText?: string;
   cancelBtnText?: string;
   isLoading?: boolean;
-  classNameConfirmBtn?: () => void;
+  classNameConfirmBtn?: string;
   classNameCancelBtn?: () => void;
   classNameModal?: () => void;
   classNameModalTitle?: () => void;
@@ -52,7 +53,7 @@ const ConfirmationModal: React.FC<IConfirmationModal> = ({
         <div className="mt-6 flex justify-end space-x-4">
           <button
             onClick={onClose}
-            className={`rounded-md bg-gray-300 px-4 py-2 text-gray-800 hover:bg-gray-400 ${classNameCancelBtn ?? ''}`}
+            className={`rounded-md bg-yellow-500 px-4 py-2 text-white hover:bg-yellow-600 ${classNameCancelBtn ?? ''}`}
           >
             {cancelBtnText ?? 'Cancel'}
           </button>
@@ -61,7 +62,13 @@ const ConfirmationModal: React.FC<IConfirmationModal> = ({
             disabled={isLoading}
             className={`rounded-md bg-red-500 px-4 py-2 text-white hover:bg-red-600 ${classNameConfirmBtn ?? ''}`}
           >
-            {!isLoading ? (confirmBtnText ?? 'Go') : 'Working...'}
+            {!isLoading ? (
+              (confirmBtnText ?? 'Go')
+            ) : (
+              <>
+                <Loading type="btn" /> {confirmBtnText ?? 'Go'}
+              </>
+            )}
           </button>
         </div>
       </div>

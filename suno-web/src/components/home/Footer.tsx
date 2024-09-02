@@ -34,17 +34,17 @@ export default function Footer() {
           </section>
 
           <section className="flex w-full justify-around text-start text-lg lg:w-[50%] lg:justify-end lg:gap-[12%] xl:gap-[16%]">
-            <div className="flex flex-col justify-between space-y-2 lg:h-[128px] lg:max-w-[90px]">
+            <div className="flex flex-col justify-around space-y-2 lg:h-[128px] lg:max-w-[90px]">
               <Link href={'/'} className="hover:underline">
                 Home
               </Link>
 
-              <Link href={'/create'} className="hover:underline">
-                Create
+              <Link href={'/song'} className="hover:underline">
+                Songs
               </Link>
 
-              <Link href={'/library'} className="hover:underline">
-                Library
+              <Link href={'/playlist'} className="hover:underline">
+                Playlists
               </Link>
 
               <Link href={'/explore'} className="hover:underline">
@@ -52,17 +52,9 @@ export default function Footer() {
               </Link>
             </div>
 
-            <div className="flex flex-col justify-between space-y-2 lg:h-[128px] lg:max-w-[90px]">
+            <div className="flex flex-col justify-around space-y-2 lg:h-[128px] lg:max-w-[90px]">
               <Link href={'/about'} className="hover:underline">
                 About
-              </Link>
-
-              <Link href={'/subscription'} className="hover:underline">
-                Pricing
-              </Link>
-
-              <Link href={'/careers'} className="hover:underline">
-                Careers
               </Link>
 
               <Link href={'/blogs'} className="hover:underline">
@@ -70,17 +62,9 @@ export default function Footer() {
               </Link>
             </div>
 
-            <div className="flex flex-col justify-between space-y-2 lg:h-[128px] lg:max-w-[191px]">
-              <Link href={'/whats-new'} className="hover:underline">
-                What’s New
-              </Link>
-
-              <Link href={'/help'} className="hover:underline">
-                Help
-              </Link>
-
-              <Link href={'/support'} className="hover:underline">
-                Support
+            <div className="flex flex-col justify-around space-y-2 lg:h-[128px] lg:max-w-[191px]">
+              <Link href={'/contact'} className="hover:underline">
+                Contact
               </Link>
 
               <Link href={'/terms-conditions'} className="hover:underline">

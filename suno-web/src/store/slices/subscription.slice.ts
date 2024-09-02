@@ -2,8 +2,13 @@
 
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { axiosBaseQuery } from '@/store/client/apiBaseQuery';
-import { IApiResponse, IUnsafeObject, IUserProfile } from '@/shared/types';
-import { ToastErrorMessage } from '@/components/wrapper';
+import {
+  HttpStatus,
+  IApiResponse,
+  IUnsafeObject,
+  IUserProfile,
+} from '@/shared/types';
+import { ToastErrorMessage, ToastSuccessMessage } from '@/components/wrapper';
 
 export const SubscriptionSlice = createApi({
   reducerPath: 'subscriptionSlice',
@@ -87,9 +92,146 @@ export const SubscriptionSlice = createApi({
           providesTags: ['Products'],
         },
       ),
+      // #region Create Subscription
+      createSubscription: build.mutation<
+        IUnsafeObject<any>,
+        IUnsafeObject<any>
+      >({
+        query: (payload: any) => {
+          return {
+            url: `/subscription`,
+            method: 'post',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Checkout Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            const errorTitle =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? response?.message
+                : 'Checkout Failed';
+            const errorMessage =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? (response?.error as any)?.[0]?.message
+                : response?.message;
+            ToastErrorMessage({
+              title: errorTitle,
+              message: errorMessage,
+            });
+          }
+          return response?.error;
+        },
+        invalidatesTags: ['Subscription'],
+      }),
+      // #region Update Subscription
+      updateSubscription: build.mutation<
+        IUnsafeObject<any>,
+        IUnsafeObject<any>
+      >({
+        query: (payload: any) => {
+          return {
+            url: `/subscription`,
+            method: 'put',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Update Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            const errorTitle =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? response?.message
+                : 'Update Failed';
+            const errorMessage =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? (response?.error as any)?.[0]?.message
+                : response?.message;
+            ToastErrorMessage({
+              title: errorTitle,
+              message: errorMessage,
+            });
+          }
+          return response?.error;
+        },
+        invalidatesTags: ['Subscription'],
+      }),
+      // #region Cancel Subscription
+      cancelSubscription: build.mutation<
+        IUnsafeObject<any>,
+        IUnsafeObject<any>
+      >({
+        query: (payload: any) => {
+          return {
+            url: `/subscription`,
+            method: 'delete',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            data: payload,
+          };
+        },
+        transformResponse: async (response: IApiResponse, _meta, _arg) => {
+          if (response?.success) {
+            ToastSuccessMessage({
+              title: 'Cancel Success',
+              message: response?.message as string,
+            });
+          }
+          return response?.data;
+        },
+        transformErrorResponse: (response: IApiResponse, _meta, _arg) => {
+          if (!response?.success) {
+            const errorTitle =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? response?.message
+                : 'Cancel Failed';
+            const errorMessage =
+              response?.statusCode === HttpStatus.BAD_REQUEST
+                ? (response?.error as any)?.[0]?.message
+                : response?.message;
+            ToastErrorMessage({
+              title: errorTitle,
+              message: errorMessage,
+            });
+          }
+          return response?.error;
+        },
+        invalidatesTags: ['Subscription'],
+      }),
     };
   },
 });
 
-export const { useGetUserSubscriptionQuery, useGetSubscriptionProductsQuery } =
-  SubscriptionSlice;
+export const {
+  useGetUserSubscriptionQuery,
+  useGetSubscriptionProductsQuery,
+  useCreateSubscriptionMutation,
+  useUpdateSubscriptionMutation,
+  useCancelSubscriptionMutation,
+} = SubscriptionSlice;

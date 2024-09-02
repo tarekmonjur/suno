@@ -21,12 +21,14 @@ export async function GET(
       throw new Error('Playlist id is required');
     }
     const isSuno = request.nextUrl.searchParams.get('source') === 'true';
+    const meta = request.nextUrl.searchParams.get('meta') === 'true';
 
     let playlist: IPlaylistData | null;
     if (isSuno !== true) {
       const result = await playlistsService.getPlaylistDetails(
         playlistId,
         authUser?.uid,
+        meta,
       );
       playlist = result ?? null;
     } else {

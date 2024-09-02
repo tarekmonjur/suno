@@ -22,10 +22,13 @@ import {
   playTrack,
   tracksSelector,
   useAppDispatch,
+  userSelector,
   useUpdateSongFieldsMutation,
 } from '@/store';
-import { Loading } from '@/components/common';
+import { Loading, Share } from '@/components/common';
 import { formatTime } from '@/shared/utils/helpers.util';
+import TooltipWrapper from '../ui/tooltip';
+import { ToastWarningMessage } from '../wrapper/ToastMessageWrapper';
 
 const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
   return (
@@ -52,6 +55,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
 }) => {
   const [updateSong] = useUpdateSongFieldsMutation();
   const dispatch = useAppDispatch();
+  const authUser = useSelector(userSelector);
   const tracks = useSelector(tracksSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
@@ -65,8 +69,9 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   const [isRepeating, setIsRepeating] = useState(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [isLiked, setIsLiked] = useState<boolean>(false);
-  const [isShared, setIsShared] = useState<boolean>(false);
   const [playCount, setPlayCount] = useState<string[]>([]);
+
+  const songShareUrl = `/song/${currentTrack?.id}${currentTrack?.is_source ? `?source=true&title=${currentTrack?.title}` : ''}`;
 
   useEffect(() => {
     if (audioRef.current) {
@@ -76,7 +81,10 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
         audioRef.current.pause();
       }
     }
-  }, [isPlay]);
+    setIsLiked(() =>
+      currentTrack?.likes?.includes(authUser?.uid ?? '') ? true : false,
+    );
+  }, [isPlay, currentTrack]);
 
   useEffect(() => {
     if (audioRef.current) {
@@ -174,11 +182,20 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   };
 
   const toggleLike = () => {
-    setIsLiked(!isLiked);
-  };
-
-  const toggleShare = () => {
-    setIsShared(!isShared);
+    if (!authUser?.uid) {
+      ToastWarningMessage({
+        title: 'Login First',
+        message: 'You have to login in your account.',
+      });
+      return;
+    }
+    if (isLiked) {
+      updateSong({ songId: currentTrack?.id, data: { like_count: false } });
+      setIsLiked(false);
+    } else {
+      updateSong({ songId: currentTrack?.id, data: { like_count: true } });
+      setIsLiked(true);
+    }
   };
 
   if (!currentTrack) {
@@ -241,12 +258,26 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
           </div>
           {/* Small device */}
           <div className="flex gap-5 lg:hidden">
-            <button className="text-white" onClick={toggleLike}>
-              <LikedIconToggle isLiked={isLiked} />
-            </button>
-            <button className="text-white" onClick={toggleShare}>
-              <ShareIconToggle isShared={isShared} />
-            </button>
+            {!currentTrack?.is_source && (
+              <button className="text-white" onClick={toggleLike}>
+                <LikedIconToggle isLiked={isLiked} />
+              </button>
+            )}
+            <TooltipWrapper
+              className="ml-8"
+              content={
+                <Share
+                  url={songShareUrl}
+                  title={currentTrack?.title}
+                  description={
+                    currentTrack?.metadata?.gpt_description_prompt ||
+                    currentTrack?.metadata?.prompt
+                  }
+                />
+              }
+            >
+              <ShareIconToggle />
+            </TooltipWrapper>
           </div>
           <div className="flex items-center gap-4">
             <audio
@@ -289,12 +320,26 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
               onChange={handleVolumeChange}
             />
           </div>
-          <button className="text-white" onClick={toggleLike}>
-            <LikedIconToggle isLiked={isLiked} />
-          </button>
-          <button className="text-white" onClick={toggleShare}>
-            <ShareIconToggle isShared={isShared} />
-          </button>
+          {!currentTrack?.is_source && (
+            <button className="text-white" onClick={toggleLike}>
+              <LikedIconToggle isLiked={isLiked} />
+            </button>
+          )}
+          <TooltipWrapper
+            className="mr-8"
+            content={
+              <Share
+                url={songShareUrl}
+                title={currentTrack?.title}
+                description={
+                  currentTrack?.metadata?.gpt_description_prompt ||
+                  currentTrack?.metadata?.prompt
+                }
+              />
+            }
+          >
+            <ShareIconToggle />
+          </TooltipWrapper>
         </div>
       </div>
     </div>

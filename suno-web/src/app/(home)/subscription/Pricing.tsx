@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SettingsSideBar } from '@/components/common/sidebar';
 import {
   MainContainerWrapper,
@@ -15,9 +15,18 @@ import {
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 
 const Pricing = () => {
-  const [currentPrice, setCurrentPrice] = useState<number>(0);
+  const [currentProduct, setCurrentProduct] = useState<any>({});
   const { data, isLoading } = useGetSubscriptionProductsQuery();
   const { data: profile } = useGetUserSubscriptionQuery();
+
+  useEffect(() => {
+    if (profile?.subscription && data?.data) {
+      const currentProduct = data?.data.find(
+        (p) => p.id === profile?.subscription?.productId,
+      );
+      setCurrentProduct(currentProduct);
+    }
+  }, [data, profile]);
 
   return (
     <div>
@@ -55,8 +64,7 @@ const Pricing = () => {
                     key={index}
                     product={product}
                     profile={profile}
-                    currentPrice={currentPrice}
-                    addCurrentPrice={setCurrentPrice}
+                    currentProduct={currentProduct}
                   />
                 ))
               )}

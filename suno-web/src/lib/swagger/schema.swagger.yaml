@@ -315,4 +315,26 @@ components:
           type: string
         description:
           type: string
+
+    SubscriptionRequest:
+      type: object
+      properties:
+        product_id:
+          type: string
+        success_url:
+          type: string
+        cancel_url:
+          type: string
+
+    SubscriptionUpdateRequest:
+      type: object
+      properties:
+        product_id:
+          type: string
+        resume:
+          type: boolean  
+        success_url:
+          type: string
+        cancel_url:
+          type: string
       

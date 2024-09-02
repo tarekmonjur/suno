@@ -14,6 +14,8 @@ import {
 import { useSelector } from 'react-redux';
 import { IPlaylistData } from '@/shared/types';
 import { getShortText } from '@/shared/utils/helpers.util';
+import TooltipWrapper from '@/components/ui/tooltip';
+import { Share } from '@/components/common/Share';
 
 interface IPlaylistCardProps {
   playlist: IPlaylistData;
@@ -51,9 +53,19 @@ const PlaylistPlayCard = ({
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">
-              <div className="absolute left-0 top-0 p-4">
-                {!playlist?.is_source && <ShareIcon />}
-              </div>
+              <button className="absolute left-0 top-0 p-4">
+                <TooltipWrapper
+                  content={
+                    <Share
+                      url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
+                      title={playlist?.name}
+                      description={playlist?.description}
+                    />
+                  }
+                >
+                  <ShareIcon />
+                </TooltipWrapper>
+              </button>
               <button
                 className="absolute right-0 top-0 p-5"
                 onClick={handlePlayPause}

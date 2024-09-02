@@ -19,11 +19,18 @@ import {
   useGetPlaylistsQuery,
 } from '@/store';
 import { IPlaylistData } from '@/shared/types';
-import { Pause, Play, ProfileIcon, ShareIcon } from '@/components/common/Icons';
+import {
+  Pause,
+  Play,
+  ProfileIcon,
+  ShareIcon,
+  Share,
+} from '@/components/common';
 import { getShortText } from '@/shared/utils/helpers.util';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
+import TooltipWrapper from '@/components/ui/tooltip';
 
 export default function TopPlaylist() {
   const { data, isLoading } = useGetPlaylistsQuery({
@@ -77,9 +84,20 @@ export default function TopPlaylist() {
                   className="xs:w-[99.7%] sm:w-[49.7%] md:w-[48.8%] lg:w-[32.3%] xl:w-[23.8%] 2xl:w-[23.96%]"
                 >
                   <div className="relative top-[#000000] rounded-xl bg-gradient-to-t from-[#000000]">
-                    <div className="absolute left-0 top-0 p-4">
-                      {!playlist?.is_source && <ShareIcon />}
-                    </div>
+                    <button className="absolute left-0 top-0 z-10 p-4">
+                      <TooltipWrapper
+                        className="absolute -left-6 top-8 z-20"
+                        content={
+                          <Share
+                            url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
+                            title={playlist?.name}
+                            description={playlist?.description}
+                          />
+                        }
+                      >
+                        <ShareIcon />
+                      </TooltipWrapper>
+                    </button>
                     <button
                       className="absolute right-2 top-2 z-10"
                       onClick={() => handlePlayPause(playlist?.id)}

@@ -10,11 +10,12 @@ import {
 } from '@/components/ui/radioCarousel';
 import {
   ClockIcon,
-  LikeIcon,
+  // LikeIcon,
   Pause,
   PlayIcon,
   ProfileIcon,
   RadioIcon,
+  Share,
   SharedIcon,
 } from '@/components/common';
 import { IPlaylistData, ISong } from '@/shared/types';
@@ -27,6 +28,8 @@ import {
   playTrack,
   useAppDispatch,
 } from '@/store';
+import TooltipWrapper from '../ui/tooltip';
+import Link from 'next/link';
 
 export function FeatureRadioCarousel({
   playlists = [],
@@ -110,6 +113,8 @@ function RadioSong({
     }
   };
 
+  const songUrl = `/song/${song?.id}${song?.is_source ? `?source=true&title=${song?.title}` : ''}`;
+
   return (
     <div className="flex w-full flex-col justify-between rounded bg-white p-6 md:flex-row">
       <section className="flex w-full gap-4 xs:flex-col sm:flex-col md:flex-row">
@@ -138,13 +143,25 @@ function RadioSong({
         </div>
         <div className="flex flex-col gap-1">
           <span className="flex gap-4 xs:flex-col">
-            <h2 className="text-[22px] text-[#232323]">{song?.title}</h2>
+            <Link href={songUrl} className="text-[22px] text-[#232323]">
+              {song?.title}
+            </Link>
             <div className="flex gap-3">
-              <button className="items-center lg:flex">
+              {/* <button className="items-center lg:flex">
                 <LikeIcon />
-              </button>
+              </button> */}
               <button className="items-center lg:flex">
-                <SharedIcon />
+                <TooltipWrapper
+                  content={
+                    <Share
+                      url={songUrl}
+                      title={song?.title}
+                      description={song?.metadata?.gpt_description_prompt}
+                    />
+                  }
+                >
+                  <SharedIcon />
+                </TooltipWrapper>
               </button>
             </div>
           </span>

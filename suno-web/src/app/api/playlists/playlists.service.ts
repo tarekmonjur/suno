@@ -246,7 +246,11 @@ export async function updatePlaylistWithFile(
  * @param playlistId 
  * @returns 
  */
-export async function getPlaylistDetails(playlistId: string, userId?: string) {
+export async function getPlaylistDetails(
+  playlistId: string,
+  userId?: string,
+  meta = false,
+) {
   try {
     const playlistCollection = DB.collection(
       firebaseAdminInit.collections.playlists,
@@ -269,7 +273,7 @@ export async function getPlaylistDetails(playlistId: string, userId?: string) {
       playlist.createdAt = formatDate(playlist.createdAt);
     }
 
-    if (playlist?.songs && playlist?.songs?.length > 0) {
+    if (playlist?.songs && playlist?.songs?.length > 0 && meta === false) {
       // it will remove the duplicates..
       const songIds = Array.from(
         new Set(playlist?.songs as string[]),
