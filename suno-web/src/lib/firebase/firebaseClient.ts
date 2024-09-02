@@ -8,6 +8,7 @@ import {
   signInWithEmailAndPassword,
   GoogleAuthProvider,
   signInWithPopup,
+  sendEmailVerification,
   sendPasswordResetEmail,
 } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
@@ -38,7 +39,9 @@ const signInWithGooglePopup = async () =>
 const authWithCustomToken = async (token: string) =>
   await signInWithCustomToken(auth, token);
 const authSendPasswordResetEmail = async (email: string) =>
-  await sendPasswordResetEmail(auth, email);
+  await sendPasswordResetEmail(auth, email, {
+    url: `${process.env.NEXT_PUBLIC_API_URL}/signin`,
+  });
 const authSignOut = async () => await signOut(auth);
 
 export const FirebaseClient = {
@@ -49,4 +52,5 @@ export const FirebaseClient = {
   authWithCustomToken,
   authSignOut,
   authSendPasswordResetEmail,
+  sendEmailVerification,
 };

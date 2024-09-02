@@ -74,3 +74,18 @@ export function validateForgotPasswordRequest(payload: IUnsafeObject) {
     );
   }
 }
+
+export function validateVerifyEmailRequest(payload: IUnsafeObject) {
+  try {
+    const schema = z.object({
+      email: createEmailSchema('Email', 100),
+      password: createStringSchema('Password', 6, 50),
+    });
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(
+      error as z.ZodError,
+      'Verify email validation errors!',
+    );
+  }
+}

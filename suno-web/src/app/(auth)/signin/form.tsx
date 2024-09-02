@@ -32,7 +32,7 @@ export default function SignInForm() {
   const authLoading = useSelector(authLoadingSelector);
   const [formData, setFormData] = useState<IUnsafeObject<any>>({
     valid: true,
-    error: authResult?.data ?? {},
+    error: authResult?.data ? authResult?.data : authResult?.error || {},
     message: authResult?.message ?? null,
   });
 
@@ -75,7 +75,7 @@ export default function SignInForm() {
       } else {
         setFormData({
           valid: false,
-          error: authResult?.data,
+          error: authResult?.data ? authResult?.data : authResult?.error || {},
           message: authResult.message,
         });
         toast.error(authResult?.message as string);
@@ -91,7 +91,15 @@ export default function SignInForm() {
         onSubmit={handleSubmit}
       >
         <p className={formData?.valid ? 'text-green-500' : 'text-red-500'}>
-          {formData?.message}
+          {formData?.message} {formData?.error?.message}
+          <br />
+          {formData?.error?.code === 403 ? (
+            <Link href="/verify-email" className="font-semibold text-black">
+              Verify your email here
+            </Link>
+          ) : (
+            ''
+          )}
         </p>
         <div className="min-h-16">
           <Input

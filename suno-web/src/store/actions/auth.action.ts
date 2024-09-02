@@ -192,6 +192,56 @@ const authSendForgotPasswordEmail = createAsyncThunk(
   },
 );
 
+const authSendVerifyEmail = createAsyncThunk(
+  'auth/sendVerifyEmail',
+  async (payload: IUnsafeObject, thunkAPI) => {
+    try {
+      const response = await apiClient.request({
+        method: 'post',
+        url: '/auth/verify-email',
+        data: payload,
+      });
+
+      return response.data;
+    } catch (error) {
+      console.log('failed send verify email', error);
+      return thunkAPI.rejectWithValue(error);
+    }
+
+    // try {
+
+    //   await FirebaseClient.sendEmailVerification(email);
+
+    //   return {
+    //     success: true,
+    //     message:
+    //       'Email verification link sent! Please check your inbox to continue with the verify process.',
+    //   };
+    // } catch (error) {
+    //   console.log('failed auth forgot password', error);
+    //   return thunkAPI.rejectWithValue(error);
+    // }
+  },
+);
+
+const authVerifyEmail = createAsyncThunk(
+  'auth/verifyEmail',
+  async (payload: IUnsafeObject, thunkAPI) => {
+    try {
+      const response = await apiClient.request({
+        method: 'get',
+        url: '/auth/verify-email',
+        params: payload,
+      });
+
+      return response.data;
+    } catch (error) {
+      console.log('failed verify email', error);
+      return thunkAPI.rejectWithValue(error);
+    }
+  },
+);
+
 const authToken = createAsyncThunk('auth/token', async (_: any, thunkAPI) => {
   try {
     const state = thunkAPI.getState() as { authSlice: IAuthSliceState };
@@ -237,4 +287,6 @@ export {
   authSignout,
   authSendForgotPasswordEmail,
   authToken,
+  authVerifyEmail,
+  authSendVerifyEmail,
 };
