@@ -6,6 +6,8 @@ import {
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
+import Stripe from 'stripe';
+import { updateProfile } from '@/app/api/user/user.service';
 
 export async function getSubscription(uid: string) {
   const firebase = FirebaseAdmin.init();
@@ -118,6 +120,36 @@ export async function updateSubscription(
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Profile update error:', message);
+    throw error;
+  }
+}
+
+export async function updateProfileSubscription(
+  profile: IUserProfile,
+  stripeSubscription: Stripe.Subscription,
+) {
+  try {
+    const subscription = {
+      ...profile?.subscription,
+      startDate: new Date(
+        stripeSubscription?.current_period_start * 1000,
+      ).toISOString(),
+      endDate: new Date(
+        stripeSubscription?.current_period_end * 1000,
+      ).toISOString(),
+      currency: stripeSubscription?.currency,
+      cancelAtPeriodEnd: stripeSubscription?.cancel_at_period_end,
+      cancelAt: stripeSubscription?.cancel_at
+        ? new Date(stripeSubscription?.cancel_at * 1000).toISOString()
+        : null,
+    } as ISubscription;
+    await updateProfile({
+      uid: profile?.uid,
+      subscription,
+    });
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Profile subscription update error:', message);
     throw error;
   }
 }

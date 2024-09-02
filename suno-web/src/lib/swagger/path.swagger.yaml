@@ -870,6 +870,30 @@ paths:
         default:
           $ref: "#/components/schemas/DefaultResponse"
 
+    post:
+      description: It will create the current user subscription.
+      summary: Create user subscription
+      tags:
+        - Subscription
+      security:
+        - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SubscriptionParameter"  
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionRequest"
+      responses:
+        200:
+          description: subscription response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"
+
     put:
       description: It will update the current user subscription.
       summary: update user subscription
@@ -877,6 +901,13 @@ paths:
         - Subscription
       security:
         - BearerAuth: [bearer]
+      parameters:
+        - $ref: "#/components/parameters/SubscriptionParameter"  
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubscriptionUpdateRequest"  
       responses:
         200:
           description: subscription response

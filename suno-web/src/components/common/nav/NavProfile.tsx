@@ -12,6 +12,7 @@ import { IAuthUser } from '@/shared/types';
 export default function NavProfile({ user }: { user: IAuthUser }) {
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
   const dispatch = useAppDispatch();
 
   const handleSingOut = async () => {
@@ -36,12 +37,14 @@ export default function NavProfile({ user }: { user: IAuthUser }) {
   return (
     <div className="h-[auto] w-[auto]">
       <div className="group relative flex h-[45px] w-[46px] items-center justify-center rounded-full bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]">
-        {user?.photoUrl ? (
+        {!isError && user?.photoUrl ? (
           <span id="profile" className="cursor-pointer">
             <img
               className="h-[45px] w-[46px] rounded-full"
               src={user?.photoUrl}
               alt={user?.displayName}
+              loading="lazy"
+              onError={() => setIsError(true)}
             />
           </span>
         ) : (
