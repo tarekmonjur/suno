@@ -38,6 +38,9 @@ export class CustomError extends Error {
   constructor(message: string, error: IApiError) {
     super(message ?? error?.message);
     this.error = error;
+    if (error?.statusCode) {
+      this.code = error?.statusCode as number;
+    }
     return this;
   }
 }

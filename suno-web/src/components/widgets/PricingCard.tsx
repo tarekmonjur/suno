@@ -1,31 +1,43 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { Tick } from '@/components/common';
 import {
   ESubscriptionStatus,
   IUnsafeObject,
   IUserProfile,
 } from '@/shared/types';
+import ConfirmationModal from '@/components/widgets/ConfirmationModal';
+import {
+  useCancelSubscriptionMutation,
+  useCreateSubscriptionMutation,
+  useUpdateSubscriptionMutation,
+} from '@/store';
 
 interface IPricingCardProps {
   product: IUnsafeObject<any>;
   profile: IUserProfile | undefined;
-  currentPrice: number;
-  addCurrentPrice: any;
+  currentProduct: IUnsafeObject<any>;
 }
 
 export default function PricingCard({
   product,
   profile,
-  currentPrice,
-  addCurrentPrice,
+  currentProduct,
 }: IPricingCardProps) {
+  const [createSubscription, createSubscriptionResult] =
+    useCreateSubscriptionMutation();
+  const [updateSubscription, updateSubscriptionResult] =
+    useUpdateSubscriptionMutation();
+  const [cancelSubscription, cancelSubscriptionResult] =
+    useCancelSubscriptionMutation();
+  const [openModal, setOpenModal] = useState(false);
   const status = profile?.subscription?.status;
   const isCurrent = profile?.subscription?.productId === product?.id;
   let buttonName = 'Subscribe';
-  let buttonAction = 'subscribe';
-  let actionMessage = '';
+  let actionTitle = 'Manage Subscription';
+  let actionButton = 'Subscribe';
+  let actionMessage = 'Are you want to manager your subscription?';
   let warningMessage: any;
   let infoMessage: any;
   let dangerMessage: any;
@@ -37,27 +49,57 @@ export default function PricingCard({
         'Your are using free subscription. Please upgrade your subscription for better experience.';
     } else {
       if (status === ESubscriptionStatus.ACTIVE) {
-        buttonName = 'Cancel Subscription';
-        buttonAction = 'cancel';
-        actionMessage =
-          'Are you sure you want to cancel the active subscription?';
-        infoMessage = () => (
-          <>
-            Currently using subscription. Started at{' '}
-            <b>
-              {new Date(profile?.subscription?.startDate ?? '').toDateString()}
-            </b>{' '}
-            and will ended at{' '}
-            <b>
-              {new Date(profile?.subscription?.endDate ?? '').toDateString()}
-            </b>
-          </>
-        );
+        if (
+          profile?.subscription?.cancelAt ||
+          profile?.subscription?.cancelAtPeriodEnd
+        ) {
+          buttonName = 'Resume Subscription';
+          actionButton = 'Resume';
+          actionTitle = 'Resume this Subscription';
+          actionMessage =
+            'Are you sure you want to resume the cancel subscription?';
+          warningMessage = () => (
+            <>
+              Currently using subscription will be cancel at period end. Started
+              at{' '}
+              <b>
+                {new Date(
+                  profile?.subscription?.startDate ?? '',
+                ).toDateString()}
+              </b>{' '}
+              and will ended at{' '}
+              <b>
+                {new Date(profile?.subscription?.endDate ?? '').toDateString()}
+              </b>
+            </>
+          );
+        } else {
+          buttonName = 'Cancel Subscription';
+          actionButton = 'Cancel';
+          actionTitle = 'Cancel this Subscription';
+          actionMessage =
+            'Are you sure you want to cancel the active subscription?';
+          infoMessage = () => (
+            <>
+              Currently using subscription. Started at{' '}
+              <b>
+                {new Date(
+                  profile?.subscription?.startDate ?? '',
+                ).toDateString()}
+              </b>{' '}
+              and will ended at{' '}
+              <b>
+                {new Date(profile?.subscription?.endDate ?? '').toDateString()}
+              </b>
+            </>
+          );
+        }
       }
       if (status === ESubscriptionStatus.INACTIVE) {
         buttonName = 'Update Subscription';
-        buttonAction = 'update';
-        actionMessage = 'Are you sure you want to update the subscription?';
+        actionButton = 'Resume';
+        actionTitle = 'Active this Subscription';
+        actionMessage = 'Are you sure you want to active the subscription?';
         dangerMessage = () => (
           <>
             Currently using subscription, Which is inactive now and ended at{' '}
@@ -69,7 +111,8 @@ export default function PricingCard({
       }
       if (status === ESubscriptionStatus.EXPIRED) {
         buttonName = 'Update Subscription';
-        buttonAction = 'update';
+        actionButton = 'Resume';
+        actionTitle = 'Update this Subscription';
         actionMessage = 'Are you sure you want to update the subscription?';
         const compareTime =
           Date.now() - new Date(profile?.subscription?.endDate ?? '').getTime();
@@ -83,7 +126,8 @@ export default function PricingCard({
       }
       if (status === ESubscriptionStatus.CANCELED) {
         buttonName = 'Resume Subscription';
-        buttonAction = 'resume';
+        actionButton = 'Resume';
+        actionTitle = 'Resume this Subscription';
         actionMessage = 'Are you sure you want to resume the subscription?';
         dangerMessage = () => (
           <>
@@ -96,17 +140,33 @@ export default function PricingCard({
   } else {
     if (product?.free) {
       buttonName = 'Downgrade Subscription';
-      buttonAction = 'down';
-      actionMessage = 'Are you sure you want to downgrade the subscription?';
+      actionButton = 'Downgrade';
+      actionTitle = 'Downgrade Your Subscription';
+      actionMessage =
+        'Are you sure you want to downgrade the current subscription?';
     } else {
-      if (currentPrice > product?.price?.unit_amount) {
-        buttonName = 'Downgrade Subscription';
-        buttonAction = 'down';
-        actionMessage = 'Are you sure you want to downgrade the subscription?';
+      if (currentProduct?.price?.unit_amount > product?.price?.unit_amount) {
+        buttonName = currentProduct?.free
+          ? 'Subscribe'
+          : 'Downgrade Subscription';
+        actionButton = currentProduct?.free ? 'Subscribe' : 'Downgrade';
+        actionTitle = currentProduct?.free
+          ? `Subscribe to ${product?.name}`
+          : 'Downgrade Your Subscription';
+        actionMessage = currentProduct?.free
+          ? 'Are you sure you want to subscribe this plan?'
+          : 'Are you sure you want to downgrade the subscription?';
       } else {
-        buttonName = 'Upgrade Subscription';
-        buttonAction = 'up';
-        actionMessage = 'Are you sure you want to upgrade the subscription?';
+        buttonName = currentProduct?.free
+          ? 'Subscribe'
+          : 'Upgrade Subscription';
+        actionButton = currentProduct?.free ? 'Subscribe' : 'Upgrade';
+        actionTitle = currentProduct?.free
+          ? `Subscribe to ${product?.name}`
+          : 'Upgrade Your Subscription';
+        actionMessage = currentProduct?.free
+          ? 'Are you sure you want to subscribe this plan?'
+          : 'Are you sure you want to upgrade the current subscription?';
       }
     }
   }
@@ -159,18 +219,60 @@ export default function PricingCard({
     }
   };
 
-  const handleSubscription = () => {};
-
-  useEffect(() => {
-    if (isCurrent) {
-      addCurrentPrice(product?.price?.unit_amount || 0);
+  const handleSubscription = async (
+    product: IUnsafeObject<any>,
+    action: string,
+  ) => {
+    console.log(currentProduct);
+    action = action.toLocaleLowerCase();
+    if (['subscribe'].includes(action)) {
+      const result = await createSubscription({
+        product_id: product?.id,
+      });
+      setOpenModal(false);
+      window.open(result?.data?.url, '_self');
     }
-  }, [currentPrice]);
 
-  console.log(buttonAction, actionMessage);
+    if (['resume', 'upgrade', 'downgrade'].includes(action)) {
+      const payload = {
+        product_id: product?.id,
+      } as IUnsafeObject;
+      if (action === 'resume') {
+        payload.resume = true;
+      }
+      const result = await updateSubscription(payload);
+      setOpenModal(false);
+      if (result?.data?.url) {
+        window.open(result?.data?.url, '_self');
+      }
+    }
+
+    if (['cancel'].includes(action)) {
+      await cancelSubscription({
+        product_id: product?.id,
+      });
+      setOpenModal(false);
+    }
+  };
 
   return (
     <div>
+      <ConfirmationModal
+        title={actionTitle}
+        description={actionMessage}
+        confirmBtnText={actionButton}
+        isOpen={openModal}
+        onClose={() => setOpenModal(false)}
+        onConfirm={() => {
+          handleSubscription(product, actionButton);
+        }}
+        isLoading={
+          createSubscriptionResult?.isLoading ||
+          cancelSubscriptionResult?.isLoading ||
+          updateSubscriptionResult?.isLoading
+        }
+        classNameConfirmBtn="bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4]"
+      />
       <div className="relative flex min-h-[35rem] flex-col rounded-lg border bg-white pb-5 shadow md:w-[93%] lg:w-[93%] xl:w-[93%]">
         <button className="h-20 w-full rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-2xl font-semibold text-white">
           {product.name}
@@ -194,7 +296,7 @@ export default function PricingCard({
         <div className="flex items-center justify-center">
           <button
             className="absolute bottom-5 h-[50px] w-[87%] rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-center text-xl font-medium text-white"
-            onClick={handleSubscription}
+            onClick={() => setOpenModal(true)}
           >
             {buttonName}
           </button>
