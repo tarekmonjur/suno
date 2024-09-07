@@ -98,7 +98,7 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
             onClick={handleFollowUnfollow}
             disabled={updateFollowResult?.isLoading}
           >
-            {followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
+            {isLoggedIn && followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
             -1 ? (
               updateFollowResult?.isLoading ? (
                 <Loading type="btn" size={6} />
