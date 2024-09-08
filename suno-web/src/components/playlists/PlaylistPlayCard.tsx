@@ -1,6 +1,6 @@
 'use client';
 
-import { ShareIcon, Pause, Play, ProfileIcon } from '@/components/common/Icons';
+import { Pause, Play, ProfileIcon } from '@/components/common/Icons';
 import Link from 'next/link';
 import {
   addCurrentPlaylist,
@@ -14,8 +14,7 @@ import {
 import { useSelector } from 'react-redux';
 import { IPlaylistData } from '@/shared/types';
 import { getShortText } from '@/shared/utils/helpers.util';
-import TooltipWrapper from '@/components/ui/tooltip';
-import { Share } from '@/components/common/Share';
+import { ShareButton } from '@/components/common';
 
 interface IPlaylistCardProps {
   playlist: IPlaylistData;
@@ -53,19 +52,11 @@ const PlaylistPlayCard = ({
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">
-              <button className="absolute left-0 top-0 p-4">
-                <TooltipWrapper
-                  content={
-                    <Share
-                      url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
-                      title={playlist?.name}
-                      description={playlist?.description}
-                    />
-                  }
-                >
-                  <ShareIcon />
-                </TooltipWrapper>
-              </button>
+              <ShareButton
+                url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
+                title={playlist?.name}
+                description={playlist?.description}
+              />
               <button
                 className="absolute right-0 top-0 p-5"
                 onClick={handlePlayPause}

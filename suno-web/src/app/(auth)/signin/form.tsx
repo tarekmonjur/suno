@@ -20,13 +20,11 @@ import {
 import { authSignin } from '@/store/actions';
 import { useSelector } from 'react-redux';
 import { Button } from '@/components/common';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ValidationError } from '@/shared/validations';
 import { GoogleAuth } from '@/components/auth';
 
 export default function SignInForm() {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const authResult = useSelector(authResultSelector);
   const authLoading = useSelector(authLoadingSelector);
@@ -71,7 +69,9 @@ export default function SignInForm() {
           message: authResult.message,
         });
         toast(authResult?.message as string);
-        router.push((authResult?.redirectTo as string) ?? '/create');
+        window.location.replace(
+          (authResult?.redirectTo as string) ?? '/create',
+        );
       } else {
         setFormData({
           valid: false,

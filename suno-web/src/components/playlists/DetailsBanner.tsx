@@ -8,13 +8,12 @@ import {
   LikeIcon,
   SimplePlayIcon,
   Camera,
-  ShareIcon,
   Pause,
 } from '@/components/common/Icons';
 import { IPlaylist } from '@/shared/types';
 import Options from '@/components/widgets/Options';
 import { useRouter } from 'next/navigation';
-import { Loading, Share } from '@/components/common';
+import { Loading, ShareButton } from '@/components/common';
 
 import {
   addCurrentPlaylist,
@@ -26,7 +25,6 @@ import {
   useAppDispatch,
 } from '@/store';
 import { useSelector } from 'react-redux';
-import TooltipWrapper from '@/components/ui/tooltip';
 
 const DetailsBanner: React.FC<any> = ({
   data,
@@ -203,19 +201,12 @@ const DetailsBanner: React.FC<any> = ({
               {!isEditing && (
                 <>
                   {data?.is_public && (
-                    <button className="pt-1">
-                      <TooltipWrapper
-                        content={
-                          <Share
-                            url={`/playlist/${data?.is_source ? data?.id + '?source=true' : data?.id}`}
-                            title={data?.name}
-                            description={data?.description}
-                          />
-                        }
-                      >
-                        <ShareIcon />
-                      </TooltipWrapper>
-                    </button>
+                    <ShareButton
+                      className="pt-1"
+                      url={`/playlist/${data?.is_source ? data?.id + '?source=true' : data?.id}`}
+                      title={data?.name}
+                      description={data?.description}
+                    />
                   )}
                   <button onClick={() => setShowOptions(!showOptions)}>
                     {isLoading ? <Loading /> : <OptionsIcon />}

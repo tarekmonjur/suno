@@ -9,7 +9,7 @@ import TopPlaylist from '@/components/home/TopPlaylist';
 import { Metadata } from 'next/types';
 import { HomeWrapper } from '@/components/wrapper';
 import { ERankBy } from '@/shared/types';
-import ShareBox from '@/components/widgets/ShareBox';
+// import ShareBox from '@/components/widgets/ShareBox';
 
 export const metadata: Metadata = {
   metadataBase: new URL(String(process.env.NEXT_PUBLIC_API_URL)),
@@ -58,7 +58,7 @@ export default function Home() {
         <FeatureRadio />
         <CreateSong />
         <CreateDiscover />
-        <ShareBox url="/" />
+        {/* <ShareBox url="/" /> */}
       </HomeWrapper>
       <Footer />
     </>
