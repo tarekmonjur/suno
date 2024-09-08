@@ -29,7 +29,6 @@ const OwnProfile: React.FC = () => {
   // #region Submit Update FormData..
   const updateSubmit = (data: any) => {
     const formData = new FormData();
-    console.log(data);
     if (data?.displayName && data?.displayName?.trim() !== '') {
       formData.append('displayName', data?.displayName);
     }

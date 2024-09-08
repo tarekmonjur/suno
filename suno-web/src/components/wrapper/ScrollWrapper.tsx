@@ -25,7 +25,7 @@ export const ScrollWrapper: React.FC<IWrapperProps> = (props) => {
       heightAdjust = currentTrack ? '140px' : '80px';
       break;
     case 'PLAYLISTS':
-      gridClasses = `grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
+      gridClasses = `grid grid-cols-1 xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 xs:ml-0 sm:ml-0 ml-1 w-[100%] gap-6 md:mr-2 ${props.className ?? ''}`;
       heightAdjust = currentTrack ? '125px' : '60px';
       break;
     case 'FOLLOWING':

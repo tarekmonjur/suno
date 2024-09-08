@@ -33,14 +33,16 @@ export default function TooltipWrapper({
   children,
   content,
   className,
+  open,
 }: {
   children: React.ReactElement;
   content: string | React.ReactElement;
   className?: string;
+  open?: boolean;
 }) {
   return (
     <TooltipProvider delayDuration={100}>
-      <Tooltip>
+      <Tooltip open={open}>
         <TooltipTrigger>{children}</TooltipTrigger>
         <TooltipContent className={className}>
           <p>{content}</p>

@@ -15,7 +15,7 @@ import { prepareAuthResponse } from '../slices/auth.slice';
 
 const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
-    expires: 30, // days
+    expires: 7, // days
     path: process.env.NEXT_PUBLIC_API_URL,
   });
 };
