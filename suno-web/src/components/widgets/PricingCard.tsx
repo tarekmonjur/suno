@@ -261,6 +261,7 @@ export default function PricingCard({
         title={actionTitle}
         description={actionMessage}
         confirmBtnText={actionButton}
+        cancelBtnText={'Close'}
         isOpen={openModal}
         onClose={() => setOpenModal(false)}
         onConfirm={() => {

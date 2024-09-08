@@ -57,7 +57,9 @@ export default function SignUpForm() {
           message: authResult.message,
         });
         toast(authResult?.message as string);
-        window.location.replace((authResult?.redirectTo as string) ?? '/signin');
+        window.location.replace(
+          (authResult?.redirectTo as string) ?? '/signin',
+        );
       } else {
         setFormData({
           valid: false,
