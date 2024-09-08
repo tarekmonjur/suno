@@ -11,13 +11,17 @@ export const metadata: Metadata = {
   description: `${process.env.APP_DISPLAY_NAME} send verify email`,
 };
 
-export default function page() {
+export default function VerifyEmailPage({
+  searchParams,
+}: {
+  searchParams?: { [key: string]: string | string[] | undefined };
+}) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gray-900">
       <div className="mx-4 flex h-full w-auto max-w-[490px] flex-col justify-center rounded-lg shadow-lg md:min-w-full md:flex-row lg:mx-[12.5%] lg:my-[6.25%] lg:max-h-[602px] lg:w-full lg:max-w-[980px] lg:flex-row">
         <AuthCard />
         <div className="rounded-lg bg-white p-10 md:mt-0 md:max-h-[602px] md:w-1/2 md:max-w-[490px]">
-          <VerifyForm />
+          <VerifyForm searchParams={searchParams} />
 
           <div className="mt-6 flex justify-center">
             <div className="flex h-10 w-[auto] justify-between rounded-lg bg-[#EBEBEB] text-center text-[14px] leading-[21px] text-black">
@@ -30,9 +34,7 @@ export default function page() {
             </div>
           </div>
         </div>
-        {/* */}
       </div>
-      {/* */}
     </div>
   );
 }

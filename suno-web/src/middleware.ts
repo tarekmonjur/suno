@@ -40,7 +40,6 @@ export async function middleware(request: NextRequest) {
         return NextResponse.redirect(new URL('/create', request.url));
       }
     } else if (requestPath !== '/' && !authTokenFromCookie) {
-      console.log('**************', requestPath);
       return NextResponse.redirect(new URL('/signin', request.url));
     }
   }

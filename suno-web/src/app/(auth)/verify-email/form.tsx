@@ -15,12 +15,17 @@ import {
 import { authSendVerifyEmail, authVerifyEmail } from '@/store/actions';
 import { useSelector } from 'react-redux';
 import { Button, Loading } from '@/components/common';
-import { useRouter, useSearchParams } from 'next/navigation';
-import { ValidationError } from '@/shared/validations';
 
-export default function ForgotPasswordForm() {
+import { ValidationError } from '@/shared/validations';
+import { useRouter } from 'next/navigation';
+
+export default function ForgotPasswordForm({
+  searchParams,
+}: {
+  [key: string]: any;
+}) {
   const router = useRouter();
-  const stateCode = useSearchParams().get('state');
+  const stateCode = searchParams?.state || '';
   const dispatch = useAppDispatch();
   const authResult = useSelector(authResultSelector);
   const authLoading = useSelector(authLoadingSelector);

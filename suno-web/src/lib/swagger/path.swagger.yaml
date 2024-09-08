@@ -917,3 +917,25 @@ paths:
                 $ref: "#/components/schemas/DefaultResponse"
         default:
           $ref: "#/components/schemas/DefaultResponse"
+
+  /api/subscription/webhook:
+    post:
+      description: It will receive the payment webhook.
+      summary: Payment webhook
+      tags:
+        - Subscription
+      parameters:
+        - $ref: "#/components/parameters/WebhookParameter"
+      requestBody:
+        content:
+          application/json:
+            $ref: "#/components/schemas/SubscriptionUpdateRequest"
+      responses:
+        200:
+          description: subscription response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultResponse"
+        default:
+          $ref: "#/components/schemas/DefaultResponse"          
