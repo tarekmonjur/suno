@@ -358,6 +358,81 @@ paths:
         500:
           description: Server Error - Unable to retrieve followings.
 
+  /api/user/privacy:
+    get:
+      summary: Update Username or Password
+      description: Change Username or Password
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: A list of followings with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "following1"
+                        displayName:
+                          type: string
+                          example: "Following One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followings.
+
+    delete:
+      summary: Delete User Account
+      description: Delete User Account
+      tags:
+        - User
+      security:
+        - BearerAuth: [bearer]
+      responses:
+        200:
+          description: A list of followings with their profile details.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        username:
+                          type: string
+                          example: "following1"
+                        displayName:
+                          type: string
+                          example: "Following One"
+                        avatar:
+                          type: string
+                          example: "https://example.com/avatar1.png"
+        404:
+          description: User not found.
+        500:
+          description: Server Error - Unable to retrieve followings.
+
   # region - Lyrics endpoint
   /api/lyrics:
     post:
