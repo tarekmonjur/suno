@@ -89,7 +89,7 @@ export function validateUpdateSongRequest(payload: IUnsafeObject) {
   }
 }
 
-// region Validate Profile Update
+// region Profile Update
 export function validateProfileUpdateRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
@@ -101,7 +101,7 @@ export function validateProfileUpdateRequest(payload: IUnsafeObject) {
   }
 }
 
-// region Validate Follow/Unfollow
+// region Follow/Unfollow
 export function validateFollowRequest(payload: IUnsafeObject) {
   try {
     const schema = z.object({
@@ -112,5 +112,24 @@ export function validateFollowRequest(payload: IUnsafeObject) {
     schema.parse(payload);
   } catch (error) {
     throw new ValidationError(error as z.ZodError, 'Follow/Unfollow!');
+  }
+}
+
+// region Password/Username Update
+export function validateUsernamePasswordUpdate(payload: IUnsafeObject) {
+  try {
+    const schema = z
+      .object({
+        newUsername: createStringSchema('newUsername', 3, 100).optional(),
+        newPassword: createStringSchema('newPassword', 6, 100).optional(),
+      })
+      .refine((data) => data.newUsername || data.newPassword, {
+        message: 'Either New Username or New Password must be provided',
+        path: ['newUsername', 'newPassword'],
+      });
+
+    schema.parse(payload);
+  } catch (error) {
+    throw new ValidationError(error as z.ZodError, 'Username/Password');
   }
 }
