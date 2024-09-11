@@ -123,7 +123,7 @@ const Playlist: React.FC = () => {
           ) : null}
 
           {isClient &&
-            playlist?.map((item: any, index: number | string) => (
+            playlist?.map((item: IPlaylist, index: number | string) => (
               <PlaylistCard
                 key={index}
                 item={item}

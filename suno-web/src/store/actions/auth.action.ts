@@ -15,13 +15,21 @@ import { prepareAuthResponse } from '../slices/auth.slice';
 
 const setAuthTokenToCookie = (accessToken: string) => {
   Cookies.set(X_NEXT_TOKEN, accessToken, {
-    expires: 30, // days
-    path: process.env.NEXT_PUBLIC_API_URL,
+    expires: 7, // days
+    domain: process.env.NEXT_PUBLIC_DOMAIN,
+    path: '/',
+    sameSite: 'Lax',
+    secure: false,
   });
 };
 
 const removeAuthTokenFromCookie = () => {
-  Cookies.remove(X_NEXT_TOKEN, { path: process.env.NEXT_PUBLIC_API_URL });
+  Cookies.remove(X_NEXT_TOKEN, {
+    domain: process.env.NEXT_PUBLIC_DOMAIN,
+    path: '/',
+    sameSite: 'Lax',
+    secure: false,
+  });
 };
 
 const getAuthTokenFromCookie = (): string | undefined => {

@@ -43,7 +43,7 @@ export const MainContainerWrapper: React.FC<IWrapperProps> = (props) => {
   } else {
     return (
       <main
-        className={`float-none w-full pl-8 pr-4 pt-[70px] xs:pt-[40px] md:float-right md:w-3/4 lg:w-[80%] xl:w-[84%] 2xl:pr-16 3xl:pr-4 ${props.className ?? ''}`}
+        className={`float-none w-full pl-8 pr-4 pt-[70px] xs:pl-2 xs:pr-2 xs:pt-[20px] sm:pl-4 sm:pr-4 sm:pt-[20px] md:float-right md:w-3/4 lg:w-[80%] xl:w-[84%] 2xl:pr-16 3xl:pr-4 ${props.className ?? ''}`}
       >
         {props.children}
       </main>

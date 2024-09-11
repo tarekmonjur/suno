@@ -10,7 +10,6 @@ import {
   Play,
   Previous,
   RepeatIcon,
-  ShareIconToggle,
   UnMutedIcon,
 } from '@/components/common/Icons';
 import { useState, useRef, useEffect, ChangeEvent } from 'react';
@@ -25,10 +24,10 @@ import {
   userSelector,
   useUpdateSongFieldsMutation,
 } from '@/store';
-import { Loading, Share } from '@/components/common';
+import { Loading, ShareButton } from '@/components/common';
 import { formatTime } from '@/shared/utils/helpers.util';
-import TooltipWrapper from '../ui/tooltip';
 import { ToastWarningMessage } from '../wrapper/ToastMessageWrapper';
+import Link from 'next/link';
 
 const ProgressBar = ({ duration, currentTime, handleSeek }: any) => {
   return (
@@ -72,6 +71,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
   const [playCount, setPlayCount] = useState<string[]>([]);
 
   const songShareUrl = `/song/${currentTrack?.id}${currentTrack?.is_source ? `?source=true&title=${currentTrack?.title}` : ''}`;
+  const songUrl = `/song/${currentTrack?.id}${currentTrack?.is_source ? `?source=true` : ''}`;
 
   useEffect(() => {
     if (audioRef.current) {
@@ -215,9 +215,12 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
               className="h-14 w-14 rounded lg:h-16 lg:w-16"
             />
             <div className="ml-4 flex flex-col items-start text-white">
-              <span className="sm:text-md md:text-md text-xl xs:text-sm">
+              <Link
+                href={songUrl}
+                className="sm:text-md md:text-md text-xl xs:text-sm"
+              >
                 {currentTrack?.title}
-              </span>
+              </Link>
               <span className="text-md flex gap-1 xs:text-xs sm:text-xs">
                 <MusicSmallICon />
                 <span>{currentTrack?.author?.display_name}</span>
@@ -257,27 +260,21 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
             </button>
           </div>
           {/* Small device */}
-          <div className="flex gap-5 lg:hidden">
+          <div className="!ml-[0px] flex gap-4 lg:hidden">
             {!currentTrack?.is_source && (
               <button className="text-white" onClick={toggleLike}>
                 <LikedIconToggle isLiked={isLiked} />
               </button>
             )}
-            <TooltipWrapper
-              className="ml-8"
-              content={
-                <Share
-                  url={songShareUrl}
-                  title={currentTrack?.title}
-                  description={
-                    currentTrack?.metadata?.gpt_description_prompt ||
-                    currentTrack?.metadata?.prompt
-                  }
-                />
+            <ShareButton
+              className="ml-0 flex"
+              url={songShareUrl}
+              title={currentTrack?.title}
+              description={
+                currentTrack?.metadata?.gpt_description_prompt ||
+                currentTrack?.metadata?.prompt
               }
-            >
-              <ShareIconToggle />
-            </TooltipWrapper>
+            />
           </div>
           <div className="flex items-center gap-4">
             <audio
@@ -325,21 +322,15 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
               <LikedIconToggle isLiked={isLiked} />
             </button>
           )}
-          <TooltipWrapper
-            className="mr-8"
-            content={
-              <Share
-                url={songShareUrl}
-                title={currentTrack?.title}
-                description={
-                  currentTrack?.metadata?.gpt_description_prompt ||
-                  currentTrack?.metadata?.prompt
-                }
-              />
+          <ShareButton
+            className="mr-8 flex"
+            url={songShareUrl}
+            title={currentTrack?.title}
+            description={
+              currentTrack?.metadata?.gpt_description_prompt ||
+              currentTrack?.metadata?.prompt
             }
-          >
-            <ShareIconToggle />
-          </TooltipWrapper>
+          />
         </div>
       </div>
     </div>

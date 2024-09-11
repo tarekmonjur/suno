@@ -1,7 +1,7 @@
 import { HomeWrapper } from '@/components/wrapper';
 import SearchSong from './song';
 import { Metadata } from 'next/types';
-import ShareBox from '@/components/widgets/ShareBox';
+// import ShareBox from '@/components/widgets/ShareBox';
 
 export const metadata: Metadata = {
   title: `${process.env.APP_DISPLAY_NAME} | Songs`,
@@ -13,7 +13,7 @@ const SongPage = () => {
     <>
       <HomeWrapper className="mt-[100px] pb-[30px] xs:h-[calc(100vh-100px)] sm:h-[calc(100vh-100px)] md:h-[calc(100vh-100px)]">
         <SearchSong />
-        <ShareBox url="/song" />
+        {/* <ShareBox url="/song" /> */}
       </HomeWrapper>
     </>
   );

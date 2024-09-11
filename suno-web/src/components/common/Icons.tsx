@@ -900,7 +900,7 @@ export const UnMutedIcon = () => {
  * @param param0
  * @returns
  */
-export const LikedIconToggle = ({ size = 24, isLiked = false }: any) => {
+export const LikedIconToggle = ({ size = 30, isLiked = false }: any) => {
   return (
     <svg
       width={size}
@@ -1729,7 +1729,7 @@ export const LikedIcons = () => {
  // #region SHARE ICON
  * @returns
  */
-export const ShareIcon = ({ size = 24, color = '#fff' }) => {
+export const ShareIcon = ({ size = 30, color = '#fff', className = '' }) => {
   return (
     <svg
       width={size}
@@ -1737,6 +1737,7 @@ export const ShareIcon = ({ size = 24, color = '#fff' }) => {
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
+      className={className}
     >
       <path
         d="M11.2125 3.34204C7.66716 3.34842 5.81062 3.43546 4.62415 4.62194C3.34375 5.90233 3.34375 7.96311 3.34375 12.0846C3.34375 16.2062 3.34375 18.267 4.62415 19.5473C5.90454 20.8278 7.96532 20.8278 12.0869 20.8278C16.2084 20.8278 18.2692 20.8278 19.5496 19.5473C20.736 18.3609 20.8231 16.5043 20.8295 12.959"
