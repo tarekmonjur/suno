@@ -1,19 +1,14 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { ShareIcon, OptionsIcon } from '@/components/common/Icons';
+import { OptionsIcon, ShareButton } from '@/components/common';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Options from '@/components/widgets/Options';
 import { getShortText } from '@/shared/utils/helpers.util';
+import { IPlaylist } from '@/shared/types';
 
 interface IPlaylistCardProps {
-  item: {
-    id: string;
-    title: string;
-    image_url: string;
-    description: string;
-    name: string;
-  };
+  item: IPlaylist;
   setPlaylistIdToTrash?: (playlistId: string) => void;
 }
 
@@ -94,9 +89,13 @@ const PlaylistCard = ({
           />
           <div className="absolute inset-0 bg-black bg-opacity-50 text-white">
             <div className="relative">
-              <div className="absolute left-0 top-0 p-4">
-                <ShareIcon />
-              </div>
+              {item?.is_public && (
+                <ShareButton
+                  url={`/playlist/${item?.is_source ? item?.id + '?source=true' : item?.id}`}
+                  title={item?.name}
+                  description={item?.description}
+                />
+              )}
               <button
                 className="absolute right-0 top-0 p-5"
                 onClick={toggleOptions}
@@ -119,7 +118,7 @@ const PlaylistCard = ({
                   href={`/playlists/${item?.id}`}
                   className="text-xl font-normal md:text-xs lg:text-xs xl:text-sm 2xl:text-lg"
                 >
-                  {getShortText(item?.description, 10)}
+                  {getShortText(item?.description ?? '', 10)}
                 </Link>
                 <Link
                   href={`/playlists/${item?.id}`}

@@ -20,11 +20,9 @@ import {
 import { authSignup } from '@/store/actions';
 import { useSelector } from 'react-redux';
 import { Button } from '@/components/common';
-import { useRouter } from 'next/navigation';
 import { GoogleAuth } from '@/components/auth';
 
 export default function SignUpForm() {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const authResult = useSelector(authResultSelector);
   const authLoading = useSelector(authLoadingSelector);
@@ -59,7 +57,9 @@ export default function SignUpForm() {
           message: authResult.message,
         });
         toast(authResult?.message as string);
-        router.push((authResult?.redirectTo as string) ?? '/signin');
+        window.location.replace(
+          (authResult?.redirectTo as string) ?? '/signin',
+        );
       } else {
         setFormData({
           valid: false,

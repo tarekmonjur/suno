@@ -14,6 +14,8 @@ import {
   removeAuthTokenFromCookie,
   getAuthTokenFromCookie,
   authToken,
+  authVerifyEmail,
+  authSendVerifyEmail,
 } from '@/store/actions';
 import { FirebaseClient } from '@/lib/firebase/firebaseClient';
 import { useCallback, useEffect, useState } from 'react';
@@ -167,6 +169,32 @@ export const AuthSlice = createSlice({
     });
     builder.addCase(authToken.rejected, (state, _action) => {
       state.isLoading = false;
+    });
+
+    // region get email verify
+    builder.addCase(authVerifyEmail.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authVerifyEmail.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.result = { ...action.payload, redirectTo: '/signin' };
+    });
+    builder.addCase(authVerifyEmail.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
+    });
+
+    // region send email verify
+    builder.addCase(authSendVerifyEmail.pending, (state) => {
+      state.isLoading = true;
+    });
+    builder.addCase(authSendVerifyEmail.fulfilled, (state, action) => {
+      state.isLoading = false;
+      state.result = { ...action.payload, redirectTo: '/signin' };
+    });
+    builder.addCase(authSendVerifyEmail.rejected, (state, action) => {
+      state.isLoading = false;
+      state.result = action.payload as IUnsafeObject;
     });
   },
 });

@@ -11,6 +11,7 @@ import {
   useGetFollowingsQuery,
   useUpdateFollowMutation,
   userSelector,
+  useFirebaseAuthUser,
 } from '@/store';
 import { useSelector } from 'react-redux';
 import { ToastWarningMessage } from '../wrapper';
@@ -25,9 +26,10 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
   const [updateFollow, updateFollowResult] = useUpdateFollowMutation();
   const { data: followingsDta, refetch } = useGetFollowingsQuery({});
   const authUser = useSelector(userSelector);
+  const { isLoggedIn } = useFirebaseAuthUser();
 
   const handleFollowUnfollow = async () => {
-    if (!authUser?.uid) {
+    if (!authUser?.uid || isLoggedIn === false) {
       ToastWarningMessage({
         title: 'Login First',
         message: 'You have to login in your account.',
@@ -96,8 +98,9 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
             onClick={handleFollowUnfollow}
             disabled={updateFollowResult?.isLoading}
           >
-            {followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
-            -1 ? (
+            {isLoggedIn &&
+            followingsDta?.findIndex((item: any) => item?.uid === data?.uid) >
+              -1 ? (
               updateFollowResult?.isLoading ? (
                 <Loading type="btn" size={6} />
               ) : (

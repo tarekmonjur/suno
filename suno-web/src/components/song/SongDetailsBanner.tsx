@@ -9,13 +9,12 @@ import {
   LikeIcon,
   SimplePlayIcon,
   Camera,
-  ShareIcon,
   Pause,
 } from '@/components/common/Icons';
 import { ISong, IUnsafeObject } from '@/shared/types';
 import Options from '@/components/widgets/Options';
 import { useRouter } from 'next/navigation';
-import { Loading, Share } from '@/components/common';
+import { Loading, ShareButton } from '@/components/common';
 import {
   addCurrentTrack,
   currentTrackSelector,
@@ -28,7 +27,6 @@ import {
 import { useSelector } from 'react-redux';
 import { formatTime } from '@/shared/utils/helpers.util';
 import { formatDate } from '@/shared/utils/date.util';
-import TooltipWrapper from '@/components/ui/tooltip';
 
 export const SongDetailsBanner: React.FC<any> = ({
   data,
@@ -200,7 +198,7 @@ export const SongDetailsBanner: React.FC<any> = ({
         >
           <div className="ml-4 flex flex-row gap-4 xs:w-full xs:flex-col xs:items-center xs:gap-2 sm:w-full sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
             {!isEditing ? (
-              <h2 className="text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
+              <h2 className="text-4xl font-semibold leading-tight xs:text-xl sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
                 {data?.title}
               </h2>
             ) : (
@@ -216,17 +214,12 @@ export const SongDetailsBanner: React.FC<any> = ({
             )}
             <div className="relative ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               {!isEditing && data?.is_public && (
-                <TooltipWrapper
-                  content={
-                    <Share
-                      url={songUrl}
-                      title={data?.title}
-                      description={data?.metadata?.gpt_description_prompt}
-                    />
-                  }
-                >
-                  <ShareIcon />
-                </TooltipWrapper>
+                <ShareButton
+                  className="no-class"
+                  url={songUrl}
+                  title={data?.title}
+                  description={data?.metadata?.gpt_description_prompt}
+                />
               )}
 
               {!isEditing && (

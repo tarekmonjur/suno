@@ -20,19 +20,17 @@ import {
 import { authSignin } from '@/store/actions';
 import { useSelector } from 'react-redux';
 import { Button } from '@/components/common';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ValidationError } from '@/shared/validations';
 import { GoogleAuth } from '@/components/auth';
 
 export default function SignInForm() {
-  const router = useRouter();
   const dispatch = useAppDispatch();
   const authResult = useSelector(authResultSelector);
   const authLoading = useSelector(authLoadingSelector);
   const [formData, setFormData] = useState<IUnsafeObject<any>>({
     valid: true,
-    error: authResult?.data ?? {},
+    error: authResult?.data ? authResult?.data : authResult?.error || {},
     message: authResult?.message ?? null,
   });
 
@@ -71,11 +69,13 @@ export default function SignInForm() {
           message: authResult.message,
         });
         toast(authResult?.message as string);
-        router.push((authResult?.redirectTo as string) ?? '/create');
+        window.location.replace(
+          (authResult?.redirectTo as string) ?? '/create',
+        );
       } else {
         setFormData({
           valid: false,
-          error: authResult?.data,
+          error: authResult?.data ? authResult?.data : authResult?.error || {},
           message: authResult.message,
         });
         toast.error(authResult?.message as string);
@@ -91,7 +91,15 @@ export default function SignInForm() {
         onSubmit={handleSubmit}
       >
         <p className={formData?.valid ? 'text-green-500' : 'text-red-500'}>
-          {formData?.message}
+          {formData?.message} {formData?.error?.message}
+          <br />
+          {formData?.error?.code === 403 ? (
+            <Link href="/verify-email" className="font-semibold text-black">
+              Verify your email here
+            </Link>
+          ) : (
+            ''
+          )}
         </p>
         <div className="min-h-16">
           <Input

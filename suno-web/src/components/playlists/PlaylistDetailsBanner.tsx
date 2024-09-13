@@ -6,7 +6,6 @@ import {
   PlaySongIcon,
   LikeIcon,
   SimplePlayIcon,
-  ShareIcon,
   Pause,
   LikedIconToggle,
 } from '@/components/common/Icons';
@@ -25,8 +24,7 @@ import {
 } from '@/store';
 import { useSelector } from 'react-redux';
 import { ToastWarningMessage } from '@/components/wrapper';
-import TooltipWrapper from '../ui/tooltip';
-import { Share } from '../common/Share';
+import { ShareButton } from '@/components/common';
 
 const PlaylistDetailsBanner: React.FC<any> = ({
   data,
@@ -126,19 +124,12 @@ const PlaylistDetailsBanner: React.FC<any> = ({
                   />
                 </button>
               )}
-              <button className="pt-1">
-                <TooltipWrapper
-                  content={
-                    <Share
-                      url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
-                      title={playlist?.name}
-                      description={playlist?.description}
-                    />
-                  }
-                >
-                  <ShareIcon />
-                </TooltipWrapper>
-              </button>
+              <ShareButton
+                className="pt-1"
+                url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
+                title={playlist?.name}
+                description={playlist?.description}
+              />
             </div>
           </div>
           <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:text-sm lg:w-[450px] xl:w-[550px] xl:text-lg">

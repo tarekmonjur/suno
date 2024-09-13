@@ -7,7 +7,6 @@ import {
   PlaySongIcon,
   LikeIcon,
   SimplePlayIcon,
-  ShareIcon,
   Pause,
   LikedIconToggle,
 } from '@/components/common/Icons';
@@ -25,8 +24,7 @@ import { useSelector } from 'react-redux';
 import { formatTime } from '@/shared/utils/helpers.util';
 import { formatDate } from '@/shared/utils/date.util';
 import { ToastWarningMessage } from '../wrapper';
-import TooltipWrapper from '@/components/ui/tooltip';
-import { Share } from '@/components/common/Share';
+import { ShareButton } from '@/components/common';
 
 export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
   const dispatch = useAppDispatch();
@@ -99,28 +97,23 @@ export const DetailsBanner: React.FC<any> = ({ data }: { data: ISong }) => {
 
         <div className="text-side py-6 text-center xs:mt-[-20px] xs:flex xs:flex-col xs:items-center xs:pb-6 xs:pt-0 sm:mt-[-20px] sm:flex sm:flex-col sm:items-center sm:pb-6 sm:pt-0 md:min-h-52 md:py-8 md:text-left">
           <div className="ml-4 flex flex-row gap-4 xs:flex-col xs:items-center xs:gap-2 sm:flex-col sm:items-center sm:gap-0 md:ml-0 md:flex-row md:items-center md:gap-0 xl:gap-4">
-            <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-lg sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
+            <h2 className="md:leading-13 text-4xl font-semibold leading-tight xs:text-xl sm:text-xl md:text-lg lg:text-2xl xl:text-4xl">
               {song?.title}
             </h2>
-            <div className="ml-2 mt-1 flex items-center gap-4 xs:gap-2 md:gap-2 xl:gap-4">
+            <div className="ml-2 mt-1 flex gap-4 xs:gap-2 md:gap-2 xl:gap-4">
               {!song?.is_source && (
-                <button onClick={handleLike}>
+                <button className="flex" onClick={handleLike}>
                   <LikedIconToggle
                     isLiked={song?.likes?.includes(authUser?.uid ?? '')}
                   />
                 </button>
               )}
-              <TooltipWrapper
-                content={
-                  <Share
-                    url={songUrl}
-                    title={data?.title}
-                    description={data?.metadata?.gpt_description_prompt}
-                  />
-                }
-              >
-                <ShareIcon />
-              </TooltipWrapper>
+              <ShareButton
+                className="no-class"
+                url={songUrl}
+                title={data?.title}
+                description={data?.metadata?.gpt_description_prompt}
+              />
             </div>
           </div>
           <p className="mt-1 w-[350px] text-lg font-light text-neutral-200 xs:text-sm sm:text-sm md:text-sm lg:w-[450px] xl:w-[550px] xl:text-lg">

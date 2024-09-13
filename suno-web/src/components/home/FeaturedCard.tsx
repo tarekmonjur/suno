@@ -3,13 +3,7 @@
 import { Clock5, ThumbsUp, Triangle } from 'lucide-react';
 import React from 'react';
 import { ISong } from '@/shared/types';
-import {
-  ProfileIcon,
-  Play,
-  Pause,
-  ShareIcon,
-  Share,
-} from '@/components/common';
+import { ProfileIcon, Play, Pause, ShareButton } from '@/components/common';
 import { formatTime, getShortText } from '@/shared/utils/helpers.util';
 import {
   addCurrentTrack,
@@ -20,7 +14,6 @@ import {
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
-import TooltipWrapper from '@/components/ui/tooltip';
 
 interface IColors {
   colorIndex?: number;
@@ -81,19 +74,13 @@ export default function FeaturedCard({
     >
       <div className="flex h-full w-full flex-col justify-between">
         <div className="relative w-full">
-          <button className="absolute left-0 top-0 p-4">
-            <TooltipWrapper
-              content={
-                <Share
-                  url={songUrl}
-                  title={data?.title}
-                  description={data?.metadata?.gpt_description_prompt}
-                />
-              }
-            >
-              <ShareIcon />
-            </TooltipWrapper>
-          </button>
+          <ShareButton
+            className={`absolute left-0 top-0 p-2`}
+            buttonClass={`bg-gradient-to-b ${bgGradient} rounded-lg w-[34px] h-[34px]`}
+            url={songUrl}
+            title={data?.title}
+            description={data?.metadata?.gpt_description_prompt}
+          />
           <button className="absolute right-2 top-2" onClick={handlePlayPause}>
             {!isPlaying ? <Play /> : <Pause />}
           </button>

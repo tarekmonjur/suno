@@ -4,12 +4,11 @@ import React, { useState } from 'react';
 import { EditIcon, LikedIconToggle } from '../common/Icons';
 import {
   ClockIcon,
-  SharedIcon,
   ProfileIcon,
   PlaySongIcon,
   OptionIcon,
   Pause,
-  Share,
+  ShareButton,
 } from '@/components/common';
 import Link from 'next/link';
 import { ISong } from '@/shared/types';
@@ -29,7 +28,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
-import TooltipWrapper from '../ui/tooltip';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -333,7 +331,7 @@ const Song = ({
           </span>
         </Link>
         <div className="flex flex-col justify-center gap-1">
-          <span className="flex gap-4 md:flex-col lg:flex-row">
+          <span className="flex items-center gap-4 md:flex-col lg:flex-row">
             <Link
               href={songUrl}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
@@ -341,9 +339,9 @@ const Song = ({
               {song?.title ?? 'Whispers in the Wind'}
             </Link>
 
-            <span className="flex md:flex-row md:gap-4">
+            <span className="flex xs:gap-4 sm:gap-4 md:flex-row md:gap-4">
               {!song?.is_source && (
-                <button onClick={handleLike}>
+                <button className="flex" onClick={handleLike}>
                   <LikedIconToggle
                     size={className.icon ?? undefined}
                     isLiked={song?.likes?.includes(authUser?.uid ?? '')}
@@ -351,22 +349,12 @@ const Song = ({
                 </button>
               )}
               {song?.is_public && (
-                <button className="pt-1">
-                  <TooltipWrapper
-                    content={
-                      <Share
-                        url={songShareUrl}
-                        title={data?.title}
-                        description={data?.metadata?.gpt_description_prompt}
-                      />
-                    }
-                  >
-                    <SharedIcon
-                      size={className.icon ?? undefined}
-                      color="white"
-                    />
-                  </TooltipWrapper>
-                </button>
+                <ShareButton
+                  className="no-class"
+                  url={songShareUrl}
+                  title={data?.title}
+                  description={data?.metadata?.gpt_description_prompt}
+                />
               )}
             </span>
           </span>

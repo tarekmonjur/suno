@@ -5,3 +5,4 @@ export * from './Button';
 export * from './nav';
 export * from './Icons';
 export * from './Share';
+export * from './ShareButton';

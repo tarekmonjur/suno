@@ -1,3 +1,4 @@
+import fbAdminAuth from 'firebase-admin/auth';
 import { FirebaseAdmin, FirebaseServerClient } from '@/lib/firebase';
 import * as usersService from '@api/user/user.service';
 import StripeService from '@/lib/stripe/stripe';
@@ -10,6 +11,7 @@ import {
   TSingUp,
 } from '@/shared/types';
 import { assignUserToSunoAccount } from '@/app/api/suno/suno.service';
+import { encryptData } from '@/shared/utils/encryption.util';
 
 export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
@@ -22,10 +24,26 @@ export async function createUser(payload: TSingUp) {
       photoURL: `${process.env.NEXT_PUBLIC_API_URL}/default-avatar.png`,
       disabled: false,
     });
+    await sendEmailVerification(payload);
     return userRecord;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Create user error:', message);
+    throw error;
+  }
+}
+
+export async function updateUser(
+  uid: string,
+  payload: fbAdminAuth.UpdateRequest,
+) {
+  try {
+    const firebase = FirebaseAdmin.init();
+    const userRecord = await firebase.getAuth().updateUser(uid, payload);
+    return userRecord;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.error('Update user error:', message);
     throw error;
   }
 }
@@ -120,6 +138,32 @@ export async function signinWithCredentials(credentials: any) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('Signin credentials error:', message);
     throw error;
+  }
+}
+
+export async function sendEmailVerification(payload: any) {
+  try {
+    if (payload?.email && payload?.password) {
+      console.log(payload);
+      const userCredential = await signinWithCredentials(payload);
+      if (!userCredential) {
+        return;
+      }
+
+      if (userCredential?.user?.emailVerified) {
+        return userCredential?.user;
+      }
+
+      const redirectUrl = `${process.env.NEXT_PUBLIC_API_URL}/verify-email?state=${encryptData(userCredential?.user?.uid)}`;
+      await FirebaseServerClient.sendEmailVerification(userCredential?.user, {
+        url: redirectUrl,
+      });
+      return userCredential?.user;
+    }
+    return null;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('Send email verification error: ', message);
   }
 }
 

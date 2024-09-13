@@ -182,6 +182,13 @@ components:
       description: Use this if want to create mobile session
       schema:
         type: boolean
-        default: 'false'   
+        default: 'false'
+
+    WebhookParameter:
+      in: headers
+      name: stripe-signature
+      description: Webhook api secret key
+      schema:
+        type: string
            
 

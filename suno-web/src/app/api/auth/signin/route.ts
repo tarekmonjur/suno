@@ -1,7 +1,7 @@
 import { NextRequest } from 'next/server';
-import { IAuthUser, TSingIn } from '@/shared/types';
+import { HttpStatus, IAuthUser, TSingIn } from '@/shared/types';
 import { PrepareApiResponse } from '@/shared/utils';
-import { validateSigninRequest } from '@/shared/validations';
+import { CustomError, validateSigninRequest } from '@/shared/validations';
 import * as authService from '@api/auth/auth.service';
 
 export async function POST(request: NextRequest) {
@@ -43,6 +43,13 @@ async function signinWithCredentials(payload: TSingIn) {
   try {
     validateSigninRequest(payload);
     const userRecord = await authService.signinWithCredentials(payload);
+    if (!userRecord?.user?.emailVerified) {
+      throw new CustomError('Your email is not verified.', {
+        message: 'Please verify you email address.',
+        code: HttpStatus.FORBIDDEN,
+        name: 'EmailVerify',
+      });
+    }
     const customToken = await authService.generateToken(userRecord?.user?.uid);
     return authService.prepareAuthResponse({
       ...userRecord?.user,

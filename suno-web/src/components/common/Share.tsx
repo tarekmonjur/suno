@@ -13,10 +13,10 @@ import {
   InstapaperIcon,
   TelegramShareButton,
   TelegramIcon,
-  LinkedinShareButton,
-  LinkedinIcon,
-  PinterestShareButton,
-  PinterestIcon,
+  // LinkedinShareButton,
+  // LinkedinIcon,
+  // PinterestShareButton,
+  // PinterestIcon,
   TwitterShareButton,
   TwitterIcon,
 } from 'react-share';
@@ -47,22 +47,22 @@ export function Share({ url, title, description, className }: IShare) {
       <WhatsappShareButton title={title} url={url}>
         <WhatsappIcon size={32} round={true} />
       </WhatsappShareButton>
-      <LinkedinShareButton title={title} summary={description} url={url}>
+      {/* <LinkedinShareButton title={title} summary={description} url={url}>
         <LinkedinIcon size={32} round={true} />
-      </LinkedinShareButton>
+      </LinkedinShareButton> */}
       <RedditShareButton title={title} url={url}>
         <RedditIcon size={32} round={true} />
       </RedditShareButton>
       <TwitterShareButton title={title} url={url}>
         <TwitterIcon size={32} round={true} />
       </TwitterShareButton>
-      <PinterestShareButton
+      {/* <PinterestShareButton
         media={title || ''}
         description={description}
         url={url}
       >
         <PinterestIcon size={32} round={true} />
-      </PinterestShareButton>
+      </PinterestShareButton> */}
     </div>
   );
 }
