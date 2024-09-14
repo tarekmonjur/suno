@@ -6,3 +6,4 @@ export * from './track.slice';
 export * from './subscription.slice';
 export * from './profile.slice';
 export * from './follow.slice';
+export * from './privacy.slice';
