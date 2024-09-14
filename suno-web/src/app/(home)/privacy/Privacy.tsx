@@ -285,6 +285,3 @@ const PrivacyPage: React.FC = () => {
   );
 };
 export default PrivacyPage;
-function dispatch(arg0: any) {
-  throw new Error('Function not implemented.');
-}
