@@ -4,7 +4,7 @@ import { IsAuthenticated } from '@/app/api/helpers';
 import {
   updateUserPassword,
   updateUsername,
-  deleteUserAccount
+  deleteUserAccount,
 } from '@/app/api/user/privacy.service';
 // import { IUpdateUserProfile, IUnsafeObject } from '@/shared/types';
 import { validateUsernamePasswordUpdate } from '@/shared/validations';
@@ -18,16 +18,16 @@ import { validateUsernamePasswordUpdate } from '@/shared/validations';
 export async function POST(request: NextRequest) {
   try {
     const requestBody = await request.json();
-    const { newPassword, newUsername } = requestBody;
+    const { newUsername, currentPassword, newPassword } = requestBody;
 
     // Validate the requeest..
     validateUsernamePasswordUpdate({ newPassword, newUsername });
 
-    // Auth Check..
+    // Auth Check.
     const authUser = await IsAuthenticated();
 
     if (newPassword) {
-      await updateUserPassword(authUser.email, newPassword);
+      await updateUserPassword(authUser.email, { currentPassword, newPassword });
     }
 
     if (newUsername) {
@@ -53,6 +53,9 @@ export async function DELETE(_request: NextRequest) {
     const authUser = await IsAuthenticated();
     deleteUserAccount(authUser?.uid as string);
 
+    return PrepareApiResponse.response({
+      message: 'Account Deleted',
+    });
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }
