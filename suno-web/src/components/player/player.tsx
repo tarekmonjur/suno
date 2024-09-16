@@ -274,6 +274,7 @@ export const MusicPlayer: React.FC<{ className?: string }> = ({
                 currentTrack?.metadata?.gpt_description_prompt ||
                 currentTrack?.metadata?.prompt
               }
+              showText={false}
             />
           </div>
           <div className="flex items-center gap-4">

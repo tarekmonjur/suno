@@ -8,6 +8,7 @@ interface IShareButton {
   url: string;
   title?: string;
   description?: string;
+  showText?: boolean;
   className?: string;
   contentClass?: string;
   buttonClass?: string;
@@ -17,6 +18,7 @@ export const ShareButton = ({
   url,
   title,
   description,
+  showText = true,
   className,
   contentClass,
   buttonClass,
@@ -63,7 +65,7 @@ export const ShareButton = ({
           className={`flex w-full items-center text-center text-xl font-normal text-white ${buttonClass}`}
         >
           <ShareIcon />
-          <span>Share</span>
+          {showText && <span>Share</span>}
         </div>
       </TooltipWrapper>
     </button>

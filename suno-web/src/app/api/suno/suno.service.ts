@@ -36,7 +36,7 @@ export async function addSunoAccount(payload: Partial<ISunoAccount>) {
     payload.job_remain = +(payload?.job_remain ?? 10);
     payload.user_limit = +(payload?.user_limit ?? 10);
     payload.user_usage = +(payload?.user_usage ?? 0);
-    payload.user_remain = +payload?.user_limit ?? 10;
+    payload.user_remain = +(payload?.user_limit ?? 10);
     const accountID = await upsertSunoAccount(payload);
     return await getSunoAccount(accountID);
   } catch (error) {
