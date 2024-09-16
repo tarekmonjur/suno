@@ -4,7 +4,7 @@ import { IsAuthenticated } from '@/app/api/helpers';
 import {
   updateUserPassword,
   updateUsername,
-  deleteUserAccount
+  deleteUserAccount,
 } from '@/app/api/user/privacy.service';
 // import { IUpdateUserProfile, IUnsafeObject } from '@/shared/types';
 import { validateUsernamePasswordUpdate } from '@/shared/validations';
@@ -52,7 +52,6 @@ export async function DELETE(_request: NextRequest) {
   try {
     const authUser = await IsAuthenticated();
     deleteUserAccount(authUser?.uid as string);
-
   } catch (error) {
     return PrepareApiResponse.errorsResponse(error);
   }

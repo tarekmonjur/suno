@@ -40,6 +40,7 @@ export async function POST(request: NextRequest) {
     const result = await addSunoAccount({
       user_limit: payload?.user_limit,
       session_client: payload?.session_client,
+      account_id: payload?.account_id,
     });
     return PrepareApiResponse.response({
       data: result,

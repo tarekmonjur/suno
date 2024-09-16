@@ -29,6 +29,7 @@ import { BG_GRADIENT } from '@/shared/const';
 export default function TopPlaylist() {
   const { data, isLoading } = useGetPlaylistsQuery({
     is_public: true,
+    rank_by: 'trending',
   });
   const [playlist, setPlaylist] = useState<IPlaylistData[]>([]);
 
