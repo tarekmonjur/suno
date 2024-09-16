@@ -409,6 +409,47 @@ export class SunoSDK {
   }
 
   /**
+   // region GET Styles
+  */
+  async getStyles() {
+    const res = await this.fetch(
+      `https://studio-api.suno.ai/api/generate/get_recommend_styles/`,
+      {
+        headers: {
+          accept: '*/*',
+          'accept-language': 'en-US,en;q=0.5',
+          //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+          'cache-control': 'no-cache',
+          pragma: 'no-cache',
+          priority: 'u=1, i',
+          'sec-ch-ua':
+            '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+          'sec-ch-ua-mobile': '?0',
+          'sec-ch-ua-platform': '"Windows"',
+          'sec-fetch-dest': 'empty',
+          'sec-fetch-mode': 'cors',
+          'sec-fetch-site': 'cross-site',
+          Referer: 'https://suno.com/',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+        },
+        body: null,
+        method: 'GET',
+      },
+    );
+
+    // Handle unknown non-ok statuses
+    if (!res.ok) throw new Errors.FeedError('Failed to get styles', res);
+
+    // Get result
+    const result: Record<string, any> = (await res.json()) as Record<
+      string,
+      any
+    >;
+    console.log(result);
+    return result;
+  }
+
+  /**
    // region Songs Search
    * Get songs by search
    */

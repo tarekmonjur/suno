@@ -1,6 +1,10 @@
+'use client';
+
 import React from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function CreateSong() {
+  const router = useRouter();
   return (
     <section className="full-w mt-16 flex h-[308px] items-center justify-center rounded-[10px] bg-gradient-to-l from-[#3E41F1] to-[#24AFD4] p-6">
       <div className="flex h-full w-full max-w-[90%] flex-col justify-center gap-4 sm:max-h-[148px] sm:justify-between">
@@ -13,7 +17,10 @@ export default function CreateSong() {
             className="h-full w-[80%] truncate p-4 text-[#4D4D4D] outline-none xs:w-[65%] xs:p-2 sm:w-[65%] sm:p-2 md:text-[16px]"
             placeholder="ex: An infectious indie song about when you're not around..."
           />
-          <button className="flex h-[44px] w-[20%] items-center justify-center gap-1 rounded bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E] p-2 xs:w-[30%] sm:w-[30%]">
+          <button
+            className="flex h-[44px] w-[20%] items-center justify-center gap-1 rounded bg-gradient-to-r from-[#24AFD4] via-[#3E41F1] to-[#E2335E] p-2 xs:w-[30%] sm:w-[30%]"
+            onClick={() => router.push('/create')}
+          >
             <p className="text-[#F0F0F0]">Create</p>
             <svg
               width="24"

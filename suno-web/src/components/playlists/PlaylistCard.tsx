@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import Options from '@/components/widgets/Options';
 import { getShortText } from '@/shared/utils/helpers.util';
 import { IPlaylist } from '@/shared/types';
+import { BG_GRADIENT } from '@/shared/const';
 
 interface IPlaylistCardProps {
   item: IPlaylist;
@@ -94,6 +95,7 @@ const PlaylistCard = ({
                   url={`/playlist/${item?.is_source ? item?.id + '?source=true' : item?.id}`}
                   title={item?.name}
                   description={item?.description}
+                  buttonClass={`${BG_GRADIENT} rounded-lg p-1`}
                 />
               )}
               <button

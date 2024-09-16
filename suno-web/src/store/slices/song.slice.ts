@@ -24,7 +24,7 @@ export const SongSlice = createApi({
   baseQuery: axiosBaseQuery({
     baseUrl: '',
   }),
-  tagTypes: ['Songs', 'Song'],
+  tagTypes: ['Songs', 'Song', 'Styles'],
   endpoints(build) {
     return {
       // region Generate Lyrics
@@ -452,6 +452,42 @@ export const SongSlice = createApi({
         },
         invalidatesTags: ['Song'],
       }),
+      getStyles: build.query<IUnsafeObject<any>, IUnsafeObject>({
+        query: (query) => {
+          return {
+            url: `/songs/styles`,
+            method: 'get',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+            },
+            params: query,
+          };
+        },
+        transformResponse: async (
+          response: IApiResponse<IUnsafeObject<any>>,
+          _meta,
+          _arg,
+        ) => {
+          return response?.data;
+        },
+        transformErrorResponse: (
+          response: IApiResponse<IUnsafeObject>,
+          _meta,
+          _arg,
+        ) => {
+          const error = response?.error as any;
+          ToastErrorMessage({
+            title: response?.message,
+            message: error?.message || error,
+          });
+          return response;
+        },
+        forceRefetch({ currentArg, previousArg }) {
+          return currentArg !== previousArg;
+        },
+        providesTags: ['Styles'],
+      }),
     };
   },
 });
@@ -467,4 +503,5 @@ export const {
   useUpdateSongMutation,
   useUpdateSongFieldsMutation,
   useUploadSongMutation,
+  useGetStylesQuery,
 } = SongSlice;
