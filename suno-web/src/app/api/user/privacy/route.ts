@@ -27,7 +27,10 @@ export async function POST(request: NextRequest) {
     const authUser = await IsAuthenticated();
 
     if (newPassword) {
-      await updateUserPassword(authUser.email, { currentPassword, newPassword });
+      await updateUserPassword(authUser.email, {
+        currentPassword,
+        newPassword,
+      });
     }
 
     if (newUsername) {

@@ -76,7 +76,7 @@ export default function FeaturedCard({
         <div className="relative w-full">
           <ShareButton
             className={`absolute left-0 top-0 p-2`}
-            buttonClass={`bg-gradient-to-b ${bgGradient} rounded-lg w-[34px] h-[34px]`}
+            buttonClass={`bg-gradient-to-b ${bgGradient} rounded-lg p-1`}
             url={songUrl}
             title={data?.title}
             description={data?.metadata?.gpt_description_prompt}

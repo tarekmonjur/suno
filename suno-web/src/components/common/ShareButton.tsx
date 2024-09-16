@@ -59,7 +59,12 @@ export const ShareButton = ({
         className={contentClass}
         content={<Share url={url} title={title} description={description} />}
       >
-        <ShareIcon className={buttonClass} />
+        <div
+          className={`flex w-full items-center text-center text-xl font-normal text-white ${buttonClass}`}
+        >
+          <ShareIcon />
+          <span>Share</span>
+        </div>
       </TooltipWrapper>
     </button>
   );

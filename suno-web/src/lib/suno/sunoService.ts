@@ -67,6 +67,21 @@ export async function getLyrics(session_client: string, id: string) {
   }
 }
 
+// region Get Styles
+export async function getStyles(session_client: string) {
+  try {
+    await validateSunoAccountRequest({ session_client });
+    const suno: SunoSDK = await SunoSDK.authenticate(session_client);
+
+    const result = await suno.getStyles();
+    return result;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    console.log('failed get suno accounts', message);
+    throw error;
+  }
+}
+
 // region Get Songs
 export async function getSunoSongs(sunoAccount: ISunoAccount, Ids: string[]) {
   try {

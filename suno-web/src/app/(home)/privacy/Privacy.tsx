@@ -5,7 +5,7 @@ import {
   useUpdateUsernameOrPasswordMutation,
   useDeleteUserAccountMutation,
   authAction,
-  useAppDispatch
+  useAppDispatch,
 } from '@/store';
 import { Loading } from '@/components/common';
 import ConfirmationModal from '@/components/widgets/ConfirmationModal';

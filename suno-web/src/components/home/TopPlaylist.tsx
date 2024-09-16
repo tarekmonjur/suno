@@ -29,6 +29,7 @@ import { BG_GRADIENT } from '@/shared/const';
 export default function TopPlaylist() {
   const { data, isLoading } = useGetPlaylistsQuery({
     is_public: true,
+    rank_by: 'trending',
   });
   const [playlist, setPlaylist] = useState<IPlaylistData[]>([]);
 
@@ -81,7 +82,7 @@ export default function TopPlaylist() {
                     <ShareButton
                       className="absolute left-0 top-0 z-10 p-2"
                       contentClass="!top-9 !left-0 absolute"
-                      buttonClass={`${BG_GRADIENT} rounded-lg w-[34px] h-[34px]`}
+                      buttonClass={`${BG_GRADIENT} rounded-lg p-1`}
                       url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
                       title={playlist?.name}
                       description={playlist?.description}

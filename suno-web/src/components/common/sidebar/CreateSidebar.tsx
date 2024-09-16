@@ -20,12 +20,15 @@ import {
   useGetUserSubscriptionQuery,
   addCurrentTrack,
   useUploadSongMutation,
+  useGetStylesQuery,
 } from '@/store';
 import { Loading } from '../Loading';
 
 interface ISideBarProps {}
 
 export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
+  const { data: styleData } = useGetStylesQuery({ source: true });
+  const [styles, setStyles] = useState<string[]>([]);
   const [uploadSong, uploadSongResult] = useUploadSongMutation();
   const { data } = useGetUserSubscriptionQuery();
   const creteSong = useSelector(contextSelector).creteSong;
@@ -33,6 +36,12 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const [maxHeight, seMaxHight] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [inputStyle, setInputStyle] = useState<string>('');
+
+  useEffect(() => {
+    if (styleData?.styles) {
+      setStyles(styleData?.styles);
+    }
+  }, [styleData]);
 
   const addTag = (tag: string) => {
     let addTag = creteSong?.tags ? creteSong?.tags.split(',') : [];
@@ -50,6 +59,12 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const removeTag = (tag: string) => {
     let addTag = creteSong?.tags ? creteSong?.tags.split(',') : [];
     addTag = addTag.filter((t: any) => t !== tag);
+
+    const tagStyles = Object.keys(
+      styleData?.co_relation[addTag[addTag.length - 1]] ?? {},
+    );
+    tagStyles.length ? setStyles(tagStyles) : setStyles(styleData?.styles);
+
     dispatch(
       contextData({
         type: CREATE_SONG_TYPE,
@@ -58,7 +73,19 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     );
   };
 
-  const handleInputChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const addStyle = (tag: string) => {
+    if (tag) {
+      addTag(tag.trim());
+    }
+    if (styleData?.co_relation && styleData?.co_relation[tag.trim()]) {
+      const findStyle = Object.keys(styleData?.co_relation[tag.trim()]);
+      setStyles(findStyle);
+    }
+  };
+
+  const handleInputChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     if (event.target.name === 'title') {
       dispatch(
         contextData({
@@ -67,12 +94,23 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         }),
       );
     } else {
+      const tag = (event.target.value ?? '').trim();
+      if (tag && styleData?.co_relation[tag]) {
+        const findStyle = Object.keys(styleData?.co_relation[tag]);
+        setStyles(findStyle);
+      } else {
+        const addTags = creteSong?.tags ? creteSong?.tags.split(',') : [];
+        const tagStyles = Object.keys(
+          styleData?.co_relation[addTags.pop()] ?? {},
+        );
+        tagStyles.length ? setStyles(tagStyles) : setStyles(styleData?.styles);
+      }
       setInputStyle(event.target.value);
     }
   };
 
   const handleInputStyleKeyPress = (
-    event: React.KeyboardEvent<HTMLTextAreaElement>,
+    event: React.KeyboardEvent<HTMLInputElement>,
   ) => {
     if (event.key === 'Enter' && inputStyle.trim()) {
       addTag(inputStyle.trim());
@@ -118,6 +156,8 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
       uploadSongResult.reset();
     }
   }, []);
+
+  console.log(styleData);
 
   return (
     <div
@@ -200,9 +240,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
               </span>
             </span>
             <div
-              className={`mb-2 w-full rounded-md bg-gray-50 p-2 ${creteSong?.validation?.error?.tags && 'border-2 border-red-500'}`}
+              className={`mb-2 w-full rounded-md bg-gray-50 p-2 pb-0 ${creteSong?.validation?.error?.tags && 'border-2 border-red-500'}`}
             >
-              <textarea
+              <input
                 name="style"
                 placeholder="Enter Style Of Music...."
                 value={inputStyle}
@@ -210,22 +250,33 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 onKeyUp={handleInputStyleKeyPress}
                 disabled={!creteSong?.custom}
                 className="w-full resize-none rounded bg-gray-50 p-2 outline-none"
-              ></textarea>
+              ></input>
               <div className="flex flex-wrap gap-2">
                 {(creteSong?.tags ? creteSong?.tags.split(',') : []).map(
                   (tag: any) => (
                     <div
                       key={tag}
                       onClick={() => removeTag(tag)}
-                      className="text-md flex cursor-pointer items-center justify-between gap-1 rounded bg-gray-200 px-2 py-1"
+                      className="flex cursor-pointer items-center justify-between gap-1 rounded bg-gray-200 px-2 py-1 text-sm"
                     >
                       <span>{tag}</span>
                       <span onClick={() => removeTag(tag)}>
-                        <CrossXIcon />
+                        <CrossXIcon size={12} color="darkred" />
                       </span>
                     </div>
                   ),
                 )}
+              </div>
+              <div className="mt-2 flex h-10 w-full gap-1 overflow-x-auto">
+                {(styles ?? []).map((tag: any) => (
+                  <button
+                    key={tag}
+                    onClick={() => addStyle(tag.trim())}
+                    className="flex h-8 w-full cursor-pointer items-center justify-between text-nowrap rounded-full bg-gray-200 px-2 text-center text-sm"
+                  >
+                    {tag}
+                  </button>
+                ))}
               </div>
               <span className="text-xs text-red-500">
                 {creteSong?.validation?.error?.tags?.[0]}

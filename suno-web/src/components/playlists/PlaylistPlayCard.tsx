@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { IPlaylistData } from '@/shared/types';
 import { getShortText } from '@/shared/utils/helpers.util';
 import { ShareButton } from '@/components/common';
+import { BG_GRADIENT } from '@/shared/const';
 
 interface IPlaylistCardProps {
   playlist: IPlaylistData;
@@ -56,6 +57,7 @@ const PlaylistPlayCard = ({
                 url={`/playlist/${playlist?.is_source ? playlist?.id + '?source=true' : playlist?.id}`}
                 title={playlist?.name}
                 description={playlist?.description}
+                buttonClass={`${BG_GRADIENT} rounded-lg p-1`}
               />
               <button
                 className="absolute right-0 top-0 p-5"

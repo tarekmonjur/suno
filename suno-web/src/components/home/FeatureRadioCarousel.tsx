@@ -15,8 +15,7 @@ import {
   PlayIcon,
   ProfileIcon,
   RadioIcon,
-  Share,
-  SharedIcon,
+  ShareButton,
 } from '@/components/common';
 import { IPlaylistData, ISong } from '@/shared/types';
 import { formatTime, getShortText } from '@/shared/utils/helpers.util';
@@ -28,8 +27,8 @@ import {
   playTrack,
   useAppDispatch,
 } from '@/store';
-import TooltipWrapper from '../ui/tooltip';
 import Link from 'next/link';
+import { BG_GRADIENT } from '@/shared/const';
 
 export function FeatureRadioCarousel({
   playlists = [],
@@ -150,19 +149,13 @@ function RadioSong({
               {/* <button className="items-center lg:flex">
                 <LikeIcon />
               </button> */}
-              <button className="items-center lg:flex">
-                <TooltipWrapper
-                  content={
-                    <Share
-                      url={songUrl}
-                      title={song?.title}
-                      description={song?.metadata?.gpt_description_prompt}
-                    />
-                  }
-                >
-                  <SharedIcon />
-                </TooltipWrapper>
-              </button>
+              <ShareButton
+                className={`-mt-2 items-center lg:flex`}
+                buttonClass={`${BG_GRADIENT} rounded-lg p-1`}
+                url={songUrl}
+                title={song?.title}
+                description={song?.metadata?.gpt_description_prompt}
+              />
             </div>
           </span>
           <p className="text-sm font-light text-gray-400">
