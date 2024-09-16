@@ -135,9 +135,11 @@ export async function deleteUserAccount(authUserId: string): Promise<void> {
       .where('user_id', '==', authUserId)
       .get();
 
-    userSongsSnapshot.forEach((doc) => {
-      batch.delete(doc.ref);
-    });
+    if (!userSongsSnapshot.empty) {
+      userSongsSnapshot.forEach((doc) => {
+        batch.delete(doc.ref);
+      });
+    }
 
     // Delete/Wipe User Playlists..
     const userPlaylistSnapshot = await DB.collection(
@@ -146,9 +148,11 @@ export async function deleteUserAccount(authUserId: string): Promise<void> {
       .where('user_id', '==', authUserId)
       .get();
 
-    userPlaylistSnapshot.forEach((doc) => {
-      batch.delete(doc.ref);
-    });
+    if (!userPlaylistSnapshot.empty) {
+      userPlaylistSnapshot.forEach((doc) => {
+        batch.delete(doc.ref);
+      });
+    }
 
     // Delete/Wipe Following..
     const userFollowingFollowerSnapshot = await DB.collection(
