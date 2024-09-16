@@ -19,6 +19,7 @@ import {
   SubscriptionSlice,
   ProfileSlice,
   FollowSlice,
+  PrivacySlice,
 } from './slices';
 
 const rootPersistConfig = {
@@ -33,6 +34,7 @@ const rootPersistConfig = {
     SubscriptionSlice.reducerPath,
     ProfileSlice.reducerPath,
     FollowSlice.reducerPath,
+    PrivacySlice.reducerPath,
   ],
   whiteList: [],
 };
@@ -61,6 +63,7 @@ const rootReducer = combineReducers({
   [SubscriptionSlice.reducerPath]: SubscriptionSlice.reducer,
   [ProfileSlice.reducerPath]: ProfileSlice.reducer,
   [FollowSlice.reducerPath]: FollowSlice.reducer,
+  [PrivacySlice.reducerPath]: PrivacySlice.reducer,
 });
 
 const persistedReducer = persistReducer(rootPersistConfig, rootReducer);
@@ -74,6 +77,7 @@ export const store = configureStore({
       SubscriptionSlice.middleware,
       ProfileSlice.middleware,
       FollowSlice.middleware,
+      PrivacySlice.middleware,
     ]),
   devTools: process.env.NODE_ENV === 'development' ? true : false,
 });
