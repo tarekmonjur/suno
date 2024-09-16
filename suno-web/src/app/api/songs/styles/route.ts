@@ -1,6 +1,7 @@
+export const dynamic = 'force-dynamic';
 import { PrepareApiResponse } from '@/shared/utils';
-import { NextRequest } from 'next/server';
 import { IsAuthenticated } from '@/app/api/helpers';
+import { NextRequest } from 'next/server';
 import { EActionType, HttpStatus, IUnsafeObject } from '@/shared/types';
 import { getSunoOperationAccount } from '@api/suno/suno.service';
 import { getStyles } from '@/lib/suno/sunoService';
