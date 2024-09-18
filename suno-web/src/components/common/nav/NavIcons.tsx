@@ -12,12 +12,14 @@ import {
   SubscriptionIcon,
   SignOutIcon,
   LoadingIcon,
+  CreateMusicIcon,
 } from '@/components/common/Icons';
 
 export enum EIconName {
   HOME = 'home',
   CREATE = 'create',
   LIBRARY = 'library',
+  SONG = 'song',
   EXPLORE = 'explore',
   TRIANGLE = 'triangle',
   PROFILE = 'profile',
@@ -46,6 +48,10 @@ export default function NavIcons({
       return <CreateIcon gradient={active} color={color} size={size} />;
     case 'library':
       return <LibraryIcon gradient={active} color={color} size={size} />;
+    case 'song':
+      return (
+        <CreateMusicIcon color={color ?? 'black'} height={size} width={size} />
+      );
     case 'explore':
       return <ExploreIcon gradient={active} color={color} size={size} />;
     case 'triangle':

@@ -126,57 +126,59 @@ const CreateInput: React.FC = () => {
   };
 
   return (
-    <form
-      className={`sticky top-0 flex w-full items-center rounded-md border-2 border-gray-300 bg-gray-100 p-2 xs:mx-2 xs:my-4 sm:mx-2 sm:my-4 ${creteSong?.validation?.error?.prompt && 'border-red-500'}`}
-      style={{ top: '20px' }}
-    >
-      <div className="flex-column w-full">
+    <div className="w-full xs:mx-2 xs:my-4 sm:mx-2 sm:my-4">
+      <form
+        className={`flex w-full flex-col items-center rounded-md border-2 border-gray-300 bg-white p-2 ${creteSong?.validation?.error?.prompt && 'border-red-500'}`}
+      >
         <textarea
           value={creteSong?.prompt}
           onChange={handleInputChange}
-          placeholder="An electronic ballad song about wanting to be with you"
-          className={`text-md min-h-10 w-full flex-auto bg-gray-100 ${!creteSong?.prompt ? 'resize-none' : ''} font-normal focus:outline-none sm:w-full`}
+          placeholder="Enter your own lyrics or describe a song about wanting to be with you"
+          className={`text-md min-h-20 w-full flex-auto xs:text-sm sm:text-sm ${!creteSong?.prompt ? 'resize-none' : 'min-h-28'} font-normal focus:outline-none sm:w-full`}
         />
-        <button
-          onClick={handleGenerateLyrics}
-          disabled={
-            generateLyricsResult?.isLoading ||
-            getLyricsResult?.isLoading ||
-            !creteSong?.custom
-          }
-          className={`${creteSong?.custom ? 'visible' : 'hidden'} flex items-center rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-sm text-white xs:px-2 xs:py-2 sm:px-2 sm:py-2 md:px-2 md:py-1`}
+        <div
+          className={`flex w-full items-end ${creteSong?.custom ? 'flex-row justify-between' : 'flex-col'}`}
         >
-          {(generateLyricsResult?.isLoading || getLyricsResult?.isLoading) && (
-            <Loading type="btn" size={4} />
-          )}
-          <span>
-            {creteSong?.prompt === ''
-              ? 'Generate Random Lyrics'
-              : 'Generate Lyrics'}
-          </span>
-        </button>
-        <span className="text-xs text-red-500">
-          {creteSong?.validation?.error?.prompt?.[0]}
-        </span>
-      </div>
+          <button
+            onClick={handleGenerateLyrics}
+            disabled={
+              generateLyricsResult?.isLoading ||
+              getLyricsResult?.isLoading ||
+              !creteSong?.custom
+            }
+            className={`${creteSong?.custom ? 'visible' : 'hidden'} flex items-center rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] text-sm text-white xs:px-2 xs:py-1 sm:px-2 sm:py-1 md:px-2 md:py-1`}
+          >
+            {(generateLyricsResult?.isLoading ||
+              getLyricsResult?.isLoading) && <Loading type="btn" size={4} />}
+            <span>
+              {!creteSong?.prompt
+                ? 'Generate Random Lyrics'
+                : 'Generate Lyrics'}
+            </span>
+          </button>
 
-      <button
-        onClick={handleSubmit}
-        disabled={
-          generateLyricsResult?.isLoading ||
-          getLyricsResult?.isLoading ||
-          generateSongResult?.isLoading
-        }
-        className="ml-4 flex items-center gap-2 rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-6 py-6 text-xl text-white xs:px-2 xs:py-4 sm:px-4 sm:py-4 md:px-2 md:py-6 lg:px-4 lg:py-6"
-      >
-        <span>Create</span>
-        {generateSongResult?.isLoading ? (
-          <Loading type="btn" size={6} />
-        ) : (
-          <CreateMusicIcon />
-        )}
-      </button>
-    </form>
+          <button
+            onClick={handleSubmit}
+            disabled={
+              generateLyricsResult?.isLoading ||
+              getLyricsResult?.isLoading ||
+              generateSongResult?.isLoading
+            }
+            className="flex items-center justify-center gap-1 rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-2 py-1 text-xl text-white"
+          >
+            <span>Create</span>
+            {generateSongResult?.isLoading ? (
+              <Loading type="btn" size={6} />
+            ) : (
+              <CreateMusicIcon height={28} />
+            )}
+          </button>
+        </div>
+      </form>
+      <span className="mt-1 text-xs text-red-500">
+        {creteSong?.validation?.error?.prompt?.[0]}
+      </span>
+    </div>
   );
 };
 
