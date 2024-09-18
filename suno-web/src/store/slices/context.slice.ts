@@ -10,7 +10,9 @@ export const SONG_TYPE = 'songs';
 const initialState: IUnsafeObject<any> = {
   isLoading: {},
   errors: null,
-  creteSong: {},
+  creteSong: {
+    custom: true,
+  },
   songs: [],
   playlists: [],
 };

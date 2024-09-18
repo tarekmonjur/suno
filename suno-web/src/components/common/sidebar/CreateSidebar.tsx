@@ -157,8 +157,6 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     }
   }, []);
 
-  console.log(styleData);
-
   return (
     <div
       className="md:w-[350px] lg:w-[350px]"
@@ -267,7 +265,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                   ),
                 )}
               </div>
-              <div className="mt-2 flex h-10 w-full gap-1 overflow-x-auto">
+              <div className="mt-2 flex h-14 w-full gap-1 overflow-x-auto overflow-y-hidden xs:h-12 sm:h-12">
                 {(styles ?? []).map((tag: any) => (
                   <button
                     key={tag}

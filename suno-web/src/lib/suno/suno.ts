@@ -445,7 +445,7 @@ export class SunoSDK {
       string,
       any
     >;
-    console.log(result);
+
     return result;
   }
 

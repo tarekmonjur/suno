@@ -56,13 +56,13 @@ export default function MobileNavBar({
       <section
         className={`absolute h-[100vh] w-full lg:hidden ${!navToggle ? 'hidden' : 'flex:block'} left-0 top-[90px] flex flex-col gap-20 bg-[#F0F0F0] bg-opacity-[.97]`}
       >
-        <div className="flex justify-end pr-16 pt-10">
+        <div className="flex justify-end pr-16 pt-8">
           <span onClick={handleClick}>
             <CrossIcon size={50} />
           </span>
         </div>
         <div className="relative flex h-full w-full flex-col items-center">
-          <div className="flex min-w-[20%] flex-col items-center gap-10">
+          <div className="flex min-w-[20%] flex-col items-center gap-8">
             <MobileNavItems
               icon={EIconName.HOME}
               name="Home"
@@ -75,12 +75,30 @@ export default function MobileNavBar({
               path="/create"
               onClick={handleClick}
             />
-            <MobileNavItems
-              icon={EIconName.LIBRARY}
-              name="Library"
-              path={isLoggedIn ? '/playlists' : '/playlist'}
-              onClick={handleClick}
-            />
+            {isLoggedIn && (
+              <MobileNavItems
+                icon={EIconName.LIBRARY}
+                name="Library"
+                path="playlists"
+                onClick={handleClick}
+              />
+            )}
+            {!isLoggedIn && (
+              <MobileNavItems
+                icon={EIconName.SONG}
+                name="Songs"
+                path="/song"
+                onClick={handleClick}
+              />
+            )}
+            {!isLoggedIn && (
+              <MobileNavItems
+                icon={EIconName.LIBRARY}
+                name="Playlist"
+                path="/playlist"
+                onClick={handleClick}
+              />
+            )}
             <MobileNavItems
               icon={EIconName.EXPLORE}
               name="Explore"
