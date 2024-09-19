@@ -37,9 +37,23 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [inputStyle, setInputStyle] = useState<string>('');
 
+  const setRandomStyles = (styles: string[]) => {
+    const range = Math.floor(Math.random() * styles?.length - 1);
+    const stylesResult = [];
+    let s = 0;
+
+    while (s !== 10) {
+      const randomNumber = Math.floor(Math.random() * range);
+      stylesResult.push(styles[randomNumber]);
+      s++;
+    }
+
+    setStyles(stylesResult);
+  };
+
   useEffect(() => {
     if (styleData?.styles) {
-      setStyles(styleData?.styles);
+      setRandomStyles(styleData?.styles);
     }
   }, [styleData]);
 
@@ -63,7 +77,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     const tagStyles = Object.keys(
       styleData?.co_relation[addTag[addTag.length - 1]] ?? {},
     );
-    tagStyles.length ? setStyles(tagStyles) : setStyles(styleData?.styles);
+    tagStyles.length
+      ? setStyles(tagStyles)
+      : setRandomStyles(styleData?.styles);
 
     dispatch(
       contextData({
@@ -103,7 +119,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         const tagStyles = Object.keys(
           styleData?.co_relation[addTags.pop()] ?? {},
         );
-        tagStyles.length ? setStyles(tagStyles) : setStyles(styleData?.styles);
+        tagStyles.length
+          ? setStyles(tagStyles)
+          : setRandomStyles(styleData?.styles);
       }
       setInputStyle(event.target.value);
     }
@@ -266,9 +284,9 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                 )}
               </div>
               <div className="mt-2 flex h-14 w-full gap-1 overflow-x-auto overflow-y-hidden xs:h-12 sm:h-12">
-                {(styles ?? []).map((tag: any) => (
+                {(styles || []).map((tag: string, index: number) => (
                   <button
-                    key={tag}
+                    key={tag + index}
                     onClick={() => addStyle(tag.trim())}
                     className="flex h-8 w-full cursor-pointer items-center justify-between text-nowrap rounded-full bg-gray-200 px-2 text-center text-sm"
                   >

@@ -42,7 +42,7 @@ export default function TopArtist({
               >
                 <Link
                   href={'/profile/' + item.userName}
-                  className="relative h-[150px] w-[150px] xs:h-[99%] xs:w-[98%] sm:h-[95%] sm:w-[95%] md:h-[180px] md:w-[180px] lg:h-[97%] lg:w-[95%]"
+                  className="relative h-[150px] w-[150px] xs:h-32 xs:w-[98%] sm:h-[95%] sm:w-[95%] md:h-[180px] md:w-[180px] lg:h-[97%] lg:w-[95%]"
                 >
                   <img
                     src={
