@@ -56,7 +56,7 @@ export default function Hero() {
             </div>
           </div>
           {isClient && data?.length ? (
-            <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[95%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
+            <div className="absolute mt-[-110px] flex w-full justify-center xs:w-[100%] sm:w-[480px] md:w-[768px] lg:w-[100%] xl:w-[100%] 2xl:w-[1440px]">
               <TopArtist isLoading={isLoading} data={data || []} />
             </div>
           ) : (

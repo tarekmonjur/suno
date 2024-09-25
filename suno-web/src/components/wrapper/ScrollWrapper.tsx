@@ -33,15 +33,16 @@ export const ScrollWrapper: React.FC<IWrapperProps> = (props) => {
       break;
     case 'SONGS':
     case 'SONG':
-      gridClasses = 'grid grid-cols-1 gap-4';
+      gridClasses = 'grid grid-cols-1 gap-2';
+      heightAdjust = currentTrack ? '140px' : '40px';
       break;
     case 'SEARCH':
       gridClasses = 'grid grid-cols-1 pr-3';
-      heightAdjust = currentTrack ? '150px' : '135px';
+      heightAdjust = currentTrack ? '140px' : '40px';
       break;
     case 'CREATE':
       gridClasses = 'grid grid-cols-1 gap-4 md:mt-4';
-      heightAdjust = '190px';
+      heightAdjust = currentTrack ? '220px' : '140px';
       break;
     case 'SUBSCRIPTION':
       gridClasses = ``;

@@ -8,6 +8,7 @@ export interface ISongMeta {
   duration: string | number;
   error_type?: string;
   error_message?: string;
+  history?: string;
 }
 
 export interface ISongAuthor {

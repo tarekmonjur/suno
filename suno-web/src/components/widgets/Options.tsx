@@ -1,4 +1,5 @@
 'use client';
+import { BG_GRADIENT } from '@/shared/const';
 import React, { useEffect, useRef } from 'react';
 
 interface IOptionsProps {
@@ -50,22 +51,26 @@ const Options: React.FC<IOptionsProps> = ({
   return (
     <div
       ref={optionsRef}
-      className={`border-lightgray absolute right-[5px] top-[10px] z-10 w-[220px] rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)] ${className ?? ''}`}
+      className={`border-lightgray absolute right-[5px] top-[10px] z-30 !w-auto rounded-[6px] border bg-white text-black shadow-[5px_5px_30px_rgba(0,0,0,0.2)] ${className ?? ''}`}
     >
       <ul className="p-2">
-        {options.map((option, index) => (
-          <li
-            key={index}
-            className="cursor-pointer p-2 hover:bg-gray-100"
-            onClick={(event) =>
-              handleClickOptions
-                ? handleClickOptions(event, formatOption(option))
-                : setShowOptions && setShowOptions(false)
-            }
-          >
-            {option}
-          </li>
-        ))}
+        {options.map((option, index) =>
+          option ? (
+            <li
+              key={index}
+              className={`cursor-pointer text-nowrap px-4 py-1 hover:${BG_GRADIENT} hover:text-white focus:${BG_GRADIENT} focus:text-white active:${BG_GRADIENT} active:text-white`}
+              onClick={(event) =>
+                handleClickOptions
+                  ? handleClickOptions(event, formatOption(option))
+                  : setShowOptions && setShowOptions(false)
+              }
+            >
+              {option}
+            </li>
+          ) : (
+            <></>
+          ),
+        )}
       </ul>
     </div>
   );

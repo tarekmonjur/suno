@@ -134,11 +134,7 @@ export async function generateSong(
       sunoAccount?.account_id,
     );
     await updateSunoAccount(sunoAccount, { job: true });
-    const result = await suno.generateSong(
-      payload.prompt as string,
-      payload?.title,
-      payload?.tags,
-    );
+    const result = await suno.generateSong(payload);
     const { sunoPackage } = await getSunoAccountCredit(
       sunoAccount.session_client,
       suno,
@@ -195,7 +191,7 @@ export async function getGeneratedSongs(
         } catch (error) {
           reject(error);
         }
-      }, 5_000);
+      }, 2_000);
     });
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;

@@ -42,7 +42,16 @@ const CreateInput: React.FC = () => {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     try {
-      validateCreateSongRequest(creteSong as TCreateSong);
+      const payload = {
+        ...creteSong,
+        continue_at:
+          creteSong?.continue_at ||
+          creteSong?.extend?.metadata?.duration ||
+          undefined,
+        extend: creteSong?.extend ? true : false,
+        validation: undefined,
+      };
+      validateCreateSongRequest(payload as TCreateSong);
       dispatch(
         contextData({
           type: CREATE_SONG_TYPE,
@@ -52,7 +61,7 @@ const CreateInput: React.FC = () => {
           },
         }),
       );
-      const response = await generateSong({ ...creteSong });
+      const response = await generateSong(payload);
       if (response.data?.success) {
         dispatch(
           contextData({
@@ -125,6 +134,15 @@ const CreateInput: React.FC = () => {
     }
   };
 
+  const clearExtend = () => {
+    dispatch(
+      contextData({
+        type: CREATE_SONG_TYPE,
+        payload: {},
+      }),
+    );
+  };
+
   return (
     <div className="w-full xs:mx-2 xs:my-4 sm:mx-2 sm:my-4">
       <form
@@ -157,22 +175,37 @@ const CreateInput: React.FC = () => {
             </span>
           </button>
 
-          <button
-            onClick={handleSubmit}
-            disabled={
-              generateLyricsResult?.isLoading ||
-              getLyricsResult?.isLoading ||
-              generateSongResult?.isLoading
-            }
-            className="flex items-center justify-center gap-1 rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-2 py-1 text-xl text-white"
-          >
-            <span>Create</span>
-            {generateSongResult?.isLoading ? (
-              <Loading type="btn" size={6} />
-            ) : (
-              <CreateMusicIcon height={28} />
+          <div className="flex gap-1">
+            {creteSong?.extend?.id && (
+              <button
+                onClick={clearExtend}
+                className="flex items-center justify-center rounded bg-[#E2335E] px-2 py-1 text-xl text-white"
+              >
+                Close
+              </button>
             )}
-          </button>
+
+            <button
+              onClick={handleSubmit}
+              disabled={
+                generateLyricsResult?.isLoading ||
+                getLyricsResult?.isLoading ||
+                generateSongResult?.isLoading
+              }
+              className="flex items-center justify-center gap-1 rounded bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-2 py-1 text-xl text-white"
+            >
+              {creteSong?.extend?.id ? (
+                <span>Extend</span>
+              ) : (
+                <span>Create</span>
+              )}
+              {generateSongResult?.isLoading ? (
+                <Loading type="btn" size={6} />
+              ) : (
+                <CreateMusicIcon height={28} />
+              )}
+            </button>
+          </div>
         </div>
       </form>
       <span className="mt-1 text-xs text-red-500">
