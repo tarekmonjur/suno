@@ -223,7 +223,7 @@ const DetailsBanner: React.FC<any> = ({
                     'Add Song',
                     `Make ${data?.is_public ? 'Private' : 'Public'}`,
                   ]}
-                  className="translate-x-1/5 absolute left-1/2 top-[2rem] !w-40"
+                  className="translate-x-1/5 absolute left-1/2 top-[2rem] !min-w-40"
                   handleClickOptions={handleClickOptions}
                 />
               ) : null}
