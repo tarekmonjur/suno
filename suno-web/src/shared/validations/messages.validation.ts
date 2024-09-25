@@ -33,6 +33,26 @@ export const createStringSchema = (
   }
 };
 
+export const createNumberSchema = (
+  fieldName: string,
+  minLength: number = 0,
+  maxLength: number = 0,
+  isOptional: boolean = false,
+) => {
+  if (!isOptional) {
+    return z
+      .number({ required_error: requiredMessage(fieldName) })
+      .min(minLength, { message: minLengthMessage(fieldName, minLength) })
+      .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) });
+  } else {
+    return z
+      .number({ required_error: requiredMessage(fieldName) })
+      .min(minLength, { message: minLengthMessage(fieldName, minLength) })
+      .max(maxLength, { message: maxLengthMessage(fieldName, maxLength) })
+      .optional();
+  }
+};
+
 export const createEmailSchema = (fieldName: string, maxLength: number = 0) => {
   const schema = createStringSchema(
     fieldName,

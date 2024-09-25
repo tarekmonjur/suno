@@ -23,6 +23,7 @@ import {
   useGetStylesQuery,
 } from '@/store';
 import { Loading } from '../Loading';
+import SongCard from '@/components/song';
 
 interface ISideBarProps {}
 
@@ -102,11 +103,11 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
   const handleInputChange = (
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
-    if (event.target.name === 'title') {
+    if (['title', 'continue_at'].includes(event.target.name)) {
       dispatch(
         contextData({
           type: CREATE_SONG_TYPE,
-          payload: { ...creteSong, title: event.target.value },
+          payload: { ...creteSong, [event.target.name]: event.target.value },
         }),
       );
     } else {
@@ -161,6 +162,15 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
         });
       }
     }
+  };
+
+  const clearExtend = () => {
+    dispatch(
+      contextData({
+        type: CREATE_SONG_TYPE,
+        payload: {},
+      }),
+    );
   };
 
   useEffect(() => {
@@ -239,11 +249,11 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           </div>
         </div>
 
-        <div className="flex flex-col space-y-6">
+        <div className="flex flex-col space-y-2">
           {/* Style Section */}
           <div className="">
             <span
-              className={`mb-2 flex items-center text-xl font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`text-md mb-2 flex items-center font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
             >
               Style
               <span className="ml-1">
@@ -303,7 +313,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           {/* Title Section */}
           <div className="flex flex-col">
             <span
-              className={`mb-2 flex items-center text-xl font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`text-md mb-2 flex items-center font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
             >
               Title
               <span className="ml-1 cursor-pointer">
@@ -316,14 +326,14 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
               </span>
             </span>
             <div
-              className={`mb-2 w-full rounded bg-gray-50 p-2 ${creteSong?.validation?.error?.title && 'border-2 border-red-500'}`}
+              className={`w-full rounded bg-gray-50 p-2 ${creteSong?.validation?.error?.title && 'border-2 border-red-500'}`}
             >
               <textarea
                 name="title"
                 value={creteSong?.title}
                 onChange={handleInputChange}
                 placeholder="Give Your Song A Beautiful Title......."
-                className="mb-2 w-full resize-none bg-gray-50 p-2 outline-none"
+                className="w-full resize-none bg-gray-50 outline-none"
                 disabled={!creteSong?.custom}
               ></textarea>
               <span className="text-xs text-red-500">
@@ -331,10 +341,49 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
               </span>
             </div>
           </div>
+
+          {/* Extend Section */}
+          {creteSong?.extend && (
+            <div className="flex flex-col">
+              <div className="relative mb-2 flex gap-2">
+                <span
+                  className={`text-md flex items-center font-medium text-gray-900`}
+                >
+                  Extend From
+                </span>
+                <span>
+                  <input
+                    type="text"
+                    className="w-20 rounded px-2 py-1 xs:w-28 sm:w-28"
+                    name="continue_at"
+                    value={
+                      creteSong?.continue_at ||
+                      creteSong?.extend?.metadata?.duration
+                    }
+                    onChange={handleInputChange}
+                  />
+                </span>
+                <button
+                  className="absolute right-1 rounded-full bg-gray-50 p-2"
+                  onClick={clearExtend}
+                >
+                  <CrossXIcon size={12} color="darkred" />
+                </button>
+              </div>
+
+              <div className={`w-full`}>
+                <SongCard
+                  variant="extend"
+                  data={creteSong?.extend}
+                  link="/songs"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         <div
-          className={`${maxHeight > 800 ? 'bottom-32' : 'bottom-16'} left-16 text-center md:absolute md:left-6 lg:left-12`}
+          className={`${creteSong?.extend ? 'bottom-8' : 'bottom-16'} left-16 text-center md:absolute md:left-6 lg:left-8`}
         >
           <div
             className={`flex w-full flex-col items-center justify-center ${maxHeight > 800 ? 'gap-4' : 'gap-0'}`}

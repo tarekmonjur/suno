@@ -78,6 +78,7 @@ const SongsPage = (): React.ReactElement => {
               variant="create"
               data={song}
               link="/songs"
+              isOption={true}
             />
           ))}
       </ScrollWrapper>

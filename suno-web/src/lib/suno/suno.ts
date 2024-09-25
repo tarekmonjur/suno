@@ -301,22 +301,28 @@ export class SunoSDK {
    * @param make_instrumental
    */
   async generateSong(
-    prompt: string,
-    title?: string,
-    tags?: string,
+    payload: IUnsafeObject,
     generation_type = 'TEXT',
     model: 'chirp-v3-0' | 'chirp-v2-xxl-alpha' | 'chirp-v3-5' = 'chirp-v3-5',
     make_instrumental = false,
   ) {
-    const payload = {
+    const payloadBody = {
       generation_type,
-      gpt_description_prompt: !title && !tags ? prompt : '',
+      gpt_description_prompt: !payload?.title && !payload?.tags ? prompt : '',
       mv: model,
-      title: title,
-      prompt: title || tags ? prompt : '',
-      tags: tags ?? '',
+      title: payload?.title || '',
+      prompt: payload?.title || payload?.tags ? (payload?.prompt ?? '') : '',
+      tags: payload?.tags ?? '',
       make_instrumental: make_instrumental,
-    };
+    } as IUnsafeObject;
+
+    if (payload?.extend) {
+      payloadBody.task = 'extend';
+      payloadBody.continue_clip_id = payload.continue_clip_id;
+      payloadBody.continue_at = payload.continue_at;
+    }
+
+    console.log(payloadBody);
 
     const res = await this.fetch(
       'https://studio-api.suno.ai/api/generate/v2/',
@@ -339,7 +345,7 @@ export class SunoSDK {
           Referer: 'https://suno.com/',
           'Referrer-Policy': 'strict-origin-when-cross-origin',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(payloadBody),
         method: 'POST',
       },
     );
@@ -354,6 +360,7 @@ export class SunoSDK {
         case 503:
           throw new Errors.ElevatedUsageError();
         default:
+          console.log(res.statusText);
           throw new Errors.UnknownError(res.status);
       }
     }

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createStringSchema } from './messages.validation';
+import { createNumberSchema, createStringSchema } from './messages.validation';
 import { IUnsafeObject } from '@/shared/types';
 import { ValidationError } from './error.validation';
 
@@ -33,23 +33,48 @@ export function validateCreateLyricsRequest(payload: IUnsafeObject) {
   }
 }
 
-export const CreateSongRequestSchema = z.object({
-  prompt: createStringSchema('Lyrics/Description', 10, 2000),
-  title: createStringSchema('Title', 5, 100, true),
-  tags: createStringSchema('Style', 3, 100, true),
-});
+export const CreateSongRequestSchema = z
+  .object({
+    extend: z.boolean().optional(),
+    prompt: createStringSchema('Lyrics/Description', 10, 1000, true),
+    title: createStringSchema('Title', 5, 100, true),
+    tags: createStringSchema('Style', 3, 100, true),
+    continue_clip_id: createStringSchema('Continue Song Id', 3, 200, true),
+    continue_at: createNumberSchema('Continue At', 3, 500, true),
+  })
+  .refine(
+    (data: any) => {
+      if (data.extend) {
+        return true;
+      }
+      return !!data.prompt;
+    },
+    {
+      message: 'Lyrics/Description is required',
+      path: ['prompt'],
+    },
+  );
 
 export function validateCreateSongRequest(payload: IUnsafeObject) {
   try {
     payload = { ...payload };
+
     if (payload?.title === '') {
       delete payload.title;
     }
     if (payload?.tags === '') {
       delete payload.tags;
     }
+    if (payload?.extend && (payload?.prompt === '' || !payload?.prompt)) {
+      delete payload.prompt;
+    }
+    if (payload?.continue_at) {
+      payload.continue_at = parseFloat(payload?.continue_at as string);
+    }
+    console.log(payload);
     CreateSongRequestSchema.parse(payload);
   } catch (error) {
+    console.log(error);
     throw new ValidationError(error as z.ZodError, 'Generate song!');
   }
 }
@@ -71,7 +96,6 @@ export function validateUploadSongRequest(payload: IUnsafeObject) {
           'Only .mp3 and .mpeg formats are supported.',
         ),
     });
-    console.log(payload);
     schema.parse(payload);
   } catch (error) {
     throw new ValidationError(error as z.ZodError, 'Upload song!');

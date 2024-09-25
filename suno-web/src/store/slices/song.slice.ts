@@ -24,7 +24,7 @@ export const SongSlice = createApi({
   baseQuery: axiosBaseQuery({
     baseUrl: '',
   }),
-  tagTypes: ['Songs', 'Song', 'Styles'],
+  tagTypes: ['Songs', 'UserSongs', 'Song', 'Styles', 'Playlist'],
   endpoints(build) {
     return {
       // region Generate Lyrics
@@ -139,7 +139,7 @@ export const SongSlice = createApi({
           toast.dismiss(SongToastID);
           return response;
         },
-        invalidatesTags: ['Songs'],
+        invalidatesTags: ['UserSongs'],
       }),
       // region Get Generate Songs
       getGenerateSongs: build.mutation({
@@ -180,7 +180,7 @@ export const SongSlice = createApi({
           toast.dismiss(SongToastID);
           return response;
         },
-        invalidatesTags: ['Songs'],
+        invalidatesTags: ['UserSongs'],
       }),
       // region Upload Song
       uploadSong: build.mutation({
@@ -234,7 +234,7 @@ export const SongSlice = createApi({
           toast.dismiss(SongToastID);
           return response;
         },
-        invalidatesTags: ['Songs'],
+        invalidatesTags: ['UserSongs'],
       }),
       // region Get User Songs
       getUserSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
@@ -271,7 +271,7 @@ export const SongSlice = createApi({
         forceRefetch({ currentArg, previousArg }) {
           return currentArg !== previousArg;
         },
-        providesTags: ['Songs'],
+        providesTags: ['UserSongs'],
       }),
       // region Get Songs
       getSongs: build.query<IApiResponse<ISong[]>, ISongsFilter>({
@@ -450,7 +450,7 @@ export const SongSlice = createApi({
           }
           return response?.data;
         },
-        invalidatesTags: ['Song'],
+        invalidatesTags: ['UserSongs', 'Songs', 'Song'],
       }),
       getStyles: build.query<IUnsafeObject<any>, IUnsafeObject>({
         query: (query) => {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { EditIcon, LikedIconToggle } from '../common/Icons';
 import {
   ClockIcon,
@@ -17,10 +17,14 @@ import {
   addCurrentTrack,
   currentTrackSelector,
   isPlaySelector,
+  PlaylistSlice,
   playTrack,
   useAppDispatch,
   userSelector,
   useUpdateSongFieldsMutation,
+  CREATE_SONG_TYPE,
+  contextData,
+  contextSelector,
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
@@ -28,6 +32,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ToastMessage, ToastWarningMessage } from '../wrapper';
 import { downloadAudio } from '@/shared/utils/helpers.util';
 import { toast } from 'react-toastify';
+import ConfirmationModal from '@/components/widgets/ConfirmationModal';
 
 interface ISongsCardProps {
   data?: ISong;
@@ -39,6 +44,7 @@ interface ISongsCardProps {
   onPlay?: (song: ISong, play: boolean) => void;
   handleAddToPlaylist?: (song: any) => void;
   link: '/song' | '/songs';
+  showPart?: boolean;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -51,7 +57,6 @@ interface ISongProps extends ISongsCardProps {
   };
   handleAddToPlaylist?: (song: any) => void;
   handleRemoveFromPlaylist?: (song: any) => void;
-  setupMoveToTrashModal?: (song: any) => void;
 }
 
 const SongCard: React.FC<ISongsCardProps | any> = ({
@@ -63,7 +68,6 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
   onPlay,
   handleAddToPlaylist,
   handleRemoveFromPlaylist,
-  setupMoveToTrashModal,
   link,
 }) => {
   switch (variant?.toUpperCase()) {
@@ -83,6 +87,8 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             isLoading={isLoading}
             onPlay={onPlay}
             link={link}
+            handleAddToPlaylist={handleAddToPlaylist}
+            showPart={true}
           />
         </div>
       );
@@ -121,9 +127,9 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             data={data}
             onPlay={onPlay}
             handleAddToPlaylist={handleAddToPlaylist}
-            setupMoveToTrashModal={setupMoveToTrashModal}
             link={link}
             isLoading={isLoading}
+            showPart={true}
           />
         </div>
       );
@@ -183,8 +189,23 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
             onPlay={onPlay}
             handleRemoveFromPlaylist={handleRemoveFromPlaylist}
             link={link}
+            showPart={true}
           />
         </div>
+      );
+
+    case 'EXTEND':
+      return (
+        <ExtendSong
+          className={{
+            title: '',
+            subTitle: '',
+            image: '',
+            author: '',
+          }}
+          data={data}
+          link={link}
+        />
       );
 
     case 'DEFAULT':
@@ -216,11 +237,12 @@ const Song = ({
   onPlay,
   handleAddToPlaylist,
   handleRemoveFromPlaylist,
-  setupMoveToTrashModal,
   link,
+  showPart,
 }: ISongProps) => {
   const dispatch = useAppDispatch();
-  const [updateSong] = useUpdateSongFieldsMutation();
+  const creteSong = useSelector(contextSelector).creteSong;
+  const [updateSong, updateSongResult] = useUpdateSongFieldsMutation();
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
@@ -229,34 +251,9 @@ const Song = ({
   const [showOptions, setShowOptions] = React.useState(false);
   const pathName = usePathname();
   const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
+  const isCreatePage = pathName?.startsWith('/create') ? true : false;
   const route = useRouter();
-
-  // #region Handle Select Option
-  const handleClickOptions = (event: any, option: string) => {
-    event.preventDefault();
-
-    switch (option?.toUpperCase()) {
-      case 'ADD-TO-PLAYLIST':
-        handleAddToPlaylist && handleAddToPlaylist(song?.id);
-        break;
-
-      case 'REMOVE-FROM-PLAYLIST':
-        handleRemoveFromPlaylist && handleRemoveFromPlaylist(song?.id);
-        break;
-
-      case 'DOWNLOAD':
-        handleDownload(song?.audio_url);
-        break;
-
-      case 'MOVE-TO-TRASH':
-        setupMoveToTrashModal && setupMoveToTrashModal(song?.id);
-        break;
-
-      default:
-        break;
-    }
-    setShowOptions(false);
-  };
+  const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
   const handleLike = () => {
     if (!authUser?.uid) {
@@ -307,13 +304,101 @@ const Song = ({
     }
   };
 
+  // #region Move to Trash
+  const setupMoveToTrashModal = (trackId: string) => {
+    if (trackId) {
+      setOpenDeleteModal(true);
+    }
+  };
+
+  const handleMoveToTrash = async (songId: string) => {
+    if (songId) {
+      await updateSong({
+        songId: songId,
+        data: {
+          is_trashed: true,
+        },
+      });
+      if (isPlaylistPage) {
+        dispatch(PlaylistSlice.util.invalidateTags(['Playlist']));
+      }
+      setOpenDeleteModal(false);
+    }
+  };
+
+  const handleExtendSong = (song: ISong) => {
+    dispatch(
+      contextData({
+        type: CREATE_SONG_TYPE,
+        payload: {
+          ...creteSong,
+          extend: song,
+          continue_clip_id: song?.id,
+          continue_at: song?.metadata?.duration,
+          title: song?.title,
+          tags: song?.metadata?.tags,
+        },
+      }),
+    );
+    if (!isCreatePage) {
+      route.push('/create');
+    }
+  };
+
+  // #region Handle Select Option
+  const handleClickOptions = (event: any, option: string) => {
+    event.preventDefault();
+
+    switch (option?.toUpperCase()) {
+      case 'ADD-TO-PLAYLIST':
+        handleAddToPlaylist && handleAddToPlaylist(song?.id);
+        break;
+
+      case 'REMOVE-FROM-PLAYLIST':
+        handleRemoveFromPlaylist && handleRemoveFromPlaylist(song?.id);
+        break;
+
+      case 'DOWNLOAD':
+        handleDownload(song?.audio_url);
+        break;
+
+      case 'MOVE-TO-TRASH':
+        setupMoveToTrashModal && setupMoveToTrashModal(song?.id);
+        break;
+
+      case 'EXTEND-SONG':
+        handleExtendSong && handleExtendSong(song);
+        break;
+
+      default:
+        break;
+    }
+    setShowOptions(false);
+  };
+
   const songUrl = `${link}/${song?.id}${song?.is_source ? '?source=true' : ''}`;
   const songShareUrl = `/song/${song?.id}${song?.is_source ? `?source=true&title=${song?.title}` : ''}`;
+  let parts = 0;
+  if (song?.metadata?.history) {
+    try {
+      parts = JSON.parse(song?.metadata?.history).length;
+    } catch (error) {}
+  }
 
   return (
     <div
       className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
     >
+      <ConfirmationModal
+        title="Trash Confirmation"
+        description="Are you sure you want to delete this"
+        confirmBtnText="Move to Trash"
+        isOpen={openDeleteModal}
+        onClose={() => setOpenDeleteModal(false)}
+        onConfirm={() => handleMoveToTrash(song?.id)}
+        itemName="Song"
+        isLoading={updateSongResult?.isLoading}
+      />
       <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
         <Link href={songUrl} className="relative max-h-40 max-w-40">
           <img
@@ -336,7 +421,7 @@ const Song = ({
               href={songUrl}
               className={`text-2xl font-normal text-gray-100 ${className.title}`}
             >
-              {song?.title ?? 'Whispers in the Wind'}
+              {song?.title ?? ''}
             </Link>
 
             <span className="flex xs:gap-4 sm:gap-4 md:flex-row md:gap-4">
@@ -357,13 +442,20 @@ const Song = ({
                 />
               )}
             </span>
+            {showPart && parts ? (
+              <span className="rounded bg-purple-500 px-2.5 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
+                Part {parts}
+              </span>
+            ) : (
+              ''
+            )}
           </span>
           <p
             className={`text-md font-normal text-gray-300 ${className.subTitle}`}
           >
             {song?.metadata?.prompt
               ? getShortText(song?.metadata?.prompt)
-              : 'bossa nova, uk drill, electric piano, male singer'}
+              : getShortText(song?.metadata?.gpt_description_prompt ?? '')}
           </p>
           <span className="flex">
             <Link
@@ -385,21 +477,28 @@ const Song = ({
           </span>
         </div>
       </section>
-      <section className="z-20 flex items-center justify-between gap-4 pr-4 xs:absolute xs:right-0 xs:top-[10%] sm:absolute sm:right-0 sm:top-[10%] md:relative md:pr-0 lg:pr-4">
+      <section className="flex items-center justify-center gap-2 pr-0 xs:absolute xs:right-0 xs:top-[10%] xs:flex-row sm:absolute sm:right-0 sm:top-[10%] sm:flex-row md:relative md:pr-0 lg:pr-4">
+        {showPart && parts ? (
+          <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
+            Part {parts}
+          </span>
+        ) : (
+          ''
+        )}
         {isEdit && (
           <button
-            className="text-white"
+            className="z-20 text-white"
             onClick={() => route.push(`/songs/${song?.id}?edit=true`)}
           >
             <EditIcon />
           </button>
         )}
-        <button onClick={handlePlayPause}>
+        <button className="z-20" onClick={handlePlayPause}>
           {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
         </button>
         {isOption && (
           <button
-            className="right-0 top-0 p-2 text-white md:absolute"
+            className="right-0 top-0 z-20 p-2 text-white md:absolute"
             onClick={() => setShowOptions(!showOptions)}
           >
             <OptionIcon />
@@ -413,12 +512,59 @@ const Song = ({
             handleClickOptions={handleClickOptions}
             options={[
               `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
+              `${!isPlaylistPage ? 'Extend Song' : ''}`,
               'Download',
               'Move to Trash',
             ]}
             className="!top-6 !w-44"
           />
         ) : null}
+      </section>
+    </div>
+  );
+};
+
+const ExtendSong = ({ className = {}, data = {} as ISong, link }: any) => {
+  const [song, setSong] = useState(() => data);
+  const songUrl = `${link}/${data?.id}${data?.is_source ? '?source=true' : ''}`;
+
+  useEffect(() => {
+    setSong(data);
+  }, [data]);
+
+  return (
+    <div
+      className={`relative flex h-full w-full justify-between gap-2 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-2`}
+    >
+      <section className="z-20 flex gap-4">
+        <Link href={songUrl} className="relative max-h-20 max-w-28">
+          <img
+            src={
+              song?.image_url && song.image_url !== ''
+                ? song?.image_url
+                : '/img/song-lyrics.png'
+            }
+            alt={song?.title}
+            className={`h-24 max-h-20 max-w-28 rounded object-cover ${className.image}`}
+          />
+          <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
+            <ClockIcon />
+            <p>{formatTime(+(song?.metadata?.duration ?? 0)) || '0:00'}</p>
+          </span>
+        </Link>
+        <div className="flex flex-col justify-center gap-1">
+          <span className="flex flex-col items-center gap-1">
+            <Link
+              href={songUrl}
+              className={`text-md font-normal text-gray-100 xs:text-xl sm:text-xl ${className.title}`}
+            >
+              {song?.title ?? ''}
+            </Link>
+            <span className="text-sm font-normal text-gray-100">
+              {song?.metadata?.tags}
+            </span>
+          </span>
+        </div>
       </section>
     </div>
   );

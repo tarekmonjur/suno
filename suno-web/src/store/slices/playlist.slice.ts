@@ -128,7 +128,7 @@ export const PlaylistSlice = createApi({
         forceRefetch() {
           return true;
         },
-        providesTags: ['Playlists'],
+        providesTags: ['Playlist'],
       }),
       // #region Update Playlist PUT
       updatePlaylistForm: build.mutation({
@@ -161,7 +161,7 @@ export const PlaylistSlice = createApi({
           }
           return response?.data;
         },
-        invalidatesTags: ['Playlists'],
+        invalidatesTags: ['Playlist', 'UserPlaylist'],
       }),
       // #region Update Playlist PATCH
       updatePlaylist: build.mutation({
@@ -199,7 +199,7 @@ export const PlaylistSlice = createApi({
           }
           return response?.data;
         },
-        invalidatesTags: ['Playlists'],
+        invalidatesTags: ['Playlist', 'Playlists', 'UserPlaylist'],
       }),
       // #region Remove Song to Playlist
       removeSongFromPlaylist: build.mutation({
@@ -232,7 +232,7 @@ export const PlaylistSlice = createApi({
           }
           return response?.data;
         },
-        invalidatesTags: ['Playlists'],
+        invalidatesTags: ['Playlist', 'UserPlaylist'],
       }),
       // #region Add Song to Playlist
       addSongToPlaylist: build.mutation({
@@ -265,7 +265,7 @@ export const PlaylistSlice = createApi({
           }
           return response?.data;
         },
-        invalidatesTags: ['Playlists'],
+        invalidatesTags: ['Playlists', 'UserPlaylist'],
       }),
       // region Get Playlists
       getPlaylists: build.query<IApiResponse<IPlaylistData[]>, IUnsafeObject>({
