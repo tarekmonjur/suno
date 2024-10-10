@@ -52,6 +52,8 @@ export namespace Suno {
       error_type?: string;
       error_message?: string;
       history?: string;
+      concat_history?: string;
+      type?: string;
     };
     title: string;
     model_name: string;

@@ -173,6 +173,10 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
     );
   };
 
+  const refreshStyle = () => {
+    setRandomStyles(styleData?.styles);
+  };
+
   useEffect(() => {
     const maxHeight =
       window.innerHeight > 800
@@ -253,7 +257,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
           {/* Style Section */}
           <div className="">
             <span
-              className={`text-md mb-2 flex items-center font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
+              className={`text-md relative mb-2 flex items-center font-medium ${creteSong?.custom ? 'text-gray-900' : 'text-gray-500'} `}
             >
               Style
               <span className="ml-1">
@@ -264,6 +268,12 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                   <InfoIcon color={creteSong?.custom ? '#111827' : '#6b7280'} />
                 </TooltipWrapper>
               </span>
+              <button
+                onClick={refreshStyle}
+                className="absolute right-0 rounded-full bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] px-2 py-0.5 text-sm font-normal text-white"
+              >
+                Refresh
+              </button>
             </span>
             <div
               className={`mb-2 w-full rounded-md bg-gray-50 p-2 pb-0 ${creteSong?.validation?.error?.tags && 'border-2 border-red-500'}`}

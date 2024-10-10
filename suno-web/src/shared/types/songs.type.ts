@@ -9,6 +9,8 @@ export interface ISongMeta {
   error_type?: string;
   error_message?: string;
   history?: string;
+  concat_history?: string;
+  type?: string;
 }
 
 export interface ISongAuthor {

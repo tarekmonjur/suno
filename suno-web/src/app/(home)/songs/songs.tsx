@@ -17,6 +17,7 @@ import {
   useFirebaseAuthUser,
   useGetUserSongsQuery,
   useAddSongToPlaylistMutation,
+  useGetGenerateSongsMutation,
 } from '@/store';
 import { ISong } from '@/shared/types';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -29,6 +30,8 @@ const SongsPage = (): React.ReactElement => {
   const [songs, setSongs] = useState<ISong[]>([]);
   const [filter, setFilter] = useState({});
   const { data, isLoading } = useGetUserSongsQuery(filter);
+  const [getGenerateSong, getGenerateSongResult] =
+    useGetGenerateSongsMutation();
   const [addSongToPlaylist, playlistUpdated] = useAddSongToPlaylistMutation();
   const searchParams = useSearchParams();
   const selectedPlaylistId =
@@ -92,8 +95,19 @@ const SongsPage = (): React.ReactElement => {
 
   const [isClient, setIsClient] = useState(false);
   useEffect(() => {
-    dispatch(addTracks(data?.data ?? []));
-    setSongs(data?.data ?? []);
+    const songData = data?.data || [];
+    const pendingSongIds = songData.reduce((ids: any, item: any) => {
+      if (!['complete', 'completed'].includes(item.status)) {
+        console.log(item);
+        ids = ids ? ids + ',' + item?.id : item?.id;
+      }
+      return ids;
+    }, '');
+    if (pendingSongIds && !getGenerateSongResult?.isLoading) {
+      getGenerateSong(pendingSongIds as string);
+    }
+    dispatch(addTracks(songData));
+    setSongs(songData);
     setIsClient(true);
   }, [data]);
 

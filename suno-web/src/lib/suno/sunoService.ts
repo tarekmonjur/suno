@@ -153,6 +153,33 @@ export async function generateSong(
   }
 }
 
+// region Generate Full Song
+export async function generateFullSong(
+  sunoAccount: ISunoAccount,
+  songId: string,
+) {
+  try {
+    await validateSunoAccountRequest({
+      session_client: sunoAccount?.session_client,
+    });
+    const suno: SunoSDK = await SunoSDK.authenticate(
+      sunoAccount?.session_client,
+      sunoAccount?.account_id,
+    );
+    await updateSunoAccount(sunoAccount, { job: true });
+    const result = await suno.generateFullSong(songId);
+    return (result ?? {}) as Suno.TClip;
+  } catch (error) {
+    const { message } = error as unknown as IUnsafeObject;
+    if (error instanceof sunoError.SunoError) {
+      console.error('SunoError: failed generate song', message);
+    } else {
+      console.error('failed generate song', message);
+    }
+    throw error;
+  }
+}
+
 // region Get Generated Songs
 export async function getGeneratedSongs(
   sunoAccount: ISunoAccount,

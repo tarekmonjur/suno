@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { EditIcon, LikedIconToggle } from '../common/Icons';
 import {
   ClockIcon,
@@ -25,6 +25,7 @@ import {
   CREATE_SONG_TYPE,
   contextData,
   contextSelector,
+  useGenerateSongMutation,
 } from '@/store';
 import { useSelector } from 'react-redux';
 import Options from '../widgets/Options';
@@ -240,9 +241,12 @@ const Song = ({
   link,
   showPart,
 }: ISongProps) => {
+  const songRef = useRef<any>(data?.id);
   const dispatch = useAppDispatch();
   const creteSong = useSelector(contextSelector).creteSong;
   const [updateSong, updateSongResult] = useUpdateSongFieldsMutation();
+  const [generateSong, generateSongResult] = useGenerateSongMutation();
+  isLoading = generateSongResult?.isLoading ? true : isLoading;
   const authUser = useSelector(userSelector);
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
@@ -345,6 +349,22 @@ const Song = ({
     }
   };
 
+  const handleGenerateFullSong = async (songId: string) => {
+    if (songId) {
+      songRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // const element = document.getElementById(`song-${songId}`);
+      // element?.scrollIntoView({
+      //   behavior: 'smooth',
+      //   block: 'start',
+      // });
+
+      await generateSong({
+        song_id: songId,
+      });
+    }
+  };
+
   // #region Handle Select Option
   const handleClickOptions = (event: any, option: string) => {
     event.preventDefault();
@@ -370,6 +390,10 @@ const Song = ({
         handleExtendSong && handleExtendSong(song);
         break;
 
+      case 'GET-FULL-SONG':
+        handleGenerateFullSong && handleGenerateFullSong(song?.id);
+        break;
+
       default:
         break;
     }
@@ -385,142 +409,167 @@ const Song = ({
     } catch (error) {}
   }
 
-  return (
-    <div
-      className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
-    >
-      <ConfirmationModal
-        title="Trash Confirmation"
-        description="Are you sure you want to delete this"
-        confirmBtnText="Move to Trash"
-        isOpen={openDeleteModal}
-        onClose={() => setOpenDeleteModal(false)}
-        onConfirm={() => handleMoveToTrash(song?.id)}
-        itemName="Song"
-        isLoading={updateSongResult?.isLoading}
-      />
-      <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
-        <Link href={songUrl} className="relative max-h-40 max-w-40">
-          <img
-            src={
-              song?.image_url && song.image_url !== ''
-                ? song?.image_url
-                : '/img/song-lyrics.png'
-            }
-            alt={song?.title}
-            className={`h-24 max-h-28 w-36 max-w-40 rounded object-cover xs:max-h-28 xs:max-w-36 sm:max-h-28 sm:max-w-40 ${className.image}`}
-          />
-          <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
-            <ClockIcon />
-            <p>{formatTime(+(song?.metadata?.duration ?? 0)) || '0:00'}</p>
-          </span>
-        </Link>
-        <div className="flex flex-col justify-center gap-1">
-          <span className="flex items-center gap-4 md:flex-col lg:flex-row">
-            <Link
-              href={songUrl}
-              className={`text-2xl font-normal text-gray-100 ${className.title}`}
-            >
-              {song?.title ?? ''}
-            </Link>
+  let isFullSong = false;
+  if (song?.metadata?.concat_history && song?.metadata?.type === 'concat') {
+    isFullSong = true;
+  }
 
-            <span className="flex xs:gap-4 sm:gap-4 md:flex-row md:gap-4">
-              {!song?.is_source && (
-                <button className="flex" onClick={handleLike}>
-                  <LikedIconToggle
-                    size={className.icon ?? undefined}
-                    isLiked={song?.likes?.includes(authUser?.uid ?? '')}
+  if (isLoading) {
+    const timeoutId = setTimeout(() => {
+      songRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      clearTimeout(timeoutId);
+    }, 100);
+  }
+
+  return (
+    <>
+      <div
+        id={'song-' + song?.id}
+        ref={songRef}
+        className={`relative ${isLoading && 'song-progress-bar'} ${isPlaying && 'song-play'} flex h-full w-full justify-between gap-4 rounded-lg bg-gradient-to-r from-[#E2335E] via-[#3E41F1] to-[#24AFD4] p-4`}
+      >
+        <ConfirmationModal
+          title="Trash Confirmation"
+          description="Are you sure you want to delete this"
+          confirmBtnText="Move to Trash"
+          isOpen={openDeleteModal}
+          onClose={() => setOpenDeleteModal(false)}
+          onConfirm={() => handleMoveToTrash(song?.id)}
+          itemName="Song"
+          isLoading={updateSongResult?.isLoading}
+        />
+        <section className="z-20 flex gap-4 xs:flex-col sm:flex-col">
+          <Link href={songUrl} className="relative max-h-40 max-w-40">
+            <img
+              src={
+                song?.image_url && song.image_url !== ''
+                  ? song?.image_url
+                  : '/img/song-lyrics.png'
+              }
+              alt={song?.title}
+              className={`h-24 max-h-28 w-36 max-w-40 rounded object-cover xs:max-h-28 xs:max-w-36 sm:max-h-28 sm:max-w-40 ${className.image}`}
+            />
+            <span className="absolute bottom-4 left-[24%] flex items-center gap-1 text-white">
+              <ClockIcon />
+              <p>{formatTime(+(song?.metadata?.duration ?? 0)) || '0:00'}</p>
+            </span>
+          </Link>
+          <div className="flex flex-col justify-center gap-1">
+            <span className="flex items-center gap-4 md:flex-col lg:flex-row">
+              <Link
+                href={songUrl}
+                className={`text-2xl font-normal text-gray-100 ${className.title}`}
+              >
+                {song?.title ?? ''}
+              </Link>
+
+              <span className="flex xs:gap-4 sm:gap-4 md:flex-row md:gap-4">
+                {!song?.is_source && (
+                  <button className="flex" onClick={handleLike}>
+                    <LikedIconToggle
+                      size={className.icon ?? undefined}
+                      isLiked={song?.likes?.includes(authUser?.uid ?? '')}
+                    />
+                  </button>
+                )}
+                {song?.is_public && (
+                  <ShareButton
+                    className="no-class"
+                    url={songShareUrl}
+                    title={data?.title}
+                    description={data?.metadata?.gpt_description_prompt}
                   />
-                </button>
-              )}
-              {song?.is_public && (
-                <ShareButton
-                  className="no-class"
-                  url={songShareUrl}
-                  title={data?.title}
-                  description={data?.metadata?.gpt_description_prompt}
-                />
+                )}
+              </span>
+              {showPart && parts ? (
+                <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
+                  Part {parts}
+                </span>
+              ) : isFullSong ? (
+                <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
+                  Full Song
+                </span>
+              ) : (
+                ''
               )}
             </span>
-            {showPart && parts ? (
-              <span className="rounded bg-purple-500 px-2.5 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
-                Part {parts}
-              </span>
-            ) : (
-              ''
-            )}
-          </span>
-          <p
-            className={`text-md font-normal text-gray-300 ${className.subTitle}`}
-          >
-            {song?.metadata?.prompt
-              ? getShortText(song?.metadata?.prompt)
-              : getShortText(song?.metadata?.gpt_description_prompt ?? '')}
-          </p>
-          <span className="flex">
-            <Link
-              href={
-                song?.author?.user_name
-                  ? `/profile/${song?.author?.user_name}`
-                  : '#'
-              }
-              className={`text-md flex font-normal text-gray-100 ${className.author}`}
+            <p
+              className={`text-md font-normal text-gray-300 ${className.subTitle}`}
             >
-              <span className="m-auto">
-                <ProfileIcon
-                  size={className.icon ? className.icon - 4 : 20}
-                  color="white"
-                />
-              </span>
-              {song?.author?.display_name ?? 'VibeMaster Mike'}
-            </Link>
-          </span>
-        </div>
-      </section>
-      <section className="flex items-center justify-center gap-2 pr-0 xs:absolute xs:right-0 xs:top-[10%] xs:flex-row sm:absolute sm:right-0 sm:top-[10%] sm:flex-row md:relative md:pr-0 lg:pr-4">
-        {showPart && parts ? (
-          <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
-            Part {parts}
-          </span>
-        ) : (
-          ''
-        )}
-        {isEdit && (
-          <button
-            className="z-20 text-white"
-            onClick={() => route.push(`/songs/${song?.id}?edit=true`)}
-          >
-            <EditIcon />
+              {song?.metadata?.prompt
+                ? getShortText(song?.metadata?.prompt)
+                : getShortText(song?.metadata?.gpt_description_prompt ?? '')}
+            </p>
+            <span className="flex">
+              <Link
+                href={
+                  song?.author?.user_name
+                    ? `/profile/${song?.author?.user_name}`
+                    : '#'
+                }
+                className={`text-md flex font-normal text-gray-100 ${className.author}`}
+              >
+                <span className="m-auto">
+                  <ProfileIcon
+                    size={className.icon ? className.icon - 4 : 20}
+                    color="white"
+                  />
+                </span>
+                {song?.author?.display_name ?? 'VibeMaster Mike'}
+              </Link>
+            </span>
+          </div>
+        </section>
+        <section className="flex items-center justify-center gap-2 pr-0 xs:absolute xs:right-0 xs:top-[10%] xs:flex-row sm:absolute sm:right-0 sm:top-[10%] sm:flex-row md:relative md:pr-0 lg:pr-4">
+          {showPart && parts ? (
+            <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
+              Part {parts}
+            </span>
+          ) : isFullSong ? (
+            <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
+              Full Song
+            </span>
+          ) : (
+            ''
+          )}
+          {isEdit && (
+            <button
+              className="z-20 text-white"
+              onClick={() => route.push(`/songs/${song?.id}?edit=true`)}
+            >
+              <EditIcon />
+            </button>
+          )}
+          <button className="z-20" onClick={handlePlayPause}>
+            {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
           </button>
-        )}
-        <button className="z-20" onClick={handlePlayPause}>
-          {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
-        </button>
-        {isOption && (
-          <button
-            className="right-0 top-0 z-20 p-2 text-white md:absolute"
-            onClick={() => setShowOptions(!showOptions)}
-          >
-            <OptionIcon />
-          </button>
-        )}
+          {isOption && (
+            <button
+              className="right-0 top-0 z-20 p-2 text-white md:absolute"
+              onClick={() => setShowOptions(!showOptions)}
+            >
+              <OptionIcon />
+            </button>
+          )}
 
-        {showOptions ? (
-          <Options
-            showOptions={showOptions}
-            setShowOptions={setShowOptions}
-            handleClickOptions={handleClickOptions}
-            options={[
-              `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
-              `${!isPlaylistPage ? 'Extend Song' : ''}`,
-              'Download',
-              'Move to Trash',
-            ]}
-            className="!top-6 !w-44"
-          />
-        ) : null}
-      </section>
-    </div>
+          {showOptions ? (
+            <Options
+              showOptions={showOptions}
+              setShowOptions={setShowOptions}
+              handleClickOptions={handleClickOptions}
+              options={[
+                `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
+                `${!isPlaylistPage ? 'Extend Song' : ''}`,
+                `${!isPlaylistPage && !isFullSong && showPart && parts ? 'Get Full Song' : ''}`,
+                'Download',
+                'Move to Trash',
+              ]}
+              className="!top-6 !w-44"
+            />
+          ) : null}
+        </section>
+      </div>
+    </>
   );
 };
 
