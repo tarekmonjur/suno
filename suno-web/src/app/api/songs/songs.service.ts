@@ -45,6 +45,8 @@ export function prepareSongData(
       error_type: song?.metadata?.error_type ?? '',
       error_message: song?.metadata?.error_message ?? '',
       history: JSON.stringify(song?.metadata?.history) ?? '',
+      concat_history: JSON.stringify(song?.metadata?.concat_history) ?? '',
+      type: song?.metadata?.type ?? '',
     },
     play_count: songData?.play_count ?? song?.play_count ?? 0,
     like_count: songData?.play_count ?? like_count ?? 0,

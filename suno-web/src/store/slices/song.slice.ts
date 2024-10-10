@@ -104,7 +104,9 @@ export const SongSlice = createApi({
       generateSong: build.mutation({
         query: (payload) => {
           ToastMessage({
-            title: 'Generating Song....',
+            title: payload?.song_id
+              ? 'Generating full song...'
+              : 'Generating Song...',
             options: { type: 'info', isLoading: true, toastId: SongToastID },
           });
           return {
@@ -123,7 +125,7 @@ export const SongSlice = createApi({
           });
           toast.update(SongToastID, {
             type: 'success',
-            render: 'Preparing Song...',
+            render: 'Generated! Preparing Song...',
           });
           return response;
         },

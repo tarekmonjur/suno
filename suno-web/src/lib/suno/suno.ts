@@ -324,31 +324,28 @@ export class SunoSDK {
 
     console.log(payloadBody);
 
-    const res = await this.fetch(
-      'https://studio-api.suno.ai/api/generate/v2/',
-      {
-        headers: {
-          accept: '*/*',
-          'accept-language': 'en-US,en;q=0.5',
-          //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
-          'cache-control': 'no-cache',
-          'content-type': 'text/plain;charset=UTF-8',
-          pragma: 'no-cache',
-          priority: 'u=1, i',
-          'sec-ch-ua':
-            '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
-          'sec-ch-ua-mobile': '?0',
-          'sec-ch-ua-platform': '"Windows"',
-          'sec-fetch-dest': 'empty',
-          'sec-fetch-mode': 'cors',
-          'sec-fetch-site': 'cross-site',
-          Referer: 'https://suno.com/',
-          'Referrer-Policy': 'strict-origin-when-cross-origin',
-        },
-        body: JSON.stringify(payloadBody),
-        method: 'POST',
+    const res = await this.fetch(`${this.BASE_URL}/generate/v2/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        'content-type': 'text/plain;charset=UTF-8',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
       },
-    );
+      body: JSON.stringify(payloadBody),
+      method: 'POST',
+    });
 
     // If non-ok, throw custom errors
     if (!res.ok) {
@@ -371,6 +368,61 @@ export class SunoSDK {
   }
 
   /**
+   // region Generate Songs 
+   * Start generating a song
+   * @param prompt
+   * @param model
+   * @param make_instrumental
+   */
+  async generateFullSong(songId: string) {
+    const payloadBody = {
+      clip_id: songId,
+      is_infill: false,
+    } as IUnsafeObject;
+
+    const res = await this.fetch(`${this.BASE_URL}/generate/concat/v2/`, {
+      headers: {
+        accept: '*/*',
+        'accept-language': 'en-US,en;q=0.5',
+        //authorization: `Bearer ${this.session?.last_active_token.jwt}`,
+        'cache-control': 'no-cache',
+        'content-type': 'text/plain;charset=UTF-8',
+        pragma: 'no-cache',
+        priority: 'u=1, i',
+        'sec-ch-ua':
+          '"Chromium";v="124", "Google Chrome";v="124", "Not-A.Brand";v="99"',
+        'sec-ch-ua-mobile': '?0',
+        'sec-ch-ua-platform': '"Windows"',
+        'sec-fetch-dest': 'empty',
+        'sec-fetch-mode': 'cors',
+        'sec-fetch-site': 'cross-site',
+        Referer: 'https://suno.com/',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+      body: JSON.stringify(payloadBody),
+      method: 'POST',
+    });
+
+    // If non-ok, throw custom errors
+    if (!res.ok) {
+      switch (res.status) {
+        case 429:
+          throw new Errors.RatelimitError();
+        case 402:
+          throw new Errors.InsufficientCreditsError();
+        case 503:
+          throw new Errors.ElevatedUsageError();
+        default:
+          console.log(res.statusText);
+          throw new Errors.UnknownError(res.status);
+      }
+    }
+
+    const result: Suno.TClip = (await res.json()) as Suno.TClip;
+    return result;
+  }
+
+  /**
    // region Feed Songs 
    * Get generated song library feed
    */
@@ -382,7 +434,7 @@ export class SunoSDK {
     }`;
 
     const res = await this.fetch(
-      `https://studio-api.suno.ai/api/feed/v2${query ? `?ids=${query}` : ''}`,
+      `${this.BASE_URL}/feed/v2${query ? `?ids=${query}` : ''}`,
       {
         headers: {
           accept: '*/*',
@@ -420,7 +472,7 @@ export class SunoSDK {
   */
   async getStyles() {
     const res = await this.fetch(
-      `https://studio-api.suno.ai/api/generate/get_recommend_styles/`,
+      `${this.BASE_URL}/generate/get_recommend_styles/`,
       {
         headers: {
           accept: '*/*',
@@ -476,7 +528,7 @@ export class SunoSDK {
         },
       ],
     };
-    const res = await this.fetch(`https://studio-api.suno.ai/api/search/`, {
+    const res = await this.fetch(`${this.BASE_URL}/search/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -513,7 +565,7 @@ export class SunoSDK {
    */
   async getPlaylist(playlistId: string) {
     const res = await this.fetch(
-      `https://studio-api.suno.ai/api/playlist/${playlistId}`,
+      `${this.BASE_URL}/playlist/${playlistId}`,
       {
         headers: {
           accept: '*/*',
@@ -569,7 +621,7 @@ export class SunoSDK {
         },
       ],
     };
-    const res = await this.fetch(`https://studio-api.suno.ai/api/search/`, {
+    const res = await this.fetch(`${this.BASE_URL}/search/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -608,7 +660,7 @@ export class SunoSDK {
    */
   async getTrendingPlaylist() {
     const res = await this.fetch(
-      `https://studio-api.suno.ai/api/trending/metaplaylist/`,
+      `${this.BASE_URL}/trending/metaplaylist/`,
       {
         headers: {
           accept: '*/*',

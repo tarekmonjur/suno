@@ -8,7 +8,7 @@ import {
   ISongsQuery,
   ERankBy,
 } from '@/shared/types';
-import { generateSong } from '@/lib/suno/sunoService';
+import { generateSong, generateFullSong } from '@/lib/suno/sunoService';
 import { validateCreateSongRequest } from '@/shared/validations/validation';
 import { getSunoOperationAccount } from '@/app/api/suno/suno.service';
 import { updateSubscription } from '@/app/api/subscription/subscription.service';
@@ -22,16 +22,27 @@ export async function POST(request: NextRequest) {
   try {
     const userSession = await IsAuthenticated();
     const payload = await request.json();
-    validateCreateSongRequest(payload);
+    if (!payload?.song_id) {
+      validateCreateSongRequest(payload);
+    }
+
     const sunoAccount = await getSunoOperationAccount(
       userSession?.uid,
       EActionType.SONG_CREATE,
     );
-    const result = await generateSong(sunoAccount, payload);
-    await updateSubscription(
-      { uid: userSession?.uid, lastSunoAccountID: sunoAccount?.account_id },
-      { job: true, song: result.length },
-    );
+
+    let result = [];
+    if (!payload?.song_id) {
+      result = await generateSong(sunoAccount, payload);
+      await updateSubscription(
+        { uid: userSession?.uid, lastSunoAccountID: sunoAccount?.account_id },
+        { job: true, song: result.length },
+      );
+    } else {
+      const songRes = await generateFullSong(sunoAccount, payload?.song_id);
+      result = [songRes];
+    }
+
     const { ids: songIds, data } = await upsertSunoSongs(
       userSession?.uid,
       result,
