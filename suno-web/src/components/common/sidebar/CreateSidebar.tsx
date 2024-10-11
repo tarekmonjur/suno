@@ -40,13 +40,25 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
 
   const setRandomStyles = (styles: string[]) => {
     const range = Math.floor(Math.random() * styles?.length - 1);
-    const stylesResult = [];
-    let s = 0;
+    const stylesResult: string[] = [];
+    let s = 1;
 
-    while (s !== 10) {
-      const randomNumber = Math.floor(Math.random() * range);
-      stylesResult.push(styles[randomNumber]);
-      s++;
+    while (s <= 10) {
+      const popularRandomNumber = Math.floor(
+        Math.random() * (styleData?.popular?.length - s),
+      );
+      const style1 = styleData?.popular[popularRandomNumber];
+      if (style1 && !stylesResult.includes(style1)) {
+        stylesResult.push(style1);
+        s++;
+      }
+
+      const randomNumber = Math.floor(Math.random() * (range - s));
+      const style2 = styles[randomNumber];
+      if (style2 && !stylesResult.includes(style2)) {
+        stylesResult.push(style2);
+        s++;
+      }
     }
 
     setStyles(stylesResult);
@@ -280,7 +292,7 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
             >
               <input
                 name="style"
-                placeholder="Enter Style Of Music...."
+                placeholder="Enter Style of Music...."
                 value={inputStyle}
                 onChange={handleInputChange}
                 onKeyUp={handleInputStyleKeyPress}
@@ -303,12 +315,12 @@ export const CreateSideBar: React.FC<ISideBarProps> = ({}) => {
                   ),
                 )}
               </div>
-              <div className="mt-2 flex h-14 w-full gap-1 overflow-x-auto overflow-y-hidden xs:h-12 sm:h-12">
+              <div className="mt-2 flex h-12 w-full gap-1 overflow-x-auto overflow-y-hidden xs:h-10 sm:h-10">
                 {(styles || []).map((tag: string, index: number) => (
                   <button
                     key={tag + index}
                     onClick={() => addStyle(tag.trim())}
-                    className="flex h-8 w-full cursor-pointer items-center justify-between text-nowrap rounded-full bg-gray-200 px-2 text-center text-sm"
+                    className="flex h-7 w-full cursor-pointer items-center justify-between text-nowrap rounded-full bg-gray-200 px-2 text-center text-sm"
                   >
                     {tag}
                   </button>

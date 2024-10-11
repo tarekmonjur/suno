@@ -454,6 +454,7 @@ export const SongSlice = createApi({
         },
         invalidatesTags: ['UserSongs', 'Songs', 'Song'],
       }),
+      // region Get Style
       getStyles: build.query<IUnsafeObject<any>, IUnsafeObject>({
         query: (query) => {
           return {
@@ -485,9 +486,7 @@ export const SongSlice = createApi({
           });
           return response;
         },
-        forceRefetch({ currentArg, previousArg }) {
-          return currentArg !== previousArg;
-        },
+        keepUnusedDataFor: 60,
         providesTags: ['Styles'],
       }),
     };
