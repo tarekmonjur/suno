@@ -14,6 +14,7 @@ import { FeatureRadioCarousel } from './FeatureRadioCarousel';
 import { Pause, PlayRoundIcon } from '@/components/common';
 import SkeletonLoader from '@/components/common/SkeletonLoading';
 import { IPlaylistData } from '@/shared/types';
+const APP_DISPLAY_NAME = process.env.NEXT_PUBLIC_APP_DISPLAY_NAME ?? '';
 
 export default function FeatureRadio() {
   const dispatch = useAppDispatch();
@@ -44,10 +45,10 @@ export default function FeatureRadio() {
       <div className="flex w-full flex-col items-center justify-between lg:min-h-[520px] lg:flex-row lg:space-x-[5%]">
         <div className="w-[30%] xs:w-full sm:w-full md:w-full">
           <h2 className="texttransparent text mt-1 bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text text-5xl font-semibold lg:text-5xl">
-            Feature Your Music on Suno Radio
+            Feature Your Music on {APP_DISPLAY_NAME} Radio
           </h2>
           <p className="text font-medium text-[#232323] lg:mt-5 lg:text-lg">
-            {`Share your music on Suno's curated radio channels and reach a wider
+            {`Share your music on ${APP_DISPLAY_NAME}'s curated radio channels and reach a wider
             audience. Get featured and connect globally!`}
           </p>
           <button
