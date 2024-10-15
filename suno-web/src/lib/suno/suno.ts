@@ -13,6 +13,7 @@ export class SunoSDK {
     REFRESHED_SESSION_TOKEN: 'REFRESHED_SESSION_TOKEN',
   };
   BASE_URL = 'https://studio-api.suno.ai/api';
+  PROD_BASE_URL = 'https://studio-api.prod.suno.com/api';
 
   static init(token: string = '') {
     return new SunoSDK(token, {} as Suno.TClerkAuthResponse);
@@ -565,7 +566,7 @@ export class SunoSDK {
    */
   async getPlaylist(playlistId: string) {
     const res = await this.fetch(
-      `${this.BASE_URL}/playlist/${playlistId}`,
+      `${this.PROD_BASE_URL}/playlist/${playlistId}`,
       {
         headers: {
           accept: '*/*',
@@ -621,7 +622,7 @@ export class SunoSDK {
         },
       ],
     };
-    const res = await this.fetch(`${this.BASE_URL}/search/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/search/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -660,7 +661,7 @@ export class SunoSDK {
    */
   async getTrendingPlaylist() {
     const res = await this.fetch(
-      `${this.BASE_URL}/trending/metaplaylist/`,
+      `${this.PROD_BASE_URL}/trending/metaplaylist/`,
       {
         headers: {
           accept: '*/*',

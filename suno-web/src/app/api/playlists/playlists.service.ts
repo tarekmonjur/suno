@@ -91,22 +91,15 @@ export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
         .where('name', '>=', condition?.search)
         .where('name', '<=', condition?.search + '\uf8ff');
     }
-    if (condition?.isPublic === true || condition?.isPublic === false) {
-      collection = collection.where('is_public', '==', condition?.isPublic);
-    }
 
     if (condition?.isTrashed === true || condition?.isTrashed === false) {
       collection = collection.where('is_trashed', '==', condition?.isTrashed);
     }
 
-    if (condition?.isLike) {
-      collection = collection.where('like_count', '>', 0);
-    }
-
     if (condition?.isRecent) {
       collection = collection.orderBy('createdAt', 'desc');
       if (!condition?.limit) {
-        collection = collection.limit(20);
+        collection = collection.limit(50);
       }
     }
 
@@ -114,7 +107,7 @@ export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
       collection = collection.orderBy('like_count', 'desc');
       collection = collection.orderBy('play_count', 'desc');
       if (!condition?.limit) {
-        collection = collection.limit(20);
+        collection = collection.limit(50);
       }
     }
 
@@ -126,6 +119,13 @@ export async function getPlaylistsWithSongs(condition?: ISongsQuery) {
     const playlists: IPlaylistData[] = [];
     for (const doc of results) {
       const playlist = doc.data() as IPlaylist;
+      if (
+        (condition?.isPublic === true || condition?.isPublic === false) &&
+        playlist?.is_public !== condition?.isPublic
+      ) {
+        continue;
+      }
+
       if (playlist?.songs && playlist?.songs?.length > 0) {
         const songIds = Array.from(
           new Set(playlist?.songs as string[]),

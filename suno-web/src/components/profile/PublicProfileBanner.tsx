@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   SimplePlayIcon,
   LikeIcon,
@@ -68,6 +68,11 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
     }
   };
 
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, [data]);
+
   return (
     <div className="flex w-full flex-col items-center justify-between bg-gradient-to-r from-custom-pink via-custom-purple to-custom-blue bg-cover px-8 text-white xs:justify-normal sm:justify-normal md:h-64 md:flex-row md:pl-[10%] md:pr-[10%] 4xl:px-[20%]">
       <div className="hero-content flex flex-col items-center gap-5 pt-12 xs:gap-0 xs:pt-4 sm:gap-0 sm:pt-4 md:flex-row md:pt-0">
@@ -92,7 +97,7 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
       </div>
 
       <div className="gap-y-15 mt-5 grid justify-items-end xs:mt-2 xs:flex xs:flex-col-reverse xs:items-center xs:gap-2 xs:pb-4 sm:mt-2 sm:flex sm:flex-col-reverse sm:items-center sm:gap-0 sm:gap-y-0 sm:pb-4 md:gap-y-8 lg:gap-y-6 xl:gap-y-4">
-        {authUser?.uid !== data?.uid ? (
+        {isClient && authUser?.uid !== data?.uid ? (
           <button
             className="relative mr-20 rounded-lg border-2 border-[white] bg-[#F0F0F0] px-2 py-2 text-black xs:invisible xs:absolute sm:invisible sm:absolute md:visible md:mr-0 lg:visible"
             onClick={handleFollowUnfollow}
@@ -120,7 +125,9 @@ const PublicProfileBanner: React.FC<IPublicProfileBanner> = ({ data }) => {
               </span>
             )}
           </button>
-        ) : null}
+        ) : (
+          <button></button>
+        )}
 
         <div className="mt-20 flex items-center xs:mt-0 xs:flex-col xs:gap-2 sm:mt-0 sm:flex-col sm:gap-2 md:mr-0 md:mt-16 md:flex-col md:items-start md:gap-2 lg:items-center xl:flex-row xl:gap-5">
           <div className="flex xs:gap-2 sm:gap-2 md:gap-2 xl:gap-5">

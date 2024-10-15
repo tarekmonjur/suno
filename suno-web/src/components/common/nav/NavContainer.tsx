@@ -18,10 +18,12 @@ export default function NavbarContainer({
           <Link href={'/'} className="flex items-center gap-1 sm:w-[60%]">
             <Image
               src={logoPic}
-              alt={process.env.APP_DISPLAY_NAME as string}
+              alt={process.env.NEXT_PUBLIC_APP_DISPLAY_NAME as string}
               className="h-full max-h-[50px] w-full max-w-[58px]"
             />
-            <h2 className="xs:hidden sm:text-2xl md:text-4xl">Music</h2>
+            <h2 className="xs:hidden sm:text-2xl md:text-4xl">
+              {process.env.NEXT_PUBLIC_APP_DISPLAY_NAME}
+            </h2>
           </Link>
         </div>
 

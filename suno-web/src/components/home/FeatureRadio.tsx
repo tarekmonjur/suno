@@ -45,7 +45,7 @@ export default function FeatureRadio() {
       <div className="flex w-full flex-col items-center justify-between lg:min-h-[520px] lg:flex-row lg:space-x-[5%]">
         <div className="w-[30%] xs:w-full sm:w-full md:w-full">
           <h2 className="texttransparent text mt-1 bg-gradient-to-b from-[#0066FF] to-[#0400BB] bg-clip-text text-5xl font-semibold lg:text-5xl">
-            Feature Your Music on {APP_DISPLAY_NAME} Radio
+            Feature Your Music on {APP_DISPLAY_NAME}
           </h2>
           <p className="text font-medium text-[#232323] lg:mt-5 lg:text-lg">
             {`Share your music on ${APP_DISPLAY_NAME}'s curated radio channels and reach a wider

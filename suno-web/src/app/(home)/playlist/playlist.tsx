@@ -19,6 +19,7 @@ const Playlist: React.FC = () => {
   const { data, isLoading } = useGetPlaylistsQuery({
     is_recent: queryParams?.sort_by == 'latest',
     is_popular: queryParams?.sort_by == 'popular',
+    is_public: true,
   });
   const [playlist, setPlaylist] = useState<IPlaylist[]>([]);
 

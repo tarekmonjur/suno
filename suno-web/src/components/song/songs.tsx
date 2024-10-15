@@ -46,6 +46,7 @@ interface ISongsCardProps {
   handleAddToPlaylist?: (song: any) => void;
   link: '/song' | '/songs';
   showPart?: boolean;
+  isExtend?: boolean;
 }
 
 interface ISongProps extends ISongsCardProps {
@@ -104,8 +105,8 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
               image: '',
               author: '',
             }}
-            isEdit={isEdit}
-            isOption={isOption}
+            isExtend={true}
+            showPart={true}
             data={data}
             onPlay={onPlay}
             link={link}
@@ -159,14 +160,13 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
         <div className="mt-3">
           <Song
             className={{
-              title: 'text-lg',
-              subTitle: 'text-sm',
-              image: 'h-20 w-28',
-              author: 'text-xs',
-              icon: 20,
+              title: '',
+              subTitle: '',
+              image: '',
+              author: '',
             }}
-            isEdit={isEdit}
-            isOption={isOption}
+            isExtend={true}
+            showPart={true}
             data={data}
             onPlay={onPlay}
             link={link}
@@ -185,6 +185,7 @@ const SongCard: React.FC<ISongsCardProps | any> = ({
               author: '',
             }}
             isEdit={isEdit}
+            isExtend={true}
             isOption={isOption}
             data={data}
             onPlay={onPlay}
@@ -240,6 +241,7 @@ const Song = ({
   handleRemoveFromPlaylist,
   link,
   showPart,
+  isExtend = false,
 }: ISongProps) => {
   const songRef = useRef<any>(data?.id);
   const dispatch = useAppDispatch();
@@ -248,6 +250,7 @@ const Song = ({
   const [generateSong, generateSongResult] = useGenerateSongMutation();
   isLoading = generateSongResult?.isLoading ? true : isLoading;
   const authUser = useSelector(userSelector);
+  isExtend = isOption ? false : isExtend && authUser?.uid ? true : false;
   const currentTrack = useSelector(currentTrackSelector);
   const isPlay = useSelector(isPlaySelector);
   const [song, setSong] = useState(() => data);
@@ -256,6 +259,7 @@ const Song = ({
   const pathName = usePathname();
   const isPlaylistPage = pathName?.startsWith('/playlists/') ? true : false;
   const isCreatePage = pathName?.startsWith('/create') ? true : false;
+  const isSongsPage = pathName?.startsWith('/songs') ? true : false;
   const route = useRouter();
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
 
@@ -358,6 +362,10 @@ const Song = ({
       //   behavior: 'smooth',
       //   block: 'start',
       // });
+
+      if (!isCreatePage || !isSongsPage) {
+        route.push('/songs');
+      }
 
       await generateSong({
         song_id: songId,
@@ -483,7 +491,7 @@ const Song = ({
               </span>
               {showPart && parts ? (
                 <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
-                  Part {parts}
+                  Extended
                 </span>
               ) : isFullSong ? (
                 <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:hidden sm:hidden md:visible lg:text-sm">
@@ -523,7 +531,7 @@ const Song = ({
         <section className="flex items-center justify-center gap-2 pr-0 xs:absolute xs:right-0 xs:top-[10%] xs:flex-row sm:absolute sm:right-0 sm:top-[10%] sm:flex-row md:relative md:pr-0 lg:pr-4">
           {showPart && parts ? (
             <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
-              Part {parts}
+              Extended
             </span>
           ) : isFullSong ? (
             <span className="rounded bg-purple-500 px-2 py-0.5 text-xs font-medium text-white xs:visible sm:visible md:hidden lg:text-sm">
@@ -540,10 +548,13 @@ const Song = ({
               <EditIcon />
             </button>
           )}
-          <button className="z-20" onClick={handlePlayPause}>
+          <button
+            className={`z-20 ${!(isOption || isExtend) ? 'xs:pr-2 sm:pr-2' : ''}`}
+            onClick={handlePlayPause}
+          >
             {!isPlaying ? <PlaySongIcon /> : <Pause size={40} />}
           </button>
-          {isOption && (
+          {(isOption || isExtend) && (
             <button
               className="right-0 top-0 z-20 p-2 text-white md:absolute"
               onClick={() => setShowOptions(!showOptions)}
@@ -557,13 +568,20 @@ const Song = ({
               showOptions={showOptions}
               setShowOptions={setShowOptions}
               handleClickOptions={handleClickOptions}
-              options={[
-                `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
-                `${!isPlaylistPage ? 'Extend Song' : ''}`,
-                `${!isPlaylistPage && !isFullSong && showPart && parts ? 'Get Full Song' : ''}`,
-                'Download',
-                'Move to Trash',
-              ]}
+              options={
+                !isExtend
+                  ? [
+                      `${!isPlaylistPage ? 'Add to Playlist' : 'Remove from Playlist'}`,
+                      `${!isPlaylistPage ? 'Extend Song' : ''}`,
+                      `${!isPlaylistPage && !isFullSong && showPart && parts ? 'Get Full Song' : ''}`,
+                      'Download',
+                      'Move to Trash',
+                    ]
+                  : [
+                      `${!isPlaylistPage ? 'Extend Song' : ''}`,
+                      `${!isPlaylistPage && !isFullSong && showPart && parts ? 'Get Full Song' : ''}`,
+                    ]
+              }
               className="!top-6 !w-44"
             />
           ) : null}
