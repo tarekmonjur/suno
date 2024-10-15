@@ -64,12 +64,6 @@ export default function ContactPage() {
               <strong>Facebook:</strong> @{process.env.APP_DISPLAY_NAME}
             </li>
           </ul>
-
-          <h2 className="mb-4 text-3xl font-semibold">Office Address</h2>
-          <p className="mb-6">
-            If you prefer to reach out via mail, our office is located at:{' '}
-            {process.env.APP_DISPLAY_NAME}
-          </p>
           <p></p>
         </section>
       </HomeWrapper>
