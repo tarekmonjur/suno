@@ -97,6 +97,7 @@ export async function GET(request: NextRequest) {
       metadata.total = playlistData ? playlistData?.length : 0;
     }
 
+    playlistData = playlistData.sort(() => Math.random() - 0.5);
     return PrepareApiResponse.response({
       metadata,
       data: playlistData,

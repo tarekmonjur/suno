@@ -323,9 +323,7 @@ export class SunoSDK {
       payloadBody.continue_at = payload.continue_at;
     }
 
-    console.log(payloadBody);
-
-    const res = await this.fetch(`${this.BASE_URL}/generate/v2/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/generate/v2/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -369,7 +367,7 @@ export class SunoSDK {
   }
 
   /**
-   // region Generate Songs 
+   // region Generate Full Song
    * Start generating a song
    * @param prompt
    * @param model
@@ -381,7 +379,7 @@ export class SunoSDK {
       is_infill: false,
     } as IUnsafeObject;
 
-    const res = await this.fetch(`${this.BASE_URL}/generate/concat/v2/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/generate/concat/v2/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -435,7 +433,7 @@ export class SunoSDK {
     }`;
 
     const res = await this.fetch(
-      `${this.BASE_URL}/feed/v2${query ? `?ids=${query}` : ''}`,
+      `${this.PROD_BASE_URL}/feed/v2${query ? `?ids=${query}` : ''}`,
       {
         headers: {
           accept: '*/*',
@@ -529,7 +527,7 @@ export class SunoSDK {
         },
       ],
     };
-    const res = await this.fetch(`${this.BASE_URL}/search/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/search/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -699,7 +697,7 @@ export class SunoSDK {
 
   // region Get Credit
   public async getCredits(): Promise<Suno.ICreditResponse> {
-    const res = await this.fetch(`${this.BASE_URL}/billing/info/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/billing/info/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -737,7 +735,7 @@ export class SunoSDK {
   public async generateSongLyrics(payload: {
     prompt?: string;
   }): Promise<IUnsafeObject> {
-    const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/generate/lyrics/`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
@@ -780,7 +778,7 @@ export class SunoSDK {
 
   // region Get Song Lyrics
   public async getSongLyrics(id: string): Promise<IUnsafeObject> {
-    const res = await this.fetch(`${this.BASE_URL}/generate/lyrics/${id}`, {
+    const res = await this.fetch(`${this.PROD_BASE_URL}/generate/lyrics/${id}`, {
       headers: {
         accept: '*/*',
         'accept-language': 'en-US,en;q=0.5',
