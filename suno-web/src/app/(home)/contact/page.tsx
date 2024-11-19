@@ -7,6 +7,8 @@ export const metadata: Metadata = {
   description: `${process.env.APP_DISPLAY_NAME}, ai music, songs, playlist, radio`,
 };
 
+const CONTACT_EMAIL_ADDRESS = 'contact@riffroot.com';
+
 export default function ContactPage() {
   return (
     <>
@@ -26,7 +28,7 @@ export default function ContactPage() {
           <h2 className="mb-4 text-3xl font-semibold">General Inquiries</h2>
           <p className="mb-6">
             For general questions about our app, features, or services, please
-            email us at: <strong>contact@aimusicapp.com</strong>
+            email us at: <strong>{CONTACT_EMAIL_ADDRESS}</strong>
           </p>
 
           <h2 className="mb-4 text-3xl font-semibold">Technical Support</h2>
@@ -34,7 +36,7 @@ export default function ContactPage() {
             {`Experiencing an issue? Our support team is ready to assist you.
             Describe your problem in detail, and we'll do our best to resolve it
             quickly.`}{' '}
-            <strong>support@aimusicapp.com</strong>
+            <strong>{CONTACT_EMAIL_ADDRESS}</strong>
           </p>
 
           <h2 className="mb-4 text-3xl font-semibold">
@@ -43,8 +45,7 @@ export default function ContactPage() {
           <p className="mb-6">
             Interested in partnering with {process.env.APP_DISPLAY_NAME}? We’re
             always looking for innovative collaborators who share our passion
-            for music and technology.{' '}
-            <strong>partnerships@aimusicapp.com</strong>
+            for music and technology. <strong>{CONTACT_EMAIL_ADDRESS}</strong>
           </p>
 
           <h2 className="mb-4 text-3xl font-semibold">Connect With Us</h2>
@@ -54,21 +55,15 @@ export default function ContactPage() {
           </p>
           <ul className="mb-6 list-inside list-disc">
             <li>
-              <strong>Twitter:</strong> @aimusicapp
+              <strong>Twitter:</strong> @{process.env.APP_DISPLAY_NAME}
             </li>
             <li>
-              <strong>Instagram:</strong> @aimusicapp
+              <strong>Instagram:</strong> @{process.env.APP_DISPLAY_NAME}
             </li>
             <li>
-              <strong>Facebook:</strong> @aimusicapp
+              <strong>Facebook:</strong> @{process.env.APP_DISPLAY_NAME}
             </li>
           </ul>
-
-          <h2 className="mb-4 text-3xl font-semibold">Office Address</h2>
-          <p className="mb-6">
-            If you prefer to reach out via mail, our office is located at:{' '}
-            {process.env.APP_DISPLAY_NAME}
-          </p>
           <p></p>
         </section>
       </HomeWrapper>

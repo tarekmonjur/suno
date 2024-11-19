@@ -29,19 +29,18 @@ export default function Hero() {
         >
           <div className="items-items-start flex h-full w-full flex-col gap-10 md:gap-7">
             <h1 className="mt-10 max-w-[637px] text-center text-5xl font-semibold sm:mt-16 sm:text-4xl md:ml-10 md:text-start md:text-6xl lg:ml-7 lg:mt-20 lg:max-w-[480px] lg:text-5xl xl:max-w-[60%] xl:pl-5 xl:text-6xl 2xl:text-[5rem]">
-              Calling All Creators and Music Lovers
+              Calling All Music Innovators and Fans
             </h1>
             <p className="max-w-[516px] text-center text-lg font-medium font-normal xs:pl-5 xs:pr-5 sm:pl-5 sm:pr-5 sm:text-2xl md:ml-10 md:text-start md:text-3xl lg:ml-7 lg:max-w-[480px] lg:pl-0 lg:text-2xl xl:max-w-[55%] xl:pl-5 xl:text-3xl">
-              Explore New Artists, Create Playlists, and Join a Vibrant
-              Community.
+            Discover Emerging Artists, Curate Unique Playlists, and Engage with a Lively Community.
             </p>
-            <div className="ml-12 flex h-[55px] max-h-[55px] max-w-[352px] items-center justify-center gap-2 rounded bg-[#FFFFFF] shadow-xl drop-shadow-2xl xs:ml-5 sm:ml-14">
+            <div className="ml-12 flex h-[55px] max-h-[55px] max-w-[390px] items-center justify-center gap-2 rounded bg-[#FFFFFF] shadow-xl drop-shadow-2xl xs:ml-5 sm:ml-14">
               <img src="img/magic-icon.png" alt="magic" />
               <Link
                 href="/create"
-                className="max-w-[270px] bg-gradient-to-tr from-[#0400BB] to-[#0066FF] bg-clip-text font-medium text-transparent sm:w-[270px]"
+                className="max-w-[370px] bg-gradient-to-tr from-[#0400BB] to-[#0066FF] bg-clip-text font-medium text-transparent sm:w-[270px]"
               >
-                Create Your Own Songs Easily
+                Start Creating Your Own Music Effortlessly
               </Link>
             </div>
           </div>

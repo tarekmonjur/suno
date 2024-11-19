@@ -112,7 +112,7 @@ export default function BrowsCatCard({
           />
           <span className="absolute top-[32px] mr-4 flex items-center gap-3 text-[#F0F0F0]">
             {icon}
-            <p className="text-[24px]">{iconName || 'Default'}</p>
+            <p className="text-[24px]">{iconName?.toLowerCase()}</p>
             <button onClick={handlePlayPause}>
               {!isPlaying ? <PlayRoundIcon /> : <Pause />}
             </button>

@@ -68,7 +68,7 @@ const PublicProfile: React.FC<{ params: { user_name: string } }> = ({
                   profileSongs?.map((song, index) => (
                     <SongCard
                       key={index}
-                      variant="playlist"
+                      variant="profile"
                       data={song}
                       link="/song"
                     />
