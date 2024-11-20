@@ -10,6 +10,9 @@ import { Metadata } from 'next/types';
 import { HomeWrapper } from '@/components/wrapper';
 import { ERankBy } from '@/shared/types';
 // import ShareBox from '@/components/widgets/ShareBox';
+import Image from 'next/image';
+import AdBannerImg from './../../../public/img/music-ads1536x512.jpg';
+import AdBannerImg2 from './../../../public/img/musicians-ads.jpg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(String(process.env.NEXT_PUBLIC_API_URL)),
@@ -41,6 +44,11 @@ export default function Home() {
   return (
     <>
       <HomeWrapper className="z-30">
+        <Image
+          src={Math.random() * 2 > 1 ? AdBannerImg2 : AdBannerImg}
+          alt="Ads Banner"
+          className="h-48 w-full"
+        />
         <Hero />
         <Features
           variant={ERankBy.MOST_RECENT}
