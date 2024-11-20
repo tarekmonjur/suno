@@ -32,7 +32,8 @@ export default function Hero() {
               Calling All Music Innovators and Fans
             </h1>
             <p className="max-w-[516px] text-center text-lg font-medium font-normal xs:pl-5 xs:pr-5 sm:pl-5 sm:pr-5 sm:text-2xl md:ml-10 md:text-start md:text-3xl lg:ml-7 lg:max-w-[480px] lg:pl-0 lg:text-2xl xl:max-w-[55%] xl:pl-5 xl:text-3xl">
-            Discover Emerging Artists, Curate Unique Playlists, and Engage with a Lively Community.
+              Discover Emerging Artists, Curate Unique Playlists, and Engage
+              with a Lively Community.
             </p>
             <div className="ml-12 flex h-[55px] max-h-[55px] max-w-[390px] items-center justify-center gap-2 rounded bg-[#FFFFFF] shadow-xl drop-shadow-2xl xs:ml-5 sm:ml-14">
               <img src="img/magic-icon.png" alt="magic" />

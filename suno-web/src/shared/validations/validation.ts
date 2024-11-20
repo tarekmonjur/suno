@@ -18,7 +18,7 @@ export function validateSunoAccountRequest(payload: IUnsafeObject) {
 }
 
 export const CreateLyricsRequestSchema = z.object({
-  prompt: createStringSchema('Prompt', 10, 1000, true),
+  prompt: createStringSchema('Prompt', 10, 2000, true),
 });
 
 export function validateCreateLyricsRequest(payload: IUnsafeObject) {
@@ -36,10 +36,10 @@ export function validateCreateLyricsRequest(payload: IUnsafeObject) {
 export const CreateSongRequestSchema = z
   .object({
     extend: z.boolean().optional(),
-    prompt: createStringSchema('Lyrics/Description', 10, 1000, true),
+    prompt: createStringSchema('Lyrics/Description', 10, 2000, true),
     title: createStringSchema('Title', 5, 100, true),
     tags: createStringSchema('Style', 3, 100, true),
-    continue_clip_id: createStringSchema('Continue Song Id', 3, 200, true),
+    continue_clip_id: createStringSchema('Continue Song Id', 3, 300, true),
     continue_at: createNumberSchema('Continue At', 3, 500, true),
   })
   .refine(
