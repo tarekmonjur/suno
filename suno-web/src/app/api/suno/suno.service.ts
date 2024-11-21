@@ -101,7 +101,7 @@ export async function getSunoAccountForAssignToUser() {
       .orderBy('user_remain', 'desc')
       .limit(1)
       .get();
-    return sunoAccounts.docs[0].data() as ISunoAccount;
+    return sunoAccounts?.docs[0]?.data() as ISunoAccount;
   } catch (error) {
     const { message } = error as unknown as IUnsafeObject;
     console.error('failed get suno account: ', message);

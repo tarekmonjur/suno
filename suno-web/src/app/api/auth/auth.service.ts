@@ -12,6 +12,7 @@ import {
 } from '@/shared/types';
 import { assignUserToSunoAccount } from '@/app/api/suno/suno.service';
 import { encryptData } from '@/shared/utils/encryption.util';
+import { sunoDefaultAccounts } from '@/lib/suno/account';
 
 export async function createUser(payload: TSingUp) {
   const firebase = FirebaseAdmin.init();
@@ -116,7 +117,7 @@ export async function authPostProcess(userProfile: IUserProfile) {
     userProfile.stripeCustomerId = customer?.id;
     userProfile.subscription = await stripe.getFreePlanDetails();
     const sunoAccount = await assignUserToSunoAccount(userProfile.uid);
-    userProfile.sunoAccountID = sunoAccount?.account_id;
+    userProfile.sunoAccountID = sunoAccount?.account_id || sunoDefaultAccounts[0]?.account_id;
     await usersService.updateProfile(userProfile);
     return userProfile;
   } catch (error) {
