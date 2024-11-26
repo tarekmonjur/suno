@@ -1,4 +1,3 @@
-import { headers } from 'next/headers';
 import EventEmitter from 'node:events';
 import type { Suno } from './types/Suno';
 import * as undici from 'undici';
@@ -174,7 +173,7 @@ export class SunoSDK {
       url: _url,
       method: _opts?.method,
       headers: _opts?.headers,
-      body: _opts?.body
+      body: _opts?.body,
     });
     // Execute
     const res = await undici.fetch(_url, _opts);
@@ -324,7 +323,7 @@ export class SunoSDK {
       prompt: payload?.title || payload?.tags ? (payload?.prompt ?? '') : '',
       tags: payload?.tags ?? '',
       make_instrumental: make_instrumental,
-      token: this.session?.last_active_token.jwt
+      token: this.session?.last_active_token.jwt,
     } as IUnsafeObject;
 
     if (payload?.extend) {
