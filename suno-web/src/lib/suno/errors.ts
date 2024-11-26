@@ -72,10 +72,10 @@ class ElevatedUsageError extends GenerateError {
   }
 }
 class UnknownError extends GenerateError {
-  constructor(code: number) {
+  constructor(code: number, text: string = '') {
     super(
       'Unknown error',
-      'An error occurred.',
+      text || 'An error occurred.',
       'A system error occurred.',
       code,
     );

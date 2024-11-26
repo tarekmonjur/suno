@@ -1,3 +1,4 @@
+import { headers } from 'next/headers';
 import EventEmitter from 'node:events';
 import type { Suno } from './types/Suno';
 import * as undici from 'undici';
@@ -131,7 +132,7 @@ export class SunoSDK {
 
     //#region Session handling
     if (!extra?.isRefreshingToken) {
-      const session = this.session;
+      let session = this.session;
 
       // Ensure that we found an active (not expired) session
       if (!session) {
@@ -157,17 +158,24 @@ export class SunoSDK {
         //console.info("Session token has expired, refreshing...");
 
         // Refresh if expired
-        await this.refreshSession();
+        const sessionData: any = await this.refreshSession();
+        if (sessionData?.jwt && sessionData?.object) session = this.session;
       }
 
       // TODO: Implement session token injection
       _opts.headers = {
-        authorization: `Bearer ${session.last_active_token.jwt}`,
+        authorization: `Bearer ${session?.last_active_token?.jwt}`,
         ...(_opts.headers ?? {}),
       };
     }
     //#endregion
 
+    console.log('making request to suno', {
+      url: _url,
+      method: _opts?.method,
+      headers: _opts?.headers,
+      body: _opts?.body
+    });
     // Execute
     const res = await undici.fetch(_url, _opts);
 
@@ -246,6 +254,7 @@ export class SunoSDK {
       // Success!
       // Fire refreshed session token event
       this.emitter.emit(SunoSDK.events.REFRESHED_SESSION_TOKEN);
+      return data;
     } catch (err) {
       // We might want to fire some "session invalidated" event
       console.warn("An error occured when calling 'refreshSession'!", err);
@@ -315,6 +324,7 @@ export class SunoSDK {
       prompt: payload?.title || payload?.tags ? (payload?.prompt ?? '') : '',
       tags: payload?.tags ?? '',
       make_instrumental: make_instrumental,
+      token: this.session?.last_active_token.jwt
     } as IUnsafeObject;
 
     if (payload?.extend) {
@@ -357,7 +367,7 @@ export class SunoSDK {
           throw new Errors.ElevatedUsageError();
         default:
           console.log(res.statusText);
-          throw new Errors.UnknownError(res.status);
+          throw new Errors.UnknownError(res.status, res.statusText);
       }
     }
 
